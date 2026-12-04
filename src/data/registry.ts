@@ -1,6 +1,7 @@
 import type { Topic } from '../types/vocab'
 import { MINNA_N5_TOPIC } from './topics/minna-n5'
 import { MARUGOTO_N5_TOPIC } from './topics/marugoto-n5'
+import { COUNTERS_N5_TOPIC } from './topics/counters-n5'
 
 /**
  * BUILT-IN TOPICS REGISTRY
@@ -12,4 +13,5 @@ import { MARUGOTO_N5_TOPIC } from './topics/marugoto-n5'
 export const BUILTIN_TOPICS: Topic[] = [
   MINNA_N5_TOPIC,
   MARUGOTO_N5_TOPIC,
+  COUNTERS_N5_TOPIC,
 ]

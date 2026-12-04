@@ -1,6 +1,7 @@
 import type { KanjiDeck } from '../../types/kanji'
 import { KANJI_N5_DECK } from './n5'
 import { KANJI_MARUGOTO_A1_DECK } from './marugoto-a1'
+import { KANJI_COUNTERS_DECK } from './counters'
 
 /**
  * BUILT-IN KANJI DECKS REGISTRY
@@ -11,4 +12,5 @@ import { KANJI_MARUGOTO_A1_DECK } from './marugoto-a1'
 export const BUILTIN_KANJI_DECKS: KanjiDeck[] = [
   KANJI_N5_DECK,
   KANJI_MARUGOTO_A1_DECK,
+  KANJI_COUNTERS_DECK,
 ]
