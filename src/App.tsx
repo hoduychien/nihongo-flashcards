@@ -409,16 +409,16 @@ export function App() {
           setSection('vocab')
           setSelectedTopicId(null)
           setSelectedLessonId(null)
+          setActiveLessonTab('vocab')
         }}
-        onSelectSection={(sec) => {
-          setSection(sec)
-          if (sec === 'vocab') {
-            setSelectedTopicId(null)
-            setSelectedLessonId(null)
-          }
-        }}
-        onSelectTopic={(id) => {
+        onSelectTopicVocab={(id) => {
           setSection('vocab')
+          setSelectedTopicId(id)
+          setSelectedLessonId(null)
+          setActiveLessonTab('vocab')
+        }}
+        onSelectTopicKanji={(id) => {
+          setSection('kanji')
           setSelectedTopicId(id)
           setSelectedLessonId(null)
         }}

@@ -21,8 +21,23 @@ export function parseRouteFromUrl(): RouteState {
   const rawTab = params.get('tab') as LessonTab | null
   const tab: LessonTab = rawTab && VALID_TABS.includes(rawTab) ? rawTab : 'vocab'
 
+  const topicKanjiMatch = pathname.match(/^\/topic\/([^/]+)\/kanji$/)
+  if (topicKanjiMatch) {
+    return {
+      section: 'kanji',
+      topicId: decodeURIComponent(topicKanjiMatch[1]),
+      lessonId: null,
+      tab: 'vocab',
+    }
+  }
+
   if (pathname === '/kanji') {
-    return { section: 'kanji', topicId: null, lessonId: null, tab: 'vocab' }
+    return {
+      section: 'kanji',
+      topicId: 'minna-no-nihongo-n5',
+      lessonId: null,
+      tab: 'vocab',
+    }
   }
 
   const lessonMatch = pathname.match(/^\/topic\/([^/]+)\/lesson\/([^/]+)$/)
@@ -50,7 +65,9 @@ export function parseRouteFromUrl(): RouteState {
 
 export function buildUrlFromRoute(state: RouteState): string {
   if (state.section === 'kanji') {
-    return '/kanji'
+    return state.topicId
+      ? `/topic/${encodeURIComponent(state.topicId)}/kanji`
+      : '/kanji'
   }
   if (state.topicId && state.lessonId) {
     const base = `/topic/${encodeURIComponent(state.topicId)}/lesson/${encodeURIComponent(state.lessonId)}`
@@ -64,7 +81,6 @@ export function buildUrlFromRoute(state: RouteState): string {
 
 export function syncUrlWithRoute(state: RouteState, replace = false): void {
   if (typeof window === 'undefined') return
-  // Don't overwrite URL while Supabase OAuth callback params are still being processed
   const search = window.location.search
   const hash = window.location.hash
   if (search.includes('code=') || hash.includes('access_token=')) return

@@ -1,9 +1,12 @@
+import { useEffect, useState } from 'react'
 import {
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   Cloud,
   FolderPlus,
+  Home,
   Languages,
   Loader2,
   LogOut,
@@ -34,8 +37,8 @@ interface SidebarProps {
   onCloseMobile: () => void
   onOpenMobile: () => void
   onGoHome: () => void
-  onSelectSection: (section: AppSection) => void
-  onSelectTopic: (topicId: string) => void
+  onSelectTopicVocab: (topicId: string) => void
+  onSelectTopicKanji: (topicId: string) => void
   onOpenAddTopic: () => void
   onOpenLogin: () => void
   onLogout: () => void
@@ -56,12 +59,30 @@ export function Sidebar({
   onCloseMobile,
   onOpenMobile,
   onGoHome,
-  onSelectSection,
-  onSelectTopic,
+  onSelectTopicVocab,
+  onSelectTopicKanji,
   onOpenAddTopic,
   onOpenLogin,
   onLogout,
 }: SidebarProps) {
+  const [expandedTopics, setExpandedTopics] = useState<Record<string, boolean>>(() => {
+    const init: Record<string, boolean> = {}
+    if (selectedTopicId) init[selectedTopicId] = true
+    else if (topics[0]) init[topics[0].id] = true
+    return init
+  })
+
+  // Auto-expand the currently selected topic
+  useEffect(() => {
+    if (selectedTopicId) {
+      setExpandedTopics((prev) => (prev[selectedTopicId] ? prev : { ...prev, [selectedTopicId]: true }))
+    }
+  }, [selectedTopicId])
+
+  const toggleTopicExpand = (topicId: string) => {
+    setExpandedTopics((prev) => ({ ...prev, [topicId]: !prev[topicId] }))
+  }
+
   const totalVocab = topics.reduce(
     (sum, t) => sum + t.lessons.reduce((s, l) => s + l.vocab.length, 0),
     0,
@@ -72,6 +93,8 @@ export function Sidebar({
   const totalKanji = kanjiDecks.reduce((sum, d) => sum + d.items.length, 0)
   const masteredKanji = Object.values(kanjiProgress.mastered).filter(Boolean).length
   const kanjiPct = totalKanji > 0 ? Math.round((masteredKanji / totalKanji) * 100) : 0
+
+  const isHome = section === 'vocab' && !selectedTopicId
 
   const navContent = (isCompact: boolean) => (
     <div className="relative flex flex-col h-full bg-white border-r border-[#E7E2D8]">
@@ -103,7 +126,6 @@ export function Sidebar({
           className="flex items-center gap-2.5 cursor-pointer group min-w-0"
           title="Nihongo Studio"
         >
-          {/* Brand Logo from website-logo-pack */}
           <img
             src="/logo.svg"
             alt="Nihongo Studio"
@@ -131,64 +153,34 @@ export function Sidebar({
       </div>
 
       {/* Main Navigation */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
-        <div className="space-y-1">
-          {!isCompact && (
-            <div className="px-3 mb-2 text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
-              Học tập
-            </div>
-          )}
-
+      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-4">
+        {/* Home link */}
+        <div>
           <button
             onClick={() => {
-              onSelectSection('vocab')
+              onGoHome()
               onCloseMobile()
             }}
-            title="Từ vựng & Ngữ pháp"
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            title="Trang chủ"
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               isCompact ? 'justify-center' : ''
             } ${
-              section === 'vocab' && !selectedTopicId
-                ? 'bg-[#D94F3D] text-white shadow-xs'
-                : section === 'vocab'
-                  ? 'bg-[#FAF3E8] text-[#B45309]'
-                  : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1E293B]'
-            }`}
-          >
-            <BookOpen className="w-4.5 h-4.5 shrink-0" />
-            {!isCompact && <span className="truncate">Từ vựng & Ngữ pháp</span>}
-          </button>
-
-          <button
-            onClick={() => {
-              onSelectSection('kanji')
-              onCloseMobile()
-            }}
-            title="Học Kanji"
-            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer ${
-              isCompact ? 'justify-center' : ''
-            } ${
-              section === 'kanji'
-                ? 'bg-[#2B3A67] text-white shadow-xs'
+              isHome
+                ? 'bg-[#1E293B] text-white shadow-xs'
                 : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1E293B]'
             }`}
           >
-            <Languages className="w-4.5 h-4.5 shrink-0" />
-            {!isCompact && (
-              <span className="flex items-center justify-between flex-1 truncate">
-                <span>Học Kanji</span>
-                <span className="font-jp text-xs opacity-80">漢字</span>
-              </span>
-            )}
+            <Home className="w-4 h-4 shrink-0" />
+            {!isCompact && <span className="truncate">Trang chủ</span>}
           </button>
         </div>
 
-        {/* Topics Quick Access */}
-        <div className="space-y-1">
+        {/* Topics with Vocab & Kanji Sub-menus */}
+        <div className="space-y-1.5">
           {!isCompact && (
-            <div className="px-3 mb-2 flex items-center justify-between">
+            <div className="px-3 mb-1.5 flex items-center justify-between">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
-                Chủ đề ({topics.length})
+                Chủ đề học tập ({topics.length})
               </span>
               <button
                 onClick={() => {
@@ -204,40 +196,108 @@ export function Sidebar({
           )}
 
           {topics.map((topic) => {
-            const isActive = section === 'vocab' && selectedTopicId === topic.id
+            const isTopicSelected = selectedTopicId === topic.id
+            const isVocabActive = isTopicSelected && section === 'vocab'
+            const isKanjiActive = isTopicSelected && section === 'kanji'
+            const isExpanded = Boolean(expandedTopics[topic.id])
+
             return (
-              <button
-                key={topic.id}
-                onClick={() => {
-                  onSelectTopic(topic.id)
-                  onCloseMobile()
-                }}
-                title={topic.title}
-                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition cursor-pointer ${
-                  isCompact ? 'justify-center' : ''
-                } ${
-                  isActive
-                    ? 'bg-[#FFF5F3] text-[#D94F3D] border border-[#F5CFC9]'
-                    : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1E293B] border border-transparent'
-                }`}
-              >
-                <div className="w-7 h-7 rounded-lg bg-[#FAF8F5] border border-[#EDE8DF] flex items-center justify-center p-1 shrink-0">
-                  <StickerImage
-                    sticker={topic.sticker}
-                    alt={topic.title}
-                    size="sm"
-                    className="w-5 h-5"
-                  />
-                </div>
-                {!isCompact && (
-                  <div className="min-w-0 flex-1">
-                    <div className="text-xs font-semibold truncate">{topic.title}</div>
-                    <div className="text-[10px] text-[#94A3B8] truncate">
-                      {topic.lessons.length} bài • {topic.level}
-                    </div>
+              <div key={topic.id} className="space-y-1">
+                {/* Parent Topic Row */}
+                <button
+                  onClick={() => {
+                    if (isCompact) {
+                      onSelectTopicVocab(topic.id)
+                      onCloseMobile()
+                    } else {
+                      toggleTopicExpand(topic.id)
+                    }
+                  }}
+                  title={topic.title}
+                  className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition cursor-pointer ${
+                    isCompact ? 'justify-center' : ''
+                  } ${
+                    isTopicSelected
+                      ? 'bg-[#FAF8F5] text-[#1E293B] border border-[#E7E2D8]'
+                      : 'text-[#334155] hover:bg-[#FAF8F5] border border-transparent'
+                  }`}
+                >
+                  <div className="w-7 h-7 rounded-lg bg-white border border-[#EDE8DF] flex items-center justify-center p-1 shrink-0">
+                    <StickerImage
+                      sticker={topic.sticker}
+                      alt={topic.title}
+                      size="sm"
+                      className="w-5 h-5"
+                    />
+                  </div>
+                  {!isCompact && (
+                    <>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-bold truncate">{topic.title}</div>
+                        <div className="text-[10px] text-[#94A3B8] truncate">{topic.level}</div>
+                      </div>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 text-[#94A3B8] shrink-0 transition-transform duration-200 ${
+                          isExpanded ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </>
+                  )}
+                </button>
+
+                {/* Sub-menu: Từ vựng & Ngữ pháp | Học Kanji */}
+                {!isCompact && isExpanded && (
+                  <div className="ml-5 pl-2.5 border-l border-[#E7E2D8] space-y-1 py-0.5">
+                    <button
+                      onClick={() => {
+                        onSelectTopicVocab(topic.id)
+                        onCloseMobile()
+                      }}
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                        isVocabActive
+                          ? 'bg-[#D94F3D] text-white shadow-2xs'
+                          : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1E293B]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 truncate">
+                        <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">Từ vựng & Ngữ pháp</span>
+                      </span>
+                      <span
+                        className={`text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
+                          isVocabActive ? 'bg-white/20 text-white' : 'bg-[#F1EDE6] text-[#64748B]'
+                        }`}
+                      >
+                        {topic.lessons.length} bài
+                      </span>
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        onSelectTopicKanji(topic.id)
+                        onCloseMobile()
+                      }}
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                        isKanjiActive
+                          ? 'bg-[#2B3A67] text-white shadow-2xs'
+                          : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1E293B]'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2 truncate">
+                        <Languages className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">Học Kanji</span>
+                      </span>
+                      <span
+                        className={`font-jp text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
+                          isKanjiActive ? 'bg-white/20 text-white' : 'bg-[#EEF2FF] text-[#3730A3]'
+                        }`}
+                      >
+                        漢字
+                      </span>
+                    </button>
                   </div>
                 )}
-              </button>
+              </div>
             )
           })}
 
@@ -247,7 +307,7 @@ export function Sidebar({
                 onOpenAddTopic()
                 onCloseMobile()
               }}
-              className="w-full mt-1 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#D94F3D] hover:bg-[#FAF8F5] border border-dashed border-[#E2DCD0] transition cursor-pointer"
+              className="w-full mt-2 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#D94F3D] hover:bg-[#FAF8F5] border border-dashed border-[#E2DCD0] transition cursor-pointer"
             >
               <FolderPlus className="w-3.5 h-3.5" />
               Thêm chủ đề mới
@@ -256,7 +316,7 @@ export function Sidebar({
         </div>
       </div>
 
-      {/* Progress & Google Account Footer */}
+      {/* Progress & Google Account Footer (Fixed at bottom of Sidebar) */}
       <div className="p-3 border-t border-[#F1EDE6] shrink-0 space-y-2.5">
         {!isCompact && (
           <div className="rounded-2xl bg-[#FAF8F5] border border-[#EDE8DF] p-3 space-y-2">
@@ -361,7 +421,7 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Đăng nhập với Google"
-            className={`w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E2DCD0] hover:border-[#2B3A67]/50 text-xs font-semibold text-[#1E293B] shadow-[0_1px_2px_rgba(30,41,59,0.04)] transition cursor-pointer`}
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E2DCD0] hover:border-[#2B3A67]/50 text-xs font-semibold text-[#1E293B] shadow-[0_1px_2px_rgba(30,41,59,0.04)] transition cursor-pointer"
           >
             <GoogleLogo className="w-4 h-4 shrink-0" />
             {!isCompact && <span className="truncate">Đăng nhập với Google</span>}
@@ -373,7 +433,7 @@ export function Sidebar({
 
   return (
     <>
-      {/* Mobile floating menu trigger (no top header bar) */}
+      {/* Mobile floating menu trigger */}
       <button
         onClick={onOpenMobile}
         className="lg:hidden fixed top-4 left-4 z-30 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-sm border border-[#E7E2D8] shadow-md flex items-center justify-center text-[#1E293B] cursor-pointer"
@@ -397,7 +457,7 @@ export function Sidebar({
         </div>
       )}
 
-      {/* Desktop Fixed Left Sidebar (always pinned to viewport height) */}
+      {/* Desktop Fixed Left Sidebar */}
       <aside
         className={`hidden lg:block fixed top-0 left-0 h-dvh z-30 transition-all duration-200 ${
           collapsed ? 'w-[76px]' : 'w-64'
