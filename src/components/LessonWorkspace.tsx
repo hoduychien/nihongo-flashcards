@@ -14,17 +14,18 @@ import {
   Volume2,
 } from 'lucide-react'
 import type { LearningProgress, Lesson, Topic } from '../types/vocab'
+import type { LessonTab } from '../utils/urlState'
 import { StickerImage } from './StickerImage'
 import { FlashcardDeck } from './FlashcardDeck'
 import { QuizMode } from './QuizMode'
 import { KaiwaPractice } from './KaiwaPractice'
 import { speakJapanese } from '../utils/speech'
 
-type LessonTab = 'vocab' | 'flashcards' | 'grammar' | 'kaiwa' | 'quiz'
-
 interface LessonWorkspaceProps {
   topic: Topic
   lesson: Lesson
+  activeTab: LessonTab
+  onTabChange: (tab: LessonTab) => void
   progress: LearningProgress
   onBackToTopic: () => void
   onSelectLesson: (lessonId: string) => void
@@ -36,6 +37,8 @@ interface LessonWorkspaceProps {
 export function LessonWorkspace({
   topic,
   lesson,
+  activeTab,
+  onTabChange,
   progress,
   onBackToTopic,
   onSelectLesson,
@@ -43,7 +46,6 @@ export function LessonWorkspace({
   onToggleBookmark,
   onAddVocab,
 }: LessonWorkspaceProps) {
-  const [activeTab, setActiveTab] = useState<LessonTab>('vocab')
   const [filterText, setFilterText] = useState('')
   const [showOnlyBookmarked, setShowOnlyBookmarked] = useState(false)
 
@@ -162,7 +164,7 @@ export function LessonWorkspace({
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => onTabChange(tab.id)}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
                     active
                       ? 'bg-[#D94F3D] text-white shadow-xs'

@@ -23,6 +23,11 @@ import {
   saveProgress,
 } from './utils/storage'
 import { loadSavedUser, saveUser } from './utils/googleAuth'
+import {
+  parseRouteFromUrl,
+  syncUrlWithRoute,
+  type LessonTab,
+} from './utils/urlState'
 import { Sidebar, type AppSection, type CloudSyncStatus } from './components/Sidebar'
 import { TopicDashboard } from './components/TopicDashboard'
 import { TopicDetail } from './components/TopicDetail'
@@ -36,7 +41,8 @@ import {
 } from './components/AddContentModal'
 
 export function App() {
-  const [section, setSection] = useState<AppSection>('vocab')
+  const initialRoute = useMemo(() => parseRouteFromUrl(), [])
+  const [section, setSection] = useState<AppSection>(initialRoute.section)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -56,8 +62,13 @@ export function App() {
   const [progress, setProgress] = useState<LearningProgress>(() =>
     loadProgress(userId),
   )
-  const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null)
-  const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null)
+  const [selectedTopicId, setSelectedTopicId] = useState<string | null>(
+    initialRoute.topicId,
+  )
+  const [selectedLessonId, setSelectedLessonId] = useState<string | null>(
+    initialRoute.lessonId,
+  )
+  const [activeLessonTab, setActiveLessonTab] = useState<LessonTab>(initialRoute.tab)
 
   const [customKanjiDecks, setCustomKanjiDecks] = useState<KanjiDeck[]>(() =>
     loadCustomKanjiDecks(userId),
@@ -69,6 +80,34 @@ export function App() {
   const [showAddTopic, setShowAddTopic] = useState(false)
   const [showAddLesson, setShowAddLesson] = useState(false)
   const [showAddVocab, setShowAddVocab] = useState(false)
+
+  // Keep URL synced with current section / topic / lesson / tab so Reload preserves location
+  const isFirstUrlSyncRef = useRef(true)
+  useEffect(() => {
+    syncUrlWithRoute(
+      {
+        section,
+        topicId: selectedTopicId,
+        lessonId: selectedLessonId,
+        tab: activeLessonTab,
+      },
+      isFirstUrlSyncRef.current,
+    )
+    isFirstUrlSyncRef.current = false
+  }, [section, selectedTopicId, selectedLessonId, activeLessonTab])
+
+  // Support browser Back / Forward buttons
+  useEffect(() => {
+    const handlePopState = () => {
+      const next = parseRouteFromUrl()
+      setSection(next.section)
+      setSelectedTopicId(next.topicId)
+      setSelectedLessonId(next.lessonId)
+      setActiveLessonTab(next.tab)
+    }
+    window.addEventListener('popstate', handlePopState)
+    return () => window.removeEventListener('popstate', handlePopState)
+  }, [])
 
   // Listen to Supabase Auth session (handles Google OAuth redirect automatically)
   useEffect(() => {
@@ -425,9 +464,17 @@ export function App() {
             <LessonWorkspace
               topic={activeTopic}
               lesson={activeLesson}
+              activeTab={activeLessonTab}
+              onTabChange={setActiveLessonTab}
               progress={progress}
-              onBackToTopic={() => setSelectedLessonId(null)}
-              onSelectLesson={(lessonId) => setSelectedLessonId(lessonId)}
+              onBackToTopic={() => {
+                setSelectedLessonId(null)
+                setActiveLessonTab('vocab')
+              }}
+              onSelectLesson={(lessonId) => {
+                setSelectedLessonId(lessonId)
+                setActiveLessonTab('vocab')
+              }}
               onToggleMastered={handleToggleMastered}
               onToggleBookmark={handleToggleBookmark}
               onAddVocab={activeTopic.isCustom ? () => setShowAddVocab(true) : undefined}
