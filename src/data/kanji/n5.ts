@@ -4,6 +4,7 @@ import { N5_KANJI_PART2_RAW } from './n5-part2'
 
 export const KANJI_N5_DECK: KanjiDeck = {
   id: 'kanji-jlpt-n5',
+  topicId: 'minna-no-nihongo-n5',
   title: '103 Chữ Kanji N5 Cơ Bản',
   level: 'JLPT N5',
   description:

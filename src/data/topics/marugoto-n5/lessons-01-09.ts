@@ -1,0 +1,180 @@
+import type { VocabItem } from '../../../types/vocab'
+import type { RawVocabTuple } from '../minna-n5/helpers'
+
+function buildMarugotoVocab(lessonNum: number, rows: RawVocabTuple[]): VocabItem[] {
+  return rows.map((row, idx) => ({
+    id: `marugoto-n5-l${lessonNum}-v${idx + 1}`,
+    kanji: row[0],
+    hiragana: row[1],
+    meaning: row[2],
+    sticker: row[3],
+    example: {
+      japanese: row[4],
+      reading: row[5],
+      vietnamese: row[6],
+      grammarPoint: row[7],
+    },
+  }))
+}
+
+const M1: RawVocabTuple[] = [
+  ['がくせい', 'がくせい', 'Sinh viên, học sinh', 'fluent-emoji-flat:student', 'わたしは 日本語の がくせいです。', 'わたしは にほんごの がくせいです。', 'Tôi là học viên tiếng Nhật.', 'おはようございます / こんにちは'],
+  ['せんせい', 'せんせい', 'Thầy (cô) giáo', 'fluent-emoji-flat:teacher', 'せんせい、おはようございます。', 'せんせい、おはようございます。', 'Chào buổi sáng thầy/cô ạ.', 'おはようございます / こんにちは'],
+  ['じゅこうしゃ', 'じゅこうしゃ', 'Học viên', 'fluent-emoji-flat:busts-in-silhouette', 'クラスの じゅこうしゃは 15人です。', 'クラスの じゅこうしゃは じゅうごにんです。', 'Lớp có 15 học viên.', 'おはようございます / こんにちは'],
+  ['みなさん', 'みなさん', 'Các bạn, mọi người', 'noto:people-holding-hands', 'みなさん、こんにちは。', 'みなさん、こんにちは。', 'Xin chào tất cả các bạn.', 'おはようございます / こんにちは'],
+  ['きょうしつ', 'きょうしつ', 'Phòng học', 'fluent-emoji-flat:school', 'ここは 日本語の きょうしつです。', 'ここは にほんごの きょうしつです。', 'Đây là phòng học tiếng Nhật.', 'おはようございます / こんにちは'],
+  ['じゅぎょう', 'じゅぎょう', 'Giờ học', 'fluent-emoji-flat:alarm-clock', 'じゅぎょうを はじめましょう。', 'じゅぎょうを はじめましょう。', 'Chúng ta bắt đầu giờ học nào.', 'おはようございます / こんにちは'],
+  ['きょうかしょ', 'きょうかしょ', 'Sách giáo khoa', 'fluent-emoji-flat:books', 'きょうかしょの 10ページを みてください。', 'きょうかしょの じゅっページを みてください。', 'Hãy xem trang 10 sách giáo khoa.', 'もういちど いって ください'],
+  ['ノート', 'ノート', 'Vở', 'fluent-emoji-flat:notebook', 'ノートに かいて ください。', 'ノートに かいて ください。', 'Hãy viết vào vở.', 'もういちど いって ください'],
+  ['ホワイトボード', 'ホワイトボード', 'Bảng trắng', 'fluent-emoji-flat:memo', 'ホワイトボードを みてください。', 'ホワイトボードを みてください。', 'Hãy nhìn lên bảng trắng.', 'もういちど いって ください'],
+  ['もんだい', 'もんだい', 'Câu hỏi, vấn đề', 'fluent-emoji-flat:red-question-mark', 'つぎの もんだいを よんで ください。', 'つぎの もんだいを よんで ください。', 'Hãy đọc câu hỏi tiếp theo.', 'もういちど いって ください'],
+  ['こたえ', 'こたえ', 'Câu trả lời', 'fluent-emoji-flat:check-mark-button', 'こたえを チェックしましょう。', 'こたえを チェックしましょう。', 'Chúng ta cùng kiểm tra đáp án nào.', 'もういちど いって ください'],
+  ['かいわ（を）します', 'かいわします', 'Hội thoại', 'fluent-emoji-flat:speech-balloon', 'となりの ひとと かいわを します。', 'となりの ひとと かいわを します。', 'Hội thoại cùng bạn ngồi cạnh.', 'もういちど いって ください'],
+  ['よしゅう', 'よしゅう', 'Chuẩn bị bài', 'fluent-emoji-flat:open-book', 'うちで よしゅうを します。', 'うちで よしゅうを します。', 'Tôi chuẩn bị bài ở nhà.', '～って どういう いみですか'],
+  ['ふくしゅう', 'ふくしゅう', 'Ôn tập', 'fluent-emoji-flat:repeat-button', '「ふくしゅう」って どういう いみですか。', '「ふくしゅう」って どういう いみですか。', 'Từ "fukushuu" có nghĩa là gì vậy?', '～って どういう いみですか'],
+  ['しつもん（を）します', 'しつもんします', 'Đặt câu hỏi', 'fluent-emoji-flat:person-raising-hand', 'せんせいに しつもんを します。', 'せんせいに しつもんを します。', 'Tôi đặt câu hỏi cho giáo viên.', '～って どういう いみですか'],
+  ['もういちど いって ください', 'もういちど いってください', 'Hãy nói lại một lần nữa', 'fluent-emoji-flat:speaker-high-volume', 'すみません、もういちど いって ください。', 'すみません、もういちど いって ください。', 'Xin lỗi, hãy nói lại lần nữa.', 'もういちど いって ください'],
+  ['わかりました', 'わかりました', '(Tôi) hiểu rồi', 'fluent-emoji-flat:ok-hand', 'はい、よく わかりました。', 'はい、よく わかりました。', 'Vâng, tôi hiểu rõ rồi.', 'もういちど いって ください'],
+  ['わかりません', 'わかりません', '(Tôi) không hiểu', 'fluent-emoji-flat:thinking-face', 'すみません、よく わかりません。', 'すみません、よく わかりません。', 'Xin lỗi, tôi không hiểu rõ.', '～って どういう いみですか'],
+]
+
+const M3: RawVocabTuple[] = [
+  ['じこしょうかい', 'じこしょうかい', 'Giới thiệu bản thân', 'fluent-emoji-flat:handshake', 'これから じこしょうかいを します。', 'これから じこしょうかいを します。', 'Sau đây tôi xin giới thiệu bản thân.', 'わたしは [Tên / Nghề nghiệp] です'],
+  ['あいさつ', 'あいさつ', 'Chào hỏi', 'fluent-emoji-flat:waving-hand', 'まいにち げんきに あいさつします。', 'まいにち げんきに あいさつします。', 'Hàng ngày chào hỏi vui vẻ.', 'わたしは [Tên / Nghề nghiệp] です'],
+  ['めいし', 'めいし', 'Danh thiếp', 'fluent-emoji-flat:identification-card', 'これは わたしの めいしです。どうぞ。', 'これは わたしの めいしです。どうぞ。', 'Đây là danh thiếp của tôi. Xin gửi anh.', 'わたしは [Tên / Nghề nghiệp] です'],
+  ['あかちゃん', 'あかちゃん', 'Em bé', 'fluent-emoji-flat:baby', 'かわいい あかちゃんですね。', 'かわいい あかちゃんですね。', 'Em bé dễ thương quá nhỉ.', 'わたしは [Tên / Nghề nghiệp] です'],
+  ['わかもの', 'わかもの', 'Người trẻ, giới trẻ', 'fluent-emoji-flat:person', 'このまちは わかものが おおいです。', 'このまちは わかものが おおいです。', 'Thành phố này có nhiều người trẻ.', 'わたしは [Tên / Nghề nghiệp] です'],
+  ['おとな', 'おとな', 'Người lớn', 'fluent-emoji-flat:man', 'おとなと こどもが います。', 'おとなと こどもが います。', 'Có người lớn và trẻ con.', 'わたしは [Tên / Nghề nghiệp] です'],
+  ['おとしより', 'おとしより', 'Người cao tuổi', 'fluent-emoji-flat:older-person', 'かいごしは おとしよりの せわを します。', 'かいごしは おとしよりの せわを します。', 'Hộ lý chăm sóc người cao tuổi.', '[Nơi làm việc] で はたらいて います'],
+  ['エンジニア', 'エンジニア', 'Kỹ sư', 'fluent-emoji-flat:technologist', 'わたしは エンジニアです。ITの かいしゃで はたらいて います。', 'わたしは エンジニアです。ITの かいしゃで はたらいて います。', 'Tôi là kỹ sư, làm ở công ty IT.', '[Nơi làm việc] で はたらいて います'],
+  ['かいごし', 'かいごし', 'Hộ lý', 'fluent-emoji-flat:health-worker', 'あねは かいごしです。', 'あねは かいごしです。', 'Chị gái tôi là hộ lý.', 'わたしは [Tên / Nghề nghiệp] です'],
+  ['かんごし', 'かんごし', 'Y tá', 'fluent-emoji-flat:health-worker', 'びょういんで はたらいて います。かんごしです。', 'びょういんで はたらいて います。かんごしです。', 'Tôi làm ở bệnh viện. Tôi là y tá.', '[Nơi làm việc] で はたらいて います'],
+  ['こうむいん', 'こうむいん', 'Công chức', 'fluent-emoji-flat:office-worker', 'ちちは こうむいんです。', 'ちちは こうむいんです。', 'Bố tôi là công chức.', 'わたしは [Tên / Nghề nghiệp] です'],
+  ['じえいぎょう', 'じえいぎょう', 'Kinh doanh tự do', 'fluent-emoji-flat:convenience-store', 'あには じえいぎょうです。', 'あには じえいぎょうです。', 'Anh trai tôi kinh doanh tự do.', 'わたしは [Tên / Nghề nghiệp] です'],
+  ['しゅふ', 'しゅふ', 'Nội trợ', 'fluent-emoji-flat:woman', 'ははは しゅふです。', 'ははは しゅふです。', 'Mẹ tôi làm nội trợ.', 'わたしは [Tên / Nghề nghiệp] です'],
+  ['のうか', 'のうか', 'Nông dân', 'fluent-emoji-flat:ear-of-corn', 'そふは のうかです。', 'そふは のうかです。', 'Ông tôi là nông dân.', 'わたしは [Tên / Nghề nghiệp] です'],
+  ['アルバイト', 'アルバイト', 'Việc làm thêm', 'fluent-emoji-flat:briefcase', 'レストランで アルバイトを して います。', 'レストランで アルバイトを して います。', 'Tôi đang làm thêm ở nhà hàng.', '[Nơi làm việc] で はたらいて います'],
+  ['びょういん', 'びょういん', 'Bệnh viện', 'fluent-emoji-flat:hospital', 'いしゃは びょういんで はたらいて います。', 'いしゃは びょういんで はたらいて います。', 'Bác sĩ làm việc ở bệnh viện.', '[Nơi làm việc] で はたらいて います'],
+]
+
+const M4: RawVocabTuple[] = [
+  ['かぞく', 'かぞく', 'Gia đình', 'noto:family', 'かぞくは 4人です。ベトナムに すんで います。', 'かぞくは よにんです。ベトナムに すんで います。', 'Gia đình tôi có 4 người, đang sống ở Việt Nam.', '[Nước] に すんで います'],
+  ['りょうしん', 'りょうしん', 'Bố mẹ', 'noto:couple-with-heart', 'りょうしんは ハノイに すんで います。', 'りょうしんは ハノイに すんで います。', 'Bố mẹ tôi sống ở Hà Nội.', '[Nước] に すんで います'],
+  ['そふ / おじいさん', 'そふ / おじいさん', 'Ông (mình / người khác)', 'fluent-emoji-flat:old-man', 'そふは 75さいです。とても げんきです。', 'そふは ななじゅうごさいです。とても げんきです。', 'Ông tôi 75 tuổi, rất khỏe mạnh.', '[Nước] に すんで います'],
+  ['そぼ / おばあさん', 'そぼ / おばあさん', 'Bà (mình / người khác)', 'fluent-emoji-flat:old-woman', 'そぼは いなかに すんで います。', 'そぼは いなかに すんで います。', 'Bà tôi sống ở nông thôn.', '[Nước] に すんで います'],
+  ['むすこ', 'むすこ', 'Con trai', 'fluent-emoji-flat:boy', 'むすこは しょうがくせいです。', 'むすこは しょうがくせいです。', 'Con trai tôi là học sinh tiểu học.', '[Nước] に すんで います'],
+  ['むすめ', 'むすめ', 'Con gái', 'fluent-emoji-flat:girl', 'むすめは えいごが できます。', 'むすめは えいごが できます。', 'Con gái tôi biết tiếng Anh.', '[Ngôn ngữ] が できます'],
+  ['ペット', 'ペット', 'Thú nuôi, thú cưng', 'fluent-emoji-flat:paw-prints', 'ペットを かって いますか。', 'ペットを かって いますか。', 'Bạn có nuôi thú cưng không?', '[Thú cưng] を かって います'],
+  ['いぬ', 'いぬ', 'Chó', 'fluent-emoji-flat:dog-face', 'うちで いぬを かって います。', 'うちで いぬを かって います。', 'Nhà tôi đang nuôi chó.', '[Thú cưng] を かって います'],
+  ['ねこ', 'ねこ', 'Mèo', 'fluent-emoji-flat:cat-face', 'しろい ねこを かって います。', 'しろい ねこを かって います。', 'Tôi đang nuôi một con mèo trắng.', '[Thú cưng] を かって います'],
+  ['うさぎ', 'うさぎ', 'Thỏ', 'fluent-emoji-flat:rabbit-face', 'いもうとは うさぎを かって います。', 'いもうとは うさぎを かって います。', 'Em gái tôi đang nuôi thỏ.', '[Thú cưng] を かって います'],
+  ['きんぎょ', 'きんぎょ', 'Cá vàng', 'fluent-emoji-flat:tropical-fish', 'へやで きんぎょを かって います。', 'へやで きんぎょを かって います。', 'Tôi nuôi cá vàng trong phòng.', '[Thú cưng] を かって います'],
+  ['ベトナム', 'ベトナム', 'Việt Nam', 'twemoji:flag-vietnam', 'わたしは ベトナムじんです。', 'わたしは ベトナムじんです。', 'Tôi là người Việt Nam.', '[Nước] じん です'],
+  ['にほん / にっぽん', 'にほん', 'Nhật Bản', 'twemoji:flag-japan', 'にほんに すんで います。', 'にほんに すんで います。', 'Tôi đang sống ở Nhật Bản.', '[Nước] に すんで います'],
+  ['アメリカ', 'アメリカ', 'Mỹ', 'fluent-emoji-flat:statue-of-liberty', 'ともだちは アメリカじんです。', 'ともだちは アメリカじんです。', 'Bạn tôi là người Mỹ.', '[Nước] じん です'],
+  ['がいこくご', 'がいこくご', 'Ngoại ngữ', 'fluent-emoji-flat:globe-showing-asia-australia', 'がいこくごが できますか。', 'がいこくごが できますか。', 'Bạn có biết ngoại ngữ không?', '[Ngôn ngữ] が できます'],
+  ['にほんご', 'にほんご', 'Tiếng Nhật', 'twemoji:flag-japan', 'にほんごが すこし できます。', 'にほんごが すこし できます。', 'Tôi biết một chút tiếng Nhật.', '[Ngôn ngữ] が できます'],
+  ['えいご', 'えいご', 'Tiếng Anh', 'fluent-emoji-flat:input-latin-letters', 'えいごと ベトナムごが できます。', 'えいごと ベトナムごが できます。', 'Tôi biết tiếng Anh và tiếng Việt.', '[Ngôn ngữ] が できます'],
+]
+
+const M5: RawVocabTuple[] = [
+  ['ごはん / ライス', 'ごはん', 'Cơm', 'fluent-emoji-flat:cooked-rice', 'あさごはんに ごはんを 食べます。', 'あさごはんに ごはんを たべます。', 'Bữa sáng tôi ăn cơm.', 'あさごはんに N を たべます'],
+  ['パン', 'パン', 'Bánh mì', 'fluent-emoji-flat:bread', 'いつも パンと ジャムを 食べます。', 'いつも パンと ジャムを たべます。', 'Tôi luôn ăn bánh mì với mứt.', 'あさごはんに N を たべます'],
+  ['魚', 'さかな', 'Cá', 'fluent-emoji-flat:fish', 'わたしは 魚が すきです。', 'わたしは さかなが すきです。', 'Tôi thích cá.', 'N が すきです'],
+  ['えび', 'えび', 'Tôm', 'fluent-emoji-flat:shrimp', 'えびと かにが すきです。', 'えびと かにが すきです。', 'Tôi thích tôm và cua.', 'N が すきです'],
+  ['肉', 'にく', 'Thịt', 'fluent-emoji-flat:cut-of-meat', '肉は あまり 食べません。', 'にくは あまり たべません。', 'Tôi ít khi ăn thịt.', 'あさごはんに N を たべます'],
+  ['卵', 'たまご', 'Trứng', 'fluent-emoji-flat:egg', 'まいあさ 卵を 食べます。', 'まいあさ たまごを たべます。', 'Hàng sáng tôi ăn trứng.', 'あさごはんに N を たべます'],
+  ['チーズ', 'チーズ', 'Phô mai', 'fluent-emoji-flat:cheese-wedge', 'パンに チーズを いれます。', 'パンに チーズを いれます。', 'Tôi kẹp phô mai vào bánh mì.', 'あさごはんに N を たべます'],
+  ['やさい', 'やさい', 'Rau', 'fluent-emoji-flat:leafy-green', 'まいにち やさいを たくさん 食べます。', 'まいにち やさいを たくさん たべます。', 'Hàng ngày tôi ăn nhiều rau.', 'あさごはんに N を たべます'],
+  ['トマト', 'トマト', 'Cà chua', 'fluent-emoji-flat:tomato', 'トマトと きゅうりが すきです。', 'トマトと きゅうりが すきです。', 'Tôi thích cà chua và dưa chuột.', 'N が すきです'],
+  ['くだもの', 'くだもの', 'Trái cây', 'fluent-emoji-flat:red-apple', 'くだものが だいすきです。', 'くだものが だいすきです。', 'Tôi rất thích trái cây.', 'N が すきです'],
+  ['いちご', 'いちご', 'Dâu tây', 'fluent-emoji-flat:strawberry', 'いちごは あまくて おいしいです。', 'いちごは あまくて おいしいです。', 'Dâu tây vừa ngọt vừa ngon.', 'N が すきです'],
+  ['すいか', 'すいか', 'Dưa hấu', 'fluent-emoji-flat:watermelon', 'なつに すいかを 食べます。', 'なつに すいかを たべます。', 'Mùa hè tôi ăn dưa hấu.', 'あさごはんに N を たべます'],
+  ['なっとう', 'なっとう', 'Đậu tương lên men', 'fluent-emoji-flat:steaming-bowl', 'なっとうは あまり すきじゃありません。', 'なっとうは あまり すきじゃありません。', 'Tôi không thích natto lắm.', 'N が すきです'],
+  ['とうふ', 'とうふ', 'Đậu phụ', 'fluent-emoji-flat:bowl-with-spoon', 'みそしるに とうふが はいって います。', 'みそしるに とうふが はいって います。', 'Trong canh miso có đậu phụ.', 'N が すきです'],
+  ['コーヒー', 'コーヒー', 'Cà phê', 'fluent-emoji-flat:hot-beverage', 'あさ ホットコーヒーを 飲みます。', 'あさ ホットコーヒーを のみます。', 'Buổi sáng tôi uống cà phê nóng.', 'あさごはんに N を たべます'],
+  ['水', 'みず', 'Nước', 'fluent-emoji-flat:droplet', 'つめたい 水を 飲みます。', 'つめたい みずを のみます。', 'Tôi uống nước lạnh.', 'あさごはんに N を たべます'],
+  ['オレンジジュース', 'オレンジジュース', 'Nước cam', 'fluent-emoji-flat:beverage-box', 'こどもは オレンジジュースが すきです。', 'こどもは オレンジジュースが すきです。', 'Trẻ con thích nước cam.', 'N が すきです'],
+  ['フォーク / スプーン / はし', 'フォーク / スプーン / はし', 'Dĩa / Thìa / Đũa', 'fluent-emoji-flat:chopsticks', 'はしで ごはんを 食べます。', 'はしで ごはんを たべます。', 'Tôi ăn cơm bằng đũa.', 'あさごはんに N を たべます'],
+]
+
+const M6: RawVocabTuple[] = [
+  ['カレー', 'カレー', 'Cà ri', 'fluent-emoji-flat:curry-rice', 'レストランで カレーを 食べます。', 'レストランで カレーを たべます。', 'Tôi ăn cà ri ở nhà hàng.', '[Địa điểm] で N を たべます'],
+  ['サンドイッチ', 'サンドイッチ', 'Bánh xăng-uých', 'fluent-emoji-flat:sandwich', 'コーヒーショップで サンドイッチを 食べます。', 'コーヒーショップで サンドイッチを たべます。', 'Tôi ăn sandwich ở quán cà phê.', '[Địa điểm] で N を たべます'],
+  ['サラダ', 'サラダ', 'Sa lát', 'fluent-emoji-flat:green-salad', 'サラダを ひとつ ください。', 'サラダを ひとつ ください。', 'Cho tôi 1 phần salad.', 'N を [Số lượng] ください'],
+  ['ハンバーガー', 'ハンバーガー', 'Hăm-bơ-gơ', 'fluent-emoji-flat:hamburger', 'ハンバーガーを ふたつ ください。', 'ハンバーガーを ふたつ ください。', 'Cho tôi 2 cái hamburger.', 'N を [Số lượng] ください'],
+  ['ピザ', 'ピザ', 'Pizza', 'fluent-emoji-flat:pizza', 'ともだちと ピザを 食べました。', 'ともだちと ピザを たべました。', 'Tôi đã ăn pizza với bạn.', '[Địa điểm] で N を たべます'],
+  ['フライドポテト', 'フライドポテト', 'Khoai tây chiên', 'fluent-emoji-flat:french-fries', 'フライドポテトと コーラを ください。', 'フライドポテトと コーラを ください。', 'Cho tôi khoai tây chiên và cô-ca.', 'N を [Số lượng] ください'],
+  ['おにぎり', 'おにぎり', 'Cơm nắm', 'fluent-emoji-flat:rice-ball', 'コンビニで おにぎりを 買います。', 'コンビニで おにぎりを かいます。', 'Tôi mua cơm nắm ở cửa hàng tiện lợi.', '[Địa điểm] で N を たべます'],
+  ['うどん', 'うどん', 'Mì udon', 'fluent-emoji-flat:steaming-bowl', 'あたたかい うどんを 食べます。', 'あたたかい うどんを たべます。', 'Tôi ăn mì udon nóng.', 'N は Aい です'],
+  ['おすし', 'おすし', 'Sushi', 'fluent-emoji-flat:sushi', '日本の おすしは とても おいしいです。', 'にほんの おすしは とても おいしいです。', 'Sushi Nhật Bản rất ngon.', 'N は Aい です'],
+  ['てんぷら', 'てんぷら', 'Tempura', 'fluent-emoji-flat:fried-shrimp', 'えびの てんぷらが すきです。', 'えびの てんぷらが すきです。', 'Tôi thích tempura tôm.', 'N は Aい です'],
+  ['ラーメン', 'ラーメン', 'Mì ramen', 'fluent-emoji-flat:steaming-bowl', 'このみせの ラーメンは やすくて おいしいです。', 'このみせの ラーメンは やすくて おいしいです。', 'Mì ramen quán này vừa rẻ vừa ngon.', 'N は Aい です'],
+  ['レストラン', 'レストラン', 'Nhà hàng', 'fluent-emoji-flat:fork-and-knife-with-plate', 'にちようびに レストランで ばんごはんを 食べます。', 'にちようびに レストランで ばんごはんを たべます。', 'Chủ nhật tôi ăn tối ở nhà hàng.', '[Địa điểm] で N を たべます'],
+  ['メニュー', 'メニュー', 'Thực đơn', 'fluent-emoji-flat:memo', 'すみません、メニューを ください。', 'すみません、メニューを ください。', 'Xin lỗi, cho tôi xem thực đơn.', 'N を [Số lượng] ください'],
+  ['おいしい / まずい', 'おいしい / まずい', 'Ngon / Dở', 'fluent-emoji-flat:face-savoring-food', 'このりょうりは とても おいしいです。', 'このりょうりは とても おいしいです。', 'Món ăn này rất ngon.', 'N は Aい です'],
+  ['からい / あまい', 'からい / あまい', 'Cay / Ngọt', 'fluent-emoji-flat:hot-pepper', 'このカレーは すこし からいです。', 'このカレーは すこし からいです。', 'Món cà ri này hơi cay.', 'N は Aい です'],
+  ['しょっぱい / すっぱい', 'しょっぱい / すっぱい', 'Mặn / Chua', 'fluent-emoji-flat:lemon', 'レモンは すっぱいです。', 'レモンは すっぱいです。', 'Quả chanh thì chua.', 'N は Aい です'],
+]
+
+const M7: RawVocabTuple[] = [
+  ['アパート', 'アパート', 'Căn hộ (2 tầng)', 'fluent-emoji-flat:house', 'えきの ちかくの アパートに すんで います。', 'えきの ちかくの アパートに すんで います。', 'Tôi sống ở căn hộ gần nhà ga.', 'Aい N / Aな N'],
+  ['マンション', 'マンション', 'Chung cư', 'fluent-emoji-flat:office-building', 'あたらしい マンションに すんで います。', 'あたらしい マンションに すんで います。', 'Tôi đang sống ở chung cư mới.', 'Aい N / Aな N'],
+  ['いっこだて', 'いっこだて', 'Nhà nguyên căn, nhà riêng', 'fluent-emoji-flat:house-with-garden', 'ひろい いっこだてに すみたいです。', 'ひろい いっこだてに すみたいです。', 'Tôi muốn sống trong ngôi nhà riêng rộng rãi.', 'Aい N / Aな N'],
+  ['げんかん', 'げんかん', 'Tiền sảnh (nơi cởi giày)', 'fluent-emoji-flat:door', 'げんかんで くつを ぬぎます。', 'げんかんで くつを ぬぎます。', 'Cởi giày ở tiền sảnh.', '[Nhà/Phòng] に N が あります'],
+  ['だいどころ', 'だいどころ', 'Nhà bếp', 'fluent-emoji-flat:cooking', 'だいどころに れいぞうこが あります。', 'だいどころに れいぞうこが あります。', 'Trong bếp có tủ lạnh.', '[Nhà/Phòng] に N が あります'],
+  ['いま / リビング', 'いま / リビング', 'Phòng khách', 'fluent-emoji-flat:couch-and-lamp', 'いまに ソファと テレビが あります。', 'いまに ソファと テレビが あります。', 'Trong phòng khách có sofa và TV.', '[Nhà/Phòng] に N が あります'],
+  ['おふろ', 'おふろ', 'Phòng tắm / bồn tắm', 'fluent-emoji-flat:bathtub', 'おおきい おふろが あります。', 'おおきい おふろが あります。', 'Có bồn tắm lớn.', '[Nhà/Phòng] に N が あります'],
+  ['ベランダ', 'ベランダ', 'Ban công', 'fluent-emoji-flat:sun', 'ベランダに せんたくものを ほします。', 'ベランダに せんたくものを ほします。', 'Phơi quần áo ở ban công.', '[Nhà/Phòng] に N が あります'],
+  ['ほんだな', 'ほんだな', 'Giá sách', 'fluent-emoji-flat:books', 'へやに ほんだなが あります。', 'へやに ほんだなが あります。', 'Trong phòng có giá sách.', '[Nhà/Phòng] に N が あります'],
+  ['ベッド', 'ベッド', 'Giường', 'fluent-emoji-flat:bed', 'ベッドルームに ベッドが あります。', 'ベッドルームに ベッドが あります。', 'Trong phòng ngủ có giường.', '[Nhà/Phòng] に N が あります'],
+  ['エアコン', 'エアコン', 'Máy điều hòa', 'fluent-emoji-flat:snowflake', 'へやに エアコンが ありますから、すずしいです。', 'へやに エアコンが ありますから、すずしいです。', 'Trong phòng có điều hòa nên mát mẻ.', '[Nhà/Phòng] に N が あります'],
+  ['れいぞうこ', 'れいぞうこ', 'Tủ lạnh', 'fluent-emoji-flat:ice', 'れいぞうこの なかに ジュースが あります。', 'れいぞうこの なかに ジュースが あります。', 'Trong tủ lạnh có nước ép.', '[Nhà/Phòng] に N が あります'],
+  ['せんたくき', 'せんたくき', 'Máy giặt', 'fluent-emoji-flat:soap', 'あたらしい せんたくきを 買いました。', 'あたらしい せんたくきを かいました。', 'Tôi đã mua máy giặt mới.', 'Aい N / Aな N'],
+  ['でんしレンジ', 'でんしレンジ', 'Lò vi sóng', 'fluent-emoji-flat:electric-plug', 'だいどころに でんしレンジが あります。', 'だいどころに でんしレンジが あります。', 'Trong bếp có lò vi sóng.', '[Nhà/Phòng] に N が あります'],
+  ['そうじき', 'そうじき', 'Máy hút bụi', 'fluent-emoji-flat:broom', 'そうじきで へやを そうじします。', 'そうじきで へやを そうじします。', 'Dọn phòng bằng máy hút bụi.', '[Nhà/Phòng] に N が あります'],
+]
+
+const M8: RawVocabTuple[] = [
+  ['わしつ', 'わしつ', 'Phòng kiểu Nhật', 'fluent-emoji-flat:japanese-dolls', 'このいえに きれいな わしつが あります。', 'このいえに きれいな わしつが あります。', 'Ngôi nhà này có phòng kiểu Nhật đẹp.', 'おじゃまします / どうぞ'],
+  ['ようしつ', 'ようしつ', 'Phòng kiểu Tây', 'fluent-emoji-flat:bed', 'わたしの へやは ようしつです。', 'わたしの へやは ようしつです。', 'Phòng của tôi là phòng kiểu Tây.', 'おじゃまします / どうぞ'],
+  ['たたみ', 'たたみ', 'Chiếu Nhật (Tatami)', 'fluent-emoji-flat:herb', 'わしつに たたみが あります。', 'わしつに たたみが あります。', 'Phòng kiểu Nhật có chiếu tatami.', 'N1 は N2 の [vị trí] に あります'],
+  ['ふすま', 'ふすま', 'Cửa kéo kiểu Nhật', 'fluent-emoji-flat:door', 'ふすまの むこうに おしいれが あります。', 'ふすまの むこうに おしいれが あります。', 'Bên kia cửa kéo có tủ âm tường.', 'N1 は N2 の [vị trí] に あります'],
+  ['おしいれ', 'おしいれ', 'Tủ tường kiểu Nhật', 'fluent-emoji-flat:package', 'ふとんは おしいれの なかに あります。', 'ふとんは おしいれの なかに あります。', 'Chăn đệm ở trong tủ âm tường.', 'N1 は N2 の [vị trí] に あります'],
+  ['スリッパ', 'スリッパ', 'Dép đi trong nhà', 'fluent-emoji-flat:running-shoe', 'スリッパを どうぞ。', 'スリッパを どうぞ。', 'Xin mời đi dép trong nhà.', 'おじゃまします / どうぞ'],
+  ['ざぶとん', 'ざぶとん', 'Đệm ngồi kiểu Nhật', 'fluent-emoji-flat:couch-and-lamp', 'ざぶとんに すわって ください。', 'ざぶとんに すわって ください。', 'Xin mời ngồi lên đệm zabuton.', 'おじゃまします / どうぞ'],
+  ['ふとん', 'ふとん', 'Chăn đệm kiểu Nhật', 'fluent-emoji-flat:bed', 'たたみの うえに ふとんを しきます。', 'たたみの うえに ふとんを しきます。', 'Trải đệm futon trên chiếu tatami.', 'N1 は N2 の [vị trí] に あります'],
+  ['あかるい / くらい', 'あかるい / くらい', 'Sáng sủa / Tối', 'fluent-emoji-flat:sun', 'まどが おおきいですから、へやは あかるいです。', 'まどが おおきいですから、へやは あかるいです。', 'Vì cửa sổ to nên phòng sáng sủa.', 'N1 は N2 の [vị trí] に あります'],
+  ['ひろい / せまい', 'ひろい / せまい', 'Rộng / Chật hẹp', 'fluent-emoji-flat:house-with-garden', 'リビングは とても ひろいです。', 'リビングは とても ひろいです。', 'Phòng khách rất rộng rãi.', 'N1 は N2 の [vị trí] に あります'],
+  ['きれい（な） / きたない', 'きれい / きたない', 'Sạch sẽ / Bẩn, bừa bãi', 'fluent-emoji-flat:sparkles', 'へやは いつも きれいです。', 'へやは いつも きれいです。', 'Căn phòng luôn sạch sẽ gọn gàng.', 'N1 は N2 の [vị trí] に あります'],
+  ['大きい / 小さい', 'おおきい / ちいさい', 'To lớn / Nhỏ bé', 'fluent-emoji-flat:elephant', 'いえの ちかくに 大きい こうえんが あります。', 'いえの ちかくに おおきい こうえんが あります。', 'Gần nhà có công viên lớn.', 'N1 は N2 の [vị trí] に あります'],
+  ['新しい / 古い', 'あたらしい / ふるい', 'Mới / Cũ', 'fluent-emoji-flat:new-button', '新しい いえに ひっこしました。', 'あたらしい いえに ひっこしました。', 'Tôi đã chuyển sang ngôi nhà mới.', 'N1 は N2 の [vị trí] に あります'],
+]
+
+const M9: RawVocabTuple[] = [
+  ['おきます', 'おきます', 'Thức dậy', 'fluent-emoji-flat:alarm-clock', 'まいあさ 6時に おきます。', 'まいあさ ろくじに おきます。', 'Hàng sáng tôi thức dậy lúc 6 giờ.', '[Giờ] に Vます'],
+  ['ねます', 'ねます', 'Ngủ', 'fluent-emoji-flat:sleeping-face', 'よる 11時半ごろ ねます。', 'よる じゅういちじはんごろ ねます。', 'Buổi tối tôi ngủ khoảng 11 giờ rưỡi.', '[Giờ] ごろ Vます'],
+  ['シャワーを あびます', 'シャワーをあびます', 'Tắm vòi hoa sen', 'fluent-emoji-flat:shower', 'あさ シャワーを あびます。', 'あさ シャワーを あびます。', 'Buổi sáng tôi tắm vòi hoa sen.', '[Giờ] に Vます'],
+  ['かおを あらいます', 'かおをあらいます', 'Rửa mặt', 'fluent-emoji-flat:soap', 'おきてから、かおを あらいます。', 'おきてから、かおを あらいます。', 'Sau khi dậy tôi rửa mặt.', '[Giờ] に Vます'],
+  ['はを みがきます', 'はをみがきます', 'Đánh răng', 'fluent-emoji-flat:tooth', 'あさごはんの あとで はを みがきます。', 'あさごはんの あとで はを みがきます。', 'Sau bữa sáng tôi đánh răng.', '[Giờ] に Vます'],
+  ['ざんぎょう（を）します', 'ざんぎょうします', 'Làm thêm giờ', 'fluent-emoji-flat:night-with-stars', '8時まで ざんぎょうを します。', 'はちじまで ざんぎょうを します。', 'Tôi tăng ca đến 8 giờ.', '[Giờ 1] から [Giờ 2] まで'],
+  ['かじ（を）します', 'かじします', 'Làm việc nhà', 'fluent-emoji-flat:broom', 'にちようびに かじを します。', 'にちようびに かじを します。', 'Chủ nhật tôi làm việc nhà.', '[Giờ 1] から [Giờ 2] まで'],
+  ['かたづけます', 'かたづけます', 'Dọn dẹp, sắp xếp', 'fluent-emoji-flat:package', 'へやを かたづけます。', 'へやを かたづけます。', 'Tôi dọn dẹp phòng.', '[Giờ] に Vます'],
+  ['ゆっくりします', 'ゆっくりします', 'Thong thả, nghỉ ngơi', 'fluent-emoji-flat:person-in-lotus-position', 'しゅうまつは うちで ゆっくりします。', 'しゅうまつは うちで ゆっくりします。', 'Cuối tuần tôi nghỉ ngơi thong thả ở nhà.', '[Giờ] ごろ Vます'],
+  ['うんどう（を）します', 'うんどうします', 'Vận động, tập thể dục', 'fluent-emoji-flat:person-running', 'まいにち 30分 うんどうを します。', 'まいにち さんじゅっぷん うんどうを します。', 'Hàng ngày tôi tập thể dục 30 phút.', '[Giờ 1] から [Giờ 2] まで'],
+  ['さんぽ（を）します', 'さんぽします', 'Đi dạo, tản bộ', 'fluent-emoji-flat:person-walking', 'あさ こうえんで さんぽを します。', 'あさ こうえんで さんぽを します。', 'Buổi sáng tôi đi dạo ở công viên.', '[Giờ] に Vます'],
+  ['にっきを かきます', 'にっきをかきます', 'Viết nhật ký', 'fluent-emoji-flat:notebook', 'ねる まえに にっきを かきます。', 'ねる まえに にっきを かきます。', 'Trước khi ngủ tôi viết nhật ký.', '[Giờ] ごろ Vます'],
+  ['いそがしい / ひま（な）', 'いそがしい / ひま', 'Bận rộn / Rảnh rỗi', 'fluent-emoji-flat:stopwatch', 'へいじつは いそがしいですが、どようびは ひまです。', 'へいじつは いそがしいですが、どようびは ひまです。', 'Ngày thường bận nhưng thứ Bảy tôi rảnh.', '[Giờ 1] から [Giờ 2] まで'],
+  ['ねむい', 'ねむい', 'Buồn ngủ', 'fluent-emoji-flat:sleepy-face', 'よる 12時ですから、とても ねむいです。', 'よる じゅうにじですから、とても ねむいです。', 'Đã 12 giờ đêm nên tôi rất buồn ngủ.', '[Giờ] ごろ Vます'],
+]
+
+export const MARUGOTO_LESSONS_01_09: Record<number, VocabItem[]> = {
+  1: buildMarugotoVocab(1, M1),
+  3: buildMarugotoVocab(3, M3),
+  4: buildMarugotoVocab(4, M4),
+  5: buildMarugotoVocab(5, M5),
+  6: buildMarugotoVocab(6, M6),
+  7: buildMarugotoVocab(7, M7),
+  8: buildMarugotoVocab(8, M8),
+  9: buildMarugotoVocab(9, M9),
+}

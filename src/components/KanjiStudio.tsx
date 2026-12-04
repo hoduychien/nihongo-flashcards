@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   Bookmark,
   BookOpen,
@@ -25,6 +25,7 @@ type KanjiTab = 'explore' | 'flashcards' | 'quiz'
 interface KanjiStudioProps {
   decks: KanjiDeck[]
   topics: Topic[]
+  activeTopicId?: string | null
   progress: KanjiProgress
   onToggleMastered: (id: string, value?: boolean) => void
   onToggleBookmark: (id: string) => void
@@ -34,12 +35,23 @@ interface KanjiStudioProps {
 export function KanjiStudio({
   decks,
   topics,
+  activeTopicId,
   progress,
   onToggleMastered,
   onToggleBookmark,
   onAddCustomKanji,
 }: KanjiStudioProps) {
-  const [selectedDeckId, setSelectedDeckId] = useState(decks[0]?.id ?? '')
+  const matchedDeck = decks.find((d) => d.topicId === activeTopicId) ?? decks[0]
+  const [selectedDeckId, setSelectedDeckId] = useState(matchedDeck?.id ?? '')
+
+  useEffect(() => {
+    const byTopic = decks.find((d) => d.topicId === activeTopicId)
+    if (byTopic) {
+      setSelectedDeckId(byTopic.id)
+      setSelectedCategory('Tất cả')
+      setDetailKanjiId(null)
+    }
+  }, [activeTopicId, decks])
   const [activeTab, setActiveTab] = useState<KanjiTab>('explore')
   const [selectedCategory, setSelectedCategory] = useState<string>('Tất cả')
   const [searchQuery, setSearchQuery] = useState('')

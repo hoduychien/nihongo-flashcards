@@ -23,6 +23,8 @@ export interface KanjiItem {
 
 export interface KanjiDeck {
   id: string
+  /** Optional linked topic ID so clicking Topic -> Kanji opens this deck directly */
+  topicId?: string
   title: string
   level: string
   description: string

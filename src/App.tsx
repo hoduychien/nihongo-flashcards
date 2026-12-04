@@ -434,6 +434,7 @@ export function App() {
             <KanjiStudio
               decks={allKanjiDecks}
               topics={allTopics}
+              activeTopicId={selectedTopicId}
               progress={kanjiProgress}
               onToggleMastered={handleToggleKanjiMastered}
               onToggleBookmark={handleToggleKanjiBookmark}
