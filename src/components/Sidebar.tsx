@@ -397,14 +397,21 @@ export function Sidebar({
         </div>
       )}
 
-      {/* Desktop Sticky Left Sidebar */}
+      {/* Desktop Fixed Left Sidebar (always pinned to viewport height) */}
       <aside
-        className={`hidden lg:block sticky top-0 h-screen shrink-0 transition-all duration-200 ${
+        className={`hidden lg:block fixed top-0 left-0 h-dvh z-30 transition-all duration-200 ${
           collapsed ? 'w-[76px]' : 'w-64'
         }`}
       >
         {navContent(collapsed)}
       </aside>
+      {/* Spacer matching fixed sidebar width */}
+      <div
+        aria-hidden="true"
+        className={`hidden lg:block shrink-0 transition-all duration-200 ${
+          collapsed ? 'w-[76px]' : 'w-64'
+        }`}
+      />
     </>
   )
 }
