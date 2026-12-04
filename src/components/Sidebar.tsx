@@ -103,17 +103,12 @@ export function Sidebar({
           className="flex items-center gap-2.5 cursor-pointer group min-w-0"
           title="Nihongo Studio"
         >
-          {/* Crisp Japanese Flag (Hinomaru) SVG Logo */}
-          <div className="w-9 h-9 rounded-xl bg-white border border-[#E5DFD5] shadow-[0_2px_6px_rgba(30,41,59,0.06)] flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-[#D94F3D]/40 transition">
-            <svg
-              viewBox="0 0 36 26"
-              className="w-6 h-[18px] rounded-[3px] shadow-[0_0_0_0.5px_rgba(30,41,59,0.12)]"
-              aria-label="Japan Flag"
-            >
-              <rect width="36" height="26" rx="2.5" fill="#FFFFFF" />
-              <circle cx="18" cy="13" r="6.8" fill="#BC002D" />
-            </svg>
-          </div>
+          {/* Brand Logo from website-logo-pack */}
+          <img
+            src="/logo.svg"
+            alt="Nihongo Studio"
+            className="w-9 h-9 rounded-lg border border-[#E5DFD5] shadow-[0_2px_6px_rgba(30,41,59,0.06)] shrink-0 group-hover:scale-105 group-hover:border-[#D94F3D]/40 transition object-contain bg-white"
+          />
           {!isCompact && (
             <div className="text-left truncate">
               <div className="font-bold text-[#1E293B] text-base leading-tight truncate">
