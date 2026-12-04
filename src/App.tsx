@@ -1,0 +1,474 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { BUILTIN_TOPICS } from './data/registry'
+import { BUILTIN_KANJI_DECKS } from './data/kanji/registry'
+import type { GoogleUser } from './types/auth'
+import type { LearningProgress, Lesson, Topic, VocabItem } from './types/vocab'
+import type { KanjiDeck, KanjiItem, KanjiProgress } from './types/kanji'
+import {
+  isSupabaseConfigured,
+  mapSupabaseUser,
+  signInWithGoogleSupabase,
+  signOutSupabase,
+  supabase,
+} from './lib/supabase'
+import { fetchCloudLearningData, saveCloudLearningData } from './utils/cloudSync'
+import {
+  loadCustomKanjiDecks,
+  loadCustomTopics,
+  loadKanjiProgress,
+  loadProgress,
+  saveCustomKanjiDecks,
+  saveCustomTopics,
+  saveKanjiProgress,
+  saveProgress,
+} from './utils/storage'
+import { loadSavedUser, saveUser } from './utils/googleAuth'
+import { Sidebar, type AppSection, type CloudSyncStatus } from './components/Sidebar'
+import { TopicDashboard } from './components/TopicDashboard'
+import { TopicDetail } from './components/TopicDetail'
+import { LessonWorkspace } from './components/LessonWorkspace'
+import { KanjiStudio } from './components/KanjiStudio'
+import { GoogleAuthModal } from './components/GoogleAuthModal'
+import {
+  AddLessonModal,
+  AddTopicModal,
+  AddVocabModal,
+} from './components/AddContentModal'
+
+export function App() {
+  const [section, setSection] = useState<AppSection>('vocab')
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
+  const [user, setUser] = useState<GoogleUser | null>(() =>
+    isSupabaseConfigured ? null : loadSavedUser(),
+  )
+  const [showLoginModal, setShowLoginModal] = useState(false)
+  const [syncStatus, setSyncStatus] = useState<CloudSyncStatus>('idle')
+
+  const userId = user?.id ?? null
+  const isCloudUser = Boolean(isSupabaseConfigured && user && !user.isDemo)
+  const cloudHydratedRef = useRef(false)
+
+  const [customTopics, setCustomTopics] = useState<Topic[]>(() =>
+    loadCustomTopics(userId),
+  )
+  const [progress, setProgress] = useState<LearningProgress>(() =>
+    loadProgress(userId),
+  )
+  const [selectedTopicId, setSelectedTopicId] = useState<string | null>(null)
+  const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null)
+
+  const [customKanjiDecks, setCustomKanjiDecks] = useState<KanjiDeck[]>(() =>
+    loadCustomKanjiDecks(userId),
+  )
+  const [kanjiProgress, setKanjiProgress] = useState<KanjiProgress>(() =>
+    loadKanjiProgress(userId),
+  )
+
+  const [showAddTopic, setShowAddTopic] = useState(false)
+  const [showAddLesson, setShowAddLesson] = useState(false)
+  const [showAddVocab, setShowAddVocab] = useState(false)
+
+  // Listen to Supabase Auth session (handles Google OAuth redirect automatically)
+  useEffect(() => {
+    if (!supabase) return
+
+    let active = true
+    supabase.auth.getSession().then(({ data }) => {
+      if (!active) return
+      if (data.session?.user) {
+        setUser(mapSupabaseUser(data.session.user))
+      }
+    })
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        setUser(mapSupabaseUser(session.user))
+      } else {
+        setUser(null)
+        cloudHydratedRef.current = false
+        setSyncStatus('idle')
+      }
+    })
+
+    return () => {
+      active = false
+      subscription.unsubscribe()
+    }
+  }, [])
+
+  // Load local or cloud data whenever user changes
+  useEffect(() => {
+    if (isCloudUser && userId) {
+      let cancelled = false
+      cloudHydratedRef.current = false
+      setSyncStatus('syncing')
+
+      fetchCloudLearningData(userId).then(async (cloud) => {
+        if (cancelled) return
+        if (cloud) {
+          setProgress(cloud.vocab_progress)
+          setKanjiProgress(cloud.kanji_progress)
+          setCustomTopics(cloud.custom_topics)
+          setCustomKanjiDecks(cloud.custom_kanji_decks)
+          cloudHydratedRef.current = true
+          setSyncStatus('synced')
+        } else {
+          // First-time Google sign-in: migrate existing local progress up to Supabase
+          const initialPayload = {
+            vocab_progress: loadProgress(null),
+            kanji_progress: loadKanjiProgress(null),
+            custom_topics: loadCustomTopics(null),
+            custom_kanji_decks: loadCustomKanjiDecks(null),
+          }
+          setProgress(initialPayload.vocab_progress)
+          setKanjiProgress(initialPayload.kanji_progress)
+          setCustomTopics(initialPayload.custom_topics)
+          setCustomKanjiDecks(initialPayload.custom_kanji_decks)
+          const ok = await saveCloudLearningData(userId, initialPayload)
+          if (!cancelled) {
+            cloudHydratedRef.current = true
+            setSyncStatus(ok ? 'synced' : 'local')
+          }
+        }
+      })
+
+      return () => {
+        cancelled = true
+      }
+    }
+
+    cloudHydratedRef.current = false
+    setProgress(loadProgress(userId))
+    setCustomTopics(loadCustomTopics(userId))
+    setKanjiProgress(loadKanjiProgress(userId))
+    setCustomKanjiDecks(loadCustomKanjiDecks(userId))
+    setSyncStatus('local')
+  }, [userId, isCloudUser])
+
+  // Always save locally as fast cache
+  useEffect(() => {
+    saveProgress(progress, userId)
+  }, [progress, userId])
+
+  useEffect(() => {
+    saveCustomTopics(customTopics, userId)
+  }, [customTopics, userId])
+
+  useEffect(() => {
+    saveKanjiProgress(kanjiProgress, userId)
+  }, [kanjiProgress, userId])
+
+  useEffect(() => {
+    saveCustomKanjiDecks(customKanjiDecks, userId)
+  }, [customKanjiDecks, userId])
+
+  // Debounced sync to Supabase PostgreSQL for authenticated Google users
+  useEffect(() => {
+    if (!isCloudUser || !userId || !cloudHydratedRef.current) return
+    setSyncStatus('syncing')
+    const timer = window.setTimeout(async () => {
+      const ok = await saveCloudLearningData(userId, {
+        vocab_progress: progress,
+        kanji_progress: kanjiProgress,
+        custom_topics: customTopics,
+        custom_kanji_decks: customKanjiDecks,
+      })
+      setSyncStatus(ok ? 'synced' : 'local')
+    }, 600)
+    return () => window.clearTimeout(timer)
+  }, [isCloudUser, userId, progress, kanjiProgress, customTopics, customKanjiDecks])
+
+  const handleOpenLogin = async () => {
+    if (isSupabaseConfigured) {
+      await signInWithGoogleSupabase()
+    } else {
+      setShowLoginModal(true)
+    }
+  }
+
+  const handleDemoLogin = (demoUser: GoogleUser) => {
+    saveUser(demoUser)
+    setUser(demoUser)
+  }
+
+  const handleLogout = async () => {
+    if (isCloudUser) {
+      await signOutSupabase()
+    }
+    saveUser(null)
+    setUser(null)
+    cloudHydratedRef.current = false
+  }
+
+  const allTopics = useMemo(
+    () => [...BUILTIN_TOPICS, ...customTopics],
+    [customTopics],
+  )
+
+  const allKanjiDecks = useMemo(
+    () => [...BUILTIN_KANJI_DECKS, ...customKanjiDecks],
+    [customKanjiDecks],
+  )
+
+  const activeTopic = useMemo(
+    () => allTopics.find((t) => t.id === selectedTopicId) ?? null,
+    [allTopics, selectedTopicId],
+  )
+
+  const activeLesson = useMemo(
+    () => activeTopic?.lessons.find((l) => l.id === selectedLessonId) ?? null,
+    [activeTopic, selectedLessonId],
+  )
+
+  const handleToggleMastered = (vocabId: string, value?: boolean) => {
+    setProgress((prev) => ({
+      ...prev,
+      mastered: {
+        ...prev.mastered,
+        [vocabId]: value !== undefined ? value : !prev.mastered[vocabId],
+      },
+    }))
+  }
+
+  const handleToggleBookmark = (vocabId: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      bookmarked: {
+        ...prev.bookmarked,
+        [vocabId]: !prev.bookmarked[vocabId],
+      },
+    }))
+  }
+
+  const handleToggleKanjiMastered = (kanjiId: string, value?: boolean) => {
+    setKanjiProgress((prev) => ({
+      ...prev,
+      mastered: {
+        ...prev.mastered,
+        [kanjiId]: value !== undefined ? value : !prev.mastered[kanjiId],
+      },
+    }))
+  }
+
+  const handleToggleKanjiBookmark = (kanjiId: string) => {
+    setKanjiProgress((prev) => ({
+      ...prev,
+      bookmarked: {
+        ...prev.bookmarked,
+        [kanjiId]: !prev.bookmarked[kanjiId],
+      },
+    }))
+  }
+
+  const handleAddCustomKanji = (newItem: KanjiItem) => {
+    setCustomKanjiDecks((prev) => {
+      const customId = 'kanji-custom-deck'
+      const existing = prev.find((d) => d.id === customId)
+      if (existing) {
+        return prev.map((d) =>
+          d.id === customId ? { ...d, items: [newItem, ...d.items] } : d,
+        )
+      }
+      return [
+        ...prev,
+        {
+          id: customId,
+          title: 'Bộ Kanji Mở Rộng (Tự thêm)',
+          level: 'Custom',
+          description: 'Các chữ Kanji bạn tự thêm vào để mở rộng việc học.',
+          accentColor: '#D94F3D',
+          isCustom: true,
+          items: [newItem],
+        },
+      ]
+    })
+  }
+
+  const handleAddTopic = (newTopic: Topic) => {
+    setCustomTopics((prev) => [...prev, newTopic])
+  }
+
+  const handleDeleteCustomTopic = (topicId: string) => {
+    setCustomTopics((prev) => prev.filter((t) => t.id !== topicId))
+    if (selectedTopicId === topicId) {
+      setSelectedTopicId(null)
+      setSelectedLessonId(null)
+    }
+  }
+
+  const handleImportTopics = (imported: Topic[]) => {
+    setCustomTopics((prev) => {
+      const existingIds = new Set(prev.map((t) => t.id))
+      const deduped = imported.map((t) =>
+        existingIds.has(t.id) ? { ...t, id: `${t.id}-${Date.now()}` } : t,
+      )
+      return [...prev, ...deduped]
+    })
+    alert(`Đã nhập thành công ${imported.length} chủ đề mới!`)
+  }
+
+  const handleExportTopics = () => {
+    const sample = customTopics.length > 0 ? customTopics : [BUILTIN_TOPICS[0]]
+    const blob = new Blob([JSON.stringify(sample, null, 2)], {
+      type: 'application/json',
+    })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'nihongo-topics-export.json'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  const handleAddLessonToCustomTopic = (lesson: Lesson) => {
+    if (!activeTopic?.isCustom) return
+    setCustomTopics((prev) =>
+      prev.map((t) =>
+        t.id === activeTopic.id ? { ...t, lessons: [...t.lessons, lesson] } : t,
+      ),
+    )
+  }
+
+  const handleAddVocabToCustomLesson = (vocab: VocabItem) => {
+    if (!activeTopic?.isCustom || !activeLesson) return
+    setCustomTopics((prev) =>
+      prev.map((t) =>
+        t.id === activeTopic.id
+          ? {
+              ...t,
+              lessons: t.lessons.map((l) =>
+                l.id === activeLesson.id ? { ...l, vocab: [...l.vocab, vocab] } : l,
+              ),
+            }
+          : t,
+      ),
+    )
+  }
+
+  return (
+    <div className="min-h-screen flex bg-[#FAF8F5]">
+      {/* Left Sidebar */}
+      <Sidebar
+        section={section}
+        user={user}
+        syncStatus={syncStatus}
+        topics={allTopics}
+        kanjiDecks={allKanjiDecks}
+        selectedTopicId={selectedTopicId}
+        progress={progress}
+        kanjiProgress={kanjiProgress}
+        collapsed={sidebarCollapsed}
+        mobileOpen={mobileMenuOpen}
+        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+        onCloseMobile={() => setMobileMenuOpen(false)}
+        onOpenMobile={() => setMobileMenuOpen(true)}
+        onGoHome={() => {
+          setSection('vocab')
+          setSelectedTopicId(null)
+          setSelectedLessonId(null)
+        }}
+        onSelectSection={(sec) => {
+          setSection(sec)
+          if (sec === 'vocab') {
+            setSelectedTopicId(null)
+            setSelectedLessonId(null)
+          }
+        }}
+        onSelectTopic={(id) => {
+          setSection('vocab')
+          setSelectedTopicId(id)
+          setSelectedLessonId(null)
+        }}
+        onOpenAddTopic={() => setShowAddTopic(true)}
+        onOpenLogin={handleOpenLogin}
+        onLogout={handleLogout}
+      />
+
+      {/* Main Content Area */}
+      <div className="flex-1 min-w-0 flex flex-col min-h-screen">
+        <main className="flex-1 pt-12 lg:pt-0">
+          {section === 'kanji' ? (
+            <KanjiStudio
+              decks={allKanjiDecks}
+              topics={allTopics}
+              progress={kanjiProgress}
+              onToggleMastered={handleToggleKanjiMastered}
+              onToggleBookmark={handleToggleKanjiBookmark}
+              onAddCustomKanji={handleAddCustomKanji}
+            />
+          ) : !activeTopic ? (
+            <TopicDashboard
+              topics={allTopics}
+              progress={progress}
+              onSelectTopic={(id) => {
+                setSelectedTopicId(id)
+                setSelectedLessonId(null)
+              }}
+              onOpenAddTopic={() => setShowAddTopic(true)}
+              onDeleteCustomTopic={handleDeleteCustomTopic}
+              onImportTopics={handleImportTopics}
+              onExportTopics={handleExportTopics}
+            />
+          ) : !activeLesson ? (
+            <TopicDetail
+              topic={activeTopic}
+              progress={progress}
+              onBack={() => setSelectedTopicId(null)}
+              onSelectLesson={(lessonId) => setSelectedLessonId(lessonId)}
+              onAddLesson={activeTopic.isCustom ? () => setShowAddLesson(true) : undefined}
+            />
+          ) : (
+            <LessonWorkspace
+              topic={activeTopic}
+              lesson={activeLesson}
+              progress={progress}
+              onBackToTopic={() => setSelectedLessonId(null)}
+              onSelectLesson={(lessonId) => setSelectedLessonId(lessonId)}
+              onToggleMastered={handleToggleMastered}
+              onToggleBookmark={handleToggleBookmark}
+              onAddVocab={activeTopic.isCustom ? () => setShowAddVocab(true) : undefined}
+            />
+          )}
+        </main>
+
+        <footer className="border-t border-[#E7E2D8] py-5 text-center text-xs text-[#94A3B8]">
+          Nihongo Studio • Thiết kế dạng module dễ dàng mở rộng thêm chủ đề, bài học & bộ Kanji mới
+        </footer>
+      </div>
+
+      {/* Modals */}
+      {showLoginModal && (
+        <GoogleAuthModal
+          onClose={() => setShowLoginModal(false)}
+          onDemoLogin={handleDemoLogin}
+        />
+      )}
+      {showAddTopic && (
+        <AddTopicModal
+          onClose={() => setShowAddTopic(false)}
+          onSave={handleAddTopic}
+        />
+      )}
+      {showAddLesson && activeTopic?.isCustom && (
+        <AddLessonModal
+          nextNumber={activeTopic.lessons.length + 1}
+          onClose={() => setShowAddLesson(false)}
+          onSave={handleAddLessonToCustomTopic}
+        />
+      )}
+      {showAddVocab && activeTopic?.isCustom && activeLesson && (
+        <AddVocabModal
+          defaultGrammar={activeLesson.grammar[0]?.pattern}
+          onClose={() => setShowAddVocab(false)}
+          onSave={handleAddVocabToCustomLesson}
+        />
+      )}
+    </div>
+  )
+}
+
+export default App

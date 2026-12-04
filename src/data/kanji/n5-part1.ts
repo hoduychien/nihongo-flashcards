@@ -1,0 +1,348 @@
+import type { KanjiItem, KanjiRelatedWord } from '../../types/kanji'
+
+export type RawKanjiTuple = [
+  kanji: string,
+  hanViet: string,
+  onyomi: string,
+  kunyomi: string,
+  meaning: string,
+  category: string,
+  components: string,
+  mnemonic: string,
+  relatedWords: [string, string, string][],
+]
+
+export function buildKanjiItems(prefix: string, rows: RawKanjiTuple[]): KanjiItem[] {
+  return rows.map((row, idx) => ({
+    id: `${prefix}-${idx + 1}`,
+    kanji: row[0],
+    hanViet: row[1],
+    onyomi: row[2],
+    kunyomi: row[3],
+    meaning: row[4],
+    category: row[5],
+    components: row[6],
+    mnemonic: row[7],
+    relatedWords: row[8].map(
+      ([word, reading, meaning]): KanjiRelatedWord => ({ word, reading, meaning }),
+    ),
+  }))
+}
+
+export const N5_KANJI_PART1_RAW: RawKanjiTuple[] = [
+  // Page 1 (26 chữ)
+  [
+    '安', 'An', 'アン', 'やす(い)', 'Rẻ, yên ổn', 'Tính chất',
+    '宀 (Miên - mái nhà) + 女 (Nữ - phụ nữ)',
+    'Người phụ nữ (女) ngồi dưới mái nhà (宀) ấm cúng -> cảm thấy bình AN, yên ổn; ở nhà nấu ăn cũng RẺ hơn ăn ngoài.',
+    [['安い', 'やすい', 'Rẻ'], ['安心', 'あんしん', 'Yên tâm'], ['安全', 'あんぜん', 'An toàn']],
+  ],
+  [
+    '一', 'Nhất', 'イチ、イツ', 'ひと(つ)', 'Một', 'Số đếm & Tiền tệ',
+    '一 (Một nét ngang)',
+    'Một nét gạch ngang duy nhất tượng trưng cho số MỘT (Nhất).',
+    [['一つ', 'ひとつ', 'Một cái'], ['一日', 'いちにち / ついたち', 'Một ngày / Mùng 1'], ['一番', 'いちばん', 'Số một, nhất']],
+  ],
+  [
+    '飲', 'Ẩm', 'イン', 'の(む)', 'Uống', 'Hành động',
+    '飠 (Thực - ăn uống) + 欠 (Khiếm - há miệng)',
+    'Cạnh đồ ăn uống (飠) có người há miệng (欠) ra để UỐNG nước (Ẩm).',
+    [['飲む', 'のむ', 'Uống'], ['飲み物', 'のみもの', 'Đồ uống'], ['飲食店', 'いんしょくてん', 'Quán ăn uống']],
+  ],
+  [
+    '右', 'Hữu', 'ウ、ユウ', 'みぎ', 'Phải', 'Phương hướng & Vị trí',
+    'ナ (Bàn tay) + 口 (Khẩu - miệng)',
+    'Bàn tay thuận (ナ) đưa thức ăn lên miệng (口) thường là tay PHẢI (Hữu).',
+    [['右', 'みぎ', 'Bên phải'], ['右手', 'みぎて', 'Tay phải'], ['左右', 'さゆう', 'Trái và phải']],
+  ],
+  [
+    '雨', 'Vũ', 'ウ', 'あめ、あま', 'Mưa', 'Thiên nhiên',
+    '一 (Bầu trời) + 巾 (Khung cửa sổ) + 4 giọt nước',
+    'Nhìn qua khung cửa sổ thấy 4 giọt nước rơi từ bầu trời xuống -> trời MƯA (Vũ).',
+    [['雨', 'あめ', 'Mưa'], ['大雨', 'おおあめ', 'Mưa lớn'], ['雨天', 'うてん', 'Trời mưa']],
+  ],
+  [
+    '駅', 'Dịch', 'エキ', '—', 'Nhà ga', 'Trường học & Đời sống',
+    '馬 (Mã - ngựa) + 尺 (Xích - thước đo)',
+    'Ngày xưa trạm dừng (Dịch) là nơi thay ngựa (馬) theo từng quãng đường đo bằng thước (尺) -> ngày nay là NHÀ GA.',
+    [['駅', 'えき', 'Nhà ga'], ['駅前', 'えきまえ', 'Trước nhà ga'], ['東京駅', 'とうきょうえき', 'Ga Tokyo']],
+  ],
+  [
+    '円', 'Viên', 'エン', 'まる(い)', 'Yên, hình tròn', 'Số đếm & Tiền tệ',
+    '冂 (Khung bao) + 丄 (Ngăn đồng xu)',
+    'Hình dáng giống ô cửa quầy đổi tiền hoặc đồng xu tròn -> đồng YÊN Nhật (Viên).',
+    [['百円', 'ひゃくえん', '100 yên'], ['千円', 'せんえん', '1000 yên'], ['円い', 'まるい', 'Tròn']],
+  ],
+  [
+    '火', 'Hỏa', 'カ', 'ひ、ほ', 'Lửa', 'Thiên nhiên',
+    '人 (Người) + hai tia lửa hai bên',
+    'Hình ngọn LỬA (Hỏa) bùng cháy với những tia lửa bắn ra hai bên, hoặc người (人) giơ hai tay kêu cháy!',
+    [['火', 'ひ', 'Lửa'], ['火曜日', 'かようび', 'Thứ ba'], ['花火', 'はなび', 'Pháo hoa']],
+  ],
+  [
+    '花', 'Hoa', 'カ', 'はな', 'Hoa', 'Thiên nhiên',
+    '艹 (Thảo - cỏ cây) + 化 (Hóa - biến hóa)',
+    'Cây cỏ (艹) biến hóa (化) rực rỡ sắc màu thành bông HOA.',
+    [['花', 'はな', 'Hoa'], ['花屋', 'はなや', 'Cửa hàng hoa'], ['花見', 'はなみ', 'Ngắm hoa anh đào']],
+  ],
+  [
+    '下', 'Hạ', 'カ、ゲ', 'した、しも、さ(げる)、くだ(る)', 'Dưới', 'Phương hướng & Vị trí',
+    '一 (Mặt đất) + 卜 (Mũi tên chỉ xuống)',
+    'Một mũi tên chỉ xuống phía DƯỚI đường mặt đất (一) -> Hạ.',
+    [['下', 'した', 'Bên dưới'], ['地下鉄', 'ちかてつ', 'Tàu điện ngầm'], ['下さい', 'ください', 'Xin hãy cho']],
+  ],
+  [
+    '何', 'Hà', 'カ', 'なに、なん', 'Cái gì, bao nhiêu', 'Tính chất',
+    '亻 (Nhân - người) + 可 (Khả - có thể)',
+    'Một người (亻) đang hỏi: "Có thể (可) làm CÁI GÌ đây?" -> Hà.',
+    [['何', 'なに / なん', 'Cái gì'], ['何時', 'なんじ', 'Mấy giờ'], ['何歳', 'なんさい', 'Bao nhiêu tuổi']],
+  ],
+  [
+    '会', 'Hội', 'カイ、エ', 'あ(う)', 'Gặp, hội họp', 'Hành động',
+    '人 (Mái nhà) + 云 (Vân - mây / nói)',
+    'Nhiều người tập trung dưới một mái nhà (人) để trò chuyện, GẶP GỠ và HỘI họp.',
+    [['会う', 'あう', 'Gặp gỡ'], ['会社', 'かいしゃ', 'Công ty'], ['会議', 'かいぎ', 'Cuộc họp']],
+  ],
+  [
+    '話', 'Thoại', 'ワ', 'はな(す)、はなし', 'Nói chuyện', 'Hành động',
+    '言 (Ngôn - lời nói) + 舌 (Thiệt - cái lưỡi)',
+    'Dùng lời nói (言) kết hợp với cái lưỡi (舌) để NÓI CHUYỆN (Thoại).',
+    [['話す', 'はなす', 'Nói chuyện'], ['電話', 'でんわ', 'Điện thoại'], ['お話', 'おはなし', 'Câu chuyện']],
+  ],
+  [
+    '六', 'Lục', 'ロク', 'むっ(つ)、むい', 'Sáu', 'Số đếm & Tiền tệ',
+    '亠 (Nón) + ハ (Hai chân)',
+    'Giống hình một người đội nón dang chân đứng -> số SÁU (Lục).',
+    [['六', 'ろく', 'Số 6'], ['六つ', 'むっつ', 'Sáu cái'], ['六日', 'むいか', 'Mùng 6']],
+  ],
+  [
+    '立', 'Lập', 'リツ、リュウ', 'た(つ)、た(てる)', 'Đứng, dựng', 'Hành động',
+    'Người dang tay đứng trên mặt đất (一)',
+    'Hình người đứng thẳng hai chân vững chắc trên mặt đất (一) -> ĐỨNG (Lập).',
+    [['立つ', 'たつ', 'Đứng'], ['役に立つ', 'やくにたつ', 'Có ích'], ['国立', 'こくりつ', 'Quốc lập']],
+  ],
+  [
+    '来', 'Lai', 'ライ', 'く(る)、きた(る)', 'Đến', 'Hành động',
+    '木 (Cây) + hai bông lúa trĩu xuống',
+    'Mùa lúa chín (米 trên 木) đã ĐẾN rồi -> Lai.',
+    [['来る', 'くる', 'Đến'], ['来週', 'らいしゅう', 'Tuần sau'], ['来年', 'らいねん', 'Năm sau']],
+  ],
+  [
+    '友', 'Hữu', 'ユウ', 'とも', 'Bạn bè', 'Con người & Gia đình',
+    'ナ (Tay) + 又 (Tay nữa)',
+    'Hai bàn tay (ナ và 又) nắm chặt lấy nhau -> tình BẠN BÈ (Hữu).',
+    [['友達', 'ともだち', 'Bạn bè'], ['友人', 'ゆうじん', 'Bạn thân'], ['親友', 'しんゆう', 'Bạn tri kỷ']],
+  ],
+  [
+    '目', 'Mục', 'モク、ボク', 'め', 'Mắt', 'Con người & Gia đình',
+    'Hình con mắt dựng đứng có tròng mắt ở giữa',
+    'Vẽ hình con MẮT nằm ngang rồi xoay dọc lại với 2 vạch ở giữa làm con ngươi -> Mục.',
+    [['目', 'め', 'Mắt'], ['一番目', 'いちばんめ', 'Thứ nhất'], ['目的', 'もくてき', 'Mục đích']],
+  ],
+  [
+    '名', 'Danh', 'メイ、ミョウ', 'な', 'Tên', 'Con người & Gia đình',
+    '夕 (Tịch - buổi tối) + 口 (Khẩu - miệng)',
+    'Buổi tối (夕) trời tối không nhìn rõ mặt, phải dùng miệng (口) gọi TÊN nhau -> Danh.',
+    [['名前', 'なまえ', 'Tên'], ['有名', 'ゆうめい', 'Nổi tiếng'], ['名刺', 'めいし', 'Danh thiếp']],
+  ],
+  [
+    '万', 'Vạn', 'マン、バン', '—', 'Mười nghìn', 'Số đếm & Tiền tệ',
+    '一 + 刀 (biến thể)',
+    'Giống hình số 10.000 vươn dài rộng lớn -> một VẠN (10.000).',
+    [['一万', 'いちまん', '1 vạn (10.000)'], ['万円', 'まんえん', 'Vạn yên'], ['万年筆', 'まんねんひつ', 'Bút máy']],
+  ],
+  [
+    '毎', 'Mỗi', 'マイ', '—', 'Mỗi, hàng', 'Thời gian',
+    '𠂉 (Nhân nằm) + 母 (Mẹ)',
+    'Người mẹ (母) đội nón (𠂉) chăm sóc gia đình MỖI ngày không nghỉ.',
+    [['毎日', 'まいにち', 'Hàng ngày'], ['毎朝', 'まいあさ', 'Hàng sáng'], ['毎晩', 'まいばん', 'Hàng tối']],
+  ],
+  [
+    '本', 'Bản', 'ホン', 'もと', 'Sách, gốc', 'Trường học & Đời sống',
+    '木 (Cây) + 一 (Gạch ở gốc cây)',
+    'Đánh dấu một gạch ngang ở phần gốc của cái cây (木) -> GỐC rễ; SÁCH cũng làm từ gỗ cây.',
+    [['本', 'ほん', 'Quyển sách'], ['日本', 'にほん', 'Nhật Bản'], ['本屋', 'ほんや', 'Hiệu sách']],
+  ],
+  [
+    '木', 'Mộc', 'モク、ボク', 'き、こ', 'Cây, gỗ', 'Thiên nhiên',
+    'Thân cây đứng, cành ngang và rễ tỏa hai bên',
+    'Chữ tượng hình vẽ trực tiếp một cái CÂY có thân, cành và rễ -> Mộc.',
+    [['木', 'き', 'Cây'], ['木曜日', 'もくようび', 'Thứ năm'], ['大木', 'たいぼく', 'Cây đại thụ']],
+  ],
+  [
+    '北', 'Bắc', 'ホク', 'きた', 'Phía Bắc', 'Phương hướng & Vị trí',
+    'Hai người quay lưng vào nhau',
+    'Hai người quay lưng vào nhau để tránh gió lạnh thổi từ PHÍA BẮC.',
+    [['北', 'きた', 'Phía Bắc'], ['北口', 'きたぐち', 'Cửa Bắc'], ['北海道', 'ほっかいどう', 'Hokkaido']],
+  ],
+  [
+    '母', 'Mẫu', 'ボ', 'はは', 'Mẹ', 'Con người & Gia đình',
+    'Hình người phụ nữ (女) với hai chấm tượng trưng cho bầu sữa',
+    'Chữ tượng hình người MẸ (Mẫu) đang ôm con và cho con bú.',
+    [['母', 'はは', 'Mẹ (mình)'], ['お母さん', 'おかあさん', 'Mẹ (người khác)'], ['父母', 'ふぼ', 'Cha mẹ']],
+  ],
+  [
+    '聞', 'Văn', 'ブン、モン', 'き(く)、き(こえる)', 'Nghe, hỏi', 'Hành động',
+    '門 (Môn - cánh cổng) + 耳 (Nhĩ - cái tai)',
+    'Ghép cái tai (耳) sát vào khe cánh cổng (門) để NGHE ngóng tin tức -> Văn.',
+    [['聞く', 'きく', 'Nghe, hỏi'], ['新聞', 'しんぶん', 'Tờ báo'], ['聞こえる', 'きこえる', 'Nghe thấy']],
+  ],
+
+  // Page 2 (26 chữ)
+  [
+    '分', 'Phân', 'ブン、フン、ブ', 'わ(ける)、わ(かる)', 'Phút, phần, phân chia', 'Thời gian',
+    '八 (Bát - tách ra) + 刀 (Đao - con dao)',
+    'Dùng con dao (刀) cắt tách ra làm hai phần (八) -> PHÂN chia, PHÚT (chia nhỏ giờ), HIỂU (phân tách rõ ràng).',
+    [['分かる', 'わかる', 'Hiểu'], ['五分', 'ごふん', '5 phút'], ['自分', 'じぶん', 'Bản thân']],
+  ],
+  [
+    '父', 'Phụ', 'フ', 'ちち', 'Bố', 'Con người & Gia đình',
+    '八 (Chân) + 乂 (Hai chiếc rìu bắt chéo)',
+    'Hình người BỐ (Phụ) cầm chiếc rìu / công cụ lao động trụ cột trong gia đình.',
+    [['父', 'ちち', 'Bố (mình)'], ['お父さん', 'おとうさん', 'Bố (người khác)'], ['祖父', 'そふ', 'Ông nội/ngoại']],
+  ],
+  [
+    '百', 'Bách', 'ヒャク', '—', 'Trăm', 'Số đếm & Tiền tệ',
+    '一 (Một) + 白 (Trắng)',
+    'Một (一) tờ giấy trắng (白) có giá trị một TRĂM (Bách).',
+    [['百', 'ひゃく', '100'], ['三百', 'さんびゃく', '300'], ['百円', 'ひゃくえん', '100 yên']],
+  ],
+  [
+    '半', 'Bán', 'ハン', 'なか(ば)', 'Một nửa', 'Số đếm & Tiền tệ',
+    'Hình chia đôi một vật theo trục dọc',
+    'Một đường thẳng dọc bổ đôi chữ ở giữa -> chia làm MỘT NỬA (Bán).',
+    [['半分', 'はんぶん', 'Một nửa'], ['七時半', 'しちじはん', '7 giờ rưỡi'], ['半年', 'はんとし', 'Nửa năm']],
+  ],
+  [
+    '八', 'Bát', 'ハチ', 'やっ(つ)、よう', 'Tám', 'Số đếm & Tiền tệ',
+    'Hai nét mở rộng ra hai phía',
+    'Hai nét xòe rộng giống hình mái nhà mở rộng (số 8 phát tài) -> Bát.',
+    [['八', 'はち', 'Số 8'], ['八つ', 'やっつ', 'Tám cái'], ['八日', 'ようか', 'Mùng 8']],
+  ],
+  [
+    '白', 'Bạch', 'ハク、ビャク', 'しろ、しろ(い)', 'Trắng', 'Tính chất',
+    '丿 (Tia sáng) + 日 (Mặt trời)',
+    'Tia sáng (丿) chiếu ra từ mặt trời (日) rực rỡ màu TRẮNG tinh khôi -> Bạch.',
+    [['白い', 'しろい', 'Màu trắng'], ['面白い', 'おもしろい', 'Thú vị'], ['白紙', 'はくし', 'Giấy trắng']],
+  ],
+  [
+    '買', 'Mãi', 'バイ', 'か(う)', 'Mua', 'Hành động',
+    '罒 (Võng - lưới/mắt) + 貝 (Bối - vỏ sò/tiền)',
+    'Dùng mắt nhìn kỹ / mang lưới (罒) và tiền vỏ sò (貝) đi chợ để MUA đồ (Mãi).',
+    [['買う', 'かう', 'Mua'], ['買い物', 'かいもの', 'Mua sắm'], ['売買', 'ばいばい', 'Mua bán']],
+  ],
+  [
+    '年', 'Niên', 'ネン', 'とし', 'Năm', 'Thời gian',
+    'Người gánh bó lúa thu hoạch',
+    'Mỗi NĂM (Niên) người nông dân thu hoạch mùa lúa một lần.',
+    [['今年', 'ことし', 'Năm nay'], ['去年', 'きょねん', 'Năm ngoái'], ['来年', 'らいねん', 'Năm sau']],
+  ],
+  [
+    '入', 'Nhập', 'ニュウ', 'はい(る)、い(れる)', 'Vào, nhập', 'Hành động',
+    'Hình hai nét chụm vào như cửa lều',
+    'Khác chữ 人 (nhân) có nét trái dài hơn, chữ 入 có nét phải dài hơn đẩy vào trong -> đi VÀO (Nhập).',
+    [['入る', 'はいる', 'Đi vào'], ['入れる', 'いれる', 'Cho vào'], ['入口', 'いりぐち', 'Lối vào']],
+  ],
+  [
+    '日', 'Nhật', 'ニチ、ジツ', 'ひ、か', 'Ngày, mặt trời', 'Thời gian',
+    'Hình mặt trời hình tròn được vuông hóa có chấm giữa',
+    'Ông MẶT TRỜI (Nhật) mọc lên rồi lặn xuống tạo thành một NGÀY.',
+    [['日本', 'にほん', 'Nhật Bản'], ['日曜日', 'にちようび', 'Chủ nhật'], ['毎日', 'まいにち', 'Hàng ngày']],
+  ],
+  [
+    '二', 'Nhị', 'ニ', 'ふた(つ)', 'Hai', 'Số đếm & Tiền tệ',
+    'Hai nét ngang song song',
+    'Hai nét gạch ngang (trên ngắn, dưới dài) tượng trưng cho số HAI (Nhị).',
+    [['二', 'に', 'Số 2'], ['二つ', 'ふたつ', 'Hai cái'], ['二日', 'ふつか', 'Mùng 2']],
+  ],
+  [
+    '南', 'Nam', 'ナン、ナ', 'みなみ', 'Phía Nam', 'Phương hướng & Vị trí',
+    '十 + 冂 + ¥ (Bụi cây ấm áp trong nhà kính)',
+    'Phía NAM (Nam) ấm áp nên cây cối đâm chồi nảy lộc tươi tốt.',
+    [['南', 'みなみ', 'Phía Nam'], ['南口', 'みなみぐち', 'Cửa Nam'], ['東南アジア', 'とうなんアジア', 'Đông Nam Á']],
+  ],
+  [
+    '読', 'Độc', 'ドク、トク', 'よ(む)', 'Đọc', 'Hành động',
+    '言 (Ngôn - lời nói) + 売 (Mại - bán)',
+    'Nói thành lời (言) những cuốn sách mua từ người bán (売) -> ĐỌC sách (Độc).',
+    [['読む', 'よむ', 'Đọc'], ['読み方', 'よみかた', 'Cách đọc'], ['読書', 'どくしょ', 'Đọc sách']],
+  ],
+  [
+    '道', 'Đạo', 'ドウ、トウ', 'みち', 'Con đường', 'Phương hướng & Vị trí',
+    '辶 (Sước - bước đi) + 首 (Thủ - cái đầu)',
+    'Bước đi (辶) hướng theo phía đầu (首) nhìn tới chính là CON ĐƯỜNG (Đạo).',
+    [['道', 'みち', 'Con đường'], ['水道', 'すいどう', 'Nước máy'], ['柔道', 'じゅうどう', 'Võ Judo']],
+  ],
+  [
+    '東', 'Đông', 'トウ', 'ひがし', 'Phía Đông', 'Phương hướng & Vị trí',
+    '日 (Mặt trời) lấp ló sau 木 (Cây)',
+    'Nhìn thấy Mặt trời (日) đang mọc lên xuyên qua tán cây (木) -> đó là PHÍA ĐÔNG.',
+    [['東', 'ひがし', 'Phía Đông'], ['東京', 'とうきょう', 'Tokyo'], ['東口', 'ひがしぐち', 'Cửa Đông']],
+  ],
+  [
+    '土', 'Thổ', 'ド、ト', 'つち', 'Đất', 'Thiên nhiên',
+    '十 (Mầm cây) + 一 (Mặt đất)',
+    'Một mầm cây nhỏ (十) mọc lên từ mặt ĐẤT (一) -> Thổ.',
+    [['土', 'つち', 'Đất'], ['土曜日', 'どようび', 'Thứ bảy'], ['お土産', 'おみやげ', 'Quà lưu niệm']],
+  ],
+  [
+    '電', 'Điện', 'デン', '—', 'Điện', 'Trường học & Đời sống',
+    '雨 (Mưa) + 申 (Tia sét giật ngoằn ngoèo)',
+    'Trong cơn mưa (雨) có tia sét (申) đánh xuống -> sinh ra ĐIỆN.',
+    [['電話', 'でんわ', 'Điện thoại'], ['電車', 'でんしゃ', 'Tàu điện'], ['電気', 'でんき', 'Điện, đèn điện']],
+  ],
+  [
+    '店', 'Điếm', 'テン', 'みせ', 'Cửa hàng', 'Trường học & Đời sống',
+    '广 (Nghiễm - mái hiên) + 占 (Chiếm - chiếm chỗ)',
+    'Chiếm một chỗ (占) dưới mái hiên (广) để bày đồ buôn bán -> CỬA HÀNG (Điếm).',
+    [['店', 'みせ', 'Cửa hàng'], ['喫茶店', 'きっさてん', 'Quán cà phê'], ['店員', 'てんいん', 'Nhân viên cửa hàng']],
+  ],
+  [
+    '天', 'Thiên', 'テン', 'あめ、あま', 'Trời', 'Thiên nhiên',
+    '一 (Trên đỉnh) + 大 (To lớn)',
+    'Cái gì ở trên cùng (一) và to lớn (大) hơn tất thảy -> bầu TRỜI (Thiên).',
+    [['天気', 'てんき', 'Thời tiết'], ['天才', 'てんさい', 'Thiên tài'], ['天国', 'てんごく', 'Thiên đường']],
+  ],
+  [
+    '長', 'Trường', 'チョウ', 'なが(い)', 'Dài, trưởng', 'Tính chất',
+    'Hình mái tóc dài bay trong gió',
+    'Người lớn tuổi có mái tóc DÀI (Trường) thường là người đứng đầu (TRƯỞNG phòng, giám đốc).',
+    [['長い', 'ながい', 'Dài'], ['社長', 'しゃちょう', 'Giám đốc'], ['部長', 'ぶちょう', 'Trưởng phòng']],
+  ],
+  [
+    '中', 'Trung', 'チュウ', 'なか', 'Trong, giữa', 'Phương hướng & Vị trí',
+    '口 (Khung vuông) + 丨 (Nét sổ xuyên tâm)',
+    'Một mũi tên bắn xuyên qua chính GIỮA tấm bia hình chữ nhật -> BÊN TRONG, TRUNG tâm.',
+    [['中', 'なか', 'Bên trong'], ['中国', 'ちゅうごく', 'Trung Quốc'], ['中学校', 'ちゅうがっこう', 'Trường cấp 2']],
+  ],
+  [
+    '男', 'Nam', 'ダン、ナン', 'おとこ', 'Đàn ông', 'Con người & Gia đình',
+    '田 (Điền - ruộng) + 力 (Lực - sức mạnh)',
+    'Người dùng sức mạnh (力) cày cấy ngoài ruộng đồng (田) -> người ĐÀN ÔNG (Nam).',
+    [['男の人', 'おとこのひと', 'Người đàn ông'], ['男の子', 'おとこのこ', 'Bé trai'], ['男性', 'だんせい', 'Nam giới']],
+  ],
+  [
+    '大', 'Đại', 'ダイ、タイ', 'おお(きい)', 'To, lớn', 'Tính chất',
+    'Người (人) dang rộng hai tay (一)',
+    'Một người dang rộng cả hai tay hai chân ra để diễn tả kích thước TO LỚN (Đại).',
+    [['大きい', 'おおきい', 'To, lớn'], ['大学', 'だいがく', 'Trường đại học'], ['大切', 'たいせつ', 'Quan trọng']],
+  ],
+  [
+    '多', 'Đa', 'タ', 'おお(い)', 'Nhiều', 'Tính chất',
+    '夕 (Tịch - buổi tối) + 夕 (Tịch - buổi tối)',
+    'Hết tối này (夕) lại đến tối khác (夕) chồng chất lên nhau -> rất NHIỀU (Đa).',
+    [['多い', 'おおい', 'Nhiều, đông'], ['多分', 'たぶん', 'Có lẽ'], ['多数', 'たすう', 'Đa số']],
+  ],
+  [
+    '足', 'Túc', 'ソク', 'あし、た(りる)、た(す)', 'Chân, đủ, thêm', 'Con người & Gia đình',
+    '口 (Đầu gối) + 止 (Bàn chân bước)',
+    'Hình đầu gối (口) nối với cẳng chân đang bước đi -> cái CHÂN (Túc); đi đủ bước là ĐỦ.',
+    [['足', 'あし', 'Chân'], ['足りる', 'たりる', 'Đủ'], ['遠足', 'えんそく', 'Dã ngoại']],
+  ],
+  [
+    '前', 'Tiền', 'ゼン', 'まえ', 'Trước', 'Phương hướng & Vị trí',
+    '丷 + 一 + 月 (Thịt) + 刂 (Dao)',
+    'Đặt miếng thịt (月) và con dao (刂) ngay phía TRƯỚC mặt để chuẩn bị cắt -> Tiền.',
+    [['前', 'まえ', 'Phía trước'], ['午前', 'ごぜん', 'Buổi sáng (AM)'], ['名前', 'なまえ', 'Tên']],
+  ],
+]

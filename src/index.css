@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
+}
+
+@layer base {
+  body {
+    font-family: 'Google Sans', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+    background-color: #FAF8F5;
+    color: #1E293B;
+  }
+
+  .font-jp {
+    font-family: 'Noto Sans JP', 'Google Sans', sans-serif;
+  }
+}
+
+/* 3D Flashcard Flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}

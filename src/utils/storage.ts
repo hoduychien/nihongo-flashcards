@@ -1,0 +1,101 @@
+import type { LearningProgress, Topic } from '../types/vocab'
+import type { KanjiDeck, KanjiProgress } from '../types/kanji'
+
+const PROGRESS_KEY = 'nihongo_studio_progress_v1'
+const CUSTOM_TOPICS_KEY = 'nihongo_studio_custom_topics_v1'
+const KANJI_PROGRESS_KEY = 'nihongo_studio_kanji_progress_v1'
+const CUSTOM_KANJI_DECKS_KEY = 'nihongo_studio_custom_kanji_decks_v1'
+
+function scopedKey(base: string, userId?: string | null): string {
+  return userId ? `${base}_${userId}` : base
+}
+
+export function loadProgress(userId?: string | null): LearningProgress {
+  try {
+    const key = scopedKey(PROGRESS_KEY, userId)
+    const raw = localStorage.getItem(key) ?? (userId ? localStorage.getItem(PROGRESS_KEY) : null)
+    if (!raw) return { mastered: {}, bookmarked: {} }
+    const parsed = JSON.parse(raw) as LearningProgress
+    return {
+      mastered: parsed.mastered ?? {},
+      bookmarked: parsed.bookmarked ?? {},
+      lastStudied: parsed.lastStudied,
+    }
+  } catch {
+    return { mastered: {}, bookmarked: {} }
+  }
+}
+
+export function saveProgress(progress: LearningProgress, userId?: string | null): void {
+  try {
+    localStorage.setItem(scopedKey(PROGRESS_KEY, userId), JSON.stringify(progress))
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function loadCustomTopics(userId?: string | null): Topic[] {
+  try {
+    const key = scopedKey(CUSTOM_TOPICS_KEY, userId)
+    const raw =
+      localStorage.getItem(key) ?? (userId ? localStorage.getItem(CUSTOM_TOPICS_KEY) : null)
+    if (!raw) return []
+    const parsed = JSON.parse(raw) as Topic[]
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+export function saveCustomTopics(topics: Topic[], userId?: string | null): void {
+  try {
+    localStorage.setItem(scopedKey(CUSTOM_TOPICS_KEY, userId), JSON.stringify(topics))
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function loadKanjiProgress(userId?: string | null): KanjiProgress {
+  try {
+    const key = scopedKey(KANJI_PROGRESS_KEY, userId)
+    const raw =
+      localStorage.getItem(key) ?? (userId ? localStorage.getItem(KANJI_PROGRESS_KEY) : null)
+    if (!raw) return { mastered: {}, bookmarked: {} }
+    const parsed = JSON.parse(raw) as KanjiProgress
+    return {
+      mastered: parsed.mastered ?? {},
+      bookmarked: parsed.bookmarked ?? {},
+    }
+  } catch {
+    return { mastered: {}, bookmarked: {} }
+  }
+}
+
+export function saveKanjiProgress(progress: KanjiProgress, userId?: string | null): void {
+  try {
+    localStorage.setItem(scopedKey(KANJI_PROGRESS_KEY, userId), JSON.stringify(progress))
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function loadCustomKanjiDecks(userId?: string | null): KanjiDeck[] {
+  try {
+    const key = scopedKey(CUSTOM_KANJI_DECKS_KEY, userId)
+    const raw =
+      localStorage.getItem(key) ?? (userId ? localStorage.getItem(CUSTOM_KANJI_DECKS_KEY) : null)
+    if (!raw) return []
+    const parsed = JSON.parse(raw) as KanjiDeck[]
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+export function saveCustomKanjiDecks(decks: KanjiDeck[], userId?: string | null): void {
+  try {
+    localStorage.setItem(scopedKey(CUSTOM_KANJI_DECKS_KEY, userId), JSON.stringify(decks))
+  } catch {
+    // Ignore storage quota errors
+  }
+}
