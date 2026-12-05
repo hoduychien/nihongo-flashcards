@@ -18,6 +18,7 @@ import type { KanjiDeck, KanjiItem, KanjiProgress } from '../types/kanji'
 import type { Topic, VocabItem } from '../types/vocab'
 import { KanjiFlashcardDeck } from './KanjiFlashcardDeck'
 import { KanjiQuizMode } from './KanjiQuizMode'
+import { AppSelect } from './AppSelect'
 import { speakJapanese } from '../utils/speech'
 
 type KanjiTab = 'explore' | 'flashcards' | 'quiz'
@@ -175,22 +176,22 @@ export function KanjiStudio({
             })}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {decks.length > 1 && (
-              <select
+              <AppSelect
+                ariaLabel="Chọn bộ Kanji"
                 value={selectedDeckId}
-                onChange={(e) => {
-                  setSelectedDeckId(e.target.value)
+                minWidth={230}
+                options={decks.map((d) => ({
+                  value: d.id,
+                  label: d.title,
+                  badge: `${d.items.length} chữ`,
+                }))}
+                onChange={(nextId) => {
+                  setSelectedDeckId(nextId)
                   setSelectedCategory('Tất cả')
                 }}
-                className="px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-xs font-semibold text-[#1E293B]"
-              >
-                {decks.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.title} ({d.items.length})
-                  </option>
-                ))}
-              </select>
+              />
             )}
 
             <button
