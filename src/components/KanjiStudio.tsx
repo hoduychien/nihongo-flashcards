@@ -399,8 +399,8 @@ export function KanjiStudio({
               </div>
 
               <div className="flex-1 text-center sm:text-left">
-                <div className="inline-flex items-center gap-2 mb-1">
-                  <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2B3A67] text-white">
+                <div className="inline-flex items-center gap-2 mb-1.5">
+                  <span className="inline-flex items-center justify-center text-xs font-bold uppercase tracking-wider leading-none px-3 pt-[7px] pb-[6px] rounded-full bg-[#2B3A67] text-white">
                     Hán Việt: {detailKanji.hanViet}
                   </span>
                 </div>
