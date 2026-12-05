@@ -337,6 +337,18 @@ export const MARUGOTO_N5_GRAMMAR: Record<number, MarugotoLessonMeta> = {
         ],
       },
       {
+        pattern: 'P (Địa điểm) で N (Sự kiện) が あります / どこで N が ありますか',
+        meaning: 'Ở P có tổ chức sự kiện N / Sự kiện N được tổ chức ở đâu?',
+        explanation:
+          'Dùng trợ từ 「で」 sau địa điểm P để chỉ nơi diễn ra/tổ chức một sự kiện N (まつり, はなびたいかい, コンサート...). Khi ghép đầy đủ với thời gian: 「〈Thời gian〉に 〈Địa điểm〉で N が あります」.',
+        note: 'PHÂN BIỆT: 「P に N が あります」 chỉ địa điểm đồ vật N TỒN TẠI; còn 「P で N が あります」 chỉ địa điểm sự kiện N ĐƯỢC TỔ CHỨC.',
+        examples: [
+          { japanese: '東京で たいこの まつりが あります。', reading: 'とうきょうで たいこの まつりが あります。', vietnamese: 'Ở Tokyo có tổ chức lễ hội trống Taiko.' },
+          { japanese: 'どこで はなびたいかいが ありますか。ThongNhatこうえんで あります。', reading: 'どこで はなびたいかいが ありますか。ThongNhatこうえんで あります。', vietnamese: 'Lễ hội pháo hoa được tổ chức ở đâu? Được tổ chức ở công viên Thống Nhất.' },
+          { japanese: '1月1日に ハノイで はなびたいかいが あります。', reading: 'いちがつ ついたちに ハノイで はなびたいかいが あります。', vietnamese: 'Vào ngày 1 tháng 1 tại Hà Nội có tổ chức lễ hội pháo hoa.' },
+        ],
+      },
+      {
         pattern: 'いっしょに いきませんか / いきましょう',
         meaning: 'Cùng đi nhé? / Chúng ta cùng đi nào!',
         explanation:
@@ -355,6 +367,15 @@ export const MARUGOTO_N5_GRAMMAR: Record<number, MarugotoLessonMeta> = {
           ['～がつ / ～にち / ～ようび / ～じ (Thời gian chính xác)', 'Có 「に」 → 9がつに すもうが あります。'],
           ['いま / きょう / あした / らいしゅう / らいげつ / らいねん', 'KHÔNG có 「に」 → らいげつ すもうが あります。'],
           ['いつ (Từ để hỏi "Khi nào")', 'KHÔNG có 「に」 → いつ すもうが ありますか。'],
+        ],
+      },
+      {
+        title: 'Phân biệt 「P に N が あります」 vs 「P で N が あります」',
+        headers: ['Mẫu câu', 'Ý nghĩa & Cách dùng'],
+        rows: [
+          ['P に N が あります', 'Chỉ địa điểm đồ vật / công trình N TỒN TẠI (VD: こうえんに ほんやが あります).'],
+          ['P で N が あります', 'Chỉ địa điểm sự kiện N ĐƯỢC TỔ CHỨC (VD: 東京で たいこの まつりが あります).'],
+          ['〈Thời gian〉に 〈Địa điểm〉で N が あります', 'Ghép đủ thời gian + địa điểm tổ chức (VD: 1月1日に ハノイで はなびたいかいが あります).'],
         ],
       },
     ],
