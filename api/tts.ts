@@ -50,9 +50,11 @@ export default async function handler(req: ReqLike, res: ResLike) {
     text = text.slice(0, 400)
   }
 
-  try {
-    const upstream = await fetch(
-      `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_128`,
+  const FALLBACK_PREMADE_VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2' // Alice - Clear Educator (Free-tier compatible)
+
+  const callElevenLabs = (targetVoiceId: string) =>
+    fetch(
+      `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(targetVoiceId)}?output_format=mp3_44100_128`,
       {
         method: 'POST',
         headers: {
@@ -71,6 +73,12 @@ export default async function handler(req: ReqLike, res: ResLike) {
         }),
       },
     )
+
+  try {
+    let upstream = await callElevenLabs(voiceId)
+    if (upstream.status === 402 && voiceId !== FALLBACK_PREMADE_VOICE_ID) {
+      upstream = await callElevenLabs(FALLBACK_PREMADE_VOICE_ID)
+    }
 
     if (!upstream.ok) {
       const detail = await upstream.text().catch(() => '')
