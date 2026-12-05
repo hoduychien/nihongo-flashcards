@@ -516,6 +516,18 @@ export const MARUGOTO_N5_GRAMMAR: Record<number, MarugotoLessonMeta> = {
         ],
       },
       {
+        pattern: '～V(bỏ ます) に いきます / なにを しに いきますか',
+        meaning: 'Đi (để) làm V / Đi (để) làm gì?',
+        explanation:
+          'Bỏ đuôi 「ます」 của động từ rồi thêm 「に いきます」 để diễn tả mục đích của việc đi đâu đó. Trợ từ 「に」 trong mẫu này mang nghĩa CHỈ MỤC ĐÍCH. Câu hỏi mục đích: 「なにを しに いきますか」.',
+        note: 'Cách đổi nhanh: のみます → のみに いきます, たべます → たべに いきます, みます → みに いきます, します → しに いきます.',
+        examples: [
+          { japanese: 'ビールを のみに いきます。', reading: 'ビールを のみに いきます。', vietnamese: 'Tôi đi uống bia.' },
+          { japanese: 'すしを たべに いきます。', reading: 'すしを たべに いきます。', vietnamese: 'Tôi đi ăn sushi.' },
+          { japanese: 'なにを しに いきますか。えいがを みに いきます。', reading: 'なにを しに いきますか。えいがを みに いきます。', vietnamese: 'Bạn đi để làm gì? Tôi đi xem phim.' },
+        ],
+      },
+      {
         pattern: 'いっしょに いきませんか / いきましょう',
         meaning: 'Cùng đi nhé? / Chúng ta cùng đi nào!',
         explanation:
@@ -543,6 +555,7 @@ export const MARUGOTO_N5_GRAMMAR: Record<number, MarugotoLessonMeta> = {
           ['P に N が あります', 'Chỉ địa điểm đồ vật / công trình N TỒN TẠI (VD: こうえんに ほんやが あります).'],
           ['P で N が あります', 'Chỉ địa điểm sự kiện N ĐƯỢC TỔ CHỨC (VD: 東京で たいこの まつりが あります).'],
           ['〈Thời gian〉に 〈Địa điểm〉で N が あります', 'Ghép đủ thời gian + địa điểm tổ chức (VD: 1月1日に ハノイで はなびたいかいが あります).'],
+          ['V(bỏ ます) に いきます', 'Trợ từ 「に」 chỉ MỤC ĐÍCH (VD: ビールを のみに いきます / えいがを みに いきます).'],
         ],
       },
     ],
