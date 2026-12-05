@@ -1,7 +1,6 @@
 // Japanese TTS engine:
 // 1. Primary: Microsoft Neural Japanese TTS via /api/tts (ja-JP-NanamiNeural / ja-JP-KeitaNeural)
-// 2. Server Fallback: ElevenLabs API (if configured)
-// 3. Client Fallback: Browser Web Speech API (ja-JP) when offline
+// 2. Fallback: Browser Web Speech API (ja-JP) when offline
 
 export type JapaneseVoiceId = 'nanami' | 'keita'
 

@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts'
@@ -41,7 +41,7 @@ async function synthesizeEdgeLocal(text: string, voiceKey: string): Promise<Uint
   }
 }
 
-function japaneseTtsDevPlugin(env: Record<string, string>): Plugin {
+function japaneseTtsDevPlugin(): Plugin {
   return {
     name: 'japanese-neural-dev-tts',
     configureServer(server) {
@@ -77,57 +77,11 @@ function japaneseTtsDevPlugin(env: Record<string, string>): Plugin {
             return
           }
 
-          // 1. Primary: Microsoft Neural Japanese TTS (free native Japanese)
-          try {
-            const buf = await synthesizeEdgeLocal(text, voice)
-            res.statusCode = 200
-            res.setHeader('Content-Type', 'audio/mpeg')
-            res.setHeader('Cache-Control', 'public, max-age=86400')
-            res.end(buf)
-            return
-          } catch {
-            // 2. Fallback: ElevenLabs if configured in .env
-            const apiKey = env.ELEVENLABS_API_KEY?.trim()
-            const voiceId = env.ELEVENLABS_VOICE_ID?.trim()
-            const modelId = env.ELEVENLABS_MODEL_ID?.trim() || 'eleven_flash_v2_5'
-            if (apiKey && voiceId) {
-              const FALLBACK_PREMADE_VOICE_ID = 'Xb7hH8MSUJpSbSDYk0k2'
-              const callEleven = (id: string) =>
-                fetch(
-                  `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(id)}?output_format=mp3_44100_128`,
-                  {
-                    method: 'POST',
-                    headers: {
-                      'xi-api-key': apiKey,
-                      'Content-Type': 'application/json',
-                      Accept: 'audio/mpeg',
-                    },
-                    body: JSON.stringify({
-                      text,
-                      model_id: modelId,
-                      language_code: 'ja',
-                    }),
-                  },
-                )
-              let upstream = await callEleven(voiceId)
-              if (
-                (upstream.status === 400 || upstream.status === 402 || upstream.status === 404) &&
-                voiceId !== FALLBACK_PREMADE_VOICE_ID
-              ) {
-                upstream = await callEleven(FALLBACK_PREMADE_VOICE_ID)
-              }
-              if (upstream.ok) {
-                res.statusCode = 200
-                res.setHeader('Content-Type', 'audio/mpeg')
-                res.end(new Uint8Array(await upstream.arrayBuffer()))
-                return
-              }
-            }
-          }
-
-          res.statusCode = 502
-          res.setHeader('Content-Type', 'application/json')
-          res.end(JSON.stringify({ error: 'TTS failed' }))
+          const buf = await synthesizeEdgeLocal(text, voice)
+          res.statusCode = 200
+          res.setHeader('Content-Type', 'audio/mpeg')
+          res.setHeader('Cache-Control', 'public, max-age=86400')
+          res.end(buf)
         } catch (err) {
           res.statusCode = 502
           res.setHeader('Content-Type', 'application/json')
@@ -143,9 +97,6 @@ function japaneseTtsDevPlugin(env: Record<string, string>): Plugin {
   }
 }
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, '.', '')
-  return {
-    plugins: [react(), tailwindcss(), japaneseTtsDevPlugin(env)],
-  }
+export default defineConfig({
+  plugins: [react(), tailwindcss(), japaneseTtsDevPlugin()],
 })
