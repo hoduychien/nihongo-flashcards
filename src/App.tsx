@@ -106,8 +106,10 @@ export function App() {
   }, [displaySettings])
 
   // Keep URL synced with current section / topic / lesson / tab so Reload preserves location
+  // and scroll back to top whenever navigating to another page/lesson/tab
   const isFirstUrlSyncRef = useRef(true)
   useEffect(() => {
+    const isInitial = isFirstUrlSyncRef.current
     syncUrlWithRoute(
       {
         section,
@@ -115,8 +117,11 @@ export function App() {
         lessonId: selectedLessonId,
         tab: activeLessonTab,
       },
-      isFirstUrlSyncRef.current,
+      isInitial,
     )
+    if (!isInitial) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+    }
     isFirstUrlSyncRef.current = false
   }, [section, selectedTopicId, selectedLessonId, activeLessonTab])
 
