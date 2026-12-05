@@ -334,6 +334,8 @@ export const MARUGOTO_N5_GRAMMAR: Record<number, MarugotoLessonMeta> = {
         examples: [
           { japanese: '9がつに なにが ありますか。すもうが あります。', reading: 'くがつに なにが ありますか。すもうが あります。', vietnamese: 'Tháng 9 có sự kiện gì? Có giải đấu Sumo.' },
           { japanese: 'いつ すもうが ありますか。らいげつ あります。', reading: 'いつ すもうが ありますか。らいげつ あります。', vietnamese: 'Khi nào tổ chức giải Sumo? Tháng sau có tổ chức.' },
+          { japanese: 'いつ たいこコンサートが ありますか。4月30日に あります。', reading: 'いつ たいこコンサートが ありますか。しがつ さんじゅうにちに あります。', vietnamese: 'Khi nào có buổi hòa nhạc trống Taiko? Vào ngày 30 tháng 4.' },
+          { japanese: 'パーティーは いつ ありますか。あした あります。', reading: 'パーティーは いつ ありますか。あした あります。', vietnamese: 'Bữa tiệc khi nào tổ chức? Ngày mai có tổ chức. (Không dùng に sau あした)' },
         ],
       },
       {
