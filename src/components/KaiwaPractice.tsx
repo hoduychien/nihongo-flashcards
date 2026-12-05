@@ -9,7 +9,7 @@ import {
   Volume2,
 } from 'lucide-react'
 import type { KaiwaDialogue } from '../types/vocab'
-import { speakJapanese, stopSpeech } from '../utils/speech'
+import { prefetchJapanese, speakJapanese, stopSpeech } from '../utils/speech'
 import { kanaToRomaji } from '../utils/romaji'
 
 interface KaiwaPracticeProps {
@@ -36,7 +36,7 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
     return unique
   }, [kaiwa.lines])
 
-  // Stop audio on unmount or dialogue change
+  // Stop audio on unmount or dialogue change, and prefetch first 3 dialogue lines
   useEffect(() => {
     cancelRef.current = true
     stopSpeech()
@@ -44,6 +44,7 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
     setPlayingIndex(null)
     setRolePlaySpeaker(null)
     setRevealedLines({})
+    prefetchJapanese(kaiwa.lines.slice(0, 3).map((l) => l.japanese))
     return () => {
       cancelRef.current = true
       stopSpeech()
@@ -65,6 +66,11 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
     }
     setPlayingIndex(startIdx)
     const line = kaiwa.lines[startIdx]
+    // Prefetch the next 2 dialogue lines while this line plays so transitions have 0ms gap
+    prefetchJapanese([
+      kaiwa.lines[startIdx + 1]?.japanese,
+      kaiwa.lines[startIdx + 2]?.japanese,
+    ])
     // In role-play mode, pause briefly for user's own lines instead of reading them out
     if (rolePlaySpeaker && line.speaker === rolePlaySpeaker) {
       window.setTimeout(() => {

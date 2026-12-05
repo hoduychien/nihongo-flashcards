@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import type { VocabItem } from '../types/vocab'
 import { StickerImage } from './StickerImage'
-import { speakJapanese } from '../utils/speech'
+import { prefetchJapanese, speakJapanese } from '../utils/speech'
 import { getVocabReadings, kanaToRomaji } from '../utils/romaji'
 
 interface FlashcardDeckProps {
@@ -52,6 +52,21 @@ export function FlashcardDeck({
 
   const safeIndex = Math.min(currentIndex, Math.max(0, cards.length - 1))
   const current = cards[safeIndex]
+
+  // Prefetch current card word + example + next card word for 0ms instant playback
+  useEffect(() => {
+    if (!current) return
+    const nextCard = cards[(safeIndex + 1) % cards.length]
+    const curReading = getVocabReadings(current.kanji, current.hiragana).cleanHiragana
+    const nextReading = nextCard
+      ? getVocabReadings(nextCard.kanji, nextCard.hiragana).cleanHiragana
+      : undefined
+    prefetchJapanese([
+      curReading || current.kanji,
+      current.example.japanese,
+      nextReading || nextCard?.kanji,
+    ])
+  }, [current, cards, safeIndex])
 
   const goNext = useCallback(() => {
     if (cards.length === 0) return

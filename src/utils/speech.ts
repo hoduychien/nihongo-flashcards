@@ -1,15 +1,20 @@
-// Japanese TTS engine:
-// 1. Primary: Microsoft Neural Japanese TTS via /api/tts (ja-JP-NanamiNeural / ja-JP-KeitaNeural)
-// 2. Fallback: Browser Web Speech API (ja-JP) when offline
+// Japanese TTS engine with 4-layer low-latency architecture:
+// 1. In-memory Blob URL cache (0ms)
+// 2. Persistent browser Cache Storage API (`nihongo-tts-v1`, ~2ms, survives reloads)
+// 3. GET /api/tts?text=...&voice=... cached on Vercel Edge CDN (s-maxage=31536000, ~30-60ms)
+// 4. Smart background prefetching + in-flight request deduplication
+// Fallback: Browser Web Speech API (ja-JP) when offline
 
 export type JapaneseVoiceId = 'nanami' | 'keita'
 
 const VOICE_STORAGE_KEY = 'nihongo_studio_tts_voice_v1'
-const MAX_CACHE_ENTRIES = 250
-const audioCache = new Map<string, string>()
+const BROWSER_CACHE_NAME = 'nihongo-tts-v1'
+const MAX_MEMORY_CACHE = 300
+
+const memoryCache = new Map<string, string>()
+const inFlightRequests = new Map<string, Promise<string | null>>()
 
 let currentAudio: HTMLAudioElement | null = null
-let currentController: AbortController | null = null
 let activeRequestId = 0
 
 export function getPreferredVoice(): JapaneseVoiceId {
@@ -31,18 +36,91 @@ export function setPreferredVoice(voice: JapaneseVoiceId): void {
   }
 }
 
-function cacheAudioUrl(key: string, url: string): void {
-  if (audioCache.has(key)) {
-    audioCache.delete(key)
-  } else if (audioCache.size >= MAX_CACHE_ENTRIES) {
-    const oldestKey = audioCache.keys().next().value
+function cleanJapaneseText(text: string): string {
+  return text.replace(/（.*?）|\(.*?\)|「|」|～|~/g, '').trim()
+}
+
+function buildTtsUrl(clean: string, voice: JapaneseVoiceId): string {
+  const params = new URLSearchParams({ text: clean, voice })
+  return `/api/tts?${params.toString()}`
+}
+
+function saveToMemoryCache(key: string, blobUrl: string): void {
+  if (memoryCache.has(key)) {
+    memoryCache.delete(key)
+  } else if (memoryCache.size >= MAX_MEMORY_CACHE) {
+    const oldestKey = memoryCache.keys().next().value
     if (oldestKey !== undefined) {
-      const oldestUrl = audioCache.get(oldestKey)
+      const oldestUrl = memoryCache.get(oldestKey)
       if (oldestUrl) URL.revokeObjectURL(oldestUrl)
-      audioCache.delete(oldestKey)
+      memoryCache.delete(oldestKey)
     }
   }
-  audioCache.set(key, url)
+  memoryCache.set(key, blobUrl)
+}
+
+async function resolveAudioUrl(clean: string, voice: JapaneseVoiceId): Promise<string | null> {
+  const key = `${voice}:${clean}`
+
+  // Layer 1: In-memory cache (0ms)
+  const memHit = memoryCache.get(key)
+  if (memHit) return memHit
+
+  // Deduplicate concurrent requests (e.g. prefetch + user click)
+  const existing = inFlightRequests.get(key)
+  if (existing) return existing
+
+  const promise = (async (): Promise<string | null> => {
+    const url = buildTtsUrl(clean, voice)
+
+    // Layer 2: Persistent browser Cache Storage API (~2ms)
+    if (typeof caches !== 'undefined') {
+      try {
+        const cache = await caches.open(BROWSER_CACHE_NAME)
+        const cachedResp = await cache.match(url)
+        if (cachedResp) {
+          const blob = await cachedResp.blob()
+          const blobUrl = URL.createObjectURL(blob)
+          saveToMemoryCache(key, blobUrl)
+          return blobUrl
+        }
+      } catch {
+        // Cache API unavailable (e.g. private browsing) — continue to network
+      }
+    }
+
+    // Layer 3: GET /api/tts (served from Vercel Edge CDN on repeat hits!)
+    try {
+      const res = await fetch(url, { method: 'GET' })
+      if (!res.ok) return null
+      const contentType = res.headers.get('content-type') || ''
+      if (!contentType.includes('audio')) return null
+
+      // Store a clone in persistent browser Cache API
+      if (typeof caches !== 'undefined') {
+        try {
+          const cache = await caches.open(BROWSER_CACHE_NAME)
+          await cache.put(url, res.clone())
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
+
+      const blob = await res.blob()
+      const blobUrl = URL.createObjectURL(blob)
+      saveToMemoryCache(key, blobUrl)
+      return blobUrl
+    } catch {
+      return null
+    }
+  })()
+
+  inFlightRequests.set(key, promise)
+  try {
+    return await promise
+  } finally {
+    inFlightRequests.delete(key)
+  }
 }
 
 function speakWithBrowserFallback(
@@ -108,11 +186,6 @@ function playAudioUrl(
 export function stopSpeech(): void {
   activeRequestId += 1
 
-  if (currentController) {
-    currentController.abort()
-    currentController = null
-  }
-
   if (currentAudio) {
     try {
       currentAudio.pause()
@@ -132,6 +205,32 @@ export function stopSpeech(): void {
   }
 }
 
+/**
+ * Silently prefetches upcoming Japanese words/sentences into browser cache
+ * so clicking the speaker button plays instantaneously (0ms).
+ */
+export function prefetchJapanese(
+  texts: (string | undefined | null)[],
+  voiceOverride?: JapaneseVoiceId,
+): void {
+  if (typeof window === 'undefined') return
+  const voice = voiceOverride ?? getPreferredVoice()
+  const unique = Array.from(
+    new Set(
+      texts
+        .map((t) => (t ? cleanJapaneseText(t) : ''))
+        .filter((t) => t.length > 0),
+    ),
+  ).slice(0, 4)
+
+  for (const clean of unique) {
+    const key = `${voice}:${clean}`
+    if (!memoryCache.has(key) && !inFlightRequests.has(key)) {
+      void resolveAudioUrl(clean, voice)
+    }
+  }
+}
+
 export function speakJapanese(
   text: string,
   rate = 0.95,
@@ -146,48 +245,28 @@ export function speakJapanese(
   stopSpeech()
   const requestId = activeRequestId
 
-  const clean = text.replace(/（.*?）|\(.*?\)|「|」|～|~/g, '').trim()
+  const clean = cleanJapaneseText(text)
   if (!clean) {
     onEnd?.()
     return
   }
 
   const voice = voiceOverride ?? getPreferredVoice()
-  const cacheKey = `${voice}:${clean}`
+  const key = `${voice}:${clean}`
 
-  const cached = audioCache.get(cacheKey)
-  if (cached) {
-    playAudioUrl(cached, rate, requestId, clean, onEnd)
+  // Fast synchronous path if already in memory (0ms)
+  const memHit = memoryCache.get(key)
+  if (memHit) {
+    playAudioUrl(memHit, rate, requestId, clean, onEnd)
     return
   }
 
-  const controller = new AbortController()
-  currentController = controller
-
-  fetch('/api/tts', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text: clean, voice }),
-    signal: controller.signal,
-  })
-    .then(async (res) => {
-      if (requestId !== activeRequestId) return
-      if (!res.ok) {
-        throw new Error(`TTS HTTP ${res.status}`)
-      }
-      const contentType = res.headers.get('content-type') || ''
-      if (!contentType.includes('audio')) {
-        throw new Error('Unexpected TTS content-type')
-      }
-      const blob = await res.blob()
-      if (requestId !== activeRequestId) return
-      const url = URL.createObjectURL(blob)
-      cacheAudioUrl(cacheKey, url)
-      playAudioUrl(url, rate, requestId, clean, onEnd)
-    })
-    .catch((err) => {
-      if (err instanceof DOMException && err.name === 'AbortError') return
-      if (requestId !== activeRequestId) return
+  void resolveAudioUrl(clean, voice).then((blobUrl) => {
+    if (requestId !== activeRequestId) return
+    if (blobUrl) {
+      playAudioUrl(blobUrl, rate, requestId, clean, onEnd)
+    } else {
       speakWithBrowserFallback(clean, rate, requestId, onEnd)
-    })
+    }
+  })
 }

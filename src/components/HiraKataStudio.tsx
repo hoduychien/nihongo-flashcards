@@ -31,6 +31,7 @@ import {
 } from '../data/topics/hira-kata'
 import {
   getPreferredVoice,
+  prefetchJapanese,
   setPreferredVoice,
   speakJapanese,
   type JapaneseVoiceId,
@@ -669,6 +670,13 @@ function KanaStudyDeck({
   const safeIdx = Math.min(index, Math.max(0, cards.length - 1))
   const current = cards[safeIdx]
 
+  // Prefetch current and next Kana flashcard audio
+  useEffect(() => {
+    if (!current) return
+    const nextCard = cards[(safeIdx + 1) % cards.length]
+    prefetchJapanese([current.kana, current.sampleWord, nextCard?.kana])
+  }, [current, cards, safeIdx])
+
   const goNext = useCallback(() => {
     if (cards.length === 0) return
     setFlipped(false)
@@ -956,6 +964,13 @@ function KanaQuizMode({
   }
 
   const currentQ = questions[index]
+
+  // Prefetch current and next Kana quiz audio
+  useEffect(() => {
+    if (!currentQ) return
+    const nextQ = questions[index + 1]
+    prefetchJapanese([currentQ.target.kana, nextQ?.target.kana])
+  }, [currentQ, questions, index])
 
   // Auto-play audio in audio-to-kana mode
   useEffect(() => {

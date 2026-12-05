@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { CheckCircle2, Flame, RotateCcw, Trophy, Volume2, XCircle } from 'lucide-react'
 import type { VocabItem } from '../types/vocab'
 import { StickerImage } from './StickerImage'
-import { speakJapanese } from '../utils/speech'
+import { prefetchJapanese, speakJapanese } from '../utils/speech'
 import { getVocabReadings, kanaToRomaji } from '../utils/romaji'
 
 interface QuizModeProps {
@@ -45,6 +45,16 @@ export function QuizMode({
       return { target, options }
     })
   }, [vocab, seed])
+
+  // Prefetch current and next quiz question audio
+  useEffect(() => {
+    const cur = questions[index]?.target
+    const nxt = questions[index + 1]?.target
+    if (!cur) return
+    const curHira = getVocabReadings(cur.kanji, cur.hiragana).cleanHiragana
+    const nxtHira = nxt ? getVocabReadings(nxt.kanji, nxt.hiragana).cleanHiragana : undefined
+    prefetchJapanese([curHira || cur.kanji, cur.example.japanese, nxtHira || nxt?.kanji])
+  }, [questions, index])
 
   if (vocab.length < 4) {
     return (
