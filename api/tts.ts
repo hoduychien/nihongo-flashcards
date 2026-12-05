@@ -20,9 +20,9 @@ export default async function handler(req: ReqLike, res: ResLike) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const apiKey = process.env.ELEVENLABS_API_KEY
-  const voiceId = process.env.ELEVENLABS_VOICE_ID
-  const modelId = process.env.ELEVENLABS_MODEL_ID || 'eleven_flash_v2_5'
+  const apiKey = process.env.ELEVENLABS_API_KEY?.trim()
+  const voiceId = process.env.ELEVENLABS_VOICE_ID?.trim()
+  const modelId = process.env.ELEVENLABS_MODEL_ID?.trim() || 'eleven_flash_v2_5'
 
   if (!apiKey || !voiceId) {
     return res.status(503).json({
@@ -76,7 +76,10 @@ export default async function handler(req: ReqLike, res: ResLike) {
 
   try {
     let upstream = await callElevenLabs(voiceId)
-    if (upstream.status === 402 && voiceId !== FALLBACK_PREMADE_VOICE_ID) {
+    if (
+      (upstream.status === 400 || upstream.status === 402 || upstream.status === 404) &&
+      voiceId !== FALLBACK_PREMADE_VOICE_ID
+    ) {
       upstream = await callElevenLabs(FALLBACK_PREMADE_VOICE_ID)
     }
 

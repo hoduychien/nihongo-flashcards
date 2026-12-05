@@ -21,9 +21,9 @@ function elevenLabsDevPlugin(env: Record<string, string>): Plugin {
           return
         }
 
-        const apiKey = env.ELEVENLABS_API_KEY
-        const voiceId = env.ELEVENLABS_VOICE_ID
-        const modelId = env.ELEVENLABS_MODEL_ID || 'eleven_flash_v2_5'
+        const apiKey = env.ELEVENLABS_API_KEY?.trim()
+        const voiceId = env.ELEVENLABS_VOICE_ID?.trim()
+        const modelId = env.ELEVENLABS_MODEL_ID?.trim() || 'eleven_flash_v2_5'
 
         if (!apiKey || !voiceId) {
           res.statusCode = 503
@@ -80,7 +80,10 @@ function elevenLabsDevPlugin(env: Record<string, string>): Plugin {
             )
 
           let upstream = await callElevenLabs(voiceId)
-          if (upstream.status === 402 && voiceId !== FALLBACK_PREMADE_VOICE_ID) {
+          if (
+            (upstream.status === 400 || upstream.status === 402 || upstream.status === 404) &&
+            voiceId !== FALLBACK_PREMADE_VOICE_ID
+          ) {
             upstream = await callElevenLabs(FALLBACK_PREMADE_VOICE_ID)
           }
 
