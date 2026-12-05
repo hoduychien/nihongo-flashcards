@@ -23,6 +23,7 @@ import { StickerImage } from './StickerImage'
 import { FlashcardDeck } from './FlashcardDeck'
 import { QuizMode } from './QuizMode'
 import { KaiwaPractice } from './KaiwaPractice'
+import { AppSelect } from './AppSelect'
 import { speakJapanese, type JapaneseVoiceId } from '../utils/speech'
 import { getVocabReadings, kanaToRomaji } from '../utils/romaji'
 
@@ -114,19 +115,34 @@ export function LessonWorkspace({
           {topic.title}
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {prevLesson && (
             <button
               onClick={() => onSelectLesson(prevLesson.id)}
-              className="px-3 py-1.5 rounded-xl bg-white border border-[#E2DCD0] hover:bg-[#FAF8F5] text-xs font-semibold text-[#334155] cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-white border border-[#E2DCD0] hover:bg-[#FAF8F5] text-xs font-semibold text-[#334155] cursor-pointer"
             >
               ← {prevLesson.title}
             </button>
           )}
+          {topic.lessons.length > 1 && (
+            <AppSelect
+              ariaLabel="Chuyển bài học nhanh"
+              value={lesson.id}
+              minWidth={210}
+              isSearchable
+              placeholder="Chọn bài..."
+              options={topic.lessons.map((l) => ({
+                value: l.id,
+                label: l.subtitle ? `${l.title} — ${l.subtitle}` : l.title,
+                badge: `${l.vocab.length} từ`,
+              }))}
+              onChange={(nextId) => onSelectLesson(nextId)}
+            />
+          )}
           {nextLesson && (
             <button
               onClick={() => onSelectLesson(nextLesson.id)}
-              className="px-3 py-1.5 rounded-xl bg-white border border-[#E2DCD0] hover:bg-[#FAF8F5] text-xs font-semibold text-[#334155] cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-white border border-[#E2DCD0] hover:bg-[#FAF8F5] text-xs font-semibold text-[#334155] cursor-pointer"
             >
               {nextLesson.title} →
             </button>
