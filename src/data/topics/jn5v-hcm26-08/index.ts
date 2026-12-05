@@ -1,5 +1,6 @@
 import type { Lesson, Topic, VocabItem } from '../../../types/vocab'
 import type { RawVocabTuple } from '../minna-n5/helpers'
+import { JN5V_LESSONS_1_TO_4, JN5V_LESSONS_11_TO_18 } from './extra-lessons'
 
 function buildVocab(lessonKey: string, rows: RawVocabTuple[]): VocabItem[] {
   return rows.map((row, idx) => ({
@@ -122,6 +123,7 @@ const TRO_TU_DEM: RawVocabTuple[] = [
 ]
 
 const lessons: Lesson[] = [
+  ...JN5V_LESSONS_1_TO_4,
   {
     id: 'jn5v-hcm26-08-bai-5',
     lessonNumber: 5,
@@ -178,6 +180,7 @@ const lessons: Lesson[] = [
     grammar: [],
     vocab: buildVocab('b11-18', BAI_11_18),
   },
+  ...JN5V_LESSONS_11_TO_18,
   {
     id: 'jn5v-hcm26-08-tro-tu-dem',
     lessonNumber: 19,
@@ -191,10 +194,10 @@ const lessons: Lesson[] = [
 export const JN5V_HCM26_08_TOPIC: Topic = {
   id: 'jn5v-hcm26-08',
   title: 'JN5V_HCM26_08',
-  subtitle: 'Từ vựng lớp JN5V_HCM26_08 — 8 phần (80 từ)',
+  subtitle: 'Từ vựng lớp JN5V_HCM26_08 — 19 phần (196 từ)',
   level: 'JLPT N5',
   description:
-    'Bộ 80 từ vựng ôn tập theo giáo trình lớp JN5V_HCM26_08 (Bài 5 → Bài 11~18 & Trợ từ đếm), tập trung học từ vựng, Flashcards 3D và Quiz.',
+    'Trọn bộ từ vựng ôn tập lớp JN5V_HCM26_08 (Bài 1–2 → Bài 18, Tổng hợp Bài 11~18 & Trợ từ đếm), tập trung học từ vựng, Flashcards 3D và Quiz.',
   sticker: 'fluent-emoji-flat:graduation-cap',
   accentColor: '#4F46E5',
   hideKanji: true,
