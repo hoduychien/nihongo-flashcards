@@ -7,19 +7,24 @@ import {
   CheckCircle2,
   GraduationCap,
   HelpCircle,
+  Image,
+  ImageOff,
   Layers,
   MessageSquare,
   Plus,
   Search,
+  Type,
   Volume2,
 } from 'lucide-react'
 import type { LearningProgress, Lesson, Topic } from '../types/vocab'
+import type { DisplaySettings } from '../utils/storage'
 import type { LessonTab } from '../utils/urlState'
 import { StickerImage } from './StickerImage'
 import { FlashcardDeck } from './FlashcardDeck'
 import { QuizMode } from './QuizMode'
 import { KaiwaPractice } from './KaiwaPractice'
 import { speakJapanese } from '../utils/speech'
+import { getVocabReadings, kanaToRomaji } from '../utils/romaji'
 
 interface LessonWorkspaceProps {
   topic: Topic
@@ -27,6 +32,9 @@ interface LessonWorkspaceProps {
   activeTab: LessonTab
   onTabChange: (tab: LessonTab) => void
   progress: LearningProgress
+  displaySettings: DisplaySettings
+  onToggleIllustration: () => void
+  onToggleRomaji: () => void
   onBackToTopic: () => void
   onSelectLesson: (lessonId: string) => void
   onToggleMastered: (vocabId: string, value?: boolean) => void
@@ -40,6 +48,9 @@ export function LessonWorkspace({
   activeTab,
   onTabChange,
   progress,
+  displaySettings,
+  onToggleIllustration,
+  onToggleRomaji,
   onBackToTopic,
   onSelectLesson,
   onToggleMastered,
@@ -181,15 +192,78 @@ export function LessonWorkspace({
             })}
           </div>
 
-          {onAddVocab && (
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Display Toggles: Illustration & Romaji */}
             <button
-              onClick={onAddVocab}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white text-xs font-semibold transition cursor-pointer"
+              type="button"
+              onClick={onToggleIllustration}
+              aria-pressed={displaySettings.showIllustration}
+              title={
+                displaySettings.showIllustration
+                  ? 'Đang bật hình minh họa — Nhấn để ẩn'
+                  : 'Đang ẩn hình minh họa — Nhấn để bật'
+              }
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                displaySettings.showIllustration
+                  ? 'bg-[#EEF2FF] border-[#C7D2FE] text-[#3730A3]'
+                  : 'bg-[#FAF8F5] border-[#E2DCD0] text-[#94A3B8] hover:text-[#475569]'
+              }`}
             >
-              <Plus className="w-4 h-4" />
-              Thêm từ vựng
+              {displaySettings.showIllustration ? (
+                <Image className="w-3.5 h-3.5" />
+              ) : (
+                <ImageOff className="w-3.5 h-3.5" />
+              )}
+              <span>Hình minh họa</span>
+              <span
+                className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
+                  displaySettings.showIllustration
+                    ? 'bg-[#3730A3]/10 text-[#3730A3]'
+                    : 'bg-[#E2DCD0]/70 text-[#64748B]'
+                }`}
+              >
+                {displaySettings.showIllustration ? 'Bật' : 'Tắt'}
+              </span>
             </button>
-          )}
+
+            <button
+              type="button"
+              onClick={onToggleRomaji}
+              aria-pressed={displaySettings.showRomaji}
+              title={
+                displaySettings.showRomaji
+                  ? 'Đang bật phiên âm Romaji — Nhấn để ẩn'
+                  : 'Đang ẩn phiên âm Romaji — Nhấn để bật'
+              }
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                displaySettings.showRomaji
+                  ? 'bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]'
+                  : 'bg-[#FAF8F5] border-[#E2DCD0] text-[#94A3B8] hover:text-[#475569]'
+              }`}
+            >
+              <Type className="w-3.5 h-3.5" />
+              <span>Romaji</span>
+              <span
+                className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
+                  displaySettings.showRomaji
+                    ? 'bg-[#065F46]/10 text-[#065F46]'
+                    : 'bg-[#E2DCD0]/70 text-[#64748B]'
+                }`}
+              >
+                {displaySettings.showRomaji ? 'Bật' : 'Tắt'}
+              </span>
+            </button>
+
+            {onAddVocab && (
+              <button
+                onClick={onAddVocab}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white text-xs font-semibold transition cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                Thêm từ vựng
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -230,6 +304,7 @@ export function LessonWorkspace({
               {filteredVocab.map((item) => {
                 const isMastered = Boolean(progress.mastered[item.id])
                 const isBookmarked = Boolean(progress.bookmarked[item.id])
+                const { cleanHiragana, romaji } = getVocabReadings(item.kanji, item.hiragana)
 
                 return (
                   <article
@@ -242,20 +317,27 @@ export function LessonWorkspace({
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3.5 min-w-0">
-                        <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] border border-[#EDE8DF] flex items-center justify-center p-2 shrink-0">
-                          <StickerImage sticker={item.sticker} alt={item.meaning} size="md" />
-                        </div>
+                        {displaySettings.showIllustration && (
+                          <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] border border-[#EDE8DF] flex items-center justify-center p-2 shrink-0">
+                            <StickerImage sticker={item.sticker} alt={item.meaning} size="md" />
+                          </div>
+                        )}
                         <div className="min-w-0">
                           <div className="flex items-baseline gap-2 flex-wrap">
                             <h3 className="font-jp text-xl font-bold text-[#1E293B] leading-snug">
                               {item.kanji}
                             </h3>
-                            {item.hiragana && item.hiragana !== item.kanji && (
+                            {cleanHiragana && cleanHiragana !== item.kanji && (
                               <span className="font-jp text-sm text-[#64748B]">
-                                {item.hiragana}
+                                {cleanHiragana}
                               </span>
                             )}
                           </div>
+                          {displaySettings.showRomaji && romaji && (
+                            <div className="text-xs font-medium text-[#64748B] tracking-wide mt-0.5">
+                              {romaji}
+                            </div>
+                          )}
                           <div className="text-base font-semibold text-[#D94F3D] mt-0.5">
                             {item.meaning}
                           </div>
@@ -264,7 +346,7 @@ export function LessonWorkspace({
 
                       <div className="flex items-center gap-1 shrink-0">
                         <button
-                          onClick={() => speakJapanese(item.hiragana || item.kanji)}
+                          onClick={() => speakJapanese(cleanHiragana || item.kanji)}
                           className="p-2 rounded-xl text-[#475569] hover:text-[#2B3A67] hover:bg-[#FAF8F5] transition cursor-pointer"
                           title="Nghe phát âm từ vựng"
                         >
@@ -315,6 +397,11 @@ export function LessonWorkspace({
                       <p className="font-jp text-xs text-[#64748B] mt-0.5">
                         {item.example.reading}
                       </p>
+                      {displaySettings.showRomaji && item.example.reading && (
+                        <p className="text-[11px] italic text-[#94A3B8] mt-0.5">
+                          {kanaToRomaji(item.example.reading)}
+                        </p>
+                      )}
                       <p className="text-xs sm:text-sm text-[#334155] mt-1.5 pt-1.5 border-t border-[#ECE7DD]">
                         {item.example.vietnamese}
                       </p>
@@ -332,6 +419,8 @@ export function LessonWorkspace({
         <FlashcardDeck
           vocab={lesson.vocab}
           mastered={progress.mastered}
+          showIllustration={displaySettings.showIllustration}
+          showRomaji={displaySettings.showRomaji}
           onToggleMastered={onToggleMastered}
         />
       )}
@@ -400,6 +489,11 @@ export function LessonWorkspace({
                             <p className="font-jp text-xs text-[#64748B] mt-0.5">
                               {ex.reading}
                             </p>
+                            {displaySettings.showRomaji && ex.reading && (
+                              <p className="text-[11px] italic text-[#94A3B8] mt-0.5">
+                                {kanaToRomaji(ex.reading)}
+                              </p>
+                            )}
                             <p className="text-xs sm:text-sm text-[#334155] mt-1.5 pt-1.5 border-t border-[#EAE5DC]">
                               {ex.vietnamese}
                             </p>
@@ -460,13 +554,15 @@ export function LessonWorkspace({
 
       {/* TAB 4: KAIWA SPEAKING */}
       {activeTab === 'kaiwa' && lesson.kaiwa && (
-        <KaiwaPractice kaiwa={lesson.kaiwa} />
+        <KaiwaPractice kaiwa={lesson.kaiwa} showRomaji={displaySettings.showRomaji} />
       )}
 
       {/* TAB 5: QUIZ */}
       {activeTab === 'quiz' && (
         <QuizMode
           vocab={lesson.vocab}
+          showIllustration={displaySettings.showIllustration}
+          showRomaji={displaySettings.showRomaji}
           onMarkMastered={(vocabId, value) => onToggleMastered(vocabId, value)}
         />
       )}

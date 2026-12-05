@@ -3,9 +3,12 @@ import { CheckCircle2, Flame, RotateCcw, Trophy, Volume2, XCircle } from 'lucide
 import type { VocabItem } from '../types/vocab'
 import { StickerImage } from './StickerImage'
 import { speakJapanese } from '../utils/speech'
+import { getVocabReadings, kanaToRomaji } from '../utils/romaji'
 
 interface QuizModeProps {
   vocab: VocabItem[]
+  showIllustration?: boolean
+  showRomaji?: boolean
   onMarkMastered: (vocabId: string, value: boolean) => void
 }
 
@@ -20,7 +23,12 @@ function shuffleArray<T>(arr: T[]): T[] {
   return copy
 }
 
-export function QuizMode({ vocab, onMarkMastered }: QuizModeProps) {
+export function QuizMode({
+  vocab,
+  showIllustration = true,
+  showRomaji = true,
+  onMarkMastered,
+}: QuizModeProps) {
   const [direction, setDirection] = useState<QuizDirection>('jp-to-vi')
   const [seed, setSeed] = useState(0)
   const [index, setIndex] = useState(0)
@@ -80,6 +88,10 @@ export function QuizMode({ vocab, onMarkMastered }: QuizModeProps) {
   const q = questions[index]
   const isAnswered = selectedId !== null
   const isCorrect = selectedId === q.target.id
+  const { cleanHiragana: targetHiragana, romaji: targetRomaji } = getVocabReadings(
+    q.target.kanji,
+    q.target.hiragana,
+  )
 
   const handleChoose = (optId: string) => {
     if (isAnswered) return
@@ -139,20 +151,25 @@ export function QuizMode({ vocab, onMarkMastered }: QuizModeProps) {
       {/* Question Card */}
       <div className="rounded-3xl bg-white border border-[#E7E2D8] p-6 sm:p-8 shadow-sm">
         <div className="flex flex-col items-center text-center mb-7">
-          <div className="w-16 h-16 rounded-2xl bg-[#FAF8F5] border border-[#EDE8DF] flex items-center justify-center p-2.5 mb-4">
-            <StickerImage sticker={q.target.sticker} alt={q.target.meaning} size="md" />
-          </div>
+          {showIllustration && (
+            <div className="w-16 h-16 rounded-2xl bg-[#FAF8F5] border border-[#EDE8DF] flex items-center justify-center p-2.5 mb-4">
+              <StickerImage sticker={q.target.sticker} alt={q.target.meaning} size="md" />
+            </div>
+          )}
 
           {direction === 'jp-to-vi' ? (
             <>
               <div className="font-jp text-3xl sm:text-4xl font-bold text-[#1E293B]">
                 {q.target.kanji}
               </div>
-              {q.target.hiragana && q.target.hiragana !== q.target.kanji && (
-                <div className="font-jp text-base text-[#64748B] mt-1">{q.target.hiragana}</div>
+              {targetHiragana && targetHiragana !== q.target.kanji && (
+                <div className="font-jp text-base text-[#64748B] mt-1">{targetHiragana}</div>
+              )}
+              {showRomaji && targetRomaji && (
+                <div className="text-xs font-medium text-[#94A3B8] mt-1">{targetRomaji}</div>
               )}
               <button
-                onClick={() => speakJapanese(q.target.hiragana || q.target.kanji)}
+                onClick={() => speakJapanese(targetHiragana || q.target.kanji)}
                 className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F5] hover:bg-[#FAF3E8] text-[#2B3A67] text-xs font-semibold border border-[#E7E2D8] cursor-pointer"
               >
                 <Volume2 className="w-3.5 h-3.5" />
@@ -171,6 +188,10 @@ export function QuizMode({ vocab, onMarkMastered }: QuizModeProps) {
           {q.options.map((opt) => {
             const isThisSelected = selectedId === opt.id
             const isThisCorrect = opt.id === q.target.id
+            const { cleanHiragana: optHiragana, romaji: optRomaji } = getVocabReadings(
+              opt.kanji,
+              opt.hiragana,
+            )
 
             let cls =
               'bg-[#FAF8F5] hover:bg-[#F3EFE8] border-[#E7E2D8] text-[#1E293B]'
@@ -197,8 +218,11 @@ export function QuizMode({ vocab, onMarkMastered }: QuizModeProps) {
                   ) : (
                     <>
                       <div className="font-jp font-bold text-lg">{opt.kanji}</div>
-                      {opt.hiragana && opt.hiragana !== opt.kanji && (
-                        <div className="font-jp text-xs opacity-75">{opt.hiragana}</div>
+                      {optHiragana && optHiragana !== opt.kanji && (
+                        <div className="font-jp text-xs opacity-75">{optHiragana}</div>
+                      )}
+                      {showRomaji && optRomaji && (
+                        <div className="text-[11px] opacity-65 mt-0.5">{optRomaji}</div>
                       )}
                     </>
                   )}
@@ -239,6 +263,11 @@ export function QuizMode({ vocab, onMarkMastered }: QuizModeProps) {
               <div className="font-jp font-semibold text-[#1E293B]">
                 {q.target.example.japanese}
               </div>
+              {showRomaji && q.target.example.reading && (
+                <div className="text-[11px] italic text-[#94A3B8] mt-0.5">
+                  {kanaToRomaji(q.target.example.reading)}
+                </div>
+              )}
               <div className="text-xs text-[#64748B] mt-0.5">{q.target.example.vietnamese}</div>
             </div>
 

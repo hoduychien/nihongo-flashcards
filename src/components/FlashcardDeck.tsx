@@ -12,16 +12,21 @@ import {
 import type { VocabItem } from '../types/vocab'
 import { StickerImage } from './StickerImage'
 import { speakJapanese } from '../utils/speech'
+import { getVocabReadings, kanaToRomaji } from '../utils/romaji'
 
 interface FlashcardDeckProps {
   vocab: VocabItem[]
   mastered: Record<string, boolean>
+  showIllustration?: boolean
+  showRomaji?: boolean
   onToggleMastered: (vocabId: string, value?: boolean) => void
 }
 
 export function FlashcardDeck({
   vocab,
   mastered,
+  showIllustration = true,
+  showRomaji = true,
   onToggleMastered,
 }: FlashcardDeckProps) {
   const [onlyUnmastered, setOnlyUnmastered] = useState(false)
@@ -82,7 +87,8 @@ export function FlashcardDeck({
       } else if (e.key === 'ArrowLeft') {
         goPrev()
       } else if (e.key.toLowerCase() === 'a' && current) {
-        speakJapanese(current.hiragana || current.kanji, slowMode ? 0.7 : 0.95)
+        const { cleanHiragana } = getVocabReadings(current.kanji, current.hiragana)
+        speakJapanese(cleanHiragana || current.kanji, slowMode ? 0.7 : 0.95)
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -120,6 +126,10 @@ export function FlashcardDeck({
   }
 
   const isCurrentMastered = Boolean(mastered[current.id])
+  const { cleanHiragana: currentHiragana, romaji: currentRomaji } = getVocabReadings(
+    current.kanji,
+    current.hiragana,
+  )
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -186,7 +196,7 @@ export function FlashcardDeck({
               <button
                 onClick={(e) => {
                   e.stopPropagation()
-                  speakJapanese(current.hiragana || current.kanji, slowMode ? 0.7 : 0.95)
+                  speakJapanese(currentHiragana || current.kanji, slowMode ? 0.7 : 0.95)
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#FAF3E8] text-[#2B3A67] text-xs font-semibold border border-[#E7E2D8] transition cursor-pointer"
               >
@@ -196,15 +206,22 @@ export function FlashcardDeck({
             </div>
 
             <div className="flex flex-col items-center text-center my-auto">
-              <div className="w-24 h-24 rounded-3xl bg-[#FAF8F5] border border-[#EDE8DF] flex items-center justify-center p-3 mb-5">
-                <StickerImage sticker={current.sticker} alt={current.meaning} size="lg" />
-              </div>
+              {showIllustration && (
+                <div className="w-24 h-24 rounded-3xl bg-[#FAF8F5] border border-[#EDE8DF] flex items-center justify-center p-3 mb-5">
+                  <StickerImage sticker={current.sticker} alt={current.meaning} size="lg" />
+                </div>
+              )}
               <div className="font-jp text-4xl sm:text-5xl font-bold text-[#1E293B] tracking-wide mb-2">
                 {current.kanji}
               </div>
-              {current.hiragana && current.hiragana !== current.kanji && (
+              {currentHiragana && currentHiragana !== current.kanji && (
                 <div className="font-jp text-lg text-[#64748B] font-medium">
-                  {current.hiragana}
+                  {currentHiragana}
+                </div>
+              )}
+              {showRomaji && currentRomaji && (
+                <div className="text-sm text-[#94A3B8] font-medium mt-1">
+                  {currentRomaji}
                 </div>
               )}
             </div>
@@ -219,12 +236,17 @@ export function FlashcardDeck({
           <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-[#FFFDF9] border-2 border-[#D94F3D]/30 shadow-[0_12px_36px_rgba(30,41,59,0.08)] p-6 sm:p-8 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-3">
-                <StickerImage sticker={current.sticker} alt={current.meaning} size="sm" />
+                {showIllustration && (
+                  <StickerImage sticker={current.sticker} alt={current.meaning} size="sm" />
+                )}
                 <div>
                   <div className="font-jp font-bold text-lg text-[#1E293B] leading-tight">
                     {current.kanji}
                   </div>
-                  <div className="font-jp text-xs text-[#64748B]">{current.hiragana}</div>
+                  <div className="font-jp text-xs text-[#64748B]">
+                    {currentHiragana}
+                    {showRomaji && currentRomaji ? ` (${currentRomaji})` : ''}
+                  </div>
                 </div>
               </div>
               <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FAF3E8] text-[#B45309] border border-[#EFE2CE]">
@@ -263,6 +285,11 @@ export function FlashcardDeck({
               <div className="font-jp text-xs text-[#64748B] mt-0.5">
                 {current.example.reading}
               </div>
+              {showRomaji && current.example.reading && (
+                <div className="text-[11px] italic text-[#94A3B8] mt-0.5">
+                  {kanaToRomaji(current.example.reading)}
+                </div>
+              )}
               <div className="text-sm text-[#334155] mt-2 pt-2 border-t border-[#F1EDE6]">
                 {current.example.vietnamese}
               </div>

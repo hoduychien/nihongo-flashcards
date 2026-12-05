@@ -15,12 +15,15 @@ import { fetchCloudLearningData, saveCloudLearningData } from './utils/cloudSync
 import {
   loadCustomKanjiDecks,
   loadCustomTopics,
+  loadDisplaySettings,
   loadKanjiProgress,
   loadProgress,
   saveCustomKanjiDecks,
   saveCustomTopics,
+  saveDisplaySettings,
   saveKanjiProgress,
   saveProgress,
+  type DisplaySettings,
 } from './utils/storage'
 import { loadSavedUser, saveUser } from './utils/googleAuth'
 import {
@@ -80,6 +83,13 @@ export function App() {
   const [showAddTopic, setShowAddTopic] = useState(false)
   const [showAddLesson, setShowAddLesson] = useState(false)
   const [showAddVocab, setShowAddVocab] = useState(false)
+  const [displaySettings, setDisplaySettings] = useState<DisplaySettings>(() =>
+    loadDisplaySettings(),
+  )
+
+  useEffect(() => {
+    saveDisplaySettings(displaySettings)
+  }, [displaySettings])
 
   // Keep URL synced with current section / topic / lesson / tab so Reload preserves location
   const isFirstUrlSyncRef = useRef(true)
@@ -468,6 +478,19 @@ export function App() {
               activeTab={activeLessonTab}
               onTabChange={setActiveLessonTab}
               progress={progress}
+              displaySettings={displaySettings}
+              onToggleIllustration={() =>
+                setDisplaySettings((prev) => ({
+                  ...prev,
+                  showIllustration: !prev.showIllustration,
+                }))
+              }
+              onToggleRomaji={() =>
+                setDisplaySettings((prev) => ({
+                  ...prev,
+                  showRomaji: !prev.showRomaji,
+                }))
+              }
               onBackToTopic={() => {
                 setSelectedLessonId(null)
                 setActiveLessonTab('vocab')

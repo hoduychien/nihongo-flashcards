@@ -5,6 +5,40 @@ const PROGRESS_KEY = 'nihongo_studio_progress_v1'
 const CUSTOM_TOPICS_KEY = 'nihongo_studio_custom_topics_v1'
 const KANJI_PROGRESS_KEY = 'nihongo_studio_kanji_progress_v1'
 const CUSTOM_KANJI_DECKS_KEY = 'nihongo_studio_custom_kanji_decks_v1'
+const DISPLAY_SETTINGS_KEY = 'nihongo_studio_display_settings_v1'
+
+export interface DisplaySettings {
+  showIllustration: boolean
+  showRomaji: boolean
+}
+
+export const DEFAULT_DISPLAY_SETTINGS: DisplaySettings = {
+  showIllustration: true,
+  showRomaji: true,
+}
+
+export function loadDisplaySettings(): DisplaySettings {
+  try {
+    const raw = localStorage.getItem(DISPLAY_SETTINGS_KEY)
+    if (!raw) return DEFAULT_DISPLAY_SETTINGS
+    const parsed = JSON.parse(raw) as Partial<DisplaySettings>
+    return {
+      showIllustration:
+        typeof parsed.showIllustration === 'boolean' ? parsed.showIllustration : true,
+      showRomaji: typeof parsed.showRomaji === 'boolean' ? parsed.showRomaji : true,
+    }
+  } catch {
+    return DEFAULT_DISPLAY_SETTINGS
+  }
+}
+
+export function saveDisplaySettings(settings: DisplaySettings): void {
+  try {
+    localStorage.setItem(DISPLAY_SETTINGS_KEY, JSON.stringify(settings))
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 function scopedKey(base: string, userId?: string | null): string {
   return userId ? `${base}_${userId}` : base

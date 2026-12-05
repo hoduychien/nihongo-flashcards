@@ -10,12 +10,14 @@ import {
 } from 'lucide-react'
 import type { KaiwaDialogue } from '../types/vocab'
 import { speakJapanese, stopSpeech } from '../utils/speech'
+import { kanaToRomaji } from '../utils/romaji'
 
 interface KaiwaPracticeProps {
   kaiwa: KaiwaDialogue
+  showRomaji?: boolean
 }
 
-export function KaiwaPractice({ kaiwa }: KaiwaPracticeProps) {
+export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) {
   const [showReading, setShowReading] = useState(true)
   const [showVietnamese, setShowVietnamese] = useState(true)
   const [slowMode, setSlowMode] = useState(false)
@@ -280,6 +282,11 @@ export function KaiwaPractice({ kaiwa }: KaiwaPracticeProps) {
                     {showReading && (
                       <p className="font-jp text-xs text-[#64748B] mt-0.5">
                         {line.reading}
+                      </p>
+                    )}
+                    {showRomaji && line.reading && (
+                      <p className="text-[11px] italic text-[#94A3B8] mt-0.5">
+                        {kanaToRomaji(line.reading)}
                       </p>
                     )}
                   </>
