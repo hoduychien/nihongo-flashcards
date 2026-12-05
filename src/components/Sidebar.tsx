@@ -241,7 +241,11 @@ export function Sidebar({
                             topic.hideKanji && isVocabActive ? 'text-white/80' : 'text-[#94A3B8]'
                           }`}
                         >
-                          {topic.hideKanji ? `${topic.lessons.length} bài • Từ vựng` : topic.level}
+                          {topic.isKanaStudio
+                            ? '208 chữ • Bảng chữ cái'
+                            : topic.hideKanji
+                              ? `${topic.lessons.length} bài • Từ vựng`
+                              : topic.level}
                         </div>
                       </div>
                       {!topic.hideKanji && (

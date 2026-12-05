@@ -35,6 +35,7 @@ import { Sidebar, type AppSection, type CloudSyncStatus } from './components/Sid
 import { TopicDashboard } from './components/TopicDashboard'
 import { TopicDetail } from './components/TopicDetail'
 import { LessonWorkspace } from './components/LessonWorkspace'
+import { HiraKataStudio } from './components/HiraKataStudio'
 import { KanjiStudio } from './components/KanjiStudio'
 import { GoogleAuthModal } from './components/GoogleAuthModal'
 import {
@@ -462,6 +463,19 @@ export function App() {
               onDeleteCustomTopic={handleDeleteCustomTopic}
               onImportTopics={handleImportTopics}
               onExportTopics={handleExportTopics}
+            />
+          ) : activeTopic.isKanaStudio ? (
+            <HiraKataStudio
+              progress={progress}
+              showRomaji={displaySettings.showRomaji}
+              onToggleRomaji={() =>
+                setDisplaySettings((prev) => ({
+                  ...prev,
+                  showRomaji: !prev.showRomaji,
+                }))
+              }
+              onToggleMastered={handleToggleMastered}
+              onBack={() => setSelectedTopicId(null)}
             />
           ) : !activeLesson ? (
             <TopicDetail

@@ -91,6 +91,8 @@ export interface Topic {
   isCustom?: boolean
   /** True for vocab-only topics without a Kanji sub-menu */
   hideKanji?: boolean
+  /** True for interactive Hiragana/Katakana alphabet studio (hirakata.io style) */
+  isKanaStudio?: boolean
   lessons: Lesson[]
 }
 
