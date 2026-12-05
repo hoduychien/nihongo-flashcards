@@ -23,7 +23,12 @@ import { StickerImage } from './StickerImage'
 import { FlashcardDeck } from './FlashcardDeck'
 import { QuizMode } from './QuizMode'
 import { KaiwaPractice } from './KaiwaPractice'
-import { speakJapanese } from '../utils/speech'
+import {
+  getPreferredVoice,
+  setPreferredVoice,
+  speakJapanese,
+  type JapaneseVoiceId,
+} from '../utils/speech'
 import { getVocabReadings, kanaToRomaji } from '../utils/romaji'
 
 interface LessonWorkspaceProps {
@@ -59,6 +64,13 @@ export function LessonWorkspace({
 }: LessonWorkspaceProps) {
   const [filterText, setFilterText] = useState('')
   const [showOnlyBookmarked, setShowOnlyBookmarked] = useState(false)
+  const [voice, setVoice] = useState<JapaneseVoiceId>(() => getPreferredVoice())
+
+  const handleToggleVoice = () => {
+    const next: JapaneseVoiceId = voice === 'nanami' ? 'keita' : 'nanami'
+    setVoice(next)
+    setPreferredVoice(next)
+  }
 
   const filteredVocab = useMemo(() => {
     const q = filterText.trim().toLowerCase()
@@ -193,6 +205,17 @@ export function LessonWorkspace({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {/* Native Japanese Voice Toggle: Nanami (Female) / Keita (Male) */}
+            <button
+              type="button"
+              onClick={handleToggleVoice}
+              title="Đổi giọng đọc bản xứ Nhật (Nanami Nữ / Keita Nam)"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-[#FFF7ED] border-[#FED7AA] text-[#9A3412] hover:bg-[#FFEDD5] transition cursor-pointer"
+            >
+              <Volume2 className="w-3.5 h-3.5" />
+              <span>{voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}</span>
+            </button>
+
             {/* Display Toggles: Illustration & Romaji */}
             <button
               type="button"

@@ -29,7 +29,12 @@ import {
   type KanaChar,
   type KanaGroup,
 } from '../data/topics/hira-kata'
-import { speakJapanese } from '../utils/speech'
+import {
+  getPreferredVoice,
+  setPreferredVoice,
+  speakJapanese,
+  type JapaneseVoiceId,
+} from '../utils/speech'
 
 type StudioMode = 'review' | 'study' | 'quiz' | 'match'
 type ScriptFilter = 'hiragana' | 'katakana' | 'both'
@@ -68,6 +73,13 @@ export function HiraKataStudio({
   })
   const [selectedRows, setSelectedRows] = useState<string[]>([]) // empty = all rows in active groups
   const [inspectedChar, setInspectedChar] = useState<KanaChar | null>(HIRAGANA_CHARS[0])
+  const [voice, setVoice] = useState<JapaneseVoiceId>(() => getPreferredVoice())
+
+  const handleToggleVoice = () => {
+    const next: JapaneseVoiceId = voice === 'nanami' ? 'keita' : 'nanami'
+    setVoice(next)
+    setPreferredVoice(next)
+  }
 
   const toggleGroup = (g: KanaGroup) => {
     setActiveGroups((prev) => {
@@ -130,28 +142,40 @@ export function HiraKataStudio({
           Quay lại Trang chủ
         </button>
 
-        <button
-          type="button"
-          onClick={onToggleRomaji}
-          aria-pressed={showRomaji}
-          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-            showRomaji
-              ? 'bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]'
-              : 'bg-white border-[#E2DCD0] text-[#94A3B8] hover:text-[#475569]'
-          }`}
-        >
-          <Type className="w-3.5 h-3.5" />
-          <span>Romaji</span>
-          <span
-            className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handleToggleVoice}
+            title="Đổi giọng đọc bản xứ Nhật (Nanami Nữ / Keita Nam)"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-[#FFF7ED] border-[#FED7AA] text-[#9A3412] hover:bg-[#FFEDD5] transition cursor-pointer"
+          >
+            <Volume2 className="w-3.5 h-3.5" />
+            <span>{voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleRomaji}
+            aria-pressed={showRomaji}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
               showRomaji
-                ? 'bg-[#065F46]/10 text-[#065F46]'
-                : 'bg-[#E2DCD0]/70 text-[#64748B]'
+                ? 'bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]'
+                : 'bg-white border-[#E2DCD0] text-[#94A3B8] hover:text-[#475569]'
             }`}
           >
-            {showRomaji ? 'Bật' : 'Tắt'}
-          </span>
-        </button>
+            <Type className="w-3.5 h-3.5" />
+            <span>Romaji</span>
+            <span
+              className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
+                showRomaji
+                  ? 'bg-[#065F46]/10 text-[#065F46]'
+                  : 'bg-[#E2DCD0]/70 text-[#64748B]'
+              }`}
+            >
+              {showRomaji ? 'Bật' : 'Tắt'}
+            </span>
+          </button>
+        </div>
       </div>
 
       {/* Studio Header Card */}
