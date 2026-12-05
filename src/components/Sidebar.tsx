@@ -206,7 +206,7 @@ export function Sidebar({
                 {/* Parent Topic Row */}
                 <button
                   onClick={() => {
-                    if (isCompact) {
+                    if (isCompact || topic.hideKanji) {
                       onSelectTopicVocab(topic.id)
                       onCloseMobile()
                     } else {
@@ -217,9 +217,11 @@ export function Sidebar({
                   className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition cursor-pointer ${
                     isCompact ? 'justify-center' : ''
                   } ${
-                    isTopicSelected
-                      ? 'bg-[#FAF8F5] text-[#1E293B] border border-[#E7E2D8]'
-                      : 'text-[#334155] hover:bg-[#FAF8F5] border border-transparent'
+                    topic.hideKanji && isVocabActive
+                      ? 'bg-[#D94F3D] text-white shadow-2xs border border-[#D94F3D]'
+                      : isTopicSelected
+                        ? 'bg-[#FAF8F5] text-[#1E293B] border border-[#E7E2D8]'
+                        : 'text-[#334155] hover:bg-[#FAF8F5] border border-transparent'
                   }`}
                 >
                   <div className="w-7 h-7 rounded-lg bg-white border border-[#EDE8DF] flex items-center justify-center p-1 shrink-0">
@@ -234,19 +236,27 @@ export function Sidebar({
                     <>
                       <div className="min-w-0 flex-1">
                         <div className="text-xs font-bold truncate">{topic.title}</div>
-                        <div className="text-[10px] text-[#94A3B8] truncate">{topic.level}</div>
+                        <div
+                          className={`text-[10px] truncate ${
+                            topic.hideKanji && isVocabActive ? 'text-white/80' : 'text-[#94A3B8]'
+                          }`}
+                        >
+                          {topic.hideKanji ? `${topic.lessons.length} bài • Từ vựng` : topic.level}
+                        </div>
                       </div>
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 text-[#94A3B8] shrink-0 transition-transform duration-200 ${
-                          isExpanded ? 'rotate-180' : ''
-                        }`}
-                      />
+                      {!topic.hideKanji && (
+                        <ChevronDown
+                          className={`w-3.5 h-3.5 text-[#94A3B8] shrink-0 transition-transform duration-200 ${
+                            isExpanded ? 'rotate-180' : ''
+                          }`}
+                        />
+                      )}
                     </>
                   )}
                 </button>
 
                 {/* Sub-menu: Từ vựng & Ngữ pháp | Học Kanji */}
-                {!isCompact && isExpanded && (
+                {!isCompact && !topic.hideKanji && isExpanded && (
                   <div className="ml-5 pl-2.5 border-l border-[#E7E2D8] space-y-1 py-0.5">
                     <button
                       onClick={() => {

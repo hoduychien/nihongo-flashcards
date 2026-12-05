@@ -78,7 +78,9 @@ export function LessonWorkspace({
   const tabs: { id: LessonTab; label: string; icon: typeof BookOpen }[] = [
     { id: 'vocab', label: 'Từ vựng & Ví dụ', icon: BookOpen },
     { id: 'flashcards', label: 'Flashcards 3D', icon: Layers },
-    { id: 'grammar', label: `Ngữ pháp (${lesson.grammar.length})`, icon: GraduationCap },
+    ...(lesson.grammar.length > 0
+      ? [{ id: 'grammar' as const, label: `Ngữ pháp (${lesson.grammar.length})`, icon: GraduationCap }]
+      : []),
     ...(lesson.kaiwa
       ? [{ id: 'kaiwa' as const, label: 'Kaiwa (Luyện nói)', icon: MessageSquare }]
       : []),
@@ -126,7 +128,8 @@ export function LessonWorkspace({
                 {topic.level}
               </span>
               <span className="text-xs text-[#64748B] font-medium">
-                {lesson.vocab.length} từ vựng • {lesson.grammar.length} ngữ pháp
+                {lesson.vocab.length} từ vựng
+                {lesson.grammar.length > 0 ? ` • ${lesson.grammar.length} ngữ pháp` : ''}
                 {lesson.kaiwa ? ' • 1 bài Kaiwa' : ''}
               </span>
             </div>

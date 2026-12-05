@@ -89,6 +89,8 @@ export interface Topic {
   accentColor: string
   /** True for user-created topics stored in localStorage */
   isCustom?: boolean
+  /** True for vocab-only topics without a Kanji sub-menu */
+  hideKanji?: boolean
   lessons: Lesson[]
 }
 
