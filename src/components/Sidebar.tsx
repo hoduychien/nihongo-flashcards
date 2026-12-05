@@ -10,7 +10,6 @@ import {
   Languages,
   Loader2,
   LogOut,
-  Menu,
   X,
 } from 'lucide-react'
 import type { GoogleUser } from '../types/auth'
@@ -35,7 +34,7 @@ interface SidebarProps {
   mobileOpen: boolean
   onToggleCollapse: () => void
   onCloseMobile: () => void
-  onOpenMobile: () => void
+  onOpenMobile?: () => void
   onGoHome: () => void
   onSelectTopicVocab: (topicId: string) => void
   onSelectTopicKanji: (topicId: string) => void
@@ -57,7 +56,6 @@ export function Sidebar({
   mobileOpen,
   onToggleCollapse,
   onCloseMobile,
-  onOpenMobile,
   onGoHome,
   onSelectTopicVocab,
   onSelectTopicKanji,
@@ -447,15 +445,6 @@ export function Sidebar({
 
   return (
     <>
-      {/* Mobile floating menu trigger */}
-      <button
-        onClick={onOpenMobile}
-        className="lg:hidden fixed top-4 left-4 z-30 w-10 h-10 rounded-xl bg-white/95 backdrop-blur-sm border border-[#E7E2D8] shadow-md flex items-center justify-center text-[#1E293B] cursor-pointer"
-        title="Mở menu điều hướng"
-      >
-        <Menu className="w-5 h-5" />
-      </button>
-
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div

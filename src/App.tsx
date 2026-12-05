@@ -32,12 +32,18 @@ import {
   type LessonTab,
 } from './utils/urlState'
 import { Sidebar, type AppSection, type CloudSyncStatus } from './components/Sidebar'
+import { Header } from './components/Header'
 import { TopicDashboard } from './components/TopicDashboard'
 import { TopicDetail } from './components/TopicDetail'
 import { LessonWorkspace } from './components/LessonWorkspace'
 import { HiraKataStudio } from './components/HiraKataStudio'
 import { KanjiStudio } from './components/KanjiStudio'
 import { GoogleAuthModal } from './components/GoogleAuthModal'
+import {
+  getPreferredVoice,
+  setPreferredVoice,
+  type JapaneseVoiceId,
+} from './utils/speech'
 import {
   AddLessonModal,
   AddTopicModal,
@@ -87,6 +93,13 @@ export function App() {
   const [displaySettings, setDisplaySettings] = useState<DisplaySettings>(() =>
     loadDisplaySettings(),
   )
+  const [voice, setVoice] = useState<JapaneseVoiceId>(() => getPreferredVoice())
+
+  const handleToggleVoice = () => {
+    const next: JapaneseVoiceId = voice === 'nanami' ? 'keita' : 'nanami'
+    setVoice(next)
+    setPreferredVoice(next)
+  }
 
   useEffect(() => {
     saveDisplaySettings(displaySettings)
@@ -440,7 +453,42 @@ export function App() {
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen">
-        <main className="flex-1 pt-12 lg:pt-0">
+        <Header
+          section={section}
+          activeTopic={activeTopic}
+          activeLesson={activeLesson}
+          user={user}
+          syncStatus={syncStatus}
+          displaySettings={displaySettings}
+          voice={voice}
+          onOpenMobile={() => setMobileMenuOpen(true)}
+          onGoHome={() => {
+            setSection('vocab')
+            setSelectedTopicId(null)
+            setSelectedLessonId(null)
+            setActiveLessonTab('vocab')
+          }}
+          onBackToTopic={() => {
+            setSelectedLessonId(null)
+            setActiveLessonTab('vocab')
+          }}
+          onToggleVoice={handleToggleVoice}
+          onToggleIllustration={() =>
+            setDisplaySettings((prev) => ({
+              ...prev,
+              showIllustration: !prev.showIllustration,
+            }))
+          }
+          onToggleRomaji={() =>
+            setDisplaySettings((prev) => ({
+              ...prev,
+              showRomaji: !prev.showRomaji,
+            }))
+          }
+          onOpenLogin={handleOpenLogin}
+        />
+
+        <main className="flex-1">
           {section === 'kanji' ? (
             <KanjiStudio
               decks={allKanjiDecks}
@@ -468,6 +516,8 @@ export function App() {
             <HiraKataStudio
               progress={progress}
               showRomaji={displaySettings.showRomaji}
+              voice={voice}
+              onToggleVoice={handleToggleVoice}
               onToggleRomaji={() =>
                 setDisplaySettings((prev) => ({
                   ...prev,
@@ -493,6 +543,8 @@ export function App() {
               onTabChange={setActiveLessonTab}
               progress={progress}
               displaySettings={displaySettings}
+              voice={voice}
+              onToggleVoice={handleToggleVoice}
               onToggleIllustration={() =>
                 setDisplaySettings((prev) => ({
                   ...prev,

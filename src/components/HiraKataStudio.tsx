@@ -30,9 +30,7 @@ import {
   type KanaGroup,
 } from '../data/topics/hira-kata'
 import {
-  getPreferredVoice,
   prefetchJapanese,
-  setPreferredVoice,
   speakJapanese,
   type JapaneseVoiceId,
 } from '../utils/speech'
@@ -44,6 +42,8 @@ type QuizSubMode = 'kana-to-romaji' | 'romaji-to-kana' | 'audio-to-kana' | 'type
 interface HiraKataStudioProps {
   progress: LearningProgress
   showRomaji: boolean
+  voice: JapaneseVoiceId
+  onToggleVoice: () => void
   onToggleRomaji: () => void
   onToggleMastered: (id: string, value?: boolean) => void
   onBack: () => void
@@ -61,6 +61,8 @@ function shuffle<T>(arr: T[]): T[] {
 export function HiraKataStudio({
   progress,
   showRomaji,
+  voice,
+  onToggleVoice,
   onToggleRomaji,
   onToggleMastered,
   onBack,
@@ -74,13 +76,6 @@ export function HiraKataStudio({
   })
   const [selectedRows, setSelectedRows] = useState<string[]>([]) // empty = all rows in active groups
   const [inspectedChar, setInspectedChar] = useState<KanaChar | null>(HIRAGANA_CHARS[0])
-  const [voice, setVoice] = useState<JapaneseVoiceId>(() => getPreferredVoice())
-
-  const handleToggleVoice = () => {
-    const next: JapaneseVoiceId = voice === 'nanami' ? 'keita' : 'nanami'
-    setVoice(next)
-    setPreferredVoice(next)
-  }
 
   const toggleGroup = (g: KanaGroup) => {
     setActiveGroups((prev) => {
@@ -146,7 +141,7 @@ export function HiraKataStudio({
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={handleToggleVoice}
+            onClick={onToggleVoice}
             title="Đổi giọng đọc bản xứ Nhật (Nanami Nữ / Keita Nam)"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-[#FFF7ED] border-[#FED7AA] text-[#9A3412] hover:bg-[#FFEDD5] transition cursor-pointer"
           >
