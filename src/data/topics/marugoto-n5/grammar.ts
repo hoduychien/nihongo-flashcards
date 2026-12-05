@@ -313,13 +313,27 @@ export const MARUGOTO_N5_GRAMMAR: Record<number, MarugotoLessonMeta> = {
     subtitle: 'やすみのひ 1 — Lễ hội, sự kiện & rủ bạn đi chơi',
     grammar: [
       {
-        pattern: '[Ngày/Tháng] に [Địa điểm] で [Sự kiện] が あります',
-        meaning: 'Vào ngày [X] tại [Địa điểm] có diễn ra [Sự kiện]',
+        pattern: '[Thời gian (~がつ / ~にち / ~ようび / ~じ)] に N (Sự kiện) が あります',
+        meaning: 'Sự kiện N được tổ chức vào [Thời gian]',
         explanation:
-          'Đọc thông tin trên áp phích/tờ rơi sự kiện (ポスター, チラシ) và truyền đạt lại.',
+          'Dùng trợ từ 「に」 sau các mốc thời gian chính xác (tháng ～がつ, ngày ～にち, thứ ～ようび, giờ ～じ) để nói sự kiện N được tổ chức vào thời điểm nào. Có thể thêm [Địa điểm] で phía trước sự kiện.',
+        note: 'KHÔNG thêm 「に」 sau: (1) Từ chỉ thời gian chung: いま, きょう, あした, らいしゅう, らいげつ, らいねん...; (2) Từ để hỏi 「いつ」.',
         examples: [
+          { japanese: '9がつに すもうが あります。', reading: 'くがつに すもうが あります。', vietnamese: 'Vào tháng 9 có tổ chức giải đấu Sumo.' },
+          { japanese: 'らいげつ すもうが あります。', reading: 'らいげつ すもうが あります。', vietnamese: 'Tháng sau có tổ chức giải đấu Sumo. (Không dùng に)' },
           { japanese: '8月10日に こうえんで はなびたいかいが あります。', reading: 'はちがつ とおかに こうえんで はなびたいかいが あります。', vietnamese: 'Ngày 10 tháng 8 có lễ hội pháo hoa ở công viên.' },
           { japanese: 'にちようびに かぶきの ショーが あります。', reading: 'にちようびに かぶきの ショーが あります。', vietnamese: 'Chủ nhật có buổi diễn kịch Kabuki.' },
+        ],
+      },
+      {
+        pattern: '[Thời gian] (に) なにが ありますか / いつ N が ありますか',
+        meaning: 'Có sự kiện gì? / Khi nào tổ chức sự kiện N?',
+        explanation:
+          'Dùng 「なにが ありますか」 để hỏi có sự kiện gì được tổ chức, và dùng 「いつ N が ありますか」 để hỏi thời gian tổ chức sự kiện N.',
+        note: 'Không thêm 「に」 sau từ để hỏi 「いつ」 (nói 「いつ すもうが ありますか」, không nói 「いつに…」).',
+        examples: [
+          { japanese: '9がつに なにが ありますか。すもうが あります。', reading: 'くがつに なにが ありますか。すもうが あります。', vietnamese: 'Tháng 9 có sự kiện gì? Có giải đấu Sumo.' },
+          { japanese: 'いつ すもうが ありますか。らいげつ あります。', reading: 'いつ すもうが ありますか。らいげつ あります。', vietnamese: 'Khi nào tổ chức giải Sumo? Tháng sau có tổ chức.' },
         ],
       },
       {
@@ -330,6 +344,17 @@ export const MARUGOTO_N5_GRAMMAR: Record<number, MarugotoLessonMeta> = {
         examples: [
           { japanese: 'こんしゅうの どようび、いっしょに はなみに いきませんか。', reading: 'こんしゅうの どようび、いっしょに はなみに いきませんか。', vietnamese: 'Thứ bảy tuần này cùng đi ngắm hoa anh đào nhé?' },
           { japanese: 'いいですね！ぜひ いきましょう。', reading: 'いいですね！ぜひ いきましょう。', vietnamese: 'Hay quá! Nhất định cùng đi nào.' },
+        ],
+      },
+    ],
+    grammarExtras: [
+      {
+        title: 'Phân biệt dùng 「に」 hay KHÔNG dùng 「に」 với thời gian (Bài 12)',
+        headers: ['Loại từ chỉ thời gian', 'Trợ từ & Ví dụ'],
+        rows: [
+          ['～がつ / ～にち / ～ようび / ～じ (Thời gian chính xác)', 'Có 「に」 → 9がつに すもうが あります。'],
+          ['いま / きょう / あした / らいしゅう / らいげつ / らいねん', 'KHÔNG có 「に」 → らいげつ すもうが あります。'],
+          ['いつ (Từ để hỏi "Khi nào")', 'KHÔNG có 「に」 → いつ すもうが ありますか。'],
         ],
       },
     ],
