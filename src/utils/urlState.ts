@@ -11,6 +11,16 @@ export interface RouteState {
 
 const VALID_TABS: LessonTab[] = ['vocab', 'flashcards', 'grammar', 'kaiwa', 'quiz']
 
+export function isKnownRoutePath(rawPathname?: string): boolean {
+  if (typeof window === 'undefined' && rawPathname === undefined) return true
+  const pathname = (rawPathname ?? window.location.pathname).replace(/\/+$/, '') || '/'
+  if (pathname === '/' || pathname === '/index.html' || pathname === '/kanji') return true
+  if (/^\/topic\/[^/]+$/.test(pathname)) return true
+  if (/^\/topic\/[^/]+\/kanji$/.test(pathname)) return true
+  if (/^\/topic\/[^/]+\/lesson\/[^/]+$/.test(pathname)) return true
+  return false
+}
+
 export function parseRouteFromUrl(): RouteState {
   if (typeof window === 'undefined') {
     return { section: 'vocab', topicId: null, lessonId: null, tab: 'vocab' }

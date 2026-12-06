@@ -28,6 +28,7 @@ import {
 } from './utils/storage'
 import { loadSavedUser, saveUser } from './utils/googleAuth'
 import {
+  isKnownRoutePath,
   parseRouteFromUrl,
   syncUrlWithRoute,
   type LessonTab,
@@ -131,6 +132,7 @@ export function App() {
   // Support browser Back / Forward buttons
   useEffect(() => {
     const handlePopState = () => {
+      setUnknownPath(!isKnownRoutePath())
       const next = parseRouteFromUrl()
       setSection(next.section)
       setSelectedTopicId(next.topicId)
@@ -311,11 +313,7 @@ export function App() {
     [activeTopic, selectedLessonId],
   )
 
-  const [unknownPath, setUnknownPath] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false
-    const p = window.location.pathname
-    return p !== '/' && p !== '/index.html'
-  })
+  const [unknownPath, setUnknownPath] = useState<boolean>(() => !isKnownRoutePath())
 
   const goHomeClean = () => {
     setUnknownPath(false)
