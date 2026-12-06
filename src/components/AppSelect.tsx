@@ -1,9 +1,30 @@
-import Select, { type StylesConfig } from 'react-select'
+import Select, {
+  components,
+  type DropdownIndicatorProps,
+  type StylesConfig,
+} from 'react-select'
+import { ChevronDown } from 'lucide-react'
 
 export interface SelectOption<T extends string = string> {
   value: T
   label: string
   badge?: string | number
+}
+
+function SleekDropdownIndicator<T extends string>(
+  props: DropdownIndicatorProps<SelectOption<T>, false>,
+) {
+  const isOpen = props.selectProps.menuIsOpen
+  return (
+    <components.DropdownIndicator {...props}>
+      <ChevronDown
+        strokeWidth={1.75}
+        className={`w-3.5 h-3.5 transition-transform duration-200 ease-out ${
+          isOpen ? 'rotate-180 text-[#2B3A67]' : 'rotate-0 text-[#64748B]'
+        }`}
+      />
+    </components.DropdownIndicator>
+  )
 }
 
 interface AppSelectProps<T extends string = string> {
@@ -69,15 +90,12 @@ export function AppSelect<T extends string = string>({
     indicatorSeparator: () => ({
       display: 'none',
     }),
-    dropdownIndicator: (base, state) => ({
+    dropdownIndicator: (base) => ({
       ...base,
       padding: '4px 8px 4px 2px',
-      color: state.isFocused ? '#2B3A67' : '#64748B',
-      transform: state.selectProps.menuIsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-      transition: 'transform 150ms ease, color 150ms ease',
-      '&:hover': {
-        color: '#2B3A67',
-      },
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
     }),
     menuPortal: (base) => ({
       ...base,
@@ -92,6 +110,8 @@ export function AppSelect<T extends string = string>({
       overflow: 'hidden',
       marginTop: 6,
       padding: 4,
+      animation: 'selectMenuIn 160ms cubic-bezier(0.16, 1, 0.3, 1)',
+      transformOrigin: 'top center',
     }),
     menuList: (base) => ({
       ...base,
@@ -129,6 +149,7 @@ export function AppSelect<T extends string = string>({
       placeholder={placeholder}
       isSearchable={isSearchable}
       styles={styles}
+      components={{ DropdownIndicator: SleekDropdownIndicator }}
       menuPortalTarget={typeof document !== 'undefined' ? document.body : undefined}
       menuPosition="fixed"
       formatOptionLabel={(opt) => (
