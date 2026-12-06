@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Plus,
   Search,
-  Sparkles,
   Volume2,
 } from 'lucide-react'
 import type { LearningProgress, Topic } from '../types/vocab'
@@ -302,7 +301,7 @@ export function TopicDetail({
                     <div className="pt-3 border-t border-[#F4F1EA]">
                       <div className="flex items-center justify-between text-xs text-[#64748B] mb-1.5">
                         <span className="flex items-center gap-1">
-                          <Sparkles className="w-3 h-3 text-[#D94F3D]" />
+                          <BookOpen className="w-3 h-3 text-[#D94F3D]" />
                           {total} từ
                           {lesson.grammar.length > 0 ? ` • ${lesson.grammar.length} ngữ pháp` : ''}
                         </span>

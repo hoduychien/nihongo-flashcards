@@ -3,7 +3,6 @@ import {
   BookOpen,
   Download,
   FolderPlus,
-  Sparkles,
   Trash2,
   Upload,
   ArrowRight,
@@ -75,7 +74,7 @@ export function TopicDashboard({
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF3E8] border border-[#EFE2CE] text-[#B45309] text-xs font-semibold mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
+              <BookOpen className="w-3.5 h-3.5" />
               Học từ vựng theo chủ đề • Gắn liền ngữ pháp • Sticker sinh động
             </div>
             <h1 className="text-2xl sm:text-4xl font-bold text-[#1E293B] tracking-tight leading-tight mb-3">

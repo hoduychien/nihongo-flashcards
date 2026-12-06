@@ -7,7 +7,7 @@
  */
 export function resolveStickerUrl(sticker: string): string {
   if (!sticker) {
-    return 'https://api.iconify.design/fluent-emoji-flat/sparkles.svg'
+    return 'https://api.iconify.design/fluent-emoji-flat/memo.svg'
   }
   if (
     sticker.startsWith('http://') ||

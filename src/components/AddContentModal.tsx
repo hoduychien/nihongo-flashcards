@@ -352,7 +352,7 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
   const [kanji, setKanji] = useState('')
   const [hiragana, setHiragana] = useState('')
   const [meaning, setMeaning] = useState('')
-  const [sticker, setSticker] = useState('fluent-emoji-flat:sparkles')
+  const [sticker, setSticker] = useState('fluent-emoji-flat:memo')
   const [exampleJa, setExampleJa] = useState('')
   const [exampleReading, setExampleReading] = useState('')
   const [exampleVi, setExampleVi] = useState('')
@@ -366,7 +366,7 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
       kanji: kanji.trim(),
       hiragana: hiragana.trim() || kanji.trim(),
       meaning: meaning.trim(),
-      sticker: sticker.trim() || 'fluent-emoji-flat:sparkles',
+      sticker: sticker.trim() || 'fluent-emoji-flat:memo',
       example: {
         japanese: exampleJa.trim() || `${kanji.trim()}です。`,
         reading: exampleReading.trim() || `${hiragana.trim() || kanji.trim()}です。`,

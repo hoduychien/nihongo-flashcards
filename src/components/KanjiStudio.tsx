@@ -10,7 +10,6 @@ import {
   Lightbulb,
   Plus,
   Search,
-  Sparkles,
   Volume2,
   X,
 } from 'lucide-react'
@@ -121,7 +120,7 @@ export function KanjiStudio({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[#3730A3] text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5" />
+              <BookOpen className="w-3.5 h-3.5" />
               Học Kanji qua Chiết tự • Hình tượng cách nhớ • Từ vựng liên quan
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B] flex items-center gap-2.5 flex-wrap">
