@@ -43,6 +43,7 @@ import { KanjiStudio } from './components/KanjiStudio'
 import { GoogleAuthModal } from './components/GoogleAuthModal'
 import { NotFoundView } from './components/ErrorScreens'
 import { NetworkStatus } from './components/NetworkStatus'
+import { SenseiChat } from './components/SenseiChat'
 import {
   getPreferredVoice,
   setPreferredVoice,
@@ -642,6 +643,25 @@ export function App() {
           Nihongo Studio • Thiết kế dạng module dễ dàng mở rộng thêm chủ đề, bài học & bộ Kanji mới
         </footer>
       </div>
+
+      {/* Floating Knowledge Chatbox */}
+      <SenseiChat
+        topics={allTopics}
+        kanjiDecks={allKanjiDecks}
+        onNavigateToLesson={(topicId, lessonId, tab = 'vocab') => {
+          setUnknownPath(false)
+          setSection('vocab')
+          setSelectedTopicId(topicId)
+          setSelectedLessonId(lessonId)
+          setActiveLessonTab(tab)
+        }}
+        onNavigateToKanji={(topicId) => {
+          setUnknownPath(false)
+          setSection('kanji')
+          setSelectedTopicId(topicId ?? 'minna-no-nihongo-n5')
+          setSelectedLessonId(null)
+        }}
+      />
 
       {/* Offline / Network Status Overlay & Banner */}
       <NetworkStatus />
