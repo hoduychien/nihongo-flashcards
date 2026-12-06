@@ -12,6 +12,7 @@ import {
   supabase,
 } from './lib/supabase'
 import { fetchCloudLearningData, saveCloudLearningData } from './utils/cloudSync'
+import { fetchCloudCatalog } from './utils/catalogSync'
 import {
   loadCustomKanjiDecks,
   loadCustomTopics,
@@ -272,14 +273,30 @@ export function App() {
     cloudHydratedRef.current = false
   }
 
+  const [catalogTopics, setCatalogTopics] = useState<Topic[]>(BUILTIN_TOPICS)
+  const [catalogKanjiDecks, setCatalogKanjiDecks] = useState<KanjiDeck[]>(BUILTIN_KANJI_DECKS)
+
+  // Hydrate topics, lessons, and Kanji decks from Supabase PostgreSQL (falls back seamlessly to bundled data)
+  useEffect(() => {
+    let active = true
+    fetchCloudCatalog().then((cloud) => {
+      if (!active || !cloud) return
+      if (cloud.topics.length > 0) setCatalogTopics(cloud.topics)
+      if (cloud.kanjiDecks.length > 0) setCatalogKanjiDecks(cloud.kanjiDecks)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
   const allTopics = useMemo(
-    () => [...BUILTIN_TOPICS, ...customTopics],
-    [customTopics],
+    () => [...catalogTopics, ...customTopics],
+    [catalogTopics, customTopics],
   )
 
   const allKanjiDecks = useMemo(
-    () => [...BUILTIN_KANJI_DECKS, ...customKanjiDecks],
-    [customKanjiDecks],
+    () => [...catalogKanjiDecks, ...customKanjiDecks],
+    [catalogKanjiDecks, customKanjiDecks],
   )
 
   const activeTopic = useMemo(
