@@ -82,7 +82,7 @@ const C6: RawVocabTuple[] = [
   ['四日 / 五日', 'よっか / いつか', 'Mùng 4 / Mùng 5', 'fluent-emoji-flat:calendar', '5月5日はこどもの日です。', 'ごがつ いつかは こどもの ひです。', 'Ngày 5 tháng 5 là ngày Thiếu nhi.', 'Ngày mùng 1 → mùng 10'],
   ['六日 / 七日', 'むいか / なのか', 'Mùng 6 / Mùng 7', 'fluent-emoji-flat:spiral-calendar', '7月7日は七夕です。', 'しちがつ なのかは たなばたです。', 'Ngày 7 tháng 7 là lễ Thất Tịch.', 'Ngày mùng 1 → mùng 10'],
   ['八日 / 九日 / 十日', 'ようか / ここのか / とおか', 'Mùng 8 / Mùng 9 / Mùng 10', 'fluent-emoji-flat:calendar', '今月の十日に会議があります。', 'こんげつの とおかに かいぎが あります。', 'Ngày mùng 10 tháng này có cuộc họp.', 'Ngày mùng 1 → mùng 10'],
-  ['十四日 / 二十日 / 二十四日', 'じゅうよっか / はつか / にじゅうよっか', 'Ngày 14 / Ngày 20 / Ngày 24', 'fluent-emoji-flat:sparkles', '今月の二十日に国へ帰ります。', 'こんげつの はつかに くにへ かえります。', 'Ngày 20 tháng này tôi về nước.', 'Ngày mùng 1 → mùng 10'],
+  ['十四日 / 二十日 / 二十四日', 'じゅうよっか / はつか / にじゅうよっか', 'Ngày 14 / Ngày 20 / Ngày 24', 'fluent-emoji-flat:calendar', '今月の二十日に国へ帰ります。', 'こんげつの はつかに くにへ かえります。', 'Ngày 20 tháng này tôi về nước.', 'Ngày mùng 1 → mùng 10'],
   ['四月 / 七月 / 九月', 'しがつ / しちがつ / くがつ', 'Tháng 4 / Tháng 7 / Tháng 9', 'fluent-emoji-flat:cherry-blossom', '四月に新しい学校に入ります。', 'しがつに あたらしい がっこうに はいります。', 'Tháng 4 tôi vào trường mới.', 'Tháng 1 → Tháng 12'],
   ['何月 / 何日', 'なんがつ / なんにち', 'Tháng mấy? / Ngày mấy?', 'fluent-emoji-flat:red-question-mark', 'お誕生日は何月何日ですか。', 'おたんじょうびは なんがつ なんにちですか。', 'Sinh nhật bạn là ngày mấy tháng mấy?', 'Tháng 1 → Tháng 12'],
   ['月・火・水・木・金・土・日曜日', 'げつ・か・すい・もく・きん・ど・にちようび', 'Thứ 2 → Chủ nhật', 'fluent-emoji-flat:sun', '今日は何曜日ですか。金曜日です。', 'きょうは なんようびですか。きんようびです。', 'Hôm nay là thứ mấy? Thứ Sáu.', 'Thứ trong tuần'],
@@ -98,6 +98,19 @@ const C7: RawVocabTuple[] = [
   ['～円 / いくら', '～えん / いくら', '～ yên Nhật / Bao nhiêu tiền?', 'fluent-emoji-flat:yen-banknote', '全部でいくらですか。五千六百円です。', 'ぜんぶで いくらですか。ごせんろっぴゃくえんです。', 'Tổng cộng bao nhiêu? 5.600 yên.', '～円 (Tiền tệ)'],
 ]
 
+const C8: RawVocabTuple[] = [
+  ['四円 (4円)', 'よえん', '4 yên (đọc よえん, không đọc よんえん)', 'fluent-emoji-flat:coin', 'あと四円たりません。', 'あと よえん たりません。', 'Còn thiếu 4 yên nữa.', '～円 (Tiền bạc)'],
+  ['三百円 / 六百円 / 八百円', 'さんびゃくえん / ろっぴゃくえん / はっぴゃくえん', '300 / 600 / 800 yên (biến âm 百)', 'fluent-emoji-flat:yen-banknote', 'このケーキは六百円です。', 'このケーキは ろっぴゃくえんです。', 'Cái bánh kem này giá 600 yên.', '～円 (Tiền bạc)'],
+  ['三千円 / 八千円', 'さんぜんえん / はっせんえん', '3.000 / 8.000 yên (biến âm 千)', 'fluent-emoji-flat:money-bag', 'この靴は八千円でした。', 'このくつは はっせんえんでした。', 'Đôi giày này giá 8.000 yên.', '～円 (Tiền bạc)'],
+  ['一万円 / 十万円', 'いちまんえん / じゅうまんえん', '10.000 yên (1 man) / 100.000 yên', 'fluent-emoji-flat:money-with-wings', '一万円でお願いします。', 'いちまんえんで おねがいします。', 'Tôi thanh toán bằng tờ 10.000 yên ạ.', '～円 (Tiền bạc)'],
+  ['おつり / レシート', 'おつり / レシート', 'Tiền thừa / Hóa đơn', 'fluent-emoji-flat:receipt', 'おつりは三百二十円です。', 'おつりは さんびゃく にじゅうえんです。', 'Tiền thừa là 320 yên ạ.', '～円 (Tiền bạc)'],
+  ['一週間 / 八週間 / 何週間', 'いっしゅうかん / はっしゅうかん / なんしゅうかん', '1 tuần / 8 tuần / Mấy tuần?', 'fluent-emoji-flat:calendar', '京都に一週間旅行に行きます。', 'きょうとに いっしゅうかん りょこうに いきます。', 'Tôi đi du lịch Kyoto 1 tuần.', '～週間 (Tuần)'],
+  ['一か月 / 六か月 / 八か月', 'いっかげつ / ろっかげつ / はっかげつ', '1 tháng / 6 tháng / 8 tháng (khoảng thời gian)', 'fluent-emoji-flat:spiral-calendar', '日本語を六か月勉強しました。', 'にほんごを ろっかげつ べんきょうしました。', 'Tôi đã học tiếng Nhật 6 tháng.', '～か月 (Tháng)'],
+  ['十か月 / 何か月', 'じゅっかげつ / なんかげつ', '10 tháng / Mấy tháng (thời lượng)?', 'fluent-emoji-flat:red-question-mark', '日本に何か月住んでいますか。', 'にほんに なんかげつ すんでいますか。', 'Bạn đã sống ở Nhật mấy tháng rồi?', '～か月 (Tháng)'],
+  ['一年 / 四年 / 何年', 'いちねん / よねん / なんねん', '1 năm / 4 năm (よねん★) / Mấy năm?', 'fluent-emoji-flat:hourglass-not-done', '大学で四年勉強します。', 'だいがくで よねん べんきょうします。', 'Tôi học 4 năm ở đại học.', '～年 (Năm)'],
+  ['一日間 (1日間)', 'いちにちかん', 'Trong 1 ngày (khác với ついたち = mùng 1)', 'fluent-emoji-flat:alarm-clock', '一日中ずっと雨が降りました。', 'いちにちじゅう ずっと あめが ふりました。', 'Trời đã mưa suốt cả 1 ngày.', 'Thời lượng'],
+]
+
 export const COUNTERS_VOCAB: Record<number, VocabItem[]> = {
   1: buildCounterVocab(1, C1),
   2: buildCounterVocab(2, C2),
@@ -106,4 +119,5 @@ export const COUNTERS_VOCAB: Record<number, VocabItem[]> = {
   5: buildCounterVocab(5, C5),
   6: buildCounterVocab(6, C6),
   7: buildCounterVocab(7, C7),
+  8: buildCounterVocab(8, C8),
 }
