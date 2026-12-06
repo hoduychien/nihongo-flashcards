@@ -40,6 +40,8 @@ import { LessonWorkspace } from './components/LessonWorkspace'
 import { HiraKataStudio } from './components/HiraKataStudio'
 import { KanjiStudio } from './components/KanjiStudio'
 import { GoogleAuthModal } from './components/GoogleAuthModal'
+import { NotFoundView } from './components/ErrorScreens'
+import { NetworkStatus } from './components/NetworkStatus'
 import {
   getPreferredVoice,
   setPreferredVoice,
@@ -309,6 +311,30 @@ export function App() {
     [activeTopic, selectedLessonId],
   )
 
+  const [unknownPath, setUnknownPath] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false
+    const p = window.location.pathname
+    return p !== '/' && p !== '/index.html'
+  })
+
+  const goHomeClean = () => {
+    setUnknownPath(false)
+    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+      window.history.replaceState(null, '', '/')
+    }
+    setSection('vocab')
+    setSelectedTopicId(null)
+    setSelectedLessonId(null)
+    setActiveLessonTab('vocab')
+  }
+
+  const isTopicNotFound = Boolean(
+    section === 'vocab' && selectedTopicId && !activeTopic,
+  )
+  const isLessonNotFound = Boolean(
+    section === 'vocab' && activeTopic && !activeTopic.isKanaStudio && selectedLessonId && !activeLesson,
+  )
+
   const handleToggleMastered = (vocabId: string, value?: boolean) => {
     setProgress((prev) => ({
       ...prev,
@@ -451,19 +477,18 @@ export function App() {
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
         onCloseMobile={() => setMobileMenuOpen(false)}
         onOpenMobile={() => setMobileMenuOpen(true)}
-        onGoHome={() => {
-          setSection('vocab')
-          setSelectedTopicId(null)
-          setSelectedLessonId(null)
-          setActiveLessonTab('vocab')
-        }}
+        onGoHome={goHomeClean}
         onSelectTopicVocab={(id) => {
+          setUnknownPath(false)
+          if (window.location.pathname !== '/') window.history.replaceState(null, '', '/')
           setSection('vocab')
           setSelectedTopicId(id)
           setSelectedLessonId(null)
           setActiveLessonTab('vocab')
         }}
         onSelectTopicKanji={(id) => {
+          setUnknownPath(false)
+          if (window.location.pathname !== '/') window.history.replaceState(null, '', '/')
           setSection('kanji')
           setSelectedTopicId(id)
           setSelectedLessonId(null)
@@ -484,12 +509,7 @@ export function App() {
           displaySettings={displaySettings}
           voice={voice}
           onOpenMobile={() => setMobileMenuOpen(true)}
-          onGoHome={() => {
-            setSection('vocab')
-            setSelectedTopicId(null)
-            setSelectedLessonId(null)
-            setActiveLessonTab('vocab')
-          }}
+          onGoHome={goHomeClean}
           onBackToTopic={() => {
             setSelectedLessonId(null)
             setActiveLessonTab('vocab')
@@ -511,7 +531,33 @@ export function App() {
         />
 
         <main className="flex-1">
-          {section === 'kanji' ? (
+          {unknownPath || isTopicNotFound || isLessonNotFound ? (
+            <NotFoundView
+              title={
+                isLessonNotFound
+                  ? 'Không tìm thấy bài học này'
+                  : isTopicNotFound
+                    ? 'Không tìm thấy chủ đề này'
+                    : 'Không tìm thấy trang (404)'
+              }
+              description={
+                isLessonNotFound
+                  ? 'Bài học bạn đang mở không tồn tại trong chủ đề này.'
+                  : isTopicNotFound
+                    ? 'Chủ đề bạn đang truy cập không tồn tại hoặc đã bị xóa.'
+                    : 'Đường dẫn bạn truy cập không hợp lệ. Hãy quay về Trang chủ để tiếp tục học tiếng Nhật.'
+              }
+              onGoHome={goHomeClean}
+              onGoBack={
+                isLessonNotFound
+                  ? () => {
+                      setSelectedLessonId(null)
+                      setActiveLessonTab('vocab')
+                    }
+                  : undefined
+              }
+            />
+          ) : section === 'kanji' ? (
             <KanjiStudio
               decks={allKanjiDecks}
               topics={allTopics}
@@ -598,6 +644,9 @@ export function App() {
           Nihongo Studio • Thiết kế dạng module dễ dàng mở rộng thêm chủ đề, bài học & bộ Kanji mới
         </footer>
       </div>
+
+      {/* Offline / Network Status Overlay & Banner */}
+      <NetworkStatus />
 
       {/* Modals */}
       {showLoginModal && (
