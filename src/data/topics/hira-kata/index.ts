@@ -331,7 +331,7 @@ const KANA_LESSONS: Lesson[] = [
 
 export const HIRA_KATA_TOPIC: Topic = {
   id: 'hira-kata',
-  title: 'HIRA_KATA',
+  title: 'Hiragana & Katakana',
   subtitle: 'Bảng chữ cái Hiragana & Katakana — 208 ký tự (Review • Study • Quiz • Match)',
   level: 'Kana',
   description:

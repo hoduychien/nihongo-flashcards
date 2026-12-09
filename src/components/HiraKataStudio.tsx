@@ -180,7 +180,7 @@ export function HiraKataStudio({
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FEF2F2] text-[#D94F3D] border border-[#FECACA]">
-                HIRA_KATA Studio
+                Hiragana & Katakana
               </span>
               <span className="text-xs text-[#64748B] font-medium">
                 Đang chọn {activeChars.length} ký tự
