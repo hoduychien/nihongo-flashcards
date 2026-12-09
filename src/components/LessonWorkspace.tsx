@@ -12,6 +12,7 @@ import {
   Layers,
   MessageSquare,
   Plus,
+  Puzzle,
   Search,
   Type,
   Volume2,
@@ -23,7 +24,10 @@ import { StickerImage } from './StickerImage'
 import { FlashcardDeck } from './FlashcardDeck'
 import { QuizMode } from './QuizMode'
 import { KaiwaPractice } from './KaiwaPractice'
+import { GrammarPractice } from './GrammarPractice'
 import { AppSelect } from './AppSelect'
+import { CURATED_GRAMMAR_EXERCISES } from '../data/grammarExercises'
+import { buildGrammarExercisePool } from '../utils/sentenceBuilder'
 import { speakJapanese, type JapaneseVoiceId } from '../utils/speech'
 import { getVocabReadings, kanaToRomaji } from '../utils/romaji'
 
@@ -91,11 +95,25 @@ export function LessonWorkspace({
       ? topic.lessons[currentLessonIdx + 1]
       : null
 
+  const grammarExerciseCount = useMemo(
+    () =>
+      buildGrammarExercisePool(
+        [topic],
+        CURATED_GRAMMAR_EXERCISES,
+        topic.id,
+        lesson.lessonNumber,
+      ).length,
+    [topic, lesson.lessonNumber],
+  )
+
   const tabs: { id: LessonTab; label: string; icon: typeof BookOpen }[] = [
     { id: 'vocab', label: 'Từ vựng & Ví dụ', icon: BookOpen },
     { id: 'flashcards', label: 'Flashcards 3D', icon: Layers },
     ...(lesson.grammar.length > 0
       ? [{ id: 'grammar' as const, label: `Ngữ pháp (${lesson.grammar.length})`, icon: GraduationCap }]
+      : []),
+    ...(grammarExerciseCount > 0
+      ? [{ id: 'grammar-practice' as const, label: `Ghép câu (${grammarExerciseCount})`, icon: Puzzle }]
       : []),
     ...(lesson.kaiwa
       ? [{ id: 'kaiwa' as const, label: 'Kaiwa (Luyện nói)', icon: MessageSquare }]
@@ -581,6 +599,17 @@ export function LessonWorkspace({
             </div>
           ))}
         </div>
+      )}
+
+      {/* TAB 3B: GRAMMAR SENTENCE-BUILDING PRACTICE */}
+      {activeTab === 'grammar-practice' && (
+        <GrammarPractice
+          topics={[topic]}
+          initialTopicId={topic.id}
+          initialLessonNumber={lesson.lessonNumber}
+          mode="lesson"
+          showRomaji={displaySettings.showRomaji}
+        />
       )}
 
       {/* TAB 4: KAIWA SPEAKING */}

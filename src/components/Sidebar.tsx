@@ -10,6 +10,7 @@ import {
   Languages,
   Loader2,
   LogOut,
+  Puzzle,
   X,
 } from 'lucide-react'
 import type { GoogleUser } from '../types/auth'
@@ -18,7 +19,7 @@ import type { LearningProgress, Topic } from '../types/vocab'
 import { GoogleLogo } from './GoogleAuthModal'
 import { StickerImage } from './StickerImage'
 
-export type AppSection = 'vocab' | 'kanji'
+export type AppSection = 'vocab' | 'kanji' | 'grammar-practice'
 export type CloudSyncStatus = 'idle' | 'syncing' | 'synced' | 'local'
 
 interface SidebarProps {
@@ -36,6 +37,7 @@ interface SidebarProps {
   onCloseMobile: () => void
   onOpenMobile?: () => void
   onGoHome: () => void
+  onOpenGrammarPractice: (topicId?: string | null) => void
   onSelectTopicVocab: (topicId: string) => void
   onSelectTopicKanji: (topicId: string) => void
   onOpenAddTopic: () => void
@@ -57,6 +59,7 @@ export function Sidebar({
   onToggleCollapse,
   onCloseMobile,
   onGoHome,
+  onOpenGrammarPractice,
   onSelectTopicVocab,
   onSelectTopicKanji,
   onOpenAddTopic,
@@ -152,8 +155,8 @@ export function Sidebar({
 
       {/* Main Navigation */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-4">
-        {/* Home link */}
-        <div>
+        {/* Home & Grammar Practice links */}
+        <div className="space-y-1">
           <button
             onClick={() => {
               onGoHome()
@@ -170,6 +173,37 @@ export function Sidebar({
           >
             <Home className="w-4 h-4 shrink-0" />
             {!isCompact && <span className="truncate">Trang chủ</span>}
+          </button>
+
+          <button
+            onClick={() => {
+              onOpenGrammarPractice(null)
+              onCloseMobile()
+            }}
+            title="Bài tập Ngữ pháp (Ghép câu)"
+            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+              isCompact ? 'justify-center' : ''
+            } ${
+              section === 'grammar-practice'
+                ? 'bg-[#D94F3D] text-white shadow-xs'
+                : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1E293B]'
+            }`}
+          >
+            <span className="flex items-center gap-2.5 truncate">
+              <Puzzle className="w-4 h-4 shrink-0" />
+              {!isCompact && <span className="truncate">Bài tập Ngữ pháp</span>}
+            </span>
+            {!isCompact && (
+              <span
+                className={`text-[10px] px-1.5 py-0.5 rounded font-bold shrink-0 ${
+                  section === 'grammar-practice'
+                    ? 'bg-white/20 text-white'
+                    : 'bg-[#FEF2F2] text-[#D94F3D]'
+                }`}
+              >
+                Ghép câu
+              </span>
+            )}
           </button>
         </div>
 

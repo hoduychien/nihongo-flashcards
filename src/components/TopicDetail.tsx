@@ -4,18 +4,22 @@ import {
   BookOpen,
   CheckCircle2,
   Plus,
+  Puzzle,
   Search,
   Volume2,
 } from 'lucide-react'
 import type { LearningProgress, Topic } from '../types/vocab'
 import { StickerImage } from './StickerImage'
 import { speakJapanese } from '../utils/speech'
+import { CURATED_GRAMMAR_EXERCISES } from '../data/grammarExercises'
+import { buildGrammarExercisePool } from '../utils/sentenceBuilder'
 
 interface TopicDetailProps {
   topic: Topic
   progress: LearningProgress
   onBack: () => void
   onSelectLesson: (lessonId: string) => void
+  onOpenGrammarPractice?: () => void
   onAddLesson?: () => void
 }
 
@@ -24,9 +28,14 @@ export function TopicDetail({
   progress,
   onBack,
   onSelectLesson,
+  onOpenGrammarPractice,
   onAddLesson,
 }: TopicDetailProps) {
   const [searchQuery, setSearchQuery] = useState('')
+  const grammarExerciseCount = useMemo(
+    () => buildGrammarExercisePool([topic], CURATED_GRAMMAR_EXERCISES, topic.id).length,
+    [topic],
+  )
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
@@ -140,15 +149,28 @@ export function TopicDetail({
             />
           </div>
 
-          {onAddLesson && (
-            <button
-              onClick={onAddLesson}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white text-sm font-semibold transition cursor-pointer shrink-0"
-            >
-              <Plus className="w-4 h-4" />
-              Thêm bài học mới
-            </button>
-          )}
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {onOpenGrammarPractice && grammarExerciseCount > 0 && (
+              <button
+                type="button"
+                onClick={onOpenGrammarPractice}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#D94F3D] hover:bg-[#C24130] text-white text-sm font-semibold transition cursor-pointer shrink-0 shadow-xs"
+              >
+                <Puzzle className="w-4 h-4" />
+                <span>Bài tập ghép câu ({grammarExerciseCount})</span>
+              </button>
+            )}
+
+            {onAddLesson && (
+              <button
+                onClick={onAddLesson}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white text-sm font-semibold transition cursor-pointer shrink-0"
+              >
+                <Plus className="w-4 h-4" />
+                Thêm bài học mới
+              </button>
+            )}
+          </div>
         </div>
       </div>
 

@@ -46,6 +46,7 @@ interface HiraKataStudioProps {
   onToggleVoice: () => void
   onToggleRomaji: () => void
   onToggleMastered: (id: string, value?: boolean) => void
+  onOpenGrammarPractice?: () => void
   onBack: () => void
 }
 
@@ -65,6 +66,7 @@ export function HiraKataStudio({
   onToggleVoice,
   onToggleRomaji,
   onToggleMastered,
+  onOpenGrammarPractice,
   onBack,
 }: HiraKataStudioProps) {
   const [mode, setMode] = useState<StudioMode>('review')
@@ -138,7 +140,17 @@ export function HiraKataStudio({
           Quay lại Trang chủ
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {onOpenGrammarPractice && (
+            <button
+              type="button"
+              onClick={onOpenGrammarPractice}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#D94F3D] hover:bg-[#C24130] text-white transition cursor-pointer shadow-2xs"
+            >
+              <Puzzle className="w-3.5 h-3.5" />
+              <span>Bài tập ghép câu (25)</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={onToggleVoice}

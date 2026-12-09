@@ -81,7 +81,24 @@ export function Header({
               <span className="hidden sm:inline">Trang chủ</span>
             </button>
 
-            {section === 'kanji' ? (
+            {section === 'grammar-practice' ? (
+              <>
+                <ChevronRight className="w-4 h-4 text-[#CBD5E1] shrink-0" />
+                {activeTopic ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={onBackToTopic}
+                      className="text-[#64748B] font-medium hover:text-[#D94F3D] truncate max-w-[140px] sm:max-w-[200px] transition cursor-pointer"
+                    >
+                      {activeTopic.title}
+                    </button>
+                    <ChevronRight className="w-4 h-4 text-[#CBD5E1] shrink-0" />
+                  </>
+                ) : null}
+                <span className="font-bold text-[#D94F3D] truncate">Bài tập Ngữ pháp</span>
+              </>
+            ) : section === 'kanji' ? (
               <>
                 <ChevronRight className="w-4 h-4 text-[#CBD5E1] shrink-0" />
                 {activeTopic ? (

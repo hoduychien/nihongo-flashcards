@@ -40,6 +40,7 @@ import { TopicDetail } from './components/TopicDetail'
 import { LessonWorkspace } from './components/LessonWorkspace'
 import { HiraKataStudio } from './components/HiraKataStudio'
 import { KanjiStudio } from './components/KanjiStudio'
+import { GrammarPractice } from './components/GrammarPractice'
 import { GoogleAuthModal } from './components/GoogleAuthModal'
 import { NotFoundView } from './components/ErrorScreens'
 import { NetworkStatus } from './components/NetworkStatus'
@@ -477,6 +478,13 @@ export function App() {
         onCloseMobile={() => setMobileMenuOpen(false)}
         onOpenMobile={() => setMobileMenuOpen(true)}
         onGoHome={goHomeClean}
+        onOpenGrammarPractice={(topicId = null) => {
+          setUnknownPath(false)
+          setSection('grammar-practice')
+          setSelectedTopicId(topicId)
+          setSelectedLessonId(null)
+          setActiveLessonTab('vocab')
+        }}
         onSelectTopicVocab={(id) => {
           setUnknownPath(false)
           if (window.location.pathname !== '/') window.history.replaceState(null, '', '/')
@@ -510,6 +518,7 @@ export function App() {
           onOpenMobile={() => setMobileMenuOpen(true)}
           onGoHome={goHomeClean}
           onBackToTopic={() => {
+            setSection('vocab')
             setSelectedLessonId(null)
             setActiveLessonTab('vocab')
           }}
@@ -556,6 +565,19 @@ export function App() {
                   : undefined
               }
             />
+          ) : section === 'grammar-practice' ? (
+            <GrammarPractice
+              topics={allTopics}
+              initialTopicId={selectedTopicId}
+              mode="studio"
+              showRomaji={displaySettings.showRomaji}
+              voice={voice}
+              onToggleVoice={handleToggleVoice}
+              onBack={() => {
+                setSection('vocab')
+                setSelectedLessonId(null)
+              }}
+            />
           ) : section === 'kanji' ? (
             <KanjiStudio
               decks={allKanjiDecks}
@@ -592,6 +614,12 @@ export function App() {
                 }))
               }
               onToggleMastered={handleToggleMastered}
+              onOpenGrammarPractice={() => {
+                setUnknownPath(false)
+                setSection('grammar-practice')
+                setSelectedTopicId(activeTopic.id)
+                setSelectedLessonId(null)
+              }}
               onBack={() => setSelectedTopicId(null)}
             />
           ) : !activeLesson ? (
@@ -600,6 +628,12 @@ export function App() {
               progress={progress}
               onBack={() => setSelectedTopicId(null)}
               onSelectLesson={(lessonId) => setSelectedLessonId(lessonId)}
+              onOpenGrammarPractice={() => {
+                setUnknownPath(false)
+                setSection('grammar-practice')
+                setSelectedTopicId(activeTopic.id)
+                setSelectedLessonId(null)
+              }}
               onAddLesson={activeTopic.isCustom ? () => setShowAddLesson(true) : undefined}
             />
           ) : (
