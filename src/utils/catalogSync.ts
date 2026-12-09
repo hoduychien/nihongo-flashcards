@@ -20,6 +20,7 @@ interface TopicRow {
   accent_color: string
   hide_kanji: boolean
   is_kana_studio: boolean
+  is_active?: boolean
 }
 
 interface LessonRow {
@@ -63,8 +64,9 @@ export async function fetchCloudCatalog(): Promise<CloudCatalog | null> {
       supabase
         .from('topics')
         .select(
-          'id, sort_order, title, subtitle, level, description, sticker, accent_color, hide_kanji, is_kana_studio',
+          'id, sort_order, title, subtitle, level, description, sticker, accent_color, hide_kanji, is_kana_studio, is_active',
         )
+        .eq('is_active', true)
         .order('sort_order', { ascending: true }),
       supabase
         .from('lessons')
