@@ -20,7 +20,7 @@ function SleekDropdownIndicator<T extends string>(
       <ChevronDown
         strokeWidth={1.75}
         className={`w-3.5 h-3.5 transition-transform duration-200 ease-out ${
-          isOpen ? 'rotate-180 text-[#2B3A67]' : 'rotate-0 text-[#64748B]'
+          isOpen ? 'rotate-180 text-[#1F3A5F]' : 'rotate-0 text-[#8A8275]'
         }`}
       />
     </components.DropdownIndicator>
@@ -58,18 +58,18 @@ export function AppSelect<T extends string = string>({
     control: (base, state) => ({
       ...base,
       minHeight: 36,
-      backgroundColor: '#FAF8F5',
-      borderColor: state.isFocused ? '#2B3A67' : '#E2DCD0',
-      borderRadius: 8,
-      boxShadow: state.isFocused ? '0 0 0 2px rgba(43, 58, 103, 0.12)' : 'none',
+      backgroundColor: '#F7F3EA',
+      borderColor: state.isFocused ? '#1F3A5F' : '#DDD4C3',
+      borderRadius: 6,
+      boxShadow: state.isFocused ? '0 0 0 2px rgba(31, 58, 95, 0.12)' : 'none',
       cursor: 'pointer',
       fontSize: 12,
       fontWeight: 600,
-      color: '#1E293B',
+      color: '#1F1C18',
       transition: 'border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease',
       '&:hover': {
-        borderColor: state.isFocused ? '#2B3A67' : '#CBD5E1',
-        backgroundColor: '#FFFFFF',
+        borderColor: state.isFocused ? '#1F3A5F' : '#C5B9A3',
+        backgroundColor: '#FFFDF9',
       },
     }),
     valueContainer: (base) => ({
@@ -78,13 +78,13 @@ export function AppSelect<T extends string = string>({
     }),
     singleValue: (base) => ({
       ...base,
-      color: '#1E293B',
+      color: '#1F1C18',
       fontWeight: 600,
       margin: 0,
     }),
     placeholder: (base) => ({
       ...base,
-      color: '#94A3B8',
+      color: '#8A8275',
       fontWeight: 500,
     }),
     indicatorSeparator: () => ({
@@ -103,10 +103,10 @@ export function AppSelect<T extends string = string>({
     }),
     menu: (base) => ({
       ...base,
-      backgroundColor: '#FFFFFF',
-      border: '1px solid #E7E2D8',
-      borderRadius: 10,
-      boxShadow: '0 10px 28px rgba(30, 41, 59, 0.12)',
+      backgroundColor: '#FFFDF9',
+      border: '1px solid #DDD4C3',
+      borderRadius: 8,
+      boxShadow: '0 10px 28px rgba(31, 28, 24, 0.12)',
       overflow: 'hidden',
       marginTop: 6,
       padding: 4,
@@ -119,20 +119,20 @@ export function AppSelect<T extends string = string>({
     }),
     option: (base, state) => ({
       ...base,
-      borderRadius: 7,
+      borderRadius: 5,
       padding: '8px 10px',
       fontSize: 12,
       fontWeight: state.isSelected ? 700 : 500,
-      color: state.isSelected ? '#2B3A67' : '#334155',
+      color: state.isSelected ? '#1F3A5F' : '#3D3831',
       backgroundColor: state.isSelected
-        ? '#EEF2FF'
+        ? '#EDF2F8'
         : state.isFocused
-          ? '#FAF8F5'
+          ? '#F7F3EA'
           : 'transparent',
       cursor: 'pointer',
       transition: 'background-color 120ms ease',
       '&:active': {
-        backgroundColor: '#E0E7FF',
+        backgroundColor: '#DCE6F2',
       },
     }),
   }
@@ -156,7 +156,7 @@ export function AppSelect<T extends string = string>({
         <div className="flex items-center justify-between gap-2 min-w-0">
           <span className="truncate">{opt.label}</span>
           {opt.badge !== undefined && (
-            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F1EDE6] text-[#64748B] shrink-0">
+            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EFE9DC] text-[#5B554C] shrink-0">
               {opt.badge}
             </span>
           )}

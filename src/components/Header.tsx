@@ -50,14 +50,17 @@ export function Header({
   onOpenLogin,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-20 h-16 bg-white/90 backdrop-blur-md border-b border-[#E7E2D8] shrink-0">
-      <div className="h-full max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-20 bg-[#FFFDF9]/92 backdrop-blur-md border-b border-[#DDD4C3] shrink-0">
+      {/* Subtle traditional Mizuhiki top hairline accent */}
+      <div className="h-[2px] w-full bg-gradient-to-r from-[#C83E2B] via-[#C83E2B]/55 to-[#1F3A5F]" />
+
+      <div className="h-[62px] max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
         {/* Left: Mobile Menu Button + Breadcrumb */}
         <div className="flex items-center gap-2.5 min-w-0">
           <button
             type="button"
             onClick={onOpenMobile}
-            className="lg:hidden p-2 -ml-1 rounded-xl text-[#475569] hover:text-[#1E293B] hover:bg-[#FAF8F5] transition cursor-pointer shrink-0"
+            className="lg:hidden p-2 -ml-1 rounded-xl text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] transition cursor-pointer shrink-0"
             title="Mở menu điều hướng"
             aria-label="Mở menu điều hướng"
           >
@@ -73,8 +76,8 @@ export function Header({
               onClick={onGoHome}
               className={`inline-flex items-center gap-1.5 font-semibold transition cursor-pointer shrink-0 ${
                 !activeTopic && section === 'vocab'
-                  ? 'text-[#1E293B]'
-                  : 'text-[#64748B] hover:text-[#D94F3D]'
+                  ? 'text-[#1F1C18]'
+                  : 'text-[#8A8275] hover:text-[#C83E2B]'
               }`}
             >
               <Home className="w-4 h-4 shrink-0" />
@@ -83,52 +86,54 @@ export function Header({
 
             {section === 'grammar-practice' ? (
               <>
-                <ChevronRight className="w-4 h-4 text-[#CBD5E1] shrink-0" />
+                <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
                 {activeTopic ? (
                   <>
                     <button
                       type="button"
                       onClick={onBackToTopic}
-                      className="text-[#64748B] font-medium hover:text-[#D94F3D] truncate max-w-[140px] sm:max-w-[200px] transition cursor-pointer"
+                      className="text-[#8A8275] font-medium hover:text-[#C83E2B] truncate max-w-[140px] sm:max-w-[200px] transition cursor-pointer"
                     >
                       {activeTopic.title}
                     </button>
-                    <ChevronRight className="w-4 h-4 text-[#CBD5E1] shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
                   </>
                 ) : null}
-                <span className="font-bold text-[#D94F3D] truncate">Bài tập Ngữ pháp</span>
+                <span className="font-mincho font-bold text-[#C83E2B] truncate">
+                  Bài tập Ngữ pháp
+                </span>
               </>
             ) : section === 'kanji' ? (
               <>
-                <ChevronRight className="w-4 h-4 text-[#CBD5E1] shrink-0" />
+                <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
                 {activeTopic ? (
                   <>
-                    <span className="text-[#64748B] font-medium truncate max-w-[140px] sm:max-w-[200px]">
+                    <span className="text-[#8A8275] font-medium truncate max-w-[140px] sm:max-w-[200px]">
                       {activeTopic.title}
                     </span>
-                    <ChevronRight className="w-4 h-4 text-[#CBD5E1] shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
                   </>
                 ) : null}
-                <span className="font-bold text-[#2B3A67] truncate">Học Kanji</span>
+                <span className="font-mincho font-bold text-[#1F3A5F] truncate">Học Kanji</span>
               </>
             ) : activeTopic ? (
               <>
-                <ChevronRight className="w-4 h-4 text-[#CBD5E1] shrink-0" />
+                <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
                 <button
                   type="button"
                   onClick={onBackToTopic}
                   className={`truncate max-w-[140px] sm:max-w-[220px] transition cursor-pointer ${
                     activeLesson
-                      ? 'text-[#64748B] font-medium hover:text-[#D94F3D]'
-                      : 'text-[#1E293B] font-bold'
+                      ? 'text-[#8A8275] font-medium hover:text-[#C83E2B]'
+                      : 'font-mincho text-[#1F1C18] font-bold'
                   }`}
                 >
                   {activeTopic.title}
                 </button>
                 {activeLesson && (
                   <>
-                    <ChevronRight className="w-4 h-4 text-[#CBD5E1] shrink-0" />
-                    <span className="font-bold text-[#D94F3D] truncate max-w-[140px] sm:max-w-[220px]">
+                    <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
+                    <span className="font-mincho font-bold text-[#C83E2B] truncate max-w-[140px] sm:max-w-[220px]">
                       {activeLesson.title}
                     </span>
                   </>
@@ -145,7 +150,7 @@ export function Header({
             type="button"
             onClick={onToggleVoice}
             title="Đổi giọng đọc bản xứ Nhật (Nanami Nữ / Keita Nam)"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border bg-[#FFF7ED] border-[#FED7AA] text-[#9A3412] hover:bg-[#FFEDD5] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border bg-[#FBF4E4] border-[#E9D5A3] text-[#8E5D12] hover:bg-[#F5E8C8] transition cursor-pointer"
           >
             <Volume2 className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden md:inline">
@@ -168,8 +173,8 @@ export function Header({
             }
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
               displaySettings.showIllustration
-                ? 'bg-[#EEF2FF] border-[#C7D2FE] text-[#3730A3]'
-                : 'bg-[#FAF8F5] border-[#E2DCD0] text-[#94A3B8] hover:text-[#475569]'
+                ? 'bg-[#EDF2F8] border-[#C8D6E8] text-[#1F3A5F]'
+                : 'bg-[#F7F3EA] border-[#DDD4C3] text-[#8A8275] hover:text-[#5B554C]'
             }`}
           >
             {displaySettings.showIllustration ? (
@@ -192,8 +197,8 @@ export function Header({
             }
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
               displaySettings.showRomaji
-                ? 'bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]'
-                : 'bg-[#FAF8F5] border-[#E2DCD0] text-[#94A3B8] hover:text-[#475569]'
+                ? 'bg-[#EEF5F0] border-[#BDD6C4] text-[#3F6A4A]'
+                : 'bg-[#F7F3EA] border-[#DDD4C3] text-[#8A8275] hover:text-[#5B554C]'
             }`}
           >
             <Type className="w-3.5 h-3.5 shrink-0" />
@@ -201,10 +206,10 @@ export function Header({
           </button>
 
           {/* Account / Sync Badge */}
-          <div className="hidden sm:flex items-center pl-1.5 ml-0.5 border-l border-[#EFECE6]">
+          <div className="hidden sm:flex items-center pl-1.5 ml-0.5 border-l border-[#EAE2D3]">
             {user ? (
               <div
-                className="inline-flex items-center gap-2 px-2 py-1 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8]"
+                className="inline-flex items-center gap-2 px-2 py-1 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3]"
                 title={user.email}
               >
                 {user.picture ? (
@@ -212,24 +217,24 @@ export function Header({
                     src={user.picture}
                     alt={user.name}
                     referrerPolicy="no-referrer"
-                    className="w-6 h-6 rounded-full object-cover border border-[#E2DCD0]"
+                    className="w-6 h-6 rounded-full object-cover border border-[#DDD4C3]"
                   />
                 ) : (
-                  <div className="w-6 h-6 rounded-full bg-[#2B3A67] text-white font-bold text-[10px] flex items-center justify-center">
+                  <div className="w-6 h-6 rounded-full bg-[#1F3A5F] text-white font-bold text-[10px] flex items-center justify-center">
                     {user.name.slice(0, 1).toUpperCase()}
                   </div>
                 )}
                 {!user.isDemo && syncStatus === 'syncing' ? (
-                  <Loader2 className="w-3.5 h-3.5 text-[#2B3A67] animate-spin" />
+                  <Loader2 className="w-3.5 h-3.5 text-[#1F3A5F] animate-spin" />
                 ) : !user.isDemo && syncStatus === 'synced' ? (
-                  <Cloud className="w-3.5 h-3.5 text-[#059669]" />
+                  <Cloud className="w-3.5 h-3.5 text-[#3F6A4A]" />
                 ) : null}
               </div>
             ) : (
               <button
                 type="button"
                 onClick={onOpenLogin}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E2DCD0] text-xs font-semibold text-[#1E293B] transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] border border-[#DDD4C3] text-xs font-semibold text-[#1F1C18] transition cursor-pointer"
                 title="Đăng nhập với Google để đồng bộ tiến độ"
               >
                 <GoogleLogo className="w-3.5 h-3.5 shrink-0" />

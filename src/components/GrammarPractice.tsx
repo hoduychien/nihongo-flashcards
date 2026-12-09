@@ -373,36 +373,39 @@ export function GrammarPractice({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#64748B] hover:text-[#1E293B] mb-5 transition cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#5B554C] hover:text-[#1F1C18] mb-5 transition cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               Quay lại
             </button>
           )}
 
-          <div className="rounded-3xl bg-white border border-[#E7E2D8] p-6 shadow-[0_6px_24px_rgba(30,41,59,0.04)] mb-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div className="flex items-start sm:items-center gap-4">
-                <div className="w-13 h-13 rounded-2xl bg-[#FEF2F2] border border-[#FECACA] flex items-center justify-center shrink-0">
-                  <Puzzle className="w-6 h-6 text-[#D94F3D]" />
-                </div>
-                <div>
-                  <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2B3A67] text-white">
-                      Bài tập Ngữ pháp
-                    </span>
-                    <span className="text-xs font-semibold text-[#64748B]">
-                      {grandTotalCount.toLocaleString('vi-VN')} câu ghép câu trên toàn bộ {topics.length} chủ đề
-                    </span>
+          <div className="relative overflow-hidden rounded-3xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_6px_24px_rgba(31,28,24,0.04)] mb-6">
+            <div className="h-[3px] w-full bg-gradient-to-r from-[#C83E2B] via-[#C83E2B]/65 to-[#1F3A5F]" />
+            <div className="p-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-start sm:items-center gap-4">
+                  <div className="w-13 h-13 rounded-2xl bg-[#FDF1EE] border border-[#F2C9C0] flex items-center justify-center shrink-0">
+                    <Puzzle className="w-6 h-6 text-[#C83E2B]" />
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B]">
-                    Luyện Ghép Câu Tiếng Nhật
-                  </h1>
-                  <p className="text-sm text-[#475569] mt-0.5">
-                    Sắp xếp thẻ từ theo đúng trật tự ngữ pháp và trợ từ tiếng Nhật (N5 / A1).
-                  </p>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#1F3A5F] text-white">
+                        Bài tập Ngữ pháp
+                      </span>
+                      <span className="font-mincho text-xs text-[#8A8275]">並べ替え問題</span>
+                      <span className="text-xs font-semibold text-[#5B554C]">
+                        • {grandTotalCount.toLocaleString('vi-VN')} câu trên {topics.length} chủ đề
+                      </span>
+                    </div>
+                    <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1F1C18]">
+                      Luyện Ghép Câu Tiếng Nhật
+                    </h1>
+                    <p className="text-sm text-[#5B554C] mt-0.5">
+                      Sắp xếp thẻ từ theo đúng trật tự ngữ pháp và trợ từ tiếng Nhật (N5 / A1).
+                    </p>
+                  </div>
                 </div>
-              </div>
 
               {onToggleVoice && voice && (
                 <button
@@ -417,9 +420,9 @@ export function GrammarPractice({
             </div>
 
             {/* Filter Bar */}
-            <div className="mt-5 pt-5 border-t border-[#F1EDE6] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+            <div className="mt-5 pt-5 border-t border-[#EFE9DC] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
                   Chủ đề
                 </label>
                 <AppSelect
@@ -449,7 +452,7 @@ export function GrammarPractice({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
                   Bài học
                 </label>
                 <AppSelect
@@ -475,7 +478,7 @@ export function GrammarPractice({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
                   Số câu mỗi lượt
                 </label>
                 <AppSelect
@@ -496,10 +499,10 @@ export function GrammarPractice({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#64748B] mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
                   Nguồn câu hỏi
                 </label>
-                <div className="flex items-center gap-1 bg-[#FAF8F5] p-1 rounded-xl border border-[#E2DCD0] h-[40px]">
+                <div className="flex items-center gap-1 bg-[#F7F3EA] p-1 rounded-xl border border-[#DDD4C3] h-[40px]">
                   <button
                     type="button"
                     onClick={() => {
@@ -508,8 +511,8 @@ export function GrammarPractice({
                     }}
                     className={`flex-1 h-full rounded-lg text-xs font-semibold transition cursor-pointer ${
                       sourceFilter === 'all'
-                        ? 'bg-[#2B3A67] text-white'
-                        : 'text-[#64748B] hover:text-[#1E293B]'
+                        ? 'bg-[#1F3A5F] text-white'
+                        : 'text-[#5B554C] hover:text-[#1F1C18]'
                     }`}
                   >
                     Tất cả ({fullPool.length})
@@ -522,12 +525,13 @@ export function GrammarPractice({
                     }}
                     className={`flex-1 h-full rounded-lg text-xs font-semibold transition cursor-pointer ${
                       sourceFilter === 'curated'
-                        ? 'bg-[#2B3A67] text-white'
-                        : 'text-[#64748B] hover:text-[#1E293B]'
+                        ? 'bg-[#1F3A5F] text-white'
+                        : 'text-[#5B554C] hover:text-[#1F1C18]'
                     }`}
                   >
                     Chọn lọc
                   </button>
+                </div>
                 </div>
               </div>
             </div>
@@ -538,14 +542,14 @@ export function GrammarPractice({
       {/* Embedded Lesson Mode Header Bar */}
       {!isStudio && (
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#64748B]">
-            <Puzzle className="w-4 h-4 text-[#D94F3D]" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#5B554C]">
+            <Puzzle className="w-4 h-4 text-[#C83E2B]" />
             <span>
-              Kho bài này có <strong className="text-[#1E293B]">{fullPool.length}</strong> câu ghép câu
+              Kho bài này có <strong className="text-[#1F1C18]">{fullPool.length}</strong> câu ghép câu
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[#E2DCD0]">
+          <div className="flex items-center gap-1.5 bg-[#FFFDF9] p-1 rounded-xl border border-[#DDD4C3]">
             {([10, 20, 0] as SessionLength[]).map((len) => (
               <button
                 key={len}
@@ -556,8 +560,8 @@ export function GrammarPractice({
                 }}
                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   sessionLength === len
-                    ? 'bg-[#2B3A67] text-white'
-                    : 'text-[#64748B] hover:text-[#1E293B]'
+                    ? 'bg-[#1F3A5F] text-white'
+                    : 'text-[#5B554C] hover:text-[#1F1C18]'
                 }`}
               >
                 {len === 0 ? `Tất cả (${fullPool.length})` : `${len} câu`}
@@ -569,15 +573,15 @@ export function GrammarPractice({
 
       {/* Empty State */}
       {questions.length === 0 ? (
-        <div className="rounded-3xl bg-white border border-[#E7E2D8] p-12 text-center space-y-3">
-          <p className="text-sm text-[#64748B]">
+        <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-12 text-center space-y-3">
+          <p className="text-sm text-[#5B554C]">
             Chưa có câu ghép câu phù hợp với bộ lọc hiện tại.
           </p>
           {sourceFilter === 'curated' && (
             <button
               type="button"
               onClick={() => setSourceFilter('all')}
-              className="px-4 py-2 rounded-xl bg-[#2B3A67] text-white text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-[#1F3A5F] text-white text-xs font-semibold cursor-pointer"
             >
               Chuyển sang Tất cả câu hỏi
             </button>
@@ -585,16 +589,16 @@ export function GrammarPractice({
         </div>
       ) : index >= questions.length ? (
         /* Completion Summary Card */
-        <div className="max-w-xl mx-auto rounded-3xl bg-white border border-[#E7E2D8] p-8 sm:p-10 text-center shadow-sm">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#FEF3C7] flex items-center justify-center mb-4">
-            <Trophy className="w-8 h-8 text-[#D97706]" />
+        <div className="max-w-xl mx-auto rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-8 sm:p-10 text-center shadow-sm">
+          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#FBF4E4] flex items-center justify-center mb-4">
+            <Trophy className="w-8 h-8 text-[#B87A1E]" />
           </div>
-          <h2 className="text-2xl font-bold text-[#1E293B] mb-2">
+          <h2 className="text-2xl font-bold text-[#1F1C18] mb-2">
             {retryPool ? 'Hoàn thành ôn tập câu sai!' : 'Hoàn thành lượt ghép câu!'}
           </h2>
-          <p className="text-sm text-[#64748B] mb-6">
+          <p className="text-sm text-[#5B554C] mb-6">
             Bạn ghép đúng{' '}
-            <strong className="text-[#065F46]">
+            <strong className="text-[#2F5238]">
               {score}/{questions.length}
             </strong>{' '}
             câu ({Math.round((score / questions.length) * 100)}%)
@@ -606,7 +610,7 @@ export function GrammarPractice({
               <button
                 type="button"
                 onClick={() => restartRound(missedList)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D94F3D] hover:bg-[#C24130] text-white text-sm font-semibold transition cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-white text-sm font-semibold transition cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
                 Ôn lại {missedList.length} câu làm sai
@@ -615,7 +619,7 @@ export function GrammarPractice({
             <button
               type="button"
               onClick={() => restartRound(null)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white text-sm font-semibold transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-white text-sm font-semibold transition cursor-pointer"
             >
               <Shuffle className="w-4 h-4" />
               Làm lượt mới (xáo trộn)
@@ -628,30 +632,30 @@ export function GrammarPractice({
           <div>
             {/* Progress & Streak Bar */}
             <div className="flex items-center justify-between gap-4 mb-3">
-              <div className="flex items-center gap-3 text-sm font-semibold text-[#475569]">
+              <div className="flex items-center gap-3 text-sm font-semibold text-[#5B554C]">
                 <span>
-                  Câu <strong className="text-[#1E293B]">{index + 1}</strong>/{questions.length}
+                  Câu <strong className="text-[#1F1C18]">{index + 1}</strong>/{questions.length}
                 </span>
                 {retryPool && (
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FEF2F2] text-[#D94F3D] border border-[#FECACA]">
+                  <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#FDF1EE] text-[#C83E2B] border border-[#F2C9C0]">
                     Ôn câu sai
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 text-[#D97706]">
+                <span className="inline-flex items-center gap-1 text-[#B87A1E]">
                   <Flame className="w-4 h-4" />
                   Chuỗi: {streak}
                 </span>
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-[#059669]">
+                <span className="text-xs font-semibold text-[#3F6A4A]">
                   Đúng: {score}
                 </span>
                 <button
                   type="button"
                   onClick={() => restartRound(null)}
                   title="Xáo trộn lượt mới"
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#1E293B] hover:bg-white border border-transparent hover:border-[#E2DCD0] transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#FFFDF9] border border-transparent hover:border-[#DDD4C3] transition cursor-pointer"
                 >
                   <Shuffle className="w-3.5 h-3.5" />
                   Đổi bộ câu
@@ -659,29 +663,29 @@ export function GrammarPractice({
               </div>
             </div>
 
-            <div className="h-2 rounded-full bg-[#EFECE6] overflow-hidden mb-5">
+            <div className="h-2 rounded-full bg-[#EAE2D3] overflow-hidden mb-5">
               <div
-                className="h-full rounded-full bg-[#D94F3D] transition-all duration-300"
+                className="h-full rounded-full bg-[#C83E2B] transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
 
             {/* Main Sentence Builder Card */}
-            <div className="rounded-3xl bg-white border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
+            <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-5 sm:p-6 shadow-sm">
               {/* Metadata Badges */}
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                 <div className="flex flex-wrap items-center gap-2">
                   {topicMap.get(currentQuestion.topicId) && (
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#3730A3] border border-[#C7D2FE]">
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EDF2F8] text-[#1F3A5F] border border-[#C8D6E8]">
                       {topicMap.get(currentQuestion.topicId)!.title}
                     </span>
                   )}
                   {currentQuestion.lessonTitle && (
-                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF8F5] text-[#475569] border border-[#E7E2D8]">
+                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F7F3EA] text-[#5B554C] border border-[#DDD4C3]">
                       {currentQuestion.lessonTitle}
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF3E8] text-[#B45309] border border-[#EFE2CE] font-jp">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3] font-jp">
                     <GraduationCap className="w-3 h-3" />
                     {currentQuestion.grammarPoint}
                   </span>
@@ -692,7 +696,7 @@ export function GrammarPractice({
                   onClick={() =>
                     speakJapanese(currentQuestion.reading || currentQuestion.japanese)
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF8F5] hover:bg-[#FAF3E8] text-[#2B3A67] text-xs font-semibold border border-[#E7E2D8] transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3EA] hover:bg-[#FBF4E4] text-[#1F3A5F] text-xs font-semibold border border-[#DDD4C3] transition cursor-pointer"
                   title="Nghe phát âm tiếng Nhật"
                 >
                   <Volume2 className="w-3.5 h-3.5" />
@@ -702,10 +706,10 @@ export function GrammarPractice({
 
               {/* Vietnamese Prompt */}
               <div className="mb-4">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#8A8275] mb-1">
                   Ghép thành câu tiếng Nhật tương ứng
                 </div>
-                <h2 className="text-lg sm:text-xl font-bold text-[#1E293B] leading-snug">
+                <h2 className="text-lg sm:text-xl font-bold text-[#1F1C18] leading-snug">
                   {currentQuestion.vietnamese}
                 </h2>
               </div>
@@ -714,16 +718,16 @@ export function GrammarPractice({
               <div
                 className={`min-h-[68px] rounded-2xl border-2 p-3 sm:p-3.5 mb-4 transition-colors flex flex-wrap items-center gap-2 ${
                   status === 'correct'
-                    ? 'bg-[#ECFDF5] border-[#10B981]'
+                    ? 'bg-[#EEF5F0] border-[#4A7C59]'
                     : status === 'wrong'
-                      ? 'bg-[#FEF2F2] border-[#EF4444]'
+                      ? 'bg-[#FDF1EE] border-[#C83E2B]'
                       : placedTiles.length > 0
-                        ? 'bg-[#FAF8F5] border-[#2B3A67]/40'
-                        : 'bg-[#FAF8F5] border-dashed border-[#DDD6C9]'
+                        ? 'bg-[#F7F3EA] border-[#1F3A5F]/40'
+                        : 'bg-[#F7F3EA] border-dashed border-[#D1C6B3]'
                 }`}
               >
                 {placedTiles.length === 0 ? (
-                  <span className="text-sm text-[#94A3B8] select-none px-1">
+                  <span className="text-sm text-[#8A8275] select-none px-1">
                     Nhấn vào các thẻ từ bên dưới theo đúng thứ tự ngữ pháp tiếng Nhật...
                   </span>
                 ) : (
@@ -735,10 +739,10 @@ export function GrammarPractice({
                       onClick={() => handleRemoveTile(tile.uid)}
                       className={`font-jp px-3 py-1.5 rounded-xl text-sm sm:text-base font-semibold border transition select-none ${
                         status === 'correct'
-                          ? 'bg-white border-[#10B981] text-[#065F46]'
+                          ? 'bg-[#FFFDF9] border-[#4A7C59] text-[#2F5238]'
                           : status === 'wrong'
-                            ? 'bg-white border-[#FCA5A5] text-[#991B1B]'
-                            : 'bg-white border-[#CBD5E1] border-b-2 text-[#1E293B] hover:border-[#D94F3D] hover:text-[#D94F3D] cursor-pointer active:translate-y-[1px]'
+                            ? 'bg-[#FFFDF9] border-[#FCA5A5] text-[#8C2417]'
+                            : 'bg-[#FFFDF9] border-[#CBBFA9] border-b-2 text-[#1F1C18] hover:border-[#C83E2B] hover:text-[#C83E2B] cursor-pointer active:translate-y-[1px]'
                       }`}
                     >
                       {tile.text}
@@ -753,7 +757,7 @@ export function GrammarPractice({
                   {/* Word Tile Bank */}
                   <div className="mb-4">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A8275]">
                         Kho thẻ từ ({bankTiles.length - placedUids.length}/{bankTiles.length} còn lại)
                       </span>
                       {placedUids.length > 0 && (
@@ -761,7 +765,7 @@ export function GrammarPractice({
                           <button
                             type="button"
                             onClick={handleUndo}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B] hover:text-[#1E293B] cursor-pointer"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B554C] hover:text-[#1F1C18] cursor-pointer"
                           >
                             <Undo2 className="w-3.5 h-3.5" />
                             Hoàn tác
@@ -769,7 +773,7 @@ export function GrammarPractice({
                           <button
                             type="button"
                             onClick={handleClear}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B] hover:text-[#DC2626] cursor-pointer"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B554C] hover:text-[#B53322] cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                             Xóa hết
@@ -790,7 +794,7 @@ export function GrammarPractice({
                             className={`font-jp px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold border transition select-none ${
                               isUsed
                                 ? 'bg-[#F5F2EB] border-dashed border-[#DFD8CA] text-transparent cursor-default'
-                                : 'bg-white border-[#DDD6C9] border-b-[3px] text-[#1E293B] hover:border-[#2B3A67] hover:bg-[#FAF8F5] hover:-translate-y-[1px] active:translate-y-0 cursor-pointer shadow-2xs'
+                                : 'bg-[#FFFDF9] border-[#D1C6B3] border-b-[3px] text-[#1F1C18] hover:border-[#1F3A5F] hover:bg-[#F7F3EA] hover:-translate-y-[1px] active:translate-y-0 cursor-pointer shadow-2xs'
                             }`}
                           >
                             {tile.text}
@@ -801,21 +805,21 @@ export function GrammarPractice({
                   </div>
 
                   {/* Action Controls (Before Checking) */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-[#F1EDE6]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-[#EFE9DC]">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={handleHintNextTile}
                         disabled={placedUids.length >= bankTiles.length}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#92400E] bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FDE68A] transition cursor-pointer disabled:opacity-50 disabled:cursor-default"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#7A4F0F] bg-[#FCF7EB] hover:bg-[#FBF4E4] border border-[#E9D5A3] transition cursor-pointer disabled:opacity-50 disabled:cursor-default"
                       >
-                        <Lightbulb className="w-3.5 h-3.5 text-[#D97706]" />
+                        <Lightbulb className="w-3.5 h-3.5 text-[#B87A1E]" />
                         Gợi ý 1 từ{usedHintCount > 0 ? ` (${usedHintCount})` : ''}
                       </button>
                       <button
                         type="button"
                         onClick={handleRevealAnswer}
-                        className="px-3 py-2 rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#1E293B] hover:bg-[#FAF8F5] transition cursor-pointer"
+                        className="px-3 py-2 rounded-xl text-xs font-semibold text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] transition cursor-pointer"
                       >
                         Xem đáp án
                       </button>
@@ -825,7 +829,7 @@ export function GrammarPractice({
                       type="button"
                       onClick={handleCheck}
                       disabled={placedUids.length < bankTiles.length}
-                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] disabled:bg-[#CBD5E1] text-white text-sm font-semibold transition cursor-pointer disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] disabled:bg-[#CBBFA9] text-white text-sm font-semibold transition cursor-pointer disabled:cursor-not-allowed"
                     >
                       Kiểm tra
                       <CornerDownLeft className="w-3.5 h-3.5 opacity-80" />
@@ -838,17 +842,17 @@ export function GrammarPractice({
                   <div className="flex flex-wrap items-center justify-between gap-2.5">
                     <div
                       className={`flex items-center gap-2 text-sm font-bold ${
-                        status === 'correct' ? 'text-[#059669]' : 'text-[#DC2626]'
+                        status === 'correct' ? 'text-[#3F6A4A]' : 'text-[#B53322]'
                       }`}
                     >
                       {status === 'correct' ? (
                         <>
-                          <CheckCircle2 className="w-5 h-5 text-[#10B981] shrink-0" />
+                          <CheckCircle2 className="w-5 h-5 text-[#4A7C59] shrink-0" />
                           <span>Chính xác! Câu ghép rất chuẩn.</span>
                         </>
                       ) : (
                         <>
-                          <XCircle className="w-5 h-5 text-[#EF4444] shrink-0" />
+                          <XCircle className="w-5 h-5 text-[#C83E2B] shrink-0" />
                           <span>Chưa đúng thứ tự — Đáp án chuẩn:</span>
                         </>
                       )}
@@ -857,7 +861,7 @@ export function GrammarPractice({
                     <button
                       type="button"
                       onClick={handleNext}
-                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white font-semibold text-sm transition cursor-pointer shadow-xs shrink-0"
+                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-white font-semibold text-sm transition cursor-pointer shadow-xs shrink-0"
                     >
                       <span>
                         {index + 1 < questions.length ? 'Câu tiếp theo (Enter)' : 'Xem kết quả'}
@@ -867,13 +871,13 @@ export function GrammarPractice({
                   </div>
 
                   {/* Compact Answer & Explanation Box */}
-                  <div className="rounded-2xl bg-[#FAF8F5] border border-[#EFECE6] p-3.5 space-y-2">
+                  <div className="rounded-2xl bg-[#F7F3EA] border border-[#EAE2D3] p-3.5 space-y-2">
                     {status === 'wrong' && (
-                      <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-[#EAE5DC]">
+                      <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-[#E5DEC9]">
                         {currentQuestion.chunks.map((chunk, cIdx) => (
                           <span
                             key={cIdx}
-                            className="font-jp inline-block px-2.5 py-0.5 rounded-lg bg-white border border-[#E2DCD0] text-sm font-bold text-[#1E293B]"
+                            className="font-jp inline-block px-2.5 py-0.5 rounded-lg bg-[#FFFDF9] border border-[#DDD4C3] text-sm font-bold text-[#1F1C18]"
                           >
                             {chunk}
                           </span>
@@ -882,25 +886,25 @@ export function GrammarPractice({
                     )}
 
                     <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                      <span className="font-jp text-sm sm:text-base font-bold text-[#1E293B]">
+                      <span className="font-jp text-sm sm:text-base font-bold text-[#1F1C18]">
                         {currentQuestion.japanese}
                       </span>
                       {currentQuestion.reading &&
                         currentQuestion.reading !== currentQuestion.japanese && (
-                          <span className="font-jp text-xs text-[#64748B]">
+                          <span className="font-jp text-xs text-[#5B554C]">
                             {currentQuestion.reading}
                           </span>
                         )}
                       {showRomaji && currentQuestion.reading && (
-                        <span className="text-[11px] italic text-[#94A3B8]">
+                        <span className="text-[11px] italic text-[#8A8275]">
                           {kanaToRomaji(currentQuestion.reading)}
                         </span>
                       )}
                     </div>
 
                     {currentQuestion.explanation && (
-                      <p className="text-xs text-[#475569] leading-relaxed">
-                        <strong className="text-[#2B3A67]">Giải thích:</strong>{' '}
+                      <p className="text-xs text-[#5B554C] leading-relaxed">
+                        <strong className="text-[#1F3A5F]">Giải thích:</strong>{' '}
                         {currentQuestion.explanation}
                       </p>
                     )}

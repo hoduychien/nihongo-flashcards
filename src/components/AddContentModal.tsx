@@ -17,7 +17,7 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
   const [description, setDescription] = useState('')
   const [sticker, setSticker] = useState('fluent-emoji-flat:cherry-blossom')
   const [stickerSource, setStickerSource] = useState<'quick' | 'svgl'>('quick')
-  const [accentColor, setAccentColor] = useState('#2B3A67')
+  const [accentColor, setAccentColor] = useState('#1F3A5F')
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -49,12 +49,12 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl border border-[#E7E2D8] max-w-lg w-full p-6 sm:p-7 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#FFFDF9] rounded-3xl border border-[#DDD4C3] max-w-lg w-full p-6 sm:p-7 shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-xl font-bold text-[#1E293B]">Thêm chủ đề mới</h2>
+          <h2 className="text-xl font-bold text-[#1F1C18]">Thêm chủ đề mới</h2>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-[#64748B] hover:bg-[#FAF8F5] cursor-pointer"
+            className="p-2 rounded-xl text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -62,7 +62,7 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#475569] mb-1">
+            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
               Tên chủ đề *
             </label>
             <input
@@ -70,34 +70,34 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="VD: Minna no Nihongo 2 (N4), Tiếng Nhật IT..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] focus:border-[#D94F3D] focus:bg-white focus:outline-none text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] focus:border-[#C83E2B] focus:bg-[#FFFDF9] focus:outline-none text-sm"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1">
+              <label className="block text-xs font-semibold text-[#5B554C] mb-1">
                 Trình độ / Nhãn
               </label>
               <input
                 value={level}
                 onChange={(e) => setLevel(e.target.value)}
                 placeholder="JLPT N4, Kanji..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] focus:border-[#D94F3D] focus:bg-white focus:outline-none text-sm"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] focus:border-[#C83E2B] focus:bg-[#FFFDF9] focus:outline-none text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1">
+              <label className="block text-xs font-semibold text-[#5B554C] mb-1">
                 Màu chủ đạo
               </label>
               <div className="flex items-center gap-2 pt-1">
-                {['#D94F3D', '#2B3A67', '#059669', '#D97706', '#7C3AED'].map((c) => (
+                {['#C83E2B', '#1F3A5F', '#3F6A4A', '#B87A1E', '#7C3AED'].map((c) => (
                   <button
                     type="button"
                     key={c}
                     onClick={() => setAccentColor(c)}
                     className={`w-7 h-7 rounded-full cursor-pointer transition ${
-                      accentColor === c ? 'ring-2 ring-offset-2 ring-[#1E293B]' : ''
+                      accentColor === c ? 'ring-2 ring-offset-2 ring-[#1F1C18]' : ''
                     }`}
                     style={{ backgroundColor: c }}
                   />
@@ -107,19 +107,19 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#475569] mb-1">
+            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
               Phụ đề ngắn
             </label>
             <input
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="VD: 25 bài từ vựng & ngữ pháp sơ trung cấp"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] focus:border-[#D94F3D] focus:bg-white focus:outline-none text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] focus:border-[#C83E2B] focus:bg-[#FFFDF9] focus:outline-none text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#475569] mb-1">
+            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
               Mô tả
             </label>
             <textarea
@@ -127,14 +127,14 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Mô tả ngắn nội dung chủ đề..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] focus:border-[#D94F3D] focus:bg-white focus:outline-none text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] focus:border-[#C83E2B] focus:bg-[#FFFDF9] focus:outline-none text-sm"
             />
           </div>
 
           {/* Sticker picker + SVGL + Flaticon URL */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-semibold text-[#475569]">
+              <label className="text-xs font-semibold text-[#5B554C]">
                 Sticker / Icon minh họa
               </label>
               <div className="flex items-center gap-2">
@@ -142,7 +142,7 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
                   href="https://svgl.app/"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2B3A67] hover:underline"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1F3A5F] hover:underline"
                 >
                   svgl.app
                   <ExternalLink className="w-3 h-3" />
@@ -151,7 +151,7 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
                   href="https://www.flaticon.com/stickers"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#64748B] hover:underline"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B554C] hover:underline"
                 >
                   Flaticon
                   <ExternalLink className="w-3 h-3" />
@@ -159,14 +159,14 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
               </div>
             </div>
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-12 h-12 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8] flex items-center justify-center p-1.5 shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] flex items-center justify-center p-1.5 shrink-0">
                 <StickerImage sticker={sticker} alt="Preview" size="sm" />
               </div>
               <input
                 value={sticker}
                 onChange={(e) => setSticker(e.target.value)}
                 placeholder="Dán link SVG (svgl.app, Flaticon) hoặc chọn bên dưới..."
-                className="flex-1 px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] focus:border-[#D94F3D] focus:bg-white focus:outline-none text-xs"
+                className="flex-1 px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] focus:border-[#C83E2B] focus:bg-[#FFFDF9] focus:outline-none text-xs"
               />
             </div>
 
@@ -176,8 +176,8 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
                 onClick={() => setStickerSource('quick')}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${
                   stickerSource === 'quick'
-                    ? 'bg-[#1E293B] text-white'
-                    : 'bg-[#FAF8F5] text-[#64748B]'
+                    ? 'bg-[#1F1C18] text-white'
+                    : 'bg-[#F7F3EA] text-[#5B554C]'
                 }`}
               >
                 Sticker nhanh
@@ -187,8 +187,8 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
                 onClick={() => setStickerSource('svgl')}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer ${
                   stickerSource === 'svgl'
-                    ? 'bg-[#2B3A67] text-white'
-                    : 'bg-[#FAF8F5] text-[#64748B]'
+                    ? 'bg-[#1F3A5F] text-white'
+                    : 'bg-[#F7F3EA] text-[#5B554C]'
                 }`}
               >
                 Tìm logo trên svgl.app
@@ -204,8 +204,8 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
                     onClick={() => setSticker(s.value)}
                     className={`p-1.5 rounded-lg border transition cursor-pointer ${
                       sticker === s.value
-                        ? 'border-[#D94F3D] bg-[#FAF3E8]'
-                        : 'border-[#E7E2D8] bg-white hover:bg-[#FAF8F5]'
+                        ? 'border-[#C83E2B] bg-[#FBF4E4]'
+                        : 'border-[#DDD4C3] bg-[#FFFDF9] hover:bg-[#F7F3EA]'
                     }`}
                     title={s.label}
                   >
@@ -218,17 +218,17 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#F1EDE6]">
+          <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#EFE9DC]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-sm font-medium text-[#64748B] hover:bg-[#FAF8F5] cursor-pointer"
+              className="px-4 py-2 rounded-xl text-sm font-medium text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#D94F3D] hover:bg-[#C24130] text-white text-sm font-semibold cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-white text-sm font-semibold cursor-pointer"
             >
               Tạo chủ đề
             </button>
@@ -270,12 +270,12 @@ export function AddLessonModal({ nextNumber, onClose, onSave }: AddLessonModalPr
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl border border-[#E7E2D8] max-w-md w-full p-6 shadow-xl">
+      <div className="bg-[#FFFDF9] rounded-3xl border border-[#DDD4C3] max-w-md w-full p-6 shadow-xl">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-lg font-bold text-[#1E293B]">Thêm bài học mới</h2>
+          <h2 className="text-lg font-bold text-[#1F1C18]">Thêm bài học mới</h2>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-[#64748B] hover:bg-[#FAF8F5] cursor-pointer"
+            className="p-2 rounded-xl text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -283,55 +283,55 @@ export function AddLessonModal({ nextNumber, onClose, onSave }: AddLessonModalPr
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#475569] mb-1">
+            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
               Tên bài học *
             </label>
             <input
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] focus:border-[#D94F3D] focus:bg-white focus:outline-none text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] focus:border-[#C83E2B] focus:bg-[#FFFDF9] focus:outline-none text-sm"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#475569] mb-1">
+            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
               Chủ điểm bài học
             </label>
             <input
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="VD: Thể khả năng & giao tiếp văn phòng"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] focus:border-[#D94F3D] focus:bg-white focus:outline-none text-sm"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] focus:border-[#C83E2B] focus:bg-[#FFFDF9] focus:outline-none text-sm"
             />
           </div>
-          <div className="grid grid-cols-1 gap-3 pt-2 border-t border-[#F1EDE6]">
-            <div className="text-xs font-semibold text-[#64748B]">
+          <div className="grid grid-cols-1 gap-3 pt-2 border-t border-[#EFE9DC]">
+            <div className="text-xs font-semibold text-[#5B554C]">
               Mẫu ngữ pháp đầu tiên (tùy chọn)
             </div>
             <input
               value={grammarPattern}
               onChange={(e) => setGrammarPattern(e.target.value)}
               placeholder="Mẫu câu (VD: Vることができます)"
-              className="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-sm font-jp"
+              className="w-full px-3.5 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm font-jp"
             />
             <input
               value={grammarMeaning}
               onChange={(e) => setGrammarMeaning(e.target.value)}
               placeholder="Ý nghĩa (VD: Có thể làm gì)"
-              className="w-full px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-sm"
+              className="w-full px-3.5 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
             />
           </div>
           <div className="flex items-center justify-end gap-2 pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-sm font-medium text-[#64748B] hover:bg-[#FAF8F5] cursor-pointer"
+              className="px-4 py-2 rounded-xl text-sm font-medium text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#2B3A67] text-white text-sm font-semibold cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-[#1F3A5F] text-white text-sm font-semibold cursor-pointer"
             >
               Thêm bài học
             </button>
@@ -379,12 +379,12 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl border border-[#E7E2D8] max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#FFFDF9] rounded-3xl border border-[#DDD4C3] max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-lg font-bold text-[#1E293B]">Thêm từ vựng mới</h2>
+          <h2 className="text-lg font-bold text-[#1F1C18]">Thêm từ vựng mới</h2>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-[#64748B] hover:bg-[#FAF8F5] cursor-pointer"
+            className="p-2 rounded-xl text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -393,7 +393,7 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1">
+              <label className="block text-xs font-semibold text-[#5B554C] mb-1">
                 Kanji / Từ vựng *
               </label>
               <input
@@ -401,24 +401,24 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
                 value={kanji}
                 onChange={(e) => setKanji(e.target.value)}
                 placeholder="VD: 勉強"
-                className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] font-jp text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] font-jp text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1">
+              <label className="block text-xs font-semibold text-[#5B554C] mb-1">
                 Hiragana
               </label>
               <input
                 value={hiragana}
                 onChange={(e) => setHiragana(e.target.value)}
                 placeholder="VD: べんきょう"
-                className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] font-jp text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] font-jp text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#475569] mb-1">
+            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
               Nghĩa tiếng Việt *
             </label>
             <input
@@ -426,53 +426,53 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
               value={meaning}
               onChange={(e) => setMeaning(e.target.value)}
               placeholder="VD: Học tập"
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-sm"
+              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#475569] mb-1">
+            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
               Sticker / Icon URL (svgl.app, Flaticon hoặc Iconify)
             </label>
             <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8] flex items-center justify-center p-1 shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] flex items-center justify-center p-1 shrink-0">
                 <StickerImage sticker={sticker} alt="Preview" size="sm" className="w-7 h-7" />
               </div>
               <input
                 value={sticker}
                 onChange={(e) => setSticker(e.target.value)}
                 placeholder="https://svgl.app/library/... hoặc Flaticon URL"
-                className="flex-1 px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-xs"
+                className="flex-1 px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-xs"
               />
             </div>
             <SvglPicker selectedUrl={sticker} onSelect={setSticker} />
           </div>
 
-          <div className="pt-2 border-t border-[#F1EDE6] space-y-2.5">
-            <div className="text-xs font-bold text-[#2B3A67]">Ví dụ câu & Ngữ pháp</div>
+          <div className="pt-2 border-t border-[#EFE9DC] space-y-2.5">
+            <div className="text-xs font-bold text-[#1F3A5F]">Ví dụ câu & Ngữ pháp</div>
             <input
               value={grammarPoint}
               onChange={(e) => setGrammarPoint(e.target.value)}
               placeholder="Mẫu ngữ pháp áp dụng (VD: N を Vます)"
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-xs font-jp"
+              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-xs font-jp"
             />
             <input
               value={exampleJa}
               onChange={(e) => setExampleJa(e.target.value)}
               placeholder="Câu ví dụ tiếng Nhật (VD: 毎日日本語を勉強します。)"
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-sm font-jp"
+              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm font-jp"
             />
             <input
               value={exampleReading}
               onChange={(e) => setExampleReading(e.target.value)}
               placeholder="Cách đọc Hiragana (VD: まいにち にほんごを べんきょうします。)"
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-xs font-jp"
+              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-xs font-jp"
             />
             <input
               value={exampleVi}
               onChange={(e) => setExampleVi(e.target.value)}
               placeholder="Dịch nghĩa tiếng Việt"
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-sm"
+              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
             />
           </div>
 
@@ -480,13 +480,13 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-sm font-medium text-[#64748B] hover:bg-[#FAF8F5] cursor-pointer"
+              className="px-4 py-2 rounded-xl text-sm font-medium text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#D94F3D] text-white text-sm font-semibold cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-[#C83E2B] text-white text-sm font-semibold cursor-pointer"
             >
               Lưu từ vựng
             </button>

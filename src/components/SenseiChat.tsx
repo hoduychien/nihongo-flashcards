@@ -106,7 +106,7 @@ export function SenseiChat({
       {open && (
         <section
           aria-label="Hỏi đáp kiến thức Nihongo Studio"
-          className={`fixed z-40 rounded-2xl bg-white border border-[#E7E2D8] shadow-[0_20px_60px_rgba(30,41,59,0.14)] flex flex-col overflow-hidden transition-all duration-200 ${
+          className={`fixed z-40 rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] shadow-[0_20px_60px_rgba(31,28,24,0.14)] flex flex-col overflow-hidden transition-all duration-200 ${
             expanded
               ? 'bottom-20 right-4 sm:right-5 w-[calc(100vw-2rem)] sm:w-[min(760px,calc(100vw-2.5rem))] h-[min(82vh,760px)]'
               : 'bottom-20 right-4 sm:right-5 w-[calc(100vw-2rem)] sm:w-[390px] h-[520px] max-h-[76vh]'
@@ -114,18 +114,18 @@ export function SenseiChat({
           style={{ animation: 'selectMenuIn 160ms cubic-bezier(0.16, 1, 0.3, 1)' }}
         >
           {/* Minimal Light Header */}
-          <div className="px-4 py-3 bg-white border-b border-[#EFECE6] flex items-center justify-between gap-2 shrink-0">
+          <div className="px-4 py-3 bg-[#FFFDF9] border-b border-[#EAE2D3] flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src="/logo.svg"
                 alt="Nihongo Studio"
-                className="w-7 h-7 rounded-lg border border-[#EDE8DF] bg-[#FAF8F5] object-contain shrink-0"
+                className="w-7 h-7 rounded-lg border border-[#E5DEC9] bg-[#F7F3EA] object-contain shrink-0"
               />
               <div className="min-w-0">
-                <div className="text-sm font-bold text-[#1E293B] leading-tight truncate">
+                <div className="text-sm font-bold text-[#1F1C18] leading-tight truncate">
                   Hỏi đáp Nihongo
                 </div>
-                <div className="text-[11px] text-[#94A3B8] truncate">
+                <div className="text-[11px] text-[#8A8275] truncate">
                   Tra cứu Từ vựng • Ngữ pháp • Kanji
                 </div>
               </div>
@@ -136,7 +136,7 @@ export function SenseiChat({
                 <button
                   type="button"
                   onClick={() => setMessages([WELCOME_MSG])}
-                  className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#1E293B] hover:bg-[#FAF8F5] transition cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#8A8275] hover:text-[#1F1C18] hover:bg-[#F7F3EA] transition cursor-pointer"
                   title="Làm mới hội thoại"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -145,7 +145,7 @@ export function SenseiChat({
               <button
                 type="button"
                 onClick={() => setExpanded((e) => !e)}
-                className="hidden sm:inline-flex p-1.5 rounded-lg text-[#94A3B8] hover:text-[#1E293B] hover:bg-[#FAF8F5] transition cursor-pointer"
+                className="hidden sm:inline-flex p-1.5 rounded-lg text-[#8A8275] hover:text-[#1F1C18] hover:bg-[#F7F3EA] transition cursor-pointer"
                 title={expanded ? 'Thu nhỏ khung chat' : 'Phóng to khung chat'}
                 aria-label={expanded ? 'Thu nhỏ khung chat' : 'Phóng to khung chat'}
               >
@@ -158,7 +158,7 @@ export function SenseiChat({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#1E293B] hover:bg-[#FAF8F5] transition cursor-pointer"
+                className="p-1.5 rounded-lg text-[#8A8275] hover:text-[#1F1C18] hover:bg-[#F7F3EA] transition cursor-pointer"
                 title="Đóng"
               >
                 <X className="w-4 h-4" />
@@ -169,7 +169,7 @@ export function SenseiChat({
           {/* Messages Stream (Clean, flat — no double-nested boxes) */}
           <div
             ref={scrollRef}
-            className="flex-1 overflow-y-auto px-4 py-4 space-y-5 bg-white chat-slim-scroll"
+            className="flex-1 overflow-y-auto px-4 py-4 space-y-5 bg-[#FFFDF9] chat-slim-scroll"
           >
             {messages.map((msg) => (
               <div
@@ -177,12 +177,12 @@ export function SenseiChat({
                 className={msg.role === 'user' ? 'flex justify-end' : 'space-y-3'}
               >
                 {msg.role === 'user' ? (
-                  <div className="max-w-[82%] px-3.5 py-2 rounded-2xl rounded-br-sm bg-[#1E293B] text-white text-xs sm:text-[13px] leading-relaxed">
+                  <div className="max-w-[82%] px-3.5 py-2 rounded-2xl rounded-br-sm bg-[#1F1C18] text-white text-xs sm:text-[13px] leading-relaxed">
                     {msg.text}
                   </div>
                 ) : (
-                  <div className="space-y-3 text-xs sm:text-[13px] text-[#334155]">
-                    <p className="text-[#475569] leading-relaxed">{msg.text}</p>
+                  <div className="space-y-3 text-xs sm:text-[13px] text-[#3D3831]">
+                    <p className="text-[#5B554C] leading-relaxed">{msg.text}</p>
 
                     {/* Quick Suggestions */}
                     {(msg.id === 'welcome' || msg.answer?.suggestions) && (
@@ -192,7 +192,7 @@ export function SenseiChat({
                             key={prompt}
                             type="button"
                             onClick={() => sendQuestion(prompt)}
-                            className="text-xs font-medium px-3 py-1.5 rounded-full bg-[#FAF8F5] hover:bg-[#F1EDE6] text-[#334155] border border-[#E7E2D8] transition cursor-pointer"
+                            className="text-xs font-medium px-3 py-1.5 rounded-full bg-[#F7F3EA] hover:bg-[#EFE9DC] text-[#3D3831] border border-[#DDD4C3] transition cursor-pointer"
                           >
                             {prompt}
                           </button>
@@ -206,46 +206,46 @@ export function SenseiChat({
                         {/* 1. Grammar Hits */}
                         {msg.answer.grammarHits.length > 0 && (
                           <div className="space-y-2">
-                            <div className="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A8275]">
                               Ngữ pháp
                             </div>
                             <div className="space-y-2">
                               {msg.answer.grammarHits.map((hit, idx) => (
                                 <div
                                   key={idx}
-                                  className="rounded-xl bg-[#FAF8F5] p-3 space-y-1.5"
+                                  className="rounded-xl bg-[#F7F3EA] p-3 space-y-1.5"
                                 >
-                                  <div className="font-jp font-bold text-[#1E293B] text-[13px]">
+                                  <div className="font-jp font-bold text-[#1F1C18] text-[13px]">
                                     {hit.point.pattern}
                                   </div>
-                                  <div className="font-semibold text-[#D94F3D] text-xs">
+                                  <div className="font-semibold text-[#C83E2B] text-xs">
                                     {hit.point.meaning}
                                   </div>
                                   {hit.point.explanation && (
-                                    <p className="text-xs text-[#475569] leading-relaxed">
+                                    <p className="text-xs text-[#5B554C] leading-relaxed">
                                       {hit.point.explanation}
                                     </p>
                                   )}
                                   {hit.point.note && (
-                                    <div className="rounded-lg bg-[#FFFBEB] px-2.5 py-1.5 text-[11px] text-[#92400E] flex items-start gap-1.5">
-                                      <AlertCircle className="w-3.5 h-3.5 text-[#D97706] shrink-0 mt-0.5" />
+                                    <div className="rounded-lg bg-[#FCF7EB] px-2.5 py-1.5 text-[11px] text-[#7A4F0F] flex items-start gap-1.5">
+                                      <AlertCircle className="w-3.5 h-3.5 text-[#B87A1E] shrink-0 mt-0.5" />
                                       <span>{hit.point.note}</span>
                                     </div>
                                   )}
                                   {hit.point.examples?.[0] && (
                                     <div className="pt-1.5 border-t border-[#ECE7DD] flex items-start justify-between gap-2">
                                       <div className="min-w-0">
-                                        <div className="font-jp text-xs font-semibold text-[#1E293B]">
+                                        <div className="font-jp text-xs font-semibold text-[#1F1C18]">
                                           {hit.point.examples[0].japanese}
                                         </div>
-                                        <div className="text-[11px] text-[#64748B]">
+                                        <div className="text-[11px] text-[#5B554C]">
                                           {hit.point.examples[0].vietnamese}
                                         </div>
                                       </div>
                                       <button
                                         type="button"
                                         onClick={() => speakJapanese(hit.point.examples![0].japanese)}
-                                        className="p-1.5 rounded-lg hover:bg-black/5 text-[#475569] hover:text-[#1E293B] shrink-0 cursor-pointer"
+                                        className="p-1.5 rounded-lg hover:bg-black/5 text-[#5B554C] hover:text-[#1F1C18] shrink-0 cursor-pointer"
                                         title="Nghe ví dụ"
                                       >
                                         <Volume2 className="w-3.5 h-3.5" />
@@ -258,7 +258,7 @@ export function SenseiChat({
                                       onNavigateToLesson(hit.topicId, hit.lessonId, 'grammar')
                                       setOpen(false)
                                     }}
-                                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2B3A67] hover:text-[#D94F3D] cursor-pointer"
+                                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1F3A5F] hover:text-[#C83E2B] cursor-pointer"
                                   >
                                     {hit.topicTitle} • {hit.lessonTitle}
                                     <ArrowUpRight className="w-3 h-3" />
@@ -275,27 +275,27 @@ export function SenseiChat({
                             {msg.answer.tableHits.map((hit, idx) => (
                               <div
                                 key={idx}
-                                className="rounded-xl bg-[#FAF8F5] overflow-hidden"
+                                className="rounded-xl bg-[#F7F3EA] overflow-hidden"
                               >
-                                <div className="px-3 py-2 text-xs font-bold text-[#92400E] bg-[#FAF3E8]">
+                                <div className="px-3 py-2 text-xs font-bold text-[#7A4F0F] bg-[#FBF4E4]">
                                   {hit.table.title}
                                 </div>
-                                <div className="divide-y divide-[#EFECE6] text-xs">
+                                <div className="divide-y divide-[#EAE2D3] text-xs">
                                   {hit.matchedRows.map(([c1, c2], rIdx) => (
                                     <div key={rIdx} className="px-3 py-2">
-                                      <div className="font-jp font-semibold text-[#1E293B]">{c1}</div>
-                                      <div className="font-jp text-[#475569] mt-0.5">{c2}</div>
+                                      <div className="font-jp font-semibold text-[#1F1C18]">{c1}</div>
+                                      <div className="font-jp text-[#5B554C] mt-0.5">{c2}</div>
                                     </div>
                                   ))}
                                 </div>
-                                <div className="px-3 py-2 border-t border-[#EFECE6]">
+                                <div className="px-3 py-2 border-t border-[#EAE2D3]">
                                   <button
                                     type="button"
                                     onClick={() => {
                                       onNavigateToLesson(hit.topicId, hit.lessonId, 'grammar')
                                       setOpen(false)
                                     }}
-                                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2B3A67] hover:text-[#D94F3D] cursor-pointer"
+                                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#1F3A5F] hover:text-[#C83E2B] cursor-pointer"
                                   >
                                     Mở tại {hit.topicTitle} • {hit.lessonTitle}
                                     <ArrowUpRight className="w-3 h-3" />
@@ -309,7 +309,7 @@ export function SenseiChat({
                         {/* 3. Vocab Hits */}
                         {msg.answer.vocabHits.length > 0 && (
                           <div className="space-y-1.5">
-                            <div className="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A8275]">
                               Từ vựng
                             </div>
                             <div
@@ -325,25 +325,25 @@ export function SenseiChat({
                                 return (
                                   <div
                                     key={idx}
-                                    className="rounded-xl bg-[#FAF8F5] px-3 py-2.5 flex items-start justify-between gap-2"
+                                    className="rounded-xl bg-[#F7F3EA] px-3 py-2.5 flex items-start justify-between gap-2"
                                   >
                                     <div className="min-w-0">
                                       <div className="flex items-baseline gap-1.5 flex-wrap">
-                                        <span className="font-jp font-bold text-sm text-[#1E293B]">
+                                        <span className="font-jp font-bold text-sm text-[#1F1C18]">
                                           {hit.item.kanji}
                                         </span>
                                         {cleanHiragana && cleanHiragana !== hit.item.kanji && (
-                                          <span className="font-jp text-xs text-[#64748B]">
+                                          <span className="font-jp text-xs text-[#5B554C]">
                                             {cleanHiragana}
                                           </span>
                                         )}
                                         {romaji && (
-                                          <span className="text-[11px] text-[#94A3B8]">
+                                          <span className="text-[11px] text-[#8A8275]">
                                             {romaji}
                                           </span>
                                         )}
                                       </div>
-                                      <div className="text-xs font-semibold text-[#D94F3D] mt-0.5">
+                                      <div className="text-xs font-semibold text-[#C83E2B] mt-0.5">
                                         {hit.item.meaning}
                                       </div>
                                       <button
@@ -352,7 +352,7 @@ export function SenseiChat({
                                           onNavigateToLesson(hit.topicId, hit.lessonId, 'vocab')
                                           setOpen(false)
                                         }}
-                                        className="inline-flex items-center gap-0.5 text-[11px] text-[#64748B] hover:text-[#2B3A67] mt-1 cursor-pointer"
+                                        className="inline-flex items-center gap-0.5 text-[11px] text-[#5B554C] hover:text-[#1F3A5F] mt-1 cursor-pointer"
                                       >
                                         {hit.topicTitle} • {hit.lessonTitle}
                                         <ArrowUpRight className="w-3 h-3" />
@@ -361,7 +361,7 @@ export function SenseiChat({
                                     <button
                                       type="button"
                                       onClick={() => speakJapanese(cleanHiragana || hit.item.kanji)}
-                                      className="p-1.5 rounded-lg hover:bg-black/5 text-[#475569] hover:text-[#1E293B] shrink-0 cursor-pointer"
+                                      className="p-1.5 rounded-lg hover:bg-black/5 text-[#5B554C] hover:text-[#1F1C18] shrink-0 cursor-pointer"
                                       title="Nghe phát âm"
                                     >
                                       <Volume2 className="w-3.5 h-3.5" />
@@ -376,7 +376,7 @@ export function SenseiChat({
                         {/* 4. Kanji Hits */}
                         {msg.answer.kanjiHits.length > 0 && (
                           <div className="space-y-1.5">
-                            <div className="text-[10px] font-bold uppercase tracking-wider text-[#94A3B8]">
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A8275]">
                               Kanji
                             </div>
                             <div
@@ -387,21 +387,21 @@ export function SenseiChat({
                               {msg.answer.kanjiHits.map((hit, idx) => (
                                 <div
                                   key={idx}
-                                  className="rounded-xl bg-[#FAF8F5] p-2.5 flex items-center gap-3"
+                                  className="rounded-xl bg-[#F7F3EA] p-2.5 flex items-center gap-3"
                                 >
-                                  <div className="w-11 h-11 rounded-lg bg-white flex items-center justify-center font-jp text-2xl font-bold text-[#1E293B] shrink-0">
+                                  <div className="w-11 h-11 rounded-lg bg-[#FFFDF9] flex items-center justify-center font-jp text-2xl font-bold text-[#1F1C18] shrink-0">
                                     {hit.item.kanji}
                                   </div>
                                   <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-1.5 flex-wrap">
-                                      <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#2B3A67] text-white leading-none">
+                                      <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#1F3A5F] text-white leading-none">
                                         {hit.item.hanViet}
                                       </span>
-                                      <span className="text-xs font-bold text-[#D94F3D] truncate">
+                                      <span className="text-xs font-bold text-[#C83E2B] truncate">
                                         {hit.item.meaning}
                                       </span>
                                     </div>
-                                    <div className="font-jp text-[11px] text-[#64748B] truncate mt-0.5">
+                                    <div className="font-jp text-[11px] text-[#5B554C] truncate mt-0.5">
                                       {hit.item.onyomi} • {hit.item.kunyomi}
                                     </div>
                                     <button
@@ -410,7 +410,7 @@ export function SenseiChat({
                                         onNavigateToKanji(hit.topicId)
                                         setOpen(false)
                                       }}
-                                      className="inline-flex items-center gap-0.5 text-[11px] text-[#2B3A67] hover:text-[#D94F3D] mt-0.5 font-medium cursor-pointer"
+                                      className="inline-flex items-center gap-0.5 text-[11px] text-[#1F3A5F] hover:text-[#C83E2B] mt-0.5 font-medium cursor-pointer"
                                     >
                                       {hit.deckTitle}
                                       <ArrowUpRight className="w-3 h-3" />
@@ -432,7 +432,7 @@ export function SenseiChat({
           {/* Clean Input Bar */}
           <form
             onSubmit={handleSubmit}
-            className="p-3 bg-white border-t border-[#EFECE6] flex items-center gap-2 shrink-0"
+            className="p-3 bg-[#FFFDF9] border-t border-[#EAE2D3] flex items-center gap-2 shrink-0"
           >
             <input
               ref={inputRef}
@@ -440,12 +440,12 @@ export function SenseiChat({
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Hỏi từ vựng, ngữ pháp, Kanji..."
-              className="flex-1 px-3.5 py-2 rounded-xl bg-[#FAF8F5] border border-transparent focus:border-[#CBD5E1] focus:bg-white focus:outline-none text-xs sm:text-sm text-[#1E293B] transition"
+              className="flex-1 px-3.5 py-2 rounded-xl bg-[#F7F3EA] border border-transparent focus:border-[#CBBFA9] focus:bg-[#FFFDF9] focus:outline-none text-xs sm:text-sm text-[#1F1C18] transition"
             />
             <button
               type="submit"
               disabled={!input.trim()}
-              className="p-2 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] disabled:opacity-30 text-white transition cursor-pointer disabled:cursor-default shrink-0"
+              className="p-2 rounded-xl bg-[#1F1C18] hover:bg-[#0F172A] disabled:opacity-30 text-white transition cursor-pointer disabled:cursor-default shrink-0"
               title="Gửi"
               aria-label="Gửi"
             >
@@ -461,10 +461,10 @@ export function SenseiChat({
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? 'Đóng hỏi đáp' : 'Mở hỏi đáp Nihongo'}
         title={open ? 'Đóng' : 'Hỏi đáp kiến thức'}
-        className={`fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full shadow-[0_8px_24px_rgba(30,41,59,0.2)] flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
+        className={`fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full shadow-[0_8px_24px_rgba(31,28,24,0.2)] flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
           open
-            ? 'bg-[#1E293B] text-white'
-            : 'bg-[#D94F3D] hover:bg-[#C24130] text-white shadow-[0_8px_24px_rgba(217,79,61,0.32)]'
+            ? 'bg-[#1F1C18] text-white'
+            : 'bg-[#C83E2B] hover:bg-[#A83020] text-white shadow-[0_8px_24px_rgba(217,79,61,0.32)]'
         }`}
       >
         {open ? <X className="w-5 h-5" /> : <MessageCircle className="w-5 h-5" />}

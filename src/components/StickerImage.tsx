@@ -42,7 +42,7 @@ export function StickerImage({
   if (!src) {
     return (
       <div
-        className={`${SIZE_CLASSES[size]} flex items-center justify-center rounded-2xl bg-[#F3EFE8] text-[#64748B] font-jp font-bold text-lg select-none shrink-0 ${className}`}
+        className={`${SIZE_CLASSES[size]} flex items-center justify-center rounded-2xl bg-[#EFE9DC] text-[#5B554C] font-jp font-bold text-lg select-none shrink-0 ${className}`}
         title={alt}
       >
         {alt.slice(0, 1)}
@@ -56,7 +56,7 @@ export function StickerImage({
       alt={alt}
       loading="lazy"
       onError={() => setAttempt((a) => a + 1)}
-      className={`${SIZE_CLASSES[size]} object-contain select-none shrink-0 drop-shadow-[0_2px_4px_rgba(30,41,59,0.08)] ${className}`}
+      className={`${SIZE_CLASSES[size]} object-contain select-none shrink-0 drop-shadow-[0_2px_4px_rgba(31,28,24,0.08)] ${className}`}
     />
   )
 }

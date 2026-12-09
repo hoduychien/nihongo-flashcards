@@ -116,7 +116,7 @@ export function LessonWorkspace({
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <button
           onClick={onBackToTopic}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#64748B] hover:text-[#1E293B] transition cursor-pointer"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#5B554C] hover:text-[#1F1C18] transition cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           {topic.title}
@@ -126,7 +126,7 @@ export function LessonWorkspace({
           {prevLesson && (
             <button
               onClick={() => onSelectLesson(prevLesson.id)}
-              className="px-3 py-2 rounded-xl bg-white border border-[#E2DCD0] hover:bg-[#FAF8F5] text-xs font-semibold text-[#334155] cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-xs font-semibold text-[#3D3831] cursor-pointer"
             >
               ← {prevLesson.title}
             </button>
@@ -149,7 +149,7 @@ export function LessonWorkspace({
           {nextLesson && (
             <button
               onClick={() => onSelectLesson(nextLesson.id)}
-              className="px-3 py-2 rounded-xl bg-white border border-[#E2DCD0] hover:bg-[#FAF8F5] text-xs font-semibold text-[#334155] cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-xs font-semibold text-[#3D3831] cursor-pointer"
             >
               {nextLesson.title} →
             </button>
@@ -158,76 +158,82 @@ export function LessonWorkspace({
       </div>
 
       {/* Lesson Header Card */}
-      <div className="rounded-3xl bg-white border border-[#E7E2D8] p-5 shadow-[0_4px_20px_rgba(30,41,59,0.03)] mb-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF3E8] text-[#B45309] border border-[#EFE2CE]">
-                {topic.level}
-              </span>
-              <span className="text-xs text-[#64748B] font-medium">
-                {lesson.vocab.length} từ vựng
-                {lesson.grammar.length > 0 ? ` • ${lesson.grammar.length} ngữ pháp` : ''}
-                {lesson.kaiwa ? ' • 1 bài Kaiwa' : ''}
-              </span>
-            </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[#1E293B]">
-              {lesson.title}
-              {lesson.subtitle && (
-                <span className="text-sm sm:text-base font-medium text-[#64748B] ml-2">
-                  — {lesson.subtitle}
+      <div className="relative overflow-hidden rounded-3xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_4px_20px_rgba(31,28,24,0.035)] mb-5">
+        <div
+          className="h-[3px] w-full"
+          style={{ backgroundColor: topic.accentColor || '#1F3A5F' }}
+        />
+        <div className="p-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3]">
+                  {topic.level}
                 </span>
-              )}
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="text-right">
-              <div className="text-xs font-semibold text-[#065F46]">
-                Đã thuộc {masteredCount}/{lesson.vocab.length} ({pct}%)
+                <span className="text-xs text-[#5B554C] font-medium">
+                  {lesson.vocab.length} từ vựng
+                  {lesson.grammar.length > 0 ? ` • ${lesson.grammar.length} ngữ pháp` : ''}
+                  {lesson.kaiwa ? ' • 1 bài Kaiwa' : ''}
+                </span>
               </div>
-              <div className="w-36 h-2 rounded-full bg-[#F1EDE6] overflow-hidden mt-1">
-                <div
-                  className="h-full rounded-full bg-[#10B981] transition-all"
-                  style={{ width: `${pct}%` }}
-                />
+              <h1 className="font-display text-xl sm:text-2xl font-bold text-[#1F1C18]">
+                {lesson.title}
+                {lesson.subtitle && (
+                  <span className="font-sans text-sm sm:text-base font-medium text-[#5B554C] ml-2">
+                    — {lesson.subtitle}
+                  </span>
+                )}
+              </h1>
+            </div>
+
+            <div className="flex items-center gap-3 shrink-0">
+              <div className="text-right">
+                <div className="text-xs font-semibold text-[#3F6A4A]">
+                  Đã thuộc {masteredCount}/{lesson.vocab.length} ({pct}%)
+                </div>
+                <div className="w-36 h-1.5 rounded-full bg-[#EFE9DC] overflow-hidden mt-1">
+                  <div
+                    className="h-full rounded-full bg-[#4A7C59] transition-all"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Navigation Tabs (Voice/Image/Romaji controls live in sticky Header to save vertical space) */}
-        <div className="mt-4 pt-3.5 border-t border-[#F1EDE6] flex flex-wrap items-center justify-between gap-2.5">
-          <div className="flex flex-wrap gap-2">
-            {tabs.map((tab) => {
-              const Icon = tab.icon
-              const active = activeTab === tab.id
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => onTabChange(tab.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-semibold transition cursor-pointer ${
-                    active
-                      ? 'bg-[#D94F3D] text-white shadow-xs'
-                      : 'bg-[#FAF8F5] text-[#475569] hover:text-[#1E293B] hover:bg-[#F1EDE6]'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  {tab.label}
-                </button>
-              )
-            })}
+          {/* Navigation Tabs (Voice/Image/Romaji controls live in sticky Header to save vertical space) */}
+          <div className="mt-4 pt-3.5 border-t border-[#EAE2D3] flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap gap-2">
+              {tabs.map((tab) => {
+                const Icon = tab.icon
+                const active = activeTab === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => onTabChange(tab.id)}
+                    className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-semibold transition cursor-pointer ${
+                      active
+                        ? 'bg-[#C83E2B] text-[#FFFDF9] shadow-xs'
+                        : 'bg-[#F7F3EA] text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#EFE9DC]'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    {tab.label}
+                  </button>
+                )
+              })}
+            </div>
+
+            {onAddVocab && (
+              <button
+                onClick={onAddVocab}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#1F3A5F] hover:bg-[#162B47] text-[#FFFDF9] text-xs font-semibold transition cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                Thêm từ vựng
+              </button>
+            )}
           </div>
-
-          {onAddVocab && (
-            <button
-              onClick={onAddVocab}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white text-xs font-semibold transition cursor-pointer"
-            >
-              <Plus className="w-4 h-4" />
-              Thêm từ vựng
-            </button>
-          )}
         </div>
       </div>
 
@@ -236,13 +242,13 @@ export function LessonWorkspace({
         <div>
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between mb-5">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#8A8275] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={filterText}
                 onChange={(e) => setFilterText(e.target.value)}
                 placeholder="Lọc từ trong bài hoặc theo mẫu ngữ pháp..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-[#E2DCD0] focus:border-[#D94F3D] focus:outline-none text-sm"
+                className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] focus:border-[#C83E2B] focus:outline-none text-sm"
               />
             </div>
 
@@ -250,8 +256,8 @@ export function LessonWorkspace({
               onClick={() => setShowOnlyBookmarked((b) => !b)}
               className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                 showOnlyBookmarked
-                  ? 'bg-[#FEF3C7] border-[#FDE68A] text-[#92400E]'
-                  : 'bg-white border-[#E2DCD0] text-[#475569] hover:text-[#1E293B]'
+                  ? 'bg-[#FBF4E4] border-[#E9D5A3] text-[#7A4F0F]'
+                  : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18]'
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
@@ -260,7 +266,7 @@ export function LessonWorkspace({
           </div>
 
           {filteredVocab.length === 0 ? (
-            <div className="rounded-2xl bg-white border border-[#E7E2D8] p-10 text-center text-sm text-[#64748B]">
+            <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center text-sm text-[#5B554C]">
               Không có từ vựng nào phù hợp với bộ lọc.
             </div>
           ) : (
@@ -273,36 +279,36 @@ export function LessonWorkspace({
                 return (
                   <article
                     key={item.id}
-                    className={`rounded-2xl bg-white border p-5 transition-all flex flex-col justify-between ${
+                    className={`rounded-2xl bg-[#FFFDF9] border p-5 transition-all flex flex-col justify-between ${
                       isMastered
-                        ? 'border-[#A7F3D0] bg-[#FCFFFD]'
-                        : 'border-[#E7E2D8] hover:border-[#D94F3D]/40'
+                        ? 'border-[#BDD6C4] bg-[#F6FAF7]'
+                        : 'border-[#DDD4C3] hover:border-[#C83E2B]/40'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3.5 min-w-0">
                         {displaySettings.showIllustration && (
-                          <div className="w-14 h-14 rounded-2xl bg-[#FAF8F5] border border-[#EDE8DF] flex items-center justify-center p-2 shrink-0">
+                          <div className="w-14 h-14 rounded-2xl bg-[#F7F3EA] border border-[#E5DEC9] flex items-center justify-center p-2 shrink-0">
                             <StickerImage sticker={item.sticker} alt={item.meaning} size="md" />
                           </div>
                         )}
                         <div className="min-w-0">
                           <div className="flex items-baseline gap-2 flex-wrap">
-                            <h3 className="font-jp text-xl font-bold text-[#1E293B] leading-snug">
+                            <h3 className="font-jp text-xl font-bold text-[#1F1C18] leading-snug">
                               {item.kanji}
                             </h3>
                             {cleanHiragana && cleanHiragana !== item.kanji && (
-                              <span className="font-jp text-sm text-[#64748B]">
+                              <span className="font-jp text-sm text-[#5B554C]">
                                 {cleanHiragana}
                               </span>
                             )}
                           </div>
                           {displaySettings.showRomaji && romaji && (
-                            <div className="text-xs font-medium text-[#64748B] tracking-wide mt-0.5">
+                            <div className="text-xs font-medium text-[#5B554C] tracking-wide mt-0.5">
                               {romaji}
                             </div>
                           )}
-                          <div className="text-base font-semibold text-[#D94F3D] mt-0.5">
+                          <div className="text-base font-semibold text-[#C83E2B] mt-0.5">
                             {item.meaning}
                           </div>
                         </div>
@@ -311,7 +317,7 @@ export function LessonWorkspace({
                       <div className="flex items-center gap-1 shrink-0">
                         <button
                           onClick={() => speakJapanese(cleanHiragana || item.kanji)}
-                          className="p-2 rounded-xl text-[#475569] hover:text-[#2B3A67] hover:bg-[#FAF8F5] transition cursor-pointer"
+                          className="p-2 rounded-xl text-[#5B554C] hover:text-[#1F3A5F] hover:bg-[#F7F3EA] transition cursor-pointer"
                           title="Nghe phát âm từ vựng"
                         >
                           <Volume2 className="w-4 h-4" />
@@ -320,8 +326,8 @@ export function LessonWorkspace({
                           onClick={() => onToggleBookmark(item.id)}
                           className={`p-2 rounded-xl transition cursor-pointer ${
                             isBookmarked
-                              ? 'text-[#D97706] bg-[#FEF3C7]'
-                              : 'text-[#94A3B8] hover:text-[#D97706] hover:bg-[#FAF8F5]'
+                              ? 'text-[#B87A1E] bg-[#FBF4E4]'
+                              : 'text-[#8A8275] hover:text-[#B87A1E] hover:bg-[#F7F3EA]'
                           }`}
                           title="Đánh dấu để ôn lại"
                         >
@@ -331,8 +337,8 @@ export function LessonWorkspace({
                           onClick={() => onToggleMastered(item.id)}
                           className={`p-2 rounded-xl transition cursor-pointer ${
                             isMastered
-                              ? 'text-[#059669] bg-[#ECFDF5]'
-                              : 'text-[#94A3B8] hover:text-[#059669] hover:bg-[#FAF8F5]'
+                              ? 'text-[#3F6A4A] bg-[#EEF5F0]'
+                              : 'text-[#8A8275] hover:text-[#3F6A4A] hover:bg-[#F7F3EA]'
                           }`}
                           title={isMastered ? 'Đã thuộc' : 'Đánh dấu đã thuộc'}
                         >
@@ -341,32 +347,32 @@ export function LessonWorkspace({
                       </div>
                     </div>
 
-                    <div className="mt-4 rounded-xl bg-[#FAF8F5] border border-[#F0EBE1] p-3.5">
+                    <div className="mt-4 rounded-xl bg-[#F7F3EA] border border-[#EAE2D3] p-3.5">
                       <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="inline-flex items-center text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FAF3E8] text-[#B45309] border border-[#EFE2CE]">
+                        <span className="inline-flex items-center text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3]">
                           Ngữ pháp: {item.example.grammarPoint}
                         </span>
                         <button
                           onClick={() => speakJapanese(item.example.japanese)}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#2B3A67] hover:text-[#D94F3D] transition cursor-pointer shrink-0"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#1F3A5F] hover:text-[#C83E2B] transition cursor-pointer shrink-0"
                           title="Nghe câu ví dụ"
                         >
                           <Volume2 className="w-3.5 h-3.5" />
                           Đọc câu
                         </button>
                       </div>
-                      <p className="font-jp text-sm sm:text-[15px] font-semibold text-[#1E293B]">
+                      <p className="font-jp text-sm sm:text-[15px] font-semibold text-[#1F1C18]">
                         {item.example.japanese}
                       </p>
-                      <p className="font-jp text-xs text-[#64748B] mt-0.5">
+                      <p className="font-jp text-xs text-[#5B554C] mt-0.5">
                         {item.example.reading}
                       </p>
                       {displaySettings.showRomaji && item.example.reading && (
-                        <p className="text-[11px] italic text-[#94A3B8] mt-0.5">
+                        <p className="text-[11px] italic text-[#8A8275] mt-0.5">
                           {kanaToRomaji(item.example.reading)}
                         </p>
                       )}
-                      <p className="text-xs sm:text-sm text-[#334155] mt-1.5 pt-1.5 border-t border-[#ECE7DD]">
+                      <p className="text-xs sm:text-sm text-[#3D3831] mt-1.5 pt-1.5 border-t border-[#ECE7DD]">
                         {item.example.vietnamese}
                       </p>
                     </div>
@@ -393,25 +399,25 @@ export function LessonWorkspace({
       {activeTab === 'grammar' && (
         <div className="space-y-5">
           {lesson.grammar.length === 0 ? (
-            <div className="rounded-3xl bg-white border border-[#E7E2D8] p-10 text-center text-sm text-[#64748B]">
+            <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center text-sm text-[#5B554C]">
               Chưa có nội dung ngữ pháp cho bài học này.
             </div>
           ) : (
             lesson.grammar.map((g, idx) => (
               <section
                 key={idx}
-                className="rounded-3xl bg-white border border-[#E7E2D8] p-6 shadow-[0_3px_14px_rgba(30,41,59,0.03)]"
+                className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-6 shadow-[0_3px_14px_rgba(31,28,24,0.03)]"
               >
                 {/* Pattern Header */}
                 <div className="flex flex-wrap items-start gap-3 mb-3">
-                  <span className="w-8 h-8 rounded-xl bg-[#2B3A67] text-white font-bold text-sm flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-xl bg-[#1F3A5F] text-white font-bold text-sm flex items-center justify-center shrink-0">
                     {idx + 1}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-jp text-lg sm:text-xl font-bold text-[#2B3A67] leading-snug">
+                    <h3 className="font-jp text-lg sm:text-xl font-bold text-[#1F3A5F] leading-snug">
                       {g.pattern}
                     </h3>
-                    <div className="text-sm sm:text-base font-semibold text-[#D94F3D] mt-0.5">
+                    <div className="text-sm sm:text-base font-semibold text-[#C83E2B] mt-0.5">
                       {g.meaning}
                     </div>
                   </div>
@@ -419,15 +425,15 @@ export function LessonWorkspace({
 
                 {/* Explanation */}
                 {g.explanation && (
-                  <p className="text-sm text-[#334155] leading-relaxed mb-3 pl-0 sm:pl-11">
+                  <p className="text-sm text-[#3D3831] leading-relaxed mb-3 pl-0 sm:pl-11">
                     {g.explanation}
                   </p>
                 )}
 
                 {/* Important Note */}
                 {g.note && (
-                  <div className="sm:ml-11 mb-4 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] px-3.5 py-2.5 flex items-start gap-2 text-xs sm:text-sm text-[#92400E]">
-                    <AlertCircle className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+                  <div className="sm:ml-11 mb-4 rounded-xl bg-[#FCF7EB] border border-[#E9D5A3] px-3.5 py-2.5 flex items-start gap-2 text-xs sm:text-sm text-[#7A4F0F]">
+                    <AlertCircle className="w-4 h-4 text-[#B87A1E] shrink-0 mt-0.5" />
                     <div>
                       <strong>Lưu ý:</strong> {g.note}
                     </div>
@@ -437,34 +443,34 @@ export function LessonWorkspace({
                 {/* Concrete Examples */}
                 {g.examples && g.examples.length > 0 && (
                   <div className="sm:ml-11 space-y-2.5">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B554C]">
                       Ví dụ minh họa
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {g.examples.map((ex, eIdx) => (
                         <div
                           key={eIdx}
-                          className="rounded-2xl bg-[#FAF8F5] border border-[#EFECE6] p-3.5 flex items-start justify-between gap-3"
+                          className="rounded-2xl bg-[#F7F3EA] border border-[#EAE2D3] p-3.5 flex items-start justify-between gap-3"
                         >
                           <div className="min-w-0">
-                            <p className="font-jp text-sm sm:text-[15px] font-semibold text-[#1E293B]">
+                            <p className="font-jp text-sm sm:text-[15px] font-semibold text-[#1F1C18]">
                               {ex.japanese}
                             </p>
-                            <p className="font-jp text-xs text-[#64748B] mt-0.5">
+                            <p className="font-jp text-xs text-[#5B554C] mt-0.5">
                               {ex.reading}
                             </p>
                             {displaySettings.showRomaji && ex.reading && (
-                              <p className="text-[11px] italic text-[#94A3B8] mt-0.5">
+                              <p className="text-[11px] italic text-[#8A8275] mt-0.5">
                                 {kanaToRomaji(ex.reading)}
                               </p>
                             )}
-                            <p className="text-xs sm:text-sm text-[#334155] mt-1.5 pt-1.5 border-t border-[#EAE5DC]">
+                            <p className="text-xs sm:text-sm text-[#3D3831] mt-1.5 pt-1.5 border-t border-[#E5DEC9]">
                               {ex.vietnamese}
                             </p>
                           </div>
                           <button
                             onClick={() => speakJapanese(ex.japanese)}
-                            className="p-2 rounded-xl bg-white border border-[#E2DCD0] text-[#2B3A67] hover:text-[#D94F3D] hover:border-[#D94F3D]/40 transition cursor-pointer shrink-0"
+                            className="p-2 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] text-[#1F3A5F] hover:text-[#C83E2B] hover:border-[#C83E2B]/40 transition cursor-pointer shrink-0"
                             title="Nghe ví dụ"
                           >
                             <Volume2 className="w-4 h-4" />
@@ -482,28 +488,28 @@ export function LessonWorkspace({
           {lesson.grammarExtras?.map((extra, idx) => (
             <div
               key={idx}
-              className="rounded-3xl bg-white border border-[#E7E2D8] overflow-hidden shadow-xs"
+              className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] overflow-hidden shadow-xs"
             >
-              <div className="px-6 py-4 bg-[#FAF3E8] border-b border-[#EFE2CE]">
-                <h3 className="font-bold text-[#92400E] text-sm sm:text-base">
+              <div className="px-6 py-4 bg-[#FBF4E4] border-b border-[#E9D5A3]">
+                <h3 className="font-bold text-[#7A4F0F] text-sm sm:text-base">
                   {extra.title}
                 </h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#EFECE6] text-xs uppercase tracking-wider text-[#64748B] bg-[#FCFBF9]">
+                    <tr className="border-b border-[#EAE2D3] text-xs uppercase tracking-wider text-[#5B554C] bg-[#FAF6EE]">
                       <th className="py-3 px-6 font-semibold w-1/3">{extra.headers[0]}</th>
                       <th className="py-3 px-6 font-semibold w-2/3">{extra.headers[1]}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F3EFE8] text-sm">
+                  <tbody className="divide-y divide-[#EFE9DC] text-sm">
                     {extra.rows.map(([col1, col2], rIdx) => (
-                      <tr key={rIdx} className="hover:bg-[#FAF8F5]/70">
-                        <td className="py-3.5 px-6 font-semibold text-[#1E293B] font-jp">
+                      <tr key={rIdx} className="hover:bg-[#F7F3EA]/70">
+                        <td className="py-3.5 px-6 font-semibold text-[#1F1C18] font-jp">
                           {col1}
                         </td>
-                        <td className="py-3.5 px-6 font-jp text-[#2B3A67] font-medium">
+                        <td className="py-3.5 px-6 font-jp text-[#1F3A5F] font-medium">
                           {col2}
                         </td>
                       </tr>

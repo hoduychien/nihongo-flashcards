@@ -98,11 +98,14 @@ export function Sidebar({
   const isHome = section === 'vocab' && !selectedTopicId
 
   const navContent = (isCompact: boolean) => (
-    <div className="relative flex flex-col h-full bg-white border-r border-[#E7E2D8]">
+    <div className="relative flex flex-col h-full bg-[#FFFDF9] border-r border-[#DDD4C3]">
+      {/* Subtle Mizuhiki top vermilion-indigo hairline */}
+      <div className="h-[2px] w-full bg-gradient-to-r from-[#C83E2B] via-[#C83E2B]/70 to-[#1F3A5F] shrink-0" />
+
       {/* Sleek Edge-Mounted Collapse / Expand Toggle Button (Desktop) */}
       <button
         onClick={onToggleCollapse}
-        className="hidden lg:flex items-center justify-center w-7 h-7 rounded-full bg-white border border-[#E2DCD0] shadow-[0_2px_8px_rgba(30,41,59,0.08)] text-[#64748B] hover:text-[#D94F3D] hover:border-[#D94F3D]/60 hover:shadow-[0_4px_12px_rgba(217,79,61,0.16)] hover:scale-105 active:scale-95 transition-all duration-200 absolute -right-3.5 top-[18px] z-20 cursor-pointer"
+        className="hidden lg:flex items-center justify-center w-7 h-7 rounded-full bg-[#FFFDF9] border border-[#DDD4C3] shadow-[0_2px_8px_rgba(31,28,24,0.08)] text-[#5B554C] hover:text-[#C83E2B] hover:border-[#C83E2B]/60 hover:shadow-[0_4px_12px_rgba(200,62,43,0.16)] hover:scale-105 active:scale-95 transition-all duration-200 absolute -right-3.5 top-[20px] z-20 cursor-pointer"
         title={isCompact ? 'Mở rộng sidebar' : 'Thu gọn sidebar'}
         aria-label={isCompact ? 'Mở rộng sidebar' : 'Thu gọn sidebar'}
       >
@@ -115,7 +118,7 @@ export function Sidebar({
 
       {/* Brand Row */}
       <div
-        className={`h-16 px-4 flex items-center border-b border-[#F1EDE6] shrink-0 ${
+        className={`h-16 px-4 flex items-center border-b border-[#EAE2D3] shrink-0 ${
           isCompact ? 'justify-center' : 'justify-between'
         }`}
       >
@@ -125,20 +128,23 @@ export function Sidebar({
             onCloseMobile()
           }}
           className="flex items-center gap-2.5 cursor-pointer group min-w-0"
-          title="Nihongo Studio"
+          title="Nihongo Studio — 日本語の学び舎"
         >
           <img
             src="/logo.svg"
             alt="Nihongo Studio"
-            className="w-9 h-9 rounded-lg border border-[#E5DFD5] shadow-[0_2px_6px_rgba(30,41,59,0.06)] shrink-0 group-hover:scale-105 group-hover:border-[#D94F3D]/40 transition object-contain bg-white"
+            className="w-9 h-9 rounded-lg border border-[#DDD4C3] shadow-[0_2px_6px_rgba(31,28,24,0.06)] shrink-0 group-hover:scale-105 group-hover:border-[#C83E2B]/50 transition object-contain bg-[#FFFDF9]"
           />
           {!isCompact && (
             <div className="text-left truncate">
-              <div className="font-bold text-[#1E293B] text-base leading-tight truncate">
-                Nihongo Studio
+              <div className="font-mincho font-bold text-[#1F1C18] text-[15px] leading-tight truncate flex items-center gap-1.5">
+                <span className="truncate">Nihongo Studio</span>
+                <span className="jp-hanko text-[9px] font-bold leading-none px-1 py-0.5 rounded-[2px] shrink-0">
+                  和
+                </span>
               </div>
-              <div className="text-[11px] text-[#64748B] font-medium truncate">
-                日本語学習
+              <div className="font-mincho text-[10px] text-[#8A8275] tracking-wider truncate mt-0.5">
+                日本語の学び舎
               </div>
             </div>
           )}
@@ -146,7 +152,7 @@ export function Sidebar({
 
         <button
           onClick={onCloseMobile}
-          className="lg:hidden p-1.5 rounded-lg text-[#64748B] hover:bg-[#FAF8F5] cursor-pointer"
+          className="lg:hidden p-1.5 rounded-lg text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
           title="Đóng menu"
         >
           <X className="w-5 h-5" />
@@ -154,7 +160,7 @@ export function Sidebar({
       </div>
 
       {/* Main Navigation */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-4">
+      <div className="flex-1 overflow-y-auto washi-scroll px-3 py-4 space-y-4">
         {/* Home & Grammar Practice links */}
         <div className="space-y-1">
           <button
@@ -167,8 +173,8 @@ export function Sidebar({
               isCompact ? 'justify-center' : ''
             } ${
               isHome
-                ? 'bg-[#1E293B] text-white shadow-xs'
-                : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1E293B]'
+                ? 'bg-[#1F1C18] text-[#FFFDF9] shadow-xs'
+                : 'text-[#5B554C] hover:bg-[#F7F3EA] hover:text-[#1F1C18]'
             }`}
           >
             <Home className="w-4 h-4 shrink-0" />
@@ -185,8 +191,8 @@ export function Sidebar({
               isCompact ? 'justify-center' : ''
             } ${
               section === 'grammar-practice'
-                ? 'bg-[#D94F3D] text-white shadow-xs'
-                : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1E293B]'
+                ? 'bg-[#C83E2B] text-[#FFFDF9] shadow-xs'
+                : 'text-[#5B554C] hover:bg-[#F7F3EA] hover:text-[#1F1C18]'
             }`}
           >
             <span className="flex items-center gap-2.5 truncate">
@@ -197,8 +203,8 @@ export function Sidebar({
               <span
                 className={`text-[10px] px-1.5 py-0.5 rounded font-bold shrink-0 ${
                   section === 'grammar-practice'
-                    ? 'bg-white/20 text-white'
-                    : 'bg-[#FEF2F2] text-[#D94F3D]'
+                    ? 'bg-[#FFFDF9]/20 text-white'
+                    : 'bg-[#FDF1EE] text-[#C83E2B] border border-[#F2C9C0]'
                 }`}
               >
                 Ghép câu
@@ -211,7 +217,7 @@ export function Sidebar({
         <div className="space-y-1.5">
           {!isCompact && (
             <div className="px-3 mb-1.5 flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#8A8275]">
                 Chủ đề học tập ({topics.length})
               </span>
               <button
@@ -219,7 +225,7 @@ export function Sidebar({
                   onOpenAddTopic()
                   onCloseMobile()
                 }}
-                className="p-1 rounded-lg text-[#64748B] hover:text-[#D94F3D] hover:bg-[#FAF8F5] transition cursor-pointer"
+                className="p-1 rounded-lg text-[#5B554C] hover:text-[#C83E2B] hover:bg-[#F7F3EA] transition cursor-pointer"
                 title="Thêm chủ đề mới"
               >
                 <FolderPlus className="w-3.5 h-3.5" />
@@ -250,13 +256,13 @@ export function Sidebar({
                     isCompact ? 'justify-center' : ''
                   } ${
                     topic.hideKanji && isVocabActive
-                      ? 'bg-[#D94F3D] text-white shadow-2xs border border-[#D94F3D]'
+                      ? 'bg-[#C83E2B] text-[#FFFDF9] shadow-2xs border border-[#C83E2B]'
                       : isTopicSelected
-                        ? 'bg-[#FAF8F5] text-[#1E293B] border border-[#E7E2D8]'
-                        : 'text-[#334155] hover:bg-[#FAF8F5] border border-transparent'
+                        ? 'bg-[#F7F3EA] text-[#1F1C18] border border-[#DDD4C3]'
+                        : 'text-[#3D3831] hover:bg-[#F7F3EA] border border-transparent'
                   }`}
                 >
-                  <div className="w-7 h-7 rounded-lg bg-white border border-[#EDE8DF] flex items-center justify-center p-1 shrink-0">
+                  <div className="w-7 h-7 rounded-lg bg-[#FFFDF9] border border-[#E5DEC9] flex items-center justify-center p-1 shrink-0">
                     <StickerImage
                       sticker={topic.sticker}
                       alt={topic.title}
@@ -270,7 +276,7 @@ export function Sidebar({
                         <div className="text-xs font-bold truncate">{topic.title}</div>
                         <div
                           className={`text-[10px] truncate ${
-                            topic.hideKanji && isVocabActive ? 'text-white/80' : 'text-[#94A3B8]'
+                            topic.hideKanji && isVocabActive ? 'text-white/80' : 'text-[#8A8275]'
                           }`}
                         >
                           {topic.isKanaStudio
@@ -282,7 +288,7 @@ export function Sidebar({
                       </div>
                       {!topic.hideKanji && (
                         <ChevronDown
-                          className={`w-3.5 h-3.5 text-[#94A3B8] shrink-0 transition-transform duration-200 ${
+                          className={`w-3.5 h-3.5 text-[#8A8275] shrink-0 transition-transform duration-200 ${
                             isExpanded ? 'rotate-180' : ''
                           }`}
                         />
@@ -293,7 +299,7 @@ export function Sidebar({
 
                 {/* Sub-menu: Từ vựng & Ngữ pháp | Học Kanji */}
                 {!isCompact && !topic.hideKanji && isExpanded && (
-                  <div className="ml-5 pl-2.5 border-l border-[#E7E2D8] space-y-1 py-0.5">
+                  <div className="ml-5 pl-2.5 border-l border-[#DDD4C3] space-y-1 py-0.5">
                     <button
                       onClick={() => {
                         onSelectTopicVocab(topic.id)
@@ -301,8 +307,8 @@ export function Sidebar({
                       }}
                       className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${
                         isVocabActive
-                          ? 'bg-[#D94F3D] text-white shadow-2xs'
-                          : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1E293B]'
+                          ? 'bg-[#C83E2B] text-[#FFFDF9] shadow-2xs'
+                          : 'text-[#5B554C] hover:bg-[#F7F3EA] hover:text-[#1F1C18]'
                       }`}
                     >
                       <span className="flex items-center gap-2 truncate">
@@ -311,7 +317,7 @@ export function Sidebar({
                       </span>
                       <span
                         className={`text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
-                          isVocabActive ? 'bg-white/20 text-white' : 'bg-[#F1EDE6] text-[#64748B]'
+                          isVocabActive ? 'bg-[#FFFDF9]/20 text-white' : 'bg-[#EFE9DC] text-[#5B554C]'
                         }`}
                       >
                         {topic.lessons.length} bài
@@ -325,8 +331,8 @@ export function Sidebar({
                       }}
                       className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold transition cursor-pointer ${
                         isKanjiActive
-                          ? 'bg-[#2B3A67] text-white shadow-2xs'
-                          : 'text-[#475569] hover:bg-[#FAF8F5] hover:text-[#1E293B]'
+                          ? 'bg-[#1F3A5F] text-[#FFFDF9] shadow-2xs'
+                          : 'text-[#5B554C] hover:bg-[#F7F3EA] hover:text-[#1F1C18]'
                       }`}
                     >
                       <span className="flex items-center gap-2 truncate">
@@ -334,8 +340,8 @@ export function Sidebar({
                         <span className="truncate">Học Kanji</span>
                       </span>
                       <span
-                        className={`font-jp text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
-                          isKanjiActive ? 'bg-white/20 text-white' : 'bg-[#EEF2FF] text-[#3730A3]'
+                        className={`font-mincho text-[10px] px-1.5 py-0.5 rounded shrink-0 ${
+                          isKanjiActive ? 'bg-[#FFFDF9]/20 text-white' : 'bg-[#EDF2F8] text-[#1F3A5F]'
                         }`}
                       >
                         漢字
@@ -353,7 +359,7 @@ export function Sidebar({
                 onOpenAddTopic()
                 onCloseMobile()
               }}
-              className="w-full mt-2 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#D94F3D] hover:bg-[#FAF8F5] border border-dashed border-[#E2DCD0] transition cursor-pointer"
+              className="w-full mt-2 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#5B554C] hover:text-[#C83E2B] hover:bg-[#F7F3EA] border border-dashed border-[#D8CEBC] transition cursor-pointer"
             >
               <FolderPlus className="w-3.5 h-3.5" />
               Thêm chủ đề mới
@@ -363,39 +369,42 @@ export function Sidebar({
       </div>
 
       {/* Progress & Google Account Footer (Fixed at bottom of Sidebar) */}
-      <div className="p-3 border-t border-[#F1EDE6] shrink-0 space-y-2.5">
+      <div className="p-3 border-t border-[#EAE2D3] shrink-0 space-y-2.5 bg-[#FCF9F2]">
         {!isCompact && (
-          <div className="rounded-2xl bg-[#FAF8F5] border border-[#EDE8DF] p-3 space-y-2">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[#1E293B]">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981]" />
-              Tiến độ học tập
+          <div className="rounded-2xl bg-[#F7F3EA] border border-[#E5DEC9] p-3 space-y-2">
+            <div className="flex items-center justify-between text-xs font-bold text-[#1F1C18]">
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#3F6A4A]" />
+                Tiến độ học tập
+              </span>
+              <span className="font-mincho text-[10px] text-[#8A8275]">進捗</span>
             </div>
 
             <div>
-              <div className="flex justify-between text-[11px] text-[#64748B] mb-1">
+              <div className="flex justify-between text-[11px] text-[#5B554C] mb-1">
                 <span>Từ vựng</span>
-                <span className="font-semibold text-[#065F46]">
+                <span className="font-semibold text-[#3F6A4A]">
                   {masteredVocab}/{totalVocab}
                 </span>
               </div>
-              <div className="h-1.5 rounded-full bg-[#EAE5DC] overflow-hidden">
+              <div className="h-1.5 rounded-full bg-[#E5DEC9] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-[#10B981] transition-all"
+                  className="h-full rounded-full bg-[#4A7C59] transition-all"
                   style={{ width: `${vocabPct}%` }}
                 />
               </div>
             </div>
 
             <div>
-              <div className="flex justify-between text-[11px] text-[#64748B] mb-1">
+              <div className="flex justify-between text-[11px] text-[#5B554C] mb-1">
                 <span>Kanji</span>
-                <span className="font-semibold text-[#2B3A67]">
+                <span className="font-semibold text-[#1F3A5F]">
                   {masteredKanji}/{totalKanji}
                 </span>
               </div>
-              <div className="h-1.5 rounded-full bg-[#EAE5DC] overflow-hidden">
+              <div className="h-1.5 rounded-full bg-[#E5DEC9] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-[#2B3A67] transition-all"
+                  className="h-full rounded-full bg-[#1F3A5F] transition-all"
                   style={{ width: `${kanjiPct}%` }}
                 />
               </div>
@@ -406,7 +415,7 @@ export function Sidebar({
         {/* Google Login / User Profile */}
         {user ? (
           <div
-            className={`flex items-center gap-2.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8] p-2 ${
+            className={`flex items-center gap-2.5 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] p-2 ${
               isCompact ? 'justify-center' : ''
             }`}
           >
@@ -415,10 +424,10 @@ export function Sidebar({
                 src={user.picture}
                 alt={user.name}
                 referrerPolicy="no-referrer"
-                className="w-8 h-8 rounded-full object-cover border border-[#E2DCD0] shrink-0"
+                className="w-8 h-8 rounded-full object-cover border border-[#DDD4C3] shrink-0"
               />
             ) : (
-              <div className="w-8 h-8 rounded-full bg-[#2B3A67] text-white font-bold text-xs flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-full bg-[#1F3A5F] text-white font-bold text-xs flex items-center justify-center shrink-0">
                 {user.name.slice(0, 1).toUpperCase()}
               </div>
             )}
@@ -426,22 +435,22 @@ export function Sidebar({
             {!isCompact && (
               <>
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-bold text-[#1E293B] truncate flex items-center gap-1">
+                  <div className="text-xs font-bold text-[#1F1C18] truncate flex items-center gap-1">
                     <span className="truncate">{user.name}</span>
                     {user.isDemo && (
-                      <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-[#EEF2FF] text-[#3730A3] shrink-0">
+                      <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded bg-[#EDF2F8] text-[#1F3A5F] shrink-0">
                         Demo
                       </span>
                     )}
                   </div>
-                  <div className="text-[10px] text-[#64748B] truncate flex items-center gap-1">
+                  <div className="text-[10px] text-[#5B554C] truncate flex items-center gap-1">
                     {!user.isDemo && syncStatus === 'syncing' ? (
-                      <span className="inline-flex items-center gap-1 text-[#2B3A67]">
+                      <span className="inline-flex items-center gap-1 text-[#1F3A5F]">
                         <Loader2 className="w-2.5 h-2.5 animate-spin" />
                         Đang đồng bộ...
                       </span>
                     ) : !user.isDemo && syncStatus === 'synced' ? (
-                      <span className="inline-flex items-center gap-1 text-[#059669]">
+                      <span className="inline-flex items-center gap-1 text-[#3F6A4A]">
                         <Cloud className="w-2.5 h-2.5" />
                         Đã đồng bộ Cloud
                       </span>
@@ -452,7 +461,7 @@ export function Sidebar({
                 </div>
                 <button
                   onClick={onLogout}
-                  className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#DC2626] hover:bg-white transition cursor-pointer shrink-0"
+                  className="p-1.5 rounded-lg text-[#8A8275] hover:text-[#C83E2B] hover:bg-[#F7F3EA] transition cursor-pointer shrink-0"
                   title="Đăng xuất"
                 >
                   <LogOut className="w-4 h-4" />
@@ -467,7 +476,7 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Đăng nhập với Google"
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E2DCD0] hover:border-[#2B3A67]/50 text-xs font-semibold text-[#1E293B] shadow-[0_1px_2px_rgba(30,41,59,0.04)] transition cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] border border-[#DDD4C3] hover:border-[#1F3A5F]/50 text-xs font-semibold text-[#1F1C18] shadow-[0_1px_2px_rgba(31,28,24,0.04)] transition cursor-pointer"
           >
             <GoogleLogo className="w-4 h-4 shrink-0" />
             {!isCompact && <span className="truncate">Đăng nhập với Google</span>}

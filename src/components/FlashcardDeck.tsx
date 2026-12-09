@@ -112,7 +112,7 @@ export function FlashcardDeck({
 
   if (vocab.length === 0) {
     return (
-      <div className="rounded-3xl bg-white border border-[#E7E2D8] p-12 text-center text-[#64748B]">
+      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-12 text-center text-[#5B554C]">
         Bài học này chưa có từ vựng để lật thẻ.
       </div>
     )
@@ -120,19 +120,19 @@ export function FlashcardDeck({
 
   if (cards.length === 0) {
     return (
-      <div className="rounded-3xl bg-white border border-[#E7E2D8] p-12 text-center">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#ECFDF5] flex items-center justify-center">
-          <CheckCircle2 className="w-8 h-8 text-[#10B981]" />
+      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-12 text-center">
+        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#EEF5F0] flex items-center justify-center">
+          <CheckCircle2 className="w-8 h-8 text-[#4A7C59]" />
         </div>
-        <h3 className="text-lg font-bold text-[#1E293B] mb-1">
+        <h3 className="text-lg font-bold text-[#1F1C18] mb-1">
           Tuyệt vời! Bạn đã thuộc tất cả từ vựng bài này 🎉
         </h3>
-        <p className="text-sm text-[#64748B] mb-5">
+        <p className="text-sm text-[#5B554C] mb-5">
           Tắt bộ lọc "Chưa thuộc" để ôn lại toàn bộ bộ thẻ.
         </p>
         <button
           onClick={() => setOnlyUnmastered(false)}
-          className="px-4 py-2 rounded-xl bg-[#D94F3D] text-white text-sm font-semibold cursor-pointer"
+          className="px-4 py-2 rounded-xl bg-[#C83E2B] text-white text-sm font-semibold cursor-pointer"
         >
           Xem lại toàn bộ thẻ
         </button>
@@ -150,8 +150,8 @@ export function FlashcardDeck({
     <div className="max-w-2xl mx-auto">
       {/* Controls Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div className="text-sm font-semibold text-[#475569]">
-          Thẻ <span className="text-[#1E293B]">{safeIndex + 1}</span> / {cards.length}
+        <div className="text-sm font-semibold text-[#5B554C]">
+          Thẻ <span className="text-[#1F1C18]">{safeIndex + 1}</span> / {cards.length}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -159,8 +159,8 @@ export function FlashcardDeck({
             onClick={() => setSlowMode((s) => !s)}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
               slowMode
-                ? 'bg-[#EEF2FF] border-[#C7D2FE] text-[#4338CA]'
-                : 'bg-white border-[#E2DCD0] text-[#64748B] hover:text-[#1E293B]'
+                ? 'bg-[#EDF2F8] border-[#C8D6E8] text-[#1F3A5F]'
+                : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18]'
             }`}
           >
             Tốc độ: {slowMode ? '0.7x (Chậm)' : '1.0x'}
@@ -174,8 +174,8 @@ export function FlashcardDeck({
             }}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
               onlyUnmastered
-                ? 'bg-[#FEF3C7] border-[#FDE68A] text-[#92400E]'
-                : 'bg-white border-[#E2DCD0] text-[#64748B] hover:text-[#1E293B]'
+                ? 'bg-[#FBF4E4] border-[#E9D5A3] text-[#7A4F0F]'
+                : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18]'
             }`}
           >
             <Filter className="w-3.5 h-3.5" />
@@ -184,7 +184,7 @@ export function FlashcardDeck({
 
           <button
             onClick={handleShuffle}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-[#E2DCD0] text-[#64748B] hover:text-[#1E293B] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FFFDF9] border border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] transition cursor-pointer"
           >
             <Shuffle className="w-3.5 h-3.5" />
             Trộn thẻ
@@ -202,10 +202,13 @@ export function FlashcardDeck({
             isFlipped ? 'rotate-y-180' : ''
           }`}
         >
-          {/* FRONT */}
-          <div className="absolute inset-0 backface-hidden rounded-3xl bg-white border border-[#E7E2D8] shadow-[0_12px_36px_rgba(30,41,59,0.06)] p-7 sm:p-10 flex flex-col items-center justify-between">
+          {/* FRONT — Japanese Washi Karuta Stationery Card */}
+          <div className="absolute inset-0 backface-hidden rounded-3xl washi-karuta bg-kumiko p-7 sm:p-10 flex flex-col items-center justify-between">
             <div className="w-full flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#94A3B8]">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8A8275] flex items-center gap-2">
+                <span className="jp-hanko text-[10px] font-bold leading-none px-1 py-0.5 rounded-[2px]">
+                  表
+                </span>
                 Mặt trước • Nhấn để lật
               </span>
               <button
@@ -213,7 +216,7 @@ export function FlashcardDeck({
                   e.stopPropagation()
                   speakJapanese(currentHiragana || current.kanji, slowMode ? 0.7 : 0.95)
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#FAF3E8] text-[#2B3A67] text-xs font-semibold border border-[#E7E2D8] transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F7F3EA] hover:bg-[#FBF4E4] text-[#1F3A5F] text-xs font-semibold border border-[#DDD4C3] transition cursor-pointer"
               >
                 <Volume2 className="w-4 h-4" />
                 Nghe (A)
@@ -222,65 +225,65 @@ export function FlashcardDeck({
 
             <div className="flex flex-col items-center text-center my-auto">
               {showIllustration && (
-                <div className="w-24 h-24 rounded-3xl bg-[#FAF8F5] border border-[#EDE8DF] flex items-center justify-center p-3 mb-5">
+                <div className="w-22 h-22 rounded-2xl bg-[#F7F3EA] border border-[#E5DEC9] flex items-center justify-center p-3 mb-5">
                   <StickerImage sticker={current.sticker} alt={current.meaning} size="lg" />
                 </div>
               )}
-              <div className="font-jp text-4xl sm:text-5xl font-bold text-[#1E293B] tracking-wide mb-2">
+              <div className="font-mincho text-4xl sm:text-5xl font-bold text-[#1F1C18] tracking-wide mb-2">
                 {current.kanji}
               </div>
               {currentHiragana && currentHiragana !== current.kanji && (
-                <div className="font-jp text-lg text-[#64748B] font-medium">
+                <div className="font-jp text-lg text-[#5B554C] font-medium">
                   {currentHiragana}
                 </div>
               )}
               {showRomaji && currentRomaji && (
-                <div className="text-sm text-[#94A3B8] font-medium mt-1">
+                <div className="text-sm text-[#8A8275] font-medium mt-1">
                   {currentRomaji}
                 </div>
               )}
             </div>
 
-            <div className="text-xs text-[#94A3B8] flex items-center gap-1.5">
+            <div className="text-xs text-[#8A8275] flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5" />
               Nhấn Space hoặc chạm vào thẻ để xem nghĩa & ví dụ ngữ pháp
             </div>
           </div>
 
-          {/* BACK */}
-          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-[#FFFDF9] border-2 border-[#D94F3D]/30 shadow-[0_12px_36px_rgba(30,41,59,0.08)] p-6 sm:p-8 flex flex-col justify-between">
+          {/* BACK — Vermilion-accented Washi Back */}
+          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl washi-karuta border-[#C83E2B]/40 p-6 sm:p-8 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-3">
                 {showIllustration && (
                   <StickerImage sticker={current.sticker} alt={current.meaning} size="sm" />
                 )}
                 <div>
-                  <div className="font-jp font-bold text-lg text-[#1E293B] leading-tight">
+                  <div className="font-mincho font-bold text-lg text-[#1F1C18] leading-tight">
                     {current.kanji}
                   </div>
-                  <div className="font-jp text-xs text-[#64748B]">
+                  <div className="font-jp text-xs text-[#5B554C]">
                     {currentHiragana}
                     {showRomaji && currentRomaji ? ` (${currentRomaji})` : ''}
                   </div>
                 </div>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#FAF3E8] text-[#B45309] border border-[#EFE2CE]">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3]">
                 {current.example.grammarPoint}
               </span>
             </div>
 
             <div className="text-center my-3">
-              <div className="text-xs uppercase tracking-wider text-[#94A3B8] font-semibold mb-1">
+              <div className="text-[11px] uppercase tracking-[0.14em] text-[#8A8275] font-semibold mb-1">
                 Nghĩa tiếng Việt
               </div>
-              <div className="text-2xl sm:text-3xl font-bold text-[#D94F3D]">
+              <div className="font-display text-2xl sm:text-3xl font-bold text-[#C83E2B]">
                 {current.meaning}
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white border border-[#E7E2D8] p-4">
+            <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-4">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#2B3A67]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#1F3A5F]">
                   Ví dụ câu áp dụng ngữ pháp
                 </span>
                 <button
@@ -288,24 +291,24 @@ export function FlashcardDeck({
                     e.stopPropagation()
                     speakJapanese(current.example.japanese, slowMode ? 0.7 : 0.95)
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF8F5] hover:bg-[#FAF3E8] text-[#2B3A67] text-xs font-semibold transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F7F3EA] hover:bg-[#FBF4E4] text-[#1F3A5F] text-xs font-semibold transition cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" />
                   Đọc câu
                 </button>
               </div>
-              <div className="font-jp text-base sm:text-lg font-semibold text-[#1E293B]">
+              <div className="font-jp text-base sm:text-lg font-semibold text-[#1F1C18]">
                 {current.example.japanese}
               </div>
-              <div className="font-jp text-xs text-[#64748B] mt-0.5">
+              <div className="font-jp text-xs text-[#5B554C] mt-0.5">
                 {current.example.reading}
               </div>
               {showRomaji && current.example.reading && (
-                <div className="text-[11px] italic text-[#94A3B8] mt-0.5">
+                <div className="text-[11px] italic text-[#8A8275] mt-0.5">
                   {kanaToRomaji(current.example.reading)}
                 </div>
               )}
-              <div className="text-sm text-[#334155] mt-2 pt-2 border-t border-[#F1EDE6]">
+              <div className="text-sm text-[#3D3831] mt-2 pt-2 border-t border-[#EFE9DC]">
                 {current.example.vietnamese}
               </div>
             </div>
@@ -317,7 +320,7 @@ export function FlashcardDeck({
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={goPrev}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-[#E2DCD0] hover:bg-[#FAF8F5] text-sm font-semibold text-[#334155] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-sm font-semibold text-[#3D3831] transition cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
           Trước
@@ -329,7 +332,7 @@ export function FlashcardDeck({
               onToggleMastered(current.id, false)
               goNext()
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#B91C1C] border border-[#FECACA] text-sm font-semibold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FDF1EE] hover:bg-[#FAE3DC] text-[#9F2B1C] border border-[#F2C9C0] text-sm font-semibold transition cursor-pointer"
           >
             <XCircle className="w-4 h-4" />
             Chưa thuộc
@@ -341,8 +344,8 @@ export function FlashcardDeck({
             }}
             className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer ${
               isCurrentMastered
-                ? 'bg-[#059669] text-white'
-                : 'bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#047857] border border-[#A7F3D0]'
+                ? 'bg-[#3F6A4A] text-white'
+                : 'bg-[#EEF5F0] hover:bg-[#DCECE0] text-[#3F6A4A] border border-[#BDD6C4]'
             }`}
           >
             <CheckCircle2 className="w-4 h-4" />
@@ -352,7 +355,7 @@ export function FlashcardDeck({
 
         <button
           onClick={goNext}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-[#E2DCD0] hover:bg-[#FAF8F5] text-sm font-semibold text-[#334155] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-sm font-semibold text-[#3D3831] transition cursor-pointer"
         >
           Tiếp
           <ChevronRight className="w-4 h-4" />

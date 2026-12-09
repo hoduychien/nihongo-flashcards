@@ -38,7 +38,7 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
 
   if (items.length < 4) {
     return (
-      <div className="rounded-3xl bg-white border border-[#E7E2D8] p-12 text-center text-[#64748B]">
+      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-12 text-center text-[#5B554C]">
         Cần ít nhất 4 chữ Kanji trong nhóm hiện tại để tạo bài kiểm tra trắc nghiệm.
       </div>
     )
@@ -56,17 +56,17 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
   if (index >= questions.length) {
     const accuracy = Math.round((score / questions.length) * 100)
     return (
-      <div className="max-w-lg mx-auto rounded-3xl bg-white border border-[#E7E2D8] p-8 sm:p-10 text-center shadow-sm">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-[#FEF3C7] flex items-center justify-center mb-4">
-          <Trophy className="w-8 h-8 text-[#D97706]" />
+      <div className="max-w-lg mx-auto rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-8 sm:p-10 text-center shadow-sm">
+        <div className="w-16 h-16 mx-auto rounded-2xl bg-[#FBF4E4] flex items-center justify-center mb-4">
+          <Trophy className="w-8 h-8 text-[#B87A1E]" />
         </div>
-        <h3 className="text-2xl font-bold text-[#1E293B] mb-2">Hoàn thành Quiz Kanji!</h3>
-        <p className="text-sm text-[#64748B] mb-6">
-          Bạn trả lời đúng <strong className="text-[#065F46]">{score}/{questions.length}</strong> câu ({accuracy}%).
+        <h3 className="text-2xl font-bold text-[#1F1C18] mb-2">Hoàn thành Quiz Kanji!</h3>
+        <p className="text-sm text-[#5B554C] mb-6">
+          Bạn trả lời đúng <strong className="text-[#2F5238]">{score}/{questions.length}</strong> câu ({accuracy}%).
         </p>
         <button
           onClick={() => restart()}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white text-sm font-semibold transition cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-white text-sm font-semibold transition cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
           Làm lượt mới
@@ -94,23 +94,23 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
   return (
     <div className="max-w-2xl mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div className="flex items-center gap-3 text-sm font-semibold text-[#475569]">
+        <div className="flex items-center gap-3 text-sm font-semibold text-[#5B554C]">
           <span>
-            Câu <strong className="text-[#1E293B]">{index + 1}</strong>/{questions.length}
+            Câu <strong className="text-[#1F1C18]">{index + 1}</strong>/{questions.length}
           </span>
-          <span className="inline-flex items-center gap-1 text-[#D97706]">
+          <span className="inline-flex items-center gap-1 text-[#B87A1E]">
             <Flame className="w-4 h-4" />
             Chuỗi: {streak}
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-[#E2DCD0]">
+        <div className="flex items-center gap-1.5 bg-[#FFFDF9] p-1 rounded-xl border border-[#DDD4C3]">
           <button
             onClick={() => restart('kanji-to-meaning')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
               direction === 'kanji-to-meaning'
-                ? 'bg-[#2B3A67] text-white'
-                : 'text-[#64748B] hover:text-[#1E293B]'
+                ? 'bg-[#1F3A5F] text-white'
+                : 'text-[#5B554C] hover:text-[#1F1C18]'
             }`}
           >
             Kanji → Hán Việt / Nghĩa
@@ -119,8 +119,8 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
             onClick={() => restart('meaning-to-kanji')}
             className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
               direction === 'meaning-to-kanji'
-                ? 'bg-[#2B3A67] text-white'
-                : 'text-[#64748B] hover:text-[#1E293B]'
+                ? 'bg-[#1F3A5F] text-white'
+                : 'text-[#5B554C] hover:text-[#1F1C18]'
             }`}
           >
             Nghĩa → Kanji
@@ -128,25 +128,25 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
         </div>
       </div>
 
-      <div className="rounded-3xl bg-white border border-[#E7E2D8] p-6 sm:p-8 shadow-sm">
+      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-6 sm:p-8 shadow-sm">
         <div className="flex flex-col items-center text-center mb-7">
           {direction === 'kanji-to-meaning' ? (
-            <div className="relative w-32 h-32 rounded-3xl bg-[#FAF8F5] border-2 border-[#E2DCD0] flex items-center justify-center">
-              <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-[#DDD6C9]" />
-              <div className="absolute inset-y-0 left-1/2 border-l border-dashed border-[#DDD6C9]" />
-              <span className="relative font-jp text-7xl font-bold text-[#1E293B]">
+            <div className="relative w-32 h-32 rounded-3xl bg-[#F7F3EA] border-2 border-[#DDD4C3] flex items-center justify-center">
+              <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-[#D1C6B3]" />
+              <div className="absolute inset-y-0 left-1/2 border-l border-dashed border-[#D1C6B3]" />
+              <span className="relative font-jp text-7xl font-bold text-[#1F1C18]">
                 {q.target.kanji}
               </span>
             </div>
           ) : (
             <div>
-              <span className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#2B3A67] text-white mb-2">
+              <span className="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#1F3A5F] text-white mb-2">
                 {q.target.hanViet}
               </span>
-              <div className="text-2xl sm:text-3xl font-bold text-[#1E293B]">
+              <div className="text-2xl sm:text-3xl font-bold text-[#1F1C18]">
                 {q.target.meaning}
               </div>
-              <div className="text-xs text-[#64748B] mt-1 font-jp">
+              <div className="text-xs text-[#5B554C] mt-1 font-jp">
                 On: {q.target.onyomi} • Kun: {q.target.kunyomi}
               </div>
             </div>
@@ -158,14 +158,14 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
             const isThisSelected = selectedId === opt.id
             const isThisCorrect = opt.id === q.target.id
 
-            let cls = 'bg-[#FAF8F5] hover:bg-[#F3EFE8] border-[#E7E2D8] text-[#1E293B]'
+            let cls = 'bg-[#F7F3EA] hover:bg-[#EFE9DC] border-[#DDD4C3] text-[#1F1C18]'
             if (isAnswered) {
               if (isThisCorrect) {
-                cls = 'bg-[#ECFDF5] border-[#10B981] text-[#065F46]'
+                cls = 'bg-[#EEF5F0] border-[#4A7C59] text-[#2F5238]'
               } else if (isThisSelected) {
-                cls = 'bg-[#FEF2F2] border-[#EF4444] text-[#991B1B]'
+                cls = 'bg-[#FDF1EE] border-[#C83E2B] text-[#8C2417]'
               } else {
-                cls = 'bg-[#FAF8F5] border-[#E7E2D8] text-[#94A3B8] opacity-60'
+                cls = 'bg-[#F7F3EA] border-[#DDD4C3] text-[#8A8275] opacity-60'
               }
             }
 
@@ -188,10 +188,10 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
                 )}
 
                 {isAnswered && isThisCorrect && (
-                  <CheckCircle2 className="w-5 h-5 text-[#10B981] shrink-0" />
+                  <CheckCircle2 className="w-5 h-5 text-[#4A7C59] shrink-0" />
                 )}
                 {isAnswered && isThisSelected && !isThisCorrect && (
-                  <XCircle className="w-5 h-5 text-[#EF4444] shrink-0" />
+                  <XCircle className="w-5 h-5 text-[#C83E2B] shrink-0" />
                 )}
               </button>
             )
@@ -199,11 +199,11 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
         </div>
 
         {isAnswered && (
-          <div className="mt-4 pt-4 border-t border-[#F1EDE6]">
+          <div className="mt-4 pt-4 border-t border-[#EFE9DC]">
             <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3">
               <div
                 className={`text-sm font-bold ${
-                  isCorrect ? 'text-[#059669]' : 'text-[#DC2626]'
+                  isCorrect ? 'text-[#3F6A4A]' : 'text-[#B53322]'
                 }`}
               >
                 {isCorrect
@@ -216,14 +216,14 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
                   setSelectedId(null)
                   setIndex((i) => i + 1)
                 }}
-                className="px-4 py-2 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white font-semibold text-sm transition cursor-pointer shadow-xs shrink-0"
+                className="px-4 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-white font-semibold text-sm transition cursor-pointer shadow-xs shrink-0"
               >
                 {index + 1 < questions.length ? 'Câu tiếp theo →' : 'Xem kết quả'}
               </button>
             </div>
 
-            <div className="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] px-3.5 py-2.5 text-xs sm:text-sm text-[#78350F] mb-2.5">
-              <span className="font-bold text-[#B45309] inline-flex items-center gap-1 mr-1.5">
+            <div className="rounded-xl bg-[#FCF7EB] border border-[#E9D5A3] px-3.5 py-2.5 text-xs sm:text-sm text-[#6B4410] mb-2.5">
+              <span className="font-bold text-[#8E5D12] inline-flex items-center gap-1 mr-1.5">
                 <Lightbulb className="w-3.5 h-3.5" />
                 Cách nhớ ({q.target.components}):
               </span>
@@ -236,12 +236,12 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
                   key={idx}
                   type="button"
                   onClick={() => speakJapanese(rw.word)}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8] hover:border-[#2B3A67] text-xs cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] hover:border-[#1F3A5F] text-xs cursor-pointer"
                 >
-                  <span className="font-jp font-bold text-[#1E293B]">{rw.word}</span>
-                  <span className="font-jp text-[#64748B]">({rw.reading})</span>
-                  <span className="text-[#D94F3D] font-medium">{rw.meaning}</span>
-                  <Volume2 className="w-3 h-3 text-[#2B3A67]" />
+                  <span className="font-jp font-bold text-[#1F1C18]">{rw.word}</span>
+                  <span className="font-jp text-[#5B554C]">({rw.reading})</span>
+                  <span className="text-[#C83E2B] font-medium">{rw.meaning}</span>
+                  <Volume2 className="w-3 h-3 text-[#1F3A5F]" />
                 </button>
               ))}
             </div>

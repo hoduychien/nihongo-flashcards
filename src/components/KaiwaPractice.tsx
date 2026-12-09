@@ -109,16 +109,16 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
   return (
     <div className="max-w-3xl mx-auto space-y-5">
       {/* Header & Controls Card */}
-      <div className="rounded-3xl bg-white border border-[#E7E2D8] p-6 shadow-xs">
+      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#3730A3] mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EDF2F8] text-[#1F3A5F] mb-2">
               <MessageSquare className="w-3.5 h-3.5" />
               会話 • Luyện nói chuẩn Minna no Nihongo
             </div>
-            <h2 className="font-jp text-2xl font-bold text-[#1E293B]">{kaiwa.title}</h2>
-            <p className="text-sm font-semibold text-[#D94F3D] mt-0.5">{kaiwa.titleVi}</p>
-            <p className="text-xs sm:text-sm text-[#64748B] mt-2 leading-relaxed">
+            <h2 className="font-jp text-2xl font-bold text-[#1F1C18]">{kaiwa.title}</h2>
+            <p className="text-sm font-semibold text-[#C83E2B] mt-0.5">{kaiwa.titleVi}</p>
+            <p className="text-xs sm:text-sm text-[#5B554C] mt-2 leading-relaxed">
               {kaiwa.context}
             </p>
           </div>
@@ -127,8 +127,8 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
             onClick={handlePlayAll}
             className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer shrink-0 ${
               isPlayingAll
-                ? 'bg-[#DC2626] hover:bg-[#B91C1C] text-white'
-                : 'bg-[#2B3A67] hover:bg-[#1E293B] text-white'
+                ? 'bg-[#B53322] hover:bg-[#9F2B1C] text-white'
+                : 'bg-[#1F3A5F] hover:bg-[#1F1C18] text-white'
             }`}
           >
             {isPlayingAll ? (
@@ -146,28 +146,28 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
         </div>
 
         {/* Display & Role-play Controls */}
-        <div className="mt-5 pt-4 border-t border-[#F1EDE6] flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-5 pt-4 border-t border-[#EFE9DC] flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setSlowMode((s) => !s)}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                 slowMode
-                  ? 'bg-[#EEF2FF] border-[#C7D2FE] text-[#4338CA]'
-                  : 'bg-[#FAF8F5] border-[#E2DCD0] text-[#475569]'
+                  ? 'bg-[#EDF2F8] border-[#C8D6E8] text-[#1F3A5F]'
+                  : 'bg-[#F7F3EA] border-[#DDD4C3] text-[#5B554C]'
               }`}
             >
               Tốc độ: {slowMode ? '0.75x (Chậm)' : '1.0x'}
             </button>
             <button
               onClick={() => setShowReading((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FAF8F5] border border-[#E2DCD0] text-[#475569] hover:text-[#1E293B] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F7F3EA] border border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] cursor-pointer"
             >
               {showReading ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
               Hiragana
             </button>
             <button
               onClick={() => setShowVietnamese((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FAF8F5] border border-[#E2DCD0] text-[#475569] hover:text-[#1E293B] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F7F3EA] border border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] cursor-pointer"
             >
               {showVietnamese ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
               Dịch Việt
@@ -176,8 +176,8 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
 
           {/* Role-play Selector */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B] mr-1">
-              <Mic className="w-3.5 h-3.5 text-[#D94F3D]" />
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B554C] mr-1">
+              <Mic className="w-3.5 h-3.5 text-[#C83E2B]" />
               Đóng vai:
             </span>
             <button
@@ -187,8 +187,8 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
               }}
               className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
                 rolePlaySpeaker === null
-                  ? 'bg-[#1E293B] text-white'
-                  : 'bg-[#FAF8F5] text-[#64748B] hover:text-[#1E293B]'
+                  ? 'bg-[#1F1C18] text-white'
+                  : 'bg-[#F7F3EA] text-[#5B554C] hover:text-[#1F1C18]'
               }`}
             >
               Tắt
@@ -202,8 +202,8 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
                 }}
                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold font-jp transition cursor-pointer ${
                   rolePlaySpeaker === sp
-                    ? 'bg-[#D94F3D] text-white'
-                    : 'bg-[#FAF8F5] text-[#475569] hover:text-[#1E293B]'
+                    ? 'bg-[#C83E2B] text-white'
+                    : 'bg-[#F7F3EA] text-[#5B554C] hover:text-[#1F1C18]'
                 }`}
               >
                 {sp}
@@ -213,7 +213,7 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
         </div>
 
         {rolePlaySpeaker && (
-          <div className="mt-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] px-3.5 py-2.5 text-xs text-[#92400E]">
+          <div className="mt-3 rounded-xl bg-[#FCF7EB] border border-[#E9D5A3] px-3.5 py-2.5 text-xs text-[#7A4F0F]">
             Chế độ đóng vai <strong className="font-jp">{rolePlaySpeaker}</strong> đang bật: Lời thoại tiếng Nhật của{' '}
             <strong className="font-jp">{rolePlaySpeaker}</strong> sẽ được che lại để bạn tự nhìn nghĩa tiếng Việt và tập nói to! Nhấn vào khung lời thoại để xem gợi ý.
           </div>
@@ -243,18 +243,18 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
                   isHiddenRole ? 'cursor-pointer' : ''
                 } ${
                   isActive
-                    ? 'border-[#D94F3D] bg-[#FFF8F6] ring-2 ring-[#D94F3D]/20 shadow-sm'
+                    ? 'border-[#C83E2B] bg-[#FFF8F6] ring-2 ring-[#C83E2B]/20 shadow-sm'
                     : isSecondSpeaker
                       ? 'bg-[#F4F6FB] border-[#DCE3F2]'
-                      : 'bg-white border-[#E7E2D8]'
+                      : 'bg-[#FFFDF9] border-[#DDD4C3]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-3 mb-1.5">
                   <span
                     className={`font-jp text-xs font-bold px-2.5 py-0.5 rounded-full ${
                       isSecondSpeaker
-                        ? 'bg-[#2B3A67] text-white'
-                        : 'bg-[#FAF3E8] text-[#B45309] border border-[#EFE2CE]'
+                        ? 'bg-[#1F3A5F] text-white'
+                        : 'bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3]'
                     }`}
                   >
                     {line.speaker}
@@ -266,7 +266,7 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
                       e.stopPropagation()
                       handlePlaySingle(idx, line.japanese)
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white border border-[#E2DCD0] text-[#2B3A67] text-xs font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFFDF9]/80 hover:bg-[#FFFDF9] border border-[#DDD4C3] text-[#1F3A5F] text-xs font-semibold cursor-pointer"
                     title="Nghe câu thoại này"
                   >
                     <Volume2 className="w-3.5 h-3.5" />
@@ -275,23 +275,23 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
                 </div>
 
                 {isHiddenRole ? (
-                  <div className="rounded-xl border border-dashed border-[#D94F3D]/50 bg-white/80 px-3.5 py-3 my-1 text-center">
-                    <div className="text-xs font-semibold text-[#D94F3D]">
+                  <div className="rounded-xl border border-dashed border-[#C83E2B]/50 bg-[#FFFDF9]/80 px-3.5 py-3 my-1 text-center">
+                    <div className="text-xs font-semibold text-[#C83E2B]">
                       🎤 Đến lượt bạn nói! (Chạm để hiện tiếng Nhật)
                     </div>
                   </div>
                 ) : (
                   <>
-                    <p className="font-jp text-base sm:text-lg font-semibold text-[#1E293B] leading-relaxed">
+                    <p className="font-jp text-base sm:text-lg font-semibold text-[#1F1C18] leading-relaxed">
                       {line.japanese}
                     </p>
                     {showReading && (
-                      <p className="font-jp text-xs text-[#64748B] mt-0.5">
+                      <p className="font-jp text-xs text-[#5B554C] mt-0.5">
                         {line.reading}
                       </p>
                     )}
                     {showRomaji && line.reading && (
-                      <p className="text-[11px] italic text-[#94A3B8] mt-0.5">
+                      <p className="text-[11px] italic text-[#8A8275] mt-0.5">
                         {kanaToRomaji(line.reading)}
                       </p>
                     )}
@@ -299,7 +299,7 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
                 )}
 
                 {(showVietnamese || isHiddenRole) && (
-                  <p className="text-xs sm:text-sm text-[#334155] mt-2 pt-2 border-t border-black/5">
+                  <p className="text-xs sm:text-sm text-[#3D3831] mt-2 pt-2 border-t border-black/5">
                     {line.vietnamese}
                   </p>
                 )}

@@ -116,30 +116,32 @@ export function KanjiStudio({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
       {/* Header Banner */}
-      <section className="rounded-3xl bg-white border border-[#E7E2D8] p-6 sm:p-8 shadow-[0_6px_24px_rgba(30,41,59,0.04)] mb-7">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EEF2FF] border border-[#C7D2FE] text-[#3730A3] text-xs font-semibold mb-3">
-              <BookOpen className="w-3.5 h-3.5" />
-              Học Kanji qua Chiết tự • Hình tượng cách nhớ • Từ vựng liên quan
+      <section className="relative overflow-hidden rounded-3xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_6px_24px_rgba(31,28,24,0.04)] mb-7">
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#1F3A5F] via-[#1F3A5F]/70 to-[#C83E2B]" />
+        <div className="p-6 sm:p-8">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EDF2F8] border border-[#C8D6E8] text-[#1F3A5F] text-xs font-semibold mb-3">
+                <BookOpen className="w-3.5 h-3.5" />
+                Học Kanji qua Chiết tự • Hình tượng cách nhớ • Từ vựng liên quan
+              </div>
+              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1F1C18] flex items-center gap-2.5 flex-wrap">
+                <span>{activeDeck?.title}</span>
+                <span className="font-mincho text-[#C83E2B]">漢字</span>
+              </h1>
+              <p className="text-sm text-[#5B554C] mt-1.5 max-w-2xl">
+                {activeDeck?.description}
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B] flex items-center gap-2.5 flex-wrap">
-              <span>{activeDeck?.title}</span>
-              <span className="font-jp text-[#D94F3D]">漢字</span>
-            </h1>
-            <p className="text-sm text-[#475569] mt-1.5 max-w-2xl">
-              {activeDeck?.description}
-            </p>
-          </div>
 
           <div className="flex flex-col sm:items-end gap-2 shrink-0 min-w-[200px]">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#065F46]">
-              <CheckCircle2 className="w-4 h-4 text-[#10B981]" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#2F5238]">
+              <CheckCircle2 className="w-4 h-4 text-[#4A7C59]" />
               Đã thuộc {masteredCount}/{allItems.length} chữ ({pct}%)
             </div>
-            <div className="w-full sm:w-52 h-2.5 rounded-full bg-[#F1EDE6] overflow-hidden">
+            <div className="w-full sm:w-52 h-2.5 rounded-full bg-[#EFE9DC] overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#10B981] transition-all duration-300"
+                className="h-full rounded-full bg-[#4A7C59] transition-all duration-300"
                 style={{ width: `${pct}%` }}
               />
             </div>
@@ -147,7 +149,7 @@ export function KanjiStudio({
         </div>
 
         {/* Deck switcher (if multiple decks) + Tabs + Add Kanji */}
-        <div className="mt-6 pt-5 border-t border-[#F1EDE6] flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-6 pt-5 border-t border-[#EFE9DC] flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
             {(
               [
@@ -164,8 +166,8 @@ export function KanjiStudio({
                   onClick={() => setActiveTab(tab.id)}
                   className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
                     active
-                      ? 'bg-[#2B3A67] text-white shadow-xs'
-                      : 'bg-[#FAF8F5] text-[#475569] hover:text-[#1E293B] hover:bg-[#F1EDE6]'
+                      ? 'bg-[#1F3A5F] text-white shadow-xs'
+                      : 'bg-[#F7F3EA] text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#EFE9DC]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -195,12 +197,13 @@ export function KanjiStudio({
 
             <button
               onClick={() => setShowAddModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D94F3D] hover:bg-[#C24130] text-white text-xs font-semibold transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-[#FFFDF9] text-xs font-semibold transition cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               Thêm chữ Kanji
             </button>
           </div>
+        </div>
         </div>
       </section>
 
@@ -219,8 +222,8 @@ export function KanjiStudio({
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
                   active
-                    ? 'bg-[#1E293B] text-white border-[#1E293B]'
-                    : 'bg-white text-[#475569] border-[#E2DCD0] hover:border-[#2B3A67]'
+                    ? 'bg-[#1F1C18] text-white border-[#1F1C18]'
+                    : 'bg-[#FFFDF9] text-[#5B554C] border-[#DDD4C3] hover:border-[#1F3A5F]'
                 }`}
               >
                 {cat} <span className="opacity-70">({count})</span>
@@ -232,13 +235,13 @@ export function KanjiStudio({
         {activeTab === 'explore' && (
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#8A8275] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Tìm theo Kanji, Hán Việt, Onyomi, Kunyomi, nghĩa..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-[#E2DCD0] focus:border-[#2B3A67] focus:outline-none text-sm"
+                className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] focus:border-[#1F3A5F] focus:outline-none text-sm"
               />
             </div>
 
@@ -246,8 +249,8 @@ export function KanjiStudio({
               onClick={() => setOnlyBookmarked((b) => !b)}
               className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                 onlyBookmarked
-                  ? 'bg-[#FEF3C7] border-[#FDE68A] text-[#92400E]'
-                  : 'bg-white border-[#E2DCD0] text-[#475569] hover:text-[#1E293B]'
+                  ? 'bg-[#FBF4E4] border-[#E9D5A3] text-[#7A4F0F]'
+                  : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18]'
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
@@ -261,7 +264,7 @@ export function KanjiStudio({
       {activeTab === 'explore' && (
         <>
           {filteredItems.length === 0 ? (
-            <div className="rounded-2xl bg-white border border-[#E7E2D8] p-10 text-center text-sm text-[#64748B]">
+            <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center text-sm text-[#5B554C]">
               Không tìm thấy chữ Kanji nào phù hợp.
             </div>
           ) : (
@@ -276,33 +279,33 @@ export function KanjiStudio({
                     onClick={() => setDetailKanjiId(item.id)}
                     className={`group relative text-left rounded-2xl border p-4 transition-all cursor-pointer flex flex-col justify-between ${
                       isMastered
-                        ? 'bg-[#FCFFFD] border-[#A7F3D0] hover:border-[#10B981]'
-                        : 'bg-white border-[#E7E2D8] hover:border-[#2B3A67] hover:shadow-[0_8px_24px_rgba(30,41,59,0.07)]'
+                        ? 'bg-[#F6FAF7] border-[#BDD6C4] hover:border-[#4A7C59]'
+                        : 'bg-[#FFFDF9] border-[#DDD4C3] hover:border-[#1F3A5F] hover:shadow-[0_8px_24px_rgba(31,28,24,0.07)]'
                     }`}
                   >
                     <div className="flex items-center justify-between w-full mb-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FAF3E8] text-[#B45309]">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FBF4E4] text-[#8E5D12]">
                         {item.hanViet}
                       </span>
                       <div className="flex items-center gap-1">
                         {isBookmarked && (
-                          <Bookmark className="w-3.5 h-3.5 text-[#D97706]" fill="currentColor" />
+                          <Bookmark className="w-3.5 h-3.5 text-[#B87A1E]" fill="currentColor" />
                         )}
-                        {isMastered && <CheckCircle2 className="w-4 h-4 text-[#10B981]" />}
+                        {isMastered && <CheckCircle2 className="w-4 h-4 text-[#4A7C59]" />}
                       </div>
                     </div>
 
                     <div className="text-center my-2">
-                      <div className="font-jp text-5xl font-bold text-[#1E293B] group-hover:text-[#2B3A67] group-hover:scale-105 transition-transform leading-tight">
+                      <div className="font-jp text-5xl font-bold text-[#1F1C18] group-hover:text-[#1F3A5F] group-hover:scale-105 transition-transform leading-tight">
                         {item.kanji}
                       </div>
                     </div>
 
-                    <div className="mt-2 pt-2 border-t border-[#F4F1EA] text-center">
-                      <div className="text-xs font-bold text-[#D94F3D] line-clamp-1">
+                    <div className="mt-2 pt-2 border-t border-[#EFE9DC] text-center">
+                      <div className="text-xs font-bold text-[#C83E2B] line-clamp-1">
                         {item.meaning}
                       </div>
-                      <div className="font-jp text-[11px] text-[#64748B] truncate mt-0.5">
+                      <div className="font-jp text-[11px] text-[#5B554C] truncate mt-0.5">
                         {item.onyomi !== '—' ? item.onyomi : item.kunyomi}
                       </div>
                     </div>
@@ -339,15 +342,15 @@ export function KanjiStudio({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-3xl border border-[#E7E2D8] max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
+            className="bg-[#FFFDF9] rounded-3xl border border-[#DDD4C3] max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
           >
             {/* Top Bar */}
             <div className="flex items-center justify-between gap-3 mb-5">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FAF3E8] text-[#B45309] border border-[#EFE2CE]">
+                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3]">
                   {detailKanji.category}
                 </span>
-                <span className="text-xs text-[#94A3B8]">
+                <span className="text-xs text-[#8A8275]">
                   {detailIndex + 1} / {filteredItems.length}
                 </span>
               </div>
@@ -357,8 +360,8 @@ export function KanjiStudio({
                   onClick={() => onToggleBookmark(detailKanji.id)}
                   className={`p-2 rounded-xl transition cursor-pointer ${
                     progress.bookmarked[detailKanji.id]
-                      ? 'bg-[#FEF3C7] text-[#D97706]'
-                      : 'text-[#94A3B8] hover:bg-[#FAF8F5]'
+                      ? 'bg-[#FBF4E4] text-[#B87A1E]'
+                      : 'text-[#8A8275] hover:bg-[#F7F3EA]'
                   }`}
                   title="Đánh dấu ôn lại"
                 >
@@ -371,8 +374,8 @@ export function KanjiStudio({
                   onClick={() => onToggleMastered(detailKanji.id)}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${
                     progress.mastered[detailKanji.id]
-                      ? 'bg-[#059669] text-white'
-                      : 'bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]'
+                      ? 'bg-[#3F6A4A] text-white'
+                      : 'bg-[#EEF5F0] text-[#3F6A4A] border border-[#BDD6C4]'
                   }`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
@@ -380,7 +383,7 @@ export function KanjiStudio({
                 </button>
                 <button
                   onClick={() => setDetailKanjiId(null)}
-                  className="p-2 rounded-xl text-[#64748B] hover:bg-[#FAF8F5] cursor-pointer"
+                  className="p-2 rounded-xl text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -389,38 +392,38 @@ export function KanjiStudio({
 
             {/* Kanji Hero + Readings */}
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6">
-              <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-[#FAF8F5] border-2 border-[#E2DCD0] flex items-center justify-center shrink-0">
-                <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-[#DDD6C9]" />
-                <div className="absolute inset-y-0 left-1/2 border-l border-dashed border-[#DDD6C9]" />
-                <span className="relative font-jp text-7xl sm:text-8xl font-bold text-[#1E293B]">
+              <div className="relative w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-[#F7F3EA] border-2 border-[#DDD4C3] flex items-center justify-center shrink-0">
+                <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-[#D1C6B3]" />
+                <div className="absolute inset-y-0 left-1/2 border-l border-dashed border-[#D1C6B3]" />
+                <span className="relative font-jp text-7xl sm:text-8xl font-bold text-[#1F1C18]">
                   {detailKanji.kanji}
                 </span>
               </div>
 
               <div className="flex-1 text-center sm:text-left">
                 <div className="inline-flex items-center gap-2 mb-1.5">
-                  <span className="inline-flex items-center justify-center text-xs font-bold uppercase tracking-wider leading-none px-3 pt-[7px] pb-[6px] rounded-full bg-[#2B3A67] text-white">
+                  <span className="inline-flex items-center justify-center text-xs font-bold uppercase tracking-wider leading-none px-3 pt-[7px] pb-[6px] rounded-full bg-[#1F3A5F] text-white">
                     Hán Việt: {detailKanji.hanViet}
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#D94F3D] mb-3">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#C83E2B] mb-3">
                   {detailKanji.meaning}
                 </h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
-                  <div className="rounded-xl bg-[#FAF8F5] border border-[#EFECE6] px-3.5 py-2.5">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                  <div className="rounded-xl bg-[#F7F3EA] border border-[#EAE2D3] px-3.5 py-2.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B554C]">
                       Onyomi (Âm On)
                     </div>
-                    <div className="font-jp text-sm font-semibold text-[#1E293B] mt-0.5">
+                    <div className="font-jp text-sm font-semibold text-[#1F1C18] mt-0.5">
                       {detailKanji.onyomi}
                     </div>
                   </div>
-                  <div className="rounded-xl bg-[#FAF8F5] border border-[#EFECE6] px-3.5 py-2.5">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+                  <div className="rounded-xl bg-[#F7F3EA] border border-[#EAE2D3] px-3.5 py-2.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B554C]">
                       Kunyomi (Âm Kun)
                     </div>
-                    <div className="font-jp text-sm font-semibold text-[#1E293B] mt-0.5">
+                    <div className="font-jp text-sm font-semibold text-[#1F1C18] mt-0.5">
                       {detailKanji.kunyomi}
                     </div>
                   </div>
@@ -429,20 +432,20 @@ export function KanjiStudio({
             </div>
 
             {/* Mnemonic & Radicals */}
-            <div className="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-4 sm:p-5 mb-6">
-              <div className="flex items-center gap-2 text-sm font-bold text-[#B45309] mb-1.5">
+            <div className="rounded-2xl bg-[#FCF7EB] border border-[#E9D5A3] p-4 sm:p-5 mb-6">
+              <div className="flex items-center gap-2 text-sm font-bold text-[#8E5D12] mb-1.5">
                 <Lightbulb className="w-4 h-4" />
                 Cách nhớ & Phân tích bộ thủ
               </div>
-              <div className="text-xs font-semibold text-[#92400E] bg-white/70 inline-block px-2.5 py-1 rounded-lg border border-[#FDE68A] mb-2">
+              <div className="text-xs font-semibold text-[#7A4F0F] bg-[#FFFDF9]/70 inline-block px-2.5 py-1 rounded-lg border border-[#E9D5A3] mb-2">
                 Cấu tạo: {detailKanji.components}
               </div>
-              <p className="text-sm text-[#78350F] leading-relaxed">{detailKanji.mnemonic}</p>
+              <p className="text-sm text-[#6B4410] leading-relaxed">{detailKanji.mnemonic}</p>
             </div>
 
             {/* Curated Related Vocabulary */}
             <div className="mb-5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#5B554C] mb-2.5">
                 Từ vựng tiêu biểu chứa chữ「{detailKanji.kanji}」
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -450,16 +453,16 @@ export function KanjiStudio({
                   <button
                     key={idx}
                     onClick={() => speakJapanese(rw.word)}
-                    className="text-left rounded-2xl bg-[#FAF8F5] hover:bg-[#FAF3E8] border border-[#E7E2D8] p-3.5 transition cursor-pointer group"
+                    className="text-left rounded-2xl bg-[#F7F3EA] hover:bg-[#FBF4E4] border border-[#DDD4C3] p-3.5 transition cursor-pointer group"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-jp font-bold text-base text-[#1E293B]">
+                      <span className="font-jp font-bold text-base text-[#1F1C18]">
                         {rw.word}
                       </span>
-                      <Volume2 className="w-4 h-4 text-[#94A3B8] group-hover:text-[#2B3A67]" />
+                      <Volume2 className="w-4 h-4 text-[#8A8275] group-hover:text-[#1F3A5F]" />
                     </div>
-                    <div className="font-jp text-xs text-[#64748B] mt-0.5">{rw.reading}</div>
-                    <div className="text-xs font-semibold text-[#D94F3D] mt-1">{rw.meaning}</div>
+                    <div className="font-jp text-xs text-[#5B554C] mt-0.5">{rw.reading}</div>
+                    <div className="text-xs font-semibold text-[#C83E2B] mt-1">{rw.meaning}</div>
                   </button>
                 ))}
               </div>
@@ -468,7 +471,7 @@ export function KanjiStudio({
             {/* Auto-matched Minna N5 Vocabulary */}
             {matchedTopicVocab.length > 0 && (
               <div className="mb-6">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2.5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#5B554C] mb-2.5">
                   Từ vựng mở rộng trong giáo trình Minna N5
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -476,22 +479,22 @@ export function KanjiStudio({
                     <button
                       key={vocab.id}
                       onClick={() => speakJapanese(vocab.hiragana || vocab.kanji)}
-                      className="text-left rounded-xl bg-white hover:bg-[#FAF8F5] border border-[#E7E2D8] px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer"
+                      className="text-left rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] border border-[#DDD4C3] px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer"
                     >
                       <div className="min-w-0">
                         <div className="flex items-baseline gap-2 flex-wrap">
-                          <span className="font-jp font-bold text-sm text-[#1E293B]">
+                          <span className="font-jp font-bold text-sm text-[#1F1C18]">
                             {vocab.kanji}
                           </span>
-                          <span className="font-jp text-xs text-[#64748B]">{vocab.hiragana}</span>
+                          <span className="font-jp text-xs text-[#5B554C]">{vocab.hiragana}</span>
                         </div>
-                        <div className="text-xs text-[#475569] truncate">{vocab.meaning}</div>
+                        <div className="text-xs text-[#5B554C] truncate">{vocab.meaning}</div>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F1EDE6] text-[#64748B]">
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#EFE9DC] text-[#5B554C]">
                           {lessonTitle}
                         </span>
-                        <Volume2 className="w-3.5 h-3.5 text-[#2B3A67]" />
+                        <Volume2 className="w-3.5 h-3.5 text-[#1F3A5F]" />
                       </div>
                     </button>
                   ))}
@@ -500,14 +503,14 @@ export function KanjiStudio({
             )}
 
             {/* Prev / Next Navigation */}
-            <div className="flex items-center justify-between pt-4 border-t border-[#F1EDE6]">
+            <div className="flex items-center justify-between pt-4 border-t border-[#EFE9DC]">
               <button
                 onClick={() => {
                   const prevIdx =
                     (detailIndex - 1 + filteredItems.length) % filteredItems.length
                   setDetailKanjiId(filteredItems[prevIdx].id)
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#F1EDE6] text-xs font-semibold text-[#334155] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] text-xs font-semibold text-[#3D3831] cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
                 Chữ trước
@@ -517,7 +520,7 @@ export function KanjiStudio({
                   const nextIdx = (detailIndex + 1) % filteredItems.length
                   setDetailKanjiId(filteredItems[nextIdx].id)
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-xs font-semibold text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-xs font-semibold text-white cursor-pointer"
               >
                 Chữ tiếp theo
                 <ChevronRight className="w-4 h-4" />
@@ -582,12 +585,12 @@ function AddKanjiModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl border border-[#E7E2D8] max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#FFFDF9] rounded-3xl border border-[#DDD4C3] max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-[#1E293B]">Thêm chữ Kanji mới</h2>
+          <h2 className="text-lg font-bold text-[#1F1C18]">Thêm chữ Kanji mới</h2>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-[#64748B] hover:bg-[#FAF8F5] cursor-pointer"
+            className="p-2 rounded-xl text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -596,82 +599,82 @@ function AddKanjiModal({
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="grid grid-cols-3 gap-2.5">
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1">Kanji *</label>
+              <label className="block text-xs font-semibold text-[#5B554C] mb-1">Kanji *</label>
               <input
                 required
                 value={kanji}
                 onChange={(e) => setKanji(e.target.value)}
                 placeholder="VD: 駅"
-                className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] font-jp text-lg text-center"
+                className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] font-jp text-lg text-center"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1">Hán Việt *</label>
+              <label className="block text-xs font-semibold text-[#5B554C] mb-1">Hán Việt *</label>
               <input
                 required
                 value={hanViet}
                 onChange={(e) => setHanViet(e.target.value)}
                 placeholder="VD: Dịch"
-                className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1">Nhóm</label>
+              <label className="block text-xs font-semibold text-[#5B554C] mb-1">Nhóm</label>
               <input
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
                 placeholder="N4, Đời sống..."
-                className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#475569] mb-1">Nghĩa *</label>
+            <label className="block text-xs font-semibold text-[#5B554C] mb-1">Nghĩa *</label>
             <input
               required
               value={meaning}
               onChange={(e) => setMeaning(e.target.value)}
               placeholder="VD: Nhà ga"
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-sm"
+              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1">Onyomi</label>
+              <label className="block text-xs font-semibold text-[#5B554C] mb-1">Onyomi</label>
               <input
                 value={onyomi}
                 onChange={(e) => setOnyomi(e.target.value)}
                 placeholder="VD: エキ"
-                className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] font-jp text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] font-jp text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#475569] mb-1">Kunyomi</label>
+              <label className="block text-xs font-semibold text-[#5B554C] mb-1">Kunyomi</label>
               <input
                 value={kunyomi}
                 onChange={(e) => setKunyomi(e.target.value)}
                 placeholder="VD: —"
-                className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] font-jp text-sm"
+                className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] font-jp text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#475569] mb-1">
+            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
               Phân tích bộ thủ
             </label>
             <input
               value={components}
               onChange={(e) => setComponents(e.target.value)}
               placeholder="VD: 馬 (Mã - ngựa) + 尺 (Xích - thước đo)"
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-sm"
+              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#475569] mb-1">
+            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
               Cách nhớ (Mnemonic)
             </label>
             <textarea
@@ -679,30 +682,30 @@ function AddKanjiModal({
               value={mnemonic}
               onChange={(e) => setMnemonic(e.target.value)}
               placeholder="Câu chuyện hình tượng giúp nhớ nhanh chữ Kanji này..."
-              className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-sm"
+              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
             />
           </div>
 
-          <div className="pt-2 border-t border-[#F1EDE6]">
-            <div className="text-xs font-bold text-[#2B3A67] mb-2">Từ vựng liên quan (tùy chọn)</div>
+          <div className="pt-2 border-t border-[#EFE9DC]">
+            <div className="text-xs font-bold text-[#1F3A5F] mb-2">Từ vựng liên quan (tùy chọn)</div>
             <div className="grid grid-cols-3 gap-2">
               <input
                 value={relWord}
                 onChange={(e) => setRelWord(e.target.value)}
                 placeholder="Từ (VD: 駅前)"
-                className="px-2.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] font-jp text-xs"
+                className="px-2.5 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] font-jp text-xs"
               />
               <input
                 value={relReading}
                 onChange={(e) => setRelReading(e.target.value)}
                 placeholder="Đọc (えきまえ)"
-                className="px-2.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] font-jp text-xs"
+                className="px-2.5 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] font-jp text-xs"
               />
               <input
                 value={relMeaning}
                 onChange={(e) => setRelMeaning(e.target.value)}
                 placeholder="Nghĩa (Trước ga)"
-                className="px-2.5 py-2 rounded-xl bg-[#FAF8F5] border border-[#E2DCD0] text-xs"
+                className="px-2.5 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-xs"
               />
             </div>
           </div>
@@ -711,13 +714,13 @@ function AddKanjiModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-sm text-[#64748B] hover:bg-[#FAF8F5] cursor-pointer"
+              className="px-4 py-2 rounded-xl text-sm text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#D94F3D] text-white text-sm font-semibold cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-[#C83E2B] text-white text-sm font-semibold cursor-pointer"
             >
               Lưu chữ Kanji
             </button>
