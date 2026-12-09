@@ -3,6 +3,7 @@ import { MINNA_N5_TOPIC } from './topics/minna-n5'
 import { MARUGOTO_N5_TOPIC } from './topics/marugoto-n5'
 import { JN5V_HCM26_08_TOPIC } from './topics/jn5v-hcm26-08'
 import { HIRA_KATA_TOPIC } from './topics/hira-kata'
+import { TONG_HOP_N5_TOPIC } from './topics/tong-hop-n5'
 
 /**
  * BUILT-IN TOPICS REGISTRY
@@ -16,4 +17,5 @@ export const BUILTIN_TOPICS: Topic[] = [
   MINNA_N5_TOPIC,
   MARUGOTO_N5_TOPIC,
   JN5V_HCM26_08_TOPIC,
+  TONG_HOP_N5_TOPIC,
 ]
