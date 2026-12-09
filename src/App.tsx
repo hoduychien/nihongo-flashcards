@@ -644,20 +644,6 @@ export function App() {
               onTabChange={setActiveLessonTab}
               progress={progress}
               displaySettings={displaySettings}
-              voice={voice}
-              onToggleVoice={handleToggleVoice}
-              onToggleIllustration={() =>
-                setDisplaySettings((prev) => ({
-                  ...prev,
-                  showIllustration: !prev.showIllustration,
-                }))
-              }
-              onToggleRomaji={() =>
-                setDisplaySettings((prev) => ({
-                  ...prev,
-                  showRomaji: !prev.showRomaji,
-                }))
-              }
               onBackToTopic={() => {
                 setSelectedLessonId(null)
                 setActiveLessonTab('vocab')

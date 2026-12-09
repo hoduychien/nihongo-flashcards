@@ -199,32 +199,44 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
         </div>
 
         {isAnswered && (
-          <div className="mt-6 pt-5 border-t border-[#F1EDE6]">
-            <div
-              className={`text-sm font-bold mb-2 ${
-                isCorrect ? 'text-[#059669]' : 'text-[#DC2626]'
-              }`}
-            >
-              {isCorrect
-                ? `Chính xác! ${q.target.kanji} (${q.target.hanViet}) — ${q.target.meaning}`
-                : `Chưa đúng — Đáp án: ${q.target.kanji} (${q.target.hanViet}) — ${q.target.meaning}`}
+          <div className="mt-4 pt-4 border-t border-[#F1EDE6]">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3">
+              <div
+                className={`text-sm font-bold ${
+                  isCorrect ? 'text-[#059669]' : 'text-[#DC2626]'
+                }`}
+              >
+                {isCorrect
+                  ? `Chính xác! ${q.target.kanji} (${q.target.hanViet}) — ${q.target.meaning}`
+                  : `Chưa đúng — Đáp án: ${q.target.kanji} (${q.target.hanViet}) — ${q.target.meaning}`}
+              </div>
+
+              <button
+                onClick={() => {
+                  setSelectedId(null)
+                  setIndex((i) => i + 1)
+                }}
+                className="px-4 py-2 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white font-semibold text-sm transition cursor-pointer shadow-xs shrink-0"
+              >
+                {index + 1 < questions.length ? 'Câu tiếp theo →' : 'Xem kết quả'}
+              </button>
             </div>
 
-            <div className="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-3.5 text-xs sm:text-sm text-[#78350F] mb-3">
-              <div className="font-bold text-[#B45309] flex items-center gap-1.5 mb-1">
+            <div className="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] px-3.5 py-2.5 text-xs sm:text-sm text-[#78350F] mb-2.5">
+              <span className="font-bold text-[#B45309] inline-flex items-center gap-1 mr-1.5">
                 <Lightbulb className="w-3.5 h-3.5" />
-                Cách nhớ ({q.target.components})
-              </div>
+                Cách nhớ ({q.target.components}):
+              </span>
               {q.target.mnemonic}
             </div>
 
-            <div className="flex flex-wrap gap-2 mb-4">
+            <div className="flex flex-wrap gap-2">
               {q.target.relatedWords.map((rw, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => speakJapanese(rw.word)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8] hover:border-[#2B3A67] text-xs cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FAF8F5] border border-[#E7E2D8] hover:border-[#2B3A67] text-xs cursor-pointer"
                 >
                   <span className="font-jp font-bold text-[#1E293B]">{rw.word}</span>
                   <span className="font-jp text-[#64748B]">({rw.reading})</span>
@@ -233,16 +245,6 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
                 </button>
               ))}
             </div>
-
-            <button
-              onClick={() => {
-                setSelectedId(null)
-                setIndex((i) => i + 1)
-              }}
-              className="w-full py-3 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white font-semibold text-sm transition cursor-pointer"
-            >
-              {index + 1 < questions.length ? 'Câu tiếp theo →' : 'Xem kết quả'}
-            </button>
           </div>
         )}
       </div>

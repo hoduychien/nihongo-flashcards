@@ -7,14 +7,11 @@ import {
   CheckCircle2,
   GraduationCap,
   HelpCircle,
-  Image,
-  ImageOff,
   Layers,
   MessageSquare,
   Plus,
   Puzzle,
   Search,
-  Type,
   Volume2,
 } from 'lucide-react'
 import type { LearningProgress, Lesson, Topic } from '../types/vocab'
@@ -28,7 +25,7 @@ import { GrammarPractice } from './GrammarPractice'
 import { AppSelect } from './AppSelect'
 import { CURATED_GRAMMAR_EXERCISES } from '../data/grammarExercises'
 import { buildGrammarExercisePool } from '../utils/sentenceBuilder'
-import { speakJapanese, type JapaneseVoiceId } from '../utils/speech'
+import { speakJapanese } from '../utils/speech'
 import { getVocabReadings, kanaToRomaji } from '../utils/romaji'
 
 interface LessonWorkspaceProps {
@@ -38,10 +35,6 @@ interface LessonWorkspaceProps {
   onTabChange: (tab: LessonTab) => void
   progress: LearningProgress
   displaySettings: DisplaySettings
-  voice: JapaneseVoiceId
-  onToggleVoice: () => void
-  onToggleIllustration: () => void
-  onToggleRomaji: () => void
   onBackToTopic: () => void
   onSelectLesson: (lessonId: string) => void
   onToggleMastered: (vocabId: string, value?: boolean) => void
@@ -56,10 +49,6 @@ export function LessonWorkspace({
   onTabChange,
   progress,
   displaySettings,
-  voice,
-  onToggleVoice,
-  onToggleIllustration,
-  onToggleRomaji,
   onBackToTopic,
   onSelectLesson,
   onToggleMastered,
@@ -122,9 +111,9 @@ export function LessonWorkspace({
   ]
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <button
           onClick={onBackToTopic}
           className="inline-flex items-center gap-2 text-sm font-medium text-[#64748B] hover:text-[#1E293B] transition cursor-pointer"
@@ -169,8 +158,8 @@ export function LessonWorkspace({
       </div>
 
       {/* Lesson Header Card */}
-      <div className="rounded-3xl bg-white border border-[#E7E2D8] p-6 shadow-[0_4px_20px_rgba(30,41,59,0.03)] mb-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="rounded-3xl bg-white border border-[#E7E2D8] p-5 shadow-[0_4px_20px_rgba(30,41,59,0.03)] mb-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FAF3E8] text-[#B45309] border border-[#EFE2CE]">
@@ -182,10 +171,10 @@ export function LessonWorkspace({
                 {lesson.kaiwa ? ' • 1 bài Kaiwa' : ''}
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E293B]">
+            <h1 className="text-xl sm:text-2xl font-bold text-[#1E293B]">
               {lesson.title}
               {lesson.subtitle && (
-                <span className="text-base sm:text-lg font-medium text-[#64748B] ml-2.5">
+                <span className="text-sm sm:text-base font-medium text-[#64748B] ml-2">
                   — {lesson.subtitle}
                 </span>
               )}
@@ -207,8 +196,8 @@ export function LessonWorkspace({
           </div>
         </div>
 
-        {/* Navigation Tabs */}
-        <div className="mt-6 pt-4 border-t border-[#F1EDE6] flex flex-wrap items-center justify-between gap-3">
+        {/* Navigation Tabs (Voice/Image/Romaji controls live in sticky Header to save vertical space) */}
+        <div className="mt-4 pt-3.5 border-t border-[#F1EDE6] flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap gap-2">
             {tabs.map((tab) => {
               const Icon = tab.icon
@@ -217,7 +206,7 @@ export function LessonWorkspace({
                 <button
                   key={tab.id}
                   onClick={() => onTabChange(tab.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-semibold transition cursor-pointer ${
                     active
                       ? 'bg-[#D94F3D] text-white shadow-xs'
                       : 'bg-[#FAF8F5] text-[#475569] hover:text-[#1E293B] hover:bg-[#F1EDE6]'
@@ -230,89 +219,15 @@ export function LessonWorkspace({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Native Japanese Voice Toggle: Nanami (Female) / Keita (Male) */}
+          {onAddVocab && (
             <button
-              type="button"
-              onClick={onToggleVoice}
-              title="Đổi giọng đọc bản xứ Nhật (Nanami Nữ / Keita Nam)"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-[#FFF7ED] border-[#FED7AA] text-[#9A3412] hover:bg-[#FFEDD5] transition cursor-pointer"
+              onClick={onAddVocab}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white text-xs font-semibold transition cursor-pointer"
             >
-              <Volume2 className="w-3.5 h-3.5" />
-              <span>{voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}</span>
+              <Plus className="w-4 h-4" />
+              Thêm từ vựng
             </button>
-
-            {/* Display Toggles: Illustration & Romaji */}
-            <button
-              type="button"
-              onClick={onToggleIllustration}
-              aria-pressed={displaySettings.showIllustration}
-              title={
-                displaySettings.showIllustration
-                  ? 'Đang bật hình minh họa — Nhấn để ẩn'
-                  : 'Đang ẩn hình minh họa — Nhấn để bật'
-              }
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-                displaySettings.showIllustration
-                  ? 'bg-[#EEF2FF] border-[#C7D2FE] text-[#3730A3]'
-                  : 'bg-[#FAF8F5] border-[#E2DCD0] text-[#94A3B8] hover:text-[#475569]'
-              }`}
-            >
-              {displaySettings.showIllustration ? (
-                <Image className="w-3.5 h-3.5" />
-              ) : (
-                <ImageOff className="w-3.5 h-3.5" />
-              )}
-              <span>Hình minh họa</span>
-              <span
-                className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
-                  displaySettings.showIllustration
-                    ? 'bg-[#3730A3]/10 text-[#3730A3]'
-                    : 'bg-[#E2DCD0]/70 text-[#64748B]'
-                }`}
-              >
-                {displaySettings.showIllustration ? 'Bật' : 'Tắt'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onToggleRomaji}
-              aria-pressed={displaySettings.showRomaji}
-              title={
-                displaySettings.showRomaji
-                  ? 'Đang bật phiên âm Romaji — Nhấn để ẩn'
-                  : 'Đang ẩn phiên âm Romaji — Nhấn để bật'
-              }
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-                displaySettings.showRomaji
-                  ? 'bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]'
-                  : 'bg-[#FAF8F5] border-[#E2DCD0] text-[#94A3B8] hover:text-[#475569]'
-              }`}
-            >
-              <Type className="w-3.5 h-3.5" />
-              <span>Romaji</span>
-              <span
-                className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
-                  displaySettings.showRomaji
-                    ? 'bg-[#065F46]/10 text-[#065F46]'
-                    : 'bg-[#E2DCD0]/70 text-[#64748B]'
-                }`}
-              >
-                {displaySettings.showRomaji ? 'Bật' : 'Tắt'}
-              </span>
-            </button>
-
-            {onAddVocab && (
-              <button
-                onClick={onAddVocab}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white text-xs font-semibold transition cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                Thêm từ vựng
-              </button>
-            )}
-          </div>
+          )}
         </div>
       </div>
 

@@ -667,9 +667,9 @@ export function GrammarPractice({
             </div>
 
             {/* Main Sentence Builder Card */}
-            <div className="rounded-3xl bg-white border border-[#E7E2D8] p-6 sm:p-8 shadow-sm">
+            <div className="rounded-3xl bg-white border border-[#E7E2D8] p-5 sm:p-6 shadow-sm">
               {/* Metadata Badges */}
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                 <div className="flex flex-wrap items-center gap-2">
                   {topicMap.get(currentQuestion.topicId) && (
                     <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#3730A3] border border-[#C7D2FE]">
@@ -701,18 +701,18 @@ export function GrammarPractice({
               </div>
 
               {/* Vietnamese Prompt */}
-              <div className="mb-6">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1.5">
+              <div className="mb-4">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8] mb-1">
                   Ghép thành câu tiếng Nhật tương ứng
                 </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-[#1E293B] leading-snug">
+                <h2 className="text-lg sm:text-xl font-bold text-[#1E293B] leading-snug">
                   {currentQuestion.vietnamese}
                 </h2>
               </div>
 
               {/* Answer Assembly Tray */}
               <div
-                className={`min-h-[84px] rounded-2xl border-2 p-3.5 sm:p-4 mb-5 transition-colors flex flex-wrap items-center gap-2 ${
+                className={`min-h-[68px] rounded-2xl border-2 p-3 sm:p-3.5 mb-4 transition-colors flex flex-wrap items-center gap-2 ${
                   status === 'correct'
                     ? 'bg-[#ECFDF5] border-[#10B981]'
                     : status === 'wrong'
@@ -733,7 +733,7 @@ export function GrammarPractice({
                       type="button"
                       disabled={status !== null}
                       onClick={() => handleRemoveTile(tile.uid)}
-                      className={`font-jp px-3.5 py-2 rounded-xl text-base sm:text-lg font-semibold border transition select-none ${
+                      className={`font-jp px-3 py-1.5 rounded-xl text-sm sm:text-base font-semibold border transition select-none ${
                         status === 'correct'
                           ? 'bg-white border-[#10B981] text-[#065F46]'
                           : status === 'wrong'
@@ -747,162 +747,164 @@ export function GrammarPractice({
                 )}
               </div>
 
-              {/* Word Tile Bank */}
-              <div className="mb-6">
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
-                    Kho thẻ từ ({bankTiles.length - placedUids.length}/{bankTiles.length} còn lại)
-                  </span>
-                  {status === null && placedUids.length > 0 && (
+              {/* Swappable Lower Slot: Word Bank (before checking) OR Compact Feedback + Next (after checking) so card height stays constant */}
+              {status === null ? (
+                <>
+                  {/* Word Tile Bank */}
+                  <div className="mb-4">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#94A3B8]">
+                        Kho thẻ từ ({bankTiles.length - placedUids.length}/{bankTiles.length} còn lại)
+                      </span>
+                      {placedUids.length > 0 && (
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={handleUndo}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B] hover:text-[#1E293B] cursor-pointer"
+                          >
+                            <Undo2 className="w-3.5 h-3.5" />
+                            Hoàn tác
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleClear}
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B] hover:text-[#DC2626] cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            Xóa hết
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {bankTiles.map((tile) => {
+                        const isUsed = placedUidSet.has(tile.uid)
+                        return (
+                          <button
+                            key={tile.uid}
+                            type="button"
+                            disabled={isUsed}
+                            onClick={() => handlePlaceTile(tile.uid)}
+                            className={`font-jp px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold border transition select-none ${
+                              isUsed
+                                ? 'bg-[#F5F2EB] border-dashed border-[#DFD8CA] text-transparent cursor-default'
+                                : 'bg-white border-[#DDD6C9] border-b-[3px] text-[#1E293B] hover:border-[#2B3A67] hover:bg-[#FAF8F5] hover:-translate-y-[1px] active:translate-y-0 cursor-pointer shadow-2xs'
+                            }`}
+                          >
+                            {tile.text}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Action Controls (Before Checking) */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-[#F1EDE6]">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={handleUndo}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B] hover:text-[#1E293B] cursor-pointer"
+                        onClick={handleHintNextTile}
+                        disabled={placedUids.length >= bankTiles.length}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#92400E] bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FDE68A] transition cursor-pointer disabled:opacity-50 disabled:cursor-default"
                       >
-                        <Undo2 className="w-3.5 h-3.5" />
-                        Hoàn tác
+                        <Lightbulb className="w-3.5 h-3.5 text-[#D97706]" />
+                        Gợi ý 1 từ{usedHintCount > 0 ? ` (${usedHintCount})` : ''}
                       </button>
                       <button
                         type="button"
-                        onClick={handleClear}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#64748B] hover:text-[#DC2626] cursor-pointer"
+                        onClick={handleRevealAnswer}
+                        className="px-3 py-2 rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#1E293B] hover:bg-[#FAF8F5] transition cursor-pointer"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        Xóa hết
+                        Xem đáp án
                       </button>
                     </div>
-                  )}
-                </div>
 
-                <div className="flex flex-wrap gap-2.5">
-                  {bankTiles.map((tile) => {
-                    const isUsed = placedUidSet.has(tile.uid)
-                    return (
-                      <button
-                        key={tile.uid}
-                        type="button"
-                        disabled={isUsed || status !== null}
-                        onClick={() => handlePlaceTile(tile.uid)}
-                        className={`font-jp px-4 py-2.5 rounded-xl text-base sm:text-lg font-semibold border transition select-none ${
-                          isUsed
-                            ? 'bg-[#F5F2EB] border-dashed border-[#DFD8CA] text-transparent cursor-default'
-                            : status !== null
-                              ? 'bg-[#FAF8F5] border-[#E7E2D8] text-[#94A3B8] opacity-60 cursor-default'
-                              : 'bg-white border-[#DDD6C9] border-b-[3px] text-[#1E293B] hover:border-[#2B3A67] hover:bg-[#FAF8F5] hover:-translate-y-[1px] active:translate-y-0 cursor-pointer shadow-2xs'
-                        }`}
-                      >
-                        {tile.text}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-
-              {/* Action Controls (Before Checking) */}
-              {status === null && (
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#F1EDE6]">
-                  <div className="flex items-center gap-2">
                     <button
                       type="button"
-                      onClick={handleHintNextTile}
-                      disabled={placedUids.length >= bankTiles.length}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#92400E] bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FDE68A] transition cursor-pointer disabled:opacity-50 disabled:cursor-default"
+                      onClick={handleCheck}
+                      disabled={placedUids.length < bankTiles.length}
+                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] disabled:bg-[#CBD5E1] text-white text-sm font-semibold transition cursor-pointer disabled:cursor-not-allowed"
                     >
-                      <Lightbulb className="w-3.5 h-3.5 text-[#D97706]" />
-                      Gợi ý 1 từ{usedHintCount > 0 ? ` (${usedHintCount})` : ''}
+                      Kiểm tra
+                      <CornerDownLeft className="w-3.5 h-3.5 opacity-80" />
                     </button>
+                  </div>
+                </>
+              ) : (
+                /* Compact Feedback Panel (Replaces Word Bank in-place — Next button right at top!) */
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5">
+                    <div
+                      className={`flex items-center gap-2 text-sm font-bold ${
+                        status === 'correct' ? 'text-[#059669]' : 'text-[#DC2626]'
+                      }`}
+                    >
+                      {status === 'correct' ? (
+                        <>
+                          <CheckCircle2 className="w-5 h-5 text-[#10B981] shrink-0" />
+                          <span>Chính xác! Câu ghép rất chuẩn.</span>
+                        </>
+                      ) : (
+                        <>
+                          <XCircle className="w-5 h-5 text-[#EF4444] shrink-0" />
+                          <span>Chưa đúng thứ tự — Đáp án chuẩn:</span>
+                        </>
+                      )}
+                    </div>
+
                     <button
                       type="button"
-                      onClick={handleRevealAnswer}
-                      className="px-3 py-2 rounded-xl text-xs font-semibold text-[#64748B] hover:text-[#1E293B] hover:bg-[#FAF8F5] transition cursor-pointer"
+                      onClick={handleNext}
+                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white font-semibold text-sm transition cursor-pointer shadow-xs shrink-0"
                     >
-                      Xem đáp án
+                      <span>
+                        {index + 1 < questions.length ? 'Câu tiếp theo (Enter)' : 'Xem kết quả'}
+                      </span>
+                      <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleCheck}
-                    disabled={placedUids.length < bankTiles.length}
-                    className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] disabled:bg-[#CBD5E1] text-white text-sm font-semibold transition cursor-pointer disabled:cursor-not-allowed"
-                  >
-                    Kiểm tra
-                    <CornerDownLeft className="w-3.5 h-3.5 opacity-80" />
-                  </button>
-                </div>
-              )}
-
-              {/* Feedback Panel (After Checking) */}
-              {status !== null && (
-                <div className="mt-2 pt-5 border-t border-[#F1EDE6]">
-                  <div
-                    className={`flex items-center gap-2 text-sm font-bold mb-3 ${
-                      status === 'correct' ? 'text-[#059669]' : 'text-[#DC2626]'
-                    }`}
-                  >
-                    {status === 'correct' ? (
-                      <>
-                        <CheckCircle2 className="w-5 h-5 text-[#10B981]" />
-                        <span>Chính xác! Câu ghép rất chuẩn.</span>
-                      </>
-                    ) : (
-                      <>
-                        <XCircle className="w-5 h-5 text-[#EF4444]" />
-                        <span>Chưa đúng thứ tự — Xem đáp án chuẩn bên dưới</span>
-                      </>
-                    )}
-                  </div>
-
-                  {/* Canonical Answer Breakdown */}
-                  <div className="rounded-2xl bg-[#FAF8F5] border border-[#EFECE6] p-4 mb-4 space-y-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {currentQuestion.chunks.map((chunk, cIdx) => (
-                        <span
-                          key={cIdx}
-                          className="font-jp inline-block px-2.5 py-1 rounded-lg bg-white border border-[#E2DCD0] text-sm sm:text-base font-bold text-[#1E293B]"
-                        >
-                          {chunk}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="pt-1.5 border-t border-[#EAE5DC]">
-                      <div className="font-jp text-base font-bold text-[#1E293B]">
-                        {currentQuestion.japanese}
+                  {/* Compact Answer & Explanation Box */}
+                  <div className="rounded-2xl bg-[#FAF8F5] border border-[#EFECE6] p-3.5 space-y-2">
+                    {status === 'wrong' && (
+                      <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-[#EAE5DC]">
+                        {currentQuestion.chunks.map((chunk, cIdx) => (
+                          <span
+                            key={cIdx}
+                            className="font-jp inline-block px-2.5 py-0.5 rounded-lg bg-white border border-[#E2DCD0] text-sm font-bold text-[#1E293B]"
+                          >
+                            {chunk}
+                          </span>
+                        ))}
                       </div>
+                    )}
+
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <span className="font-jp text-sm sm:text-base font-bold text-[#1E293B]">
+                        {currentQuestion.japanese}
+                      </span>
                       {currentQuestion.reading &&
                         currentQuestion.reading !== currentQuestion.japanese && (
-                          <div className="font-jp text-xs text-[#64748B] mt-0.5">
+                          <span className="font-jp text-xs text-[#64748B]">
                             {currentQuestion.reading}
-                          </div>
+                          </span>
                         )}
                       {showRomaji && currentQuestion.reading && (
-                        <div className="text-[11px] italic text-[#94A3B8] mt-0.5">
+                        <span className="text-[11px] italic text-[#94A3B8]">
                           {kanaToRomaji(currentQuestion.reading)}
-                        </div>
-                      )}
-                      {currentQuestion.explanation && (
-                        <p className="text-xs text-[#475569] mt-2 bg-white rounded-xl px-3 py-2 border border-[#EFECE6]">
-                          <strong className="text-[#2B3A67]">Giải thích:</strong>{' '}
-                          {currentQuestion.explanation}
-                        </p>
+                        </span>
                       )}
                     </div>
-                  </div>
 
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    className="w-full py-3 rounded-xl bg-[#2B3A67] hover:bg-[#1E293B] text-white font-semibold text-sm transition inline-flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <span>
-                      {index + 1 < questions.length
-                        ? 'Câu tiếp theo (Enter)'
-                        : 'Xem kết quả lượt này'}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                    {currentQuestion.explanation && (
+                      <p className="text-xs text-[#475569] leading-relaxed">
+                        <strong className="text-[#2B3A67]">Giải thích:</strong>{' '}
+                        {currentQuestion.explanation}
+                      </p>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
