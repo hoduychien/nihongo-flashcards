@@ -261,7 +261,7 @@ export function Sidebar({
                     onCloseMobile()
                   }}
                   title={topic.title}
-                  className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition cursor-pointer ${
+                  className={`group w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition cursor-pointer ${
                     isCompact ? 'justify-center' : ''
                   } ${
                     isVocabActive
@@ -271,12 +271,11 @@ export function Sidebar({
                         : 'text-[#3D3831] hover:bg-[#F7F3EA] border border-transparent'
                   }`}
                 >
-                  <div className="w-7 h-7 rounded-lg bg-[#FFFDF9] border border-[#E5DEC9] flex items-center justify-center p-1 shrink-0">
+                  <div className="w-8 h-8 rounded-full bg-[#F3ECE0]/75 flex items-center justify-center shrink-0">
                     <StickerImage
                       sticker={topic.sticker}
                       alt={topic.title}
-                      size="sm"
-                      className="w-5 h-5"
+                      size="xs"
                     />
                   </div>
                   {!isCompact && (

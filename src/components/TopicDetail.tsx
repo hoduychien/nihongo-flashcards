@@ -134,7 +134,7 @@ export function TopicDetail({
         <div className="p-5 sm:p-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="flex items-start sm:items-center gap-4">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#F7F3EA] border border-[#E5DEC9] flex items-center justify-center p-2.5 shrink-0">
+              <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-full bg-[#F3ECE0]/80 flex items-center justify-center shrink-0">
                 <StickerImage sticker={topic.sticker} alt={topic.title} size="lg" />
               </div>
               <div>
@@ -258,10 +258,10 @@ export function TopicDetail({
                 <div
                   key={`${item.lessonId}-${idx}`}
                   onClick={() => onSelectLesson(item.lessonId)}
-                  className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] hover:border-[#C83E2B]/50 p-4 flex items-start gap-3.5 cursor-pointer transition shadow-2xs"
+                  className="group rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] hover:border-[#C83E2B]/50 p-4 flex items-start gap-3.5 cursor-pointer transition shadow-2xs"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#F7F3EA] border border-[#E5DEC9] flex items-center justify-center shrink-0">
-                    <StickerImage sticker={item.sticker} alt={item.meaning} size="sm" />
+                  <div className="w-12 h-12 rounded-full bg-[#F3ECE0]/75 flex items-center justify-center shrink-0">
+                    <StickerImage sticker={item.sticker} alt={item.meaning} size="sm" className="w-10 h-10" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">

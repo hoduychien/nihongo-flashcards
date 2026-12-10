@@ -231,8 +231,8 @@ export function FlashcardDeck({
 
             <div className="flex flex-col items-center text-center my-auto">
               {showIllustration && (
-                <div className="w-22 h-22 rounded-2xl bg-[#F7F3EA] border border-[#E5DEC9] flex items-center justify-center p-3 mb-5">
-                  <StickerImage sticker={current.sticker} alt={current.meaning} size="lg" />
+                <div className="w-24 h-24 rounded-full bg-[#F3ECE0]/80 flex items-center justify-center mb-5">
+                  <StickerImage sticker={current.sticker} alt={current.meaning} size="xl" />
                 </div>
               )}
               <div className="font-mincho text-4xl sm:text-5xl font-bold text-[#1F1C18] tracking-wide mb-2">

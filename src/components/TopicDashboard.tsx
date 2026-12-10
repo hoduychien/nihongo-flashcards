@@ -331,7 +331,7 @@ export function TopicDashboard({
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-13 h-13 rounded-xl bg-[#F7F3EA] border border-[#E5DEC9] flex items-center justify-center p-2 shrink-0 group-hover:scale-105 transition-transform">
+                      <div className="w-14 h-14 rounded-full bg-[#F3ECE0]/80 flex items-center justify-center shrink-0">
                         <StickerImage sticker={topic.sticker} alt={topic.title} size="md" />
                       </div>
                       <div className="min-w-0">

@@ -293,7 +293,7 @@ export function LessonWorkspace({
                 return (
                   <article
                     key={item.id}
-                    className={`rounded-2xl bg-[#FFFDF9] border p-5 transition-all flex flex-col justify-between ${
+                    className={`group rounded-2xl bg-[#FFFDF9] border p-5 transition-all flex flex-col justify-between ${
                       isMastered
                         ? 'border-[#BDD6C4] bg-[#F6FAF7]'
                         : 'border-[#DDD4C3] hover:border-[#C83E2B]/40'
@@ -302,7 +302,7 @@ export function LessonWorkspace({
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3.5 min-w-0">
                         {displaySettings.showIllustration && (
-                          <div className="w-14 h-14 rounded-2xl bg-[#F7F3EA] border border-[#E5DEC9] flex items-center justify-center p-2 shrink-0">
+                          <div className="w-15 h-15 rounded-full bg-[#F3ECE0]/75 flex items-center justify-center shrink-0">
                             <StickerImage sticker={item.sticker} alt={item.meaning} size="md" />
                           </div>
                         )}

@@ -356,8 +356,8 @@ export function QuizMode({
       <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-5 sm:p-6 shadow-sm">
         <div className="flex flex-col items-center text-center mb-5">
           {showIllustration && (
-            <div className="w-13 h-13 rounded-2xl bg-[#F7F3EA] border border-[#E5DEC9] flex items-center justify-center p-2 mb-3">
-              <StickerImage sticker={q.target.sticker} alt={q.target.meaning} size="md" />
+            <div className="w-18 h-18 rounded-full bg-[#F3ECE0]/80 flex items-center justify-center mb-3">
+              <StickerImage sticker={q.target.sticker} alt={q.target.meaning} size="lg" className="w-14 h-14" />
             </div>
           )}
 

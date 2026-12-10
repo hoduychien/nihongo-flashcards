@@ -15,7 +15,7 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
   const [subtitle, setSubtitle] = useState('')
   const [level, setLevel] = useState('JLPT N4')
   const [description, setDescription] = useState('')
-  const [sticker, setSticker] = useState('fluent-emoji-flat:cherry-blossom')
+  const [sticker, setSticker] = useState('openmoji:cherry-blossom')
   const [stickerSource, setStickerSource] = useState<'quick' | 'svgl'>('quick')
   const [accentColor, setAccentColor] = useState('#1F3A5F')
 
@@ -30,7 +30,7 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
       level: level.trim() || 'Custom',
       description:
         description.trim() || 'Chủ đề từ vựng tiếng Nhật mở rộng theo nhu cầu học tập.',
-      sticker: sticker.trim() || 'fluent-emoji-flat:books',
+      sticker: sticker.trim() || 'openmoji:books',
       accentColor,
       isCustom: true,
       lessons: [
@@ -159,7 +159,7 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
               </div>
             </div>
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-12 h-12 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] flex items-center justify-center p-1.5 shrink-0">
+              <div className="w-12 h-12 rounded-full bg-[#F3ECE0]/80 flex items-center justify-center shrink-0">
                 <StickerImage sticker={sticker} alt="Preview" size="sm" />
               </div>
               <input
@@ -209,7 +209,7 @@ export function AddTopicModal({ onClose, onSave }: AddTopicModalProps) {
                     }`}
                     title={s.label}
                   >
-                    <StickerImage sticker={s.value} alt={s.label} size="sm" className="w-6 h-6" />
+                    <StickerImage sticker={s.value} alt={s.label} size="xs" tilt={false} className="w-7 h-7" />
                   </button>
                 ))}
               </div>
@@ -352,7 +352,7 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
   const [kanji, setKanji] = useState('')
   const [hiragana, setHiragana] = useState('')
   const [meaning, setMeaning] = useState('')
-  const [sticker, setSticker] = useState('fluent-emoji-flat:memo')
+  const [sticker, setSticker] = useState('openmoji:memo')
   const [exampleJa, setExampleJa] = useState('')
   const [exampleReading, setExampleReading] = useState('')
   const [exampleVi, setExampleVi] = useState('')
@@ -366,7 +366,7 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
       kanji: kanji.trim(),
       hiragana: hiragana.trim() || kanji.trim(),
       meaning: meaning.trim(),
-      sticker: sticker.trim() || 'fluent-emoji-flat:memo',
+      sticker: sticker.trim() || 'openmoji:memo',
       example: {
         japanese: exampleJa.trim() || `${kanji.trim()}です。`,
         reading: exampleReading.trim() || `${hiragana.trim() || kanji.trim()}です。`,
@@ -435,8 +435,8 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
               Sticker / Icon URL (svgl.app, Flaticon hoặc Iconify)
             </label>
             <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-10 h-10 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] flex items-center justify-center p-1 shrink-0">
-                <StickerImage sticker={sticker} alt="Preview" size="sm" className="w-7 h-7" />
+              <div className="w-11 h-11 rounded-full bg-[#F3ECE0]/80 flex items-center justify-center shrink-0">
+                <StickerImage sticker={sticker} alt="Preview" size="sm" className="w-8 h-8" />
               </div>
               <input
                 value={sticker}

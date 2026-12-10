@@ -1,41 +1,78 @@
+const EMOJI_ICONIFY_PREFIXES = new Set([
+  'openmoji',
+  'fluent-emoji-flat',
+  'fluent-emoji',
+  'noto',
+  'twemoji',
+])
+
 /**
- * Resolves a sticker identifier to a displayable image URL.
+ * Returns ordered candidate image URLs for a sticker identifier.
  * Supports:
- * 1. Direct URLs (https://cdn-icons-png.flaticon.com/..., /stickers/..., data:image/...)
- * 2. Iconify sticker identifiers (e.g., "fluent-emoji-flat:books", "noto:apple")
- *    which render colorful Flaticon-style flat vector stickers via Iconify CDN.
+ * 1. Direct URLs (https://..., /stickers/..., data:image/...)
+ * 2. Emoji Iconify identifiers — rendered via OpenMoji (bold-ink hand-drawn
+ *    stationery sticker style) with automatic fallback to original set & Twemoji.
  */
-export function resolveStickerUrl(sticker: string): string {
-  if (!sticker) {
-    return 'https://api.iconify.design/fluent-emoji-flat/memo.svg'
+export function resolveStickerCandidates(sticker: string): string[] {
+  const trimmed = sticker?.trim()
+  if (!trimmed) {
+    return ['https://api.iconify.design/openmoji/memo.svg']
   }
   if (
-    sticker.startsWith('http://') ||
-    sticker.startsWith('https://') ||
-    sticker.startsWith('/') ||
-    sticker.startsWith('data:')
+    trimmed.startsWith('http://') ||
+    trimmed.startsWith('https://') ||
+    trimmed.startsWith('/') ||
+    trimmed.startsWith('data:')
   ) {
-    return sticker
+    return [trimmed]
   }
-  if (sticker.includes(':')) {
-    const [prefix, name] = sticker.split(':')
-    return `https://api.iconify.design/${encodeURIComponent(prefix)}/${encodeURIComponent(name)}.svg`
+  if (trimmed.includes(':')) {
+    const [prefix, name] = trimmed.split(':')
+    const encodedName = encodeURIComponent(name)
+    if (EMOJI_ICONIFY_PREFIXES.has(prefix)) {
+      const candidates = [
+        `https://api.iconify.design/openmoji/${encodedName}.svg`,
+      ]
+      if (prefix !== 'openmoji') {
+        candidates.push(
+          `https://api.iconify.design/${encodeURIComponent(prefix)}/${encodedName}.svg`,
+        )
+      }
+      if (prefix !== 'twemoji') {
+        candidates.push(
+          `https://api.iconify.design/twemoji/${encodedName}.svg`,
+        )
+      }
+      return candidates
+    }
+    return [
+      `https://api.iconify.design/${encodeURIComponent(prefix)}/${encodedName}.svg`,
+    ]
   }
-  return `https://api.iconify.design/fluent-emoji-flat/${encodeURIComponent(sticker)}.svg`
+  const encoded = encodeURIComponent(trimmed)
+  return [
+    `https://api.iconify.design/openmoji/${encoded}.svg`,
+    `https://api.iconify.design/fluent-emoji/${encoded}.svg`,
+    `https://api.iconify.design/twemoji/${encoded}.svg`,
+  ]
+}
+
+export function resolveStickerUrl(sticker: string): string {
+  return resolveStickerCandidates(sticker)[0]
 }
 
 /** Curated quick-pick stickers for the Add Topic / Add Word UI */
 export const QUICK_STICKERS: { label: string; value: string }[] = [
-  { label: 'Sách', value: 'fluent-emoji-flat:books' },
-  { label: 'Nhật Bản', value: 'twemoji:flag-japan' },
-  { label: 'Hoa anh đào', value: 'fluent-emoji-flat:cherry-blossom' },
-  { label: 'Núi Phú Sĩ', value: 'fluent-emoji-flat:mount-fuji' },
-  { label: 'Đèn lồng', value: 'fluent-emoji-flat:red-paper-lantern' },
-  { label: 'Học tập', value: 'fluent-emoji-flat:graduation-cap' },
-  { label: 'Giao tiếp', value: 'fluent-emoji-flat:speech-balloon' },
-  { label: 'Ẩm thực', value: 'fluent-emoji-flat:bento-box' },
-  { label: 'Du lịch', value: 'fluent-emoji-flat:airplane' },
-  { label: 'Công việc', value: 'fluent-emoji-flat:briefcase' },
-  { label: 'Gia đình', value: 'fluent-emoji-flat:house-with-garden' },
-  { label: 'Công nghệ', value: 'fluent-emoji-flat:laptop' },
+  { label: 'Sách', value: 'openmoji:books' },
+  { label: 'Nhật Bản', value: 'openmoji:flag-japan' },
+  { label: 'Hoa anh đào', value: 'openmoji:cherry-blossom' },
+  { label: 'Núi Phú Sĩ', value: 'openmoji:mount-fuji' },
+  { label: 'Đèn lồng', value: 'openmoji:red-paper-lantern' },
+  { label: 'Học tập', value: 'openmoji:graduation-cap' },
+  { label: 'Giao tiếp', value: 'openmoji:speech-balloon' },
+  { label: 'Ẩm thực', value: 'openmoji:bento-box' },
+  { label: 'Du lịch', value: 'openmoji:airplane' },
+  { label: 'Công việc', value: 'openmoji:briefcase' },
+  { label: 'Gia đình', value: 'openmoji:house-with-garden' },
+  { label: 'Công nghệ', value: 'openmoji:laptop' },
 ]
