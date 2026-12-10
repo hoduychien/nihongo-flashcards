@@ -14,17 +14,21 @@ import {
 import { fetchCloudLearningData, saveCloudLearningData } from './utils/cloudSync'
 import { fetchCloudCatalog } from './utils/catalogSync'
 import {
+  applyThemeToDocument,
   loadCustomKanjiDecks,
   loadCustomTopics,
   loadDisplaySettings,
   loadKanjiProgress,
   loadProgress,
+  loadTheme,
   saveCustomKanjiDecks,
   saveCustomTopics,
   saveDisplaySettings,
   saveKanjiProgress,
   saveProgress,
+  saveTheme,
   type DisplaySettings,
+  type ThemeMode,
 } from './utils/storage'
 import { loadSavedUser, saveUser } from './utils/googleAuth'
 import {
@@ -52,7 +56,6 @@ import {
 } from './utils/speech'
 import {
   AddLessonModal,
-  AddTopicModal,
   AddVocabModal,
 } from './components/AddContentModal'
 
@@ -94,19 +97,28 @@ export function App() {
     loadKanjiProgress(userId),
   )
 
-  const [showAddTopic, setShowAddTopic] = useState(false)
   const [showAddLesson, setShowAddLesson] = useState(false)
   const [showAddVocab, setShowAddVocab] = useState(false)
   const [displaySettings, setDisplaySettings] = useState<DisplaySettings>(() =>
     loadDisplaySettings(),
   )
   const [voice, setVoice] = useState<JapaneseVoiceId>(() => getPreferredVoice())
+  const [theme, setTheme] = useState<ThemeMode>(() => loadTheme())
 
   const handleToggleVoice = () => {
     const next: JapaneseVoiceId = voice === 'nanami' ? 'keita' : 'nanami'
     setVoice(next)
     setPreferredVoice(next)
   }
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }
+
+  useEffect(() => {
+    applyThemeToDocument(theme)
+    saveTheme(theme)
+  }, [theme])
 
   useEffect(() => {
     saveDisplaySettings(displaySettings)
@@ -422,10 +434,6 @@ export function App() {
     })
   }
 
-  const handleAddTopic = (newTopic: Topic) => {
-    setCustomTopics((prev) => [...prev, newTopic])
-  }
-
   const handleDeleteCustomTopic = (topicId: string) => {
     setCustomTopics((prev) => prev.filter((t) => t.id !== topicId))
     if (selectedTopicId === topicId) {
@@ -536,7 +544,6 @@ export function App() {
           setSelectedLessonId(null)
           setTopicView('lessons')
         }}
-        onOpenAddTopic={() => setShowAddTopic(true)}
         onOpenLogin={handleOpenLogin}
         onLogout={handleLogout}
       />
@@ -547,10 +554,9 @@ export function App() {
           section={section}
           activeTopic={activeTopic}
           activeLesson={activeLesson}
-          user={user}
-          syncStatus={syncStatus}
           displaySettings={displaySettings}
           voice={voice}
+          theme={theme}
           onOpenMobile={() => setMobileMenuOpen(true)}
           onGoHome={goHomeClean}
           onBackToTopic={() => {
@@ -571,7 +577,7 @@ export function App() {
               showRomaji: !prev.showRomaji,
             }))
           }
-          onOpenLogin={handleOpenLogin}
+          onToggleTheme={handleToggleTheme}
         />
 
         <main className="flex-1">
@@ -654,7 +660,6 @@ export function App() {
                 setSelectedTopicId(topicId ?? 'minna-no-nihongo-n5')
                 setSelectedLessonId(null)
               }}
-              onOpenAddTopic={() => setShowAddTopic(true)}
               onDeleteCustomTopic={handleDeleteCustomTopic}
               onImportTopics={handleImportTopics}
               onExportTopics={handleExportTopics}
@@ -768,12 +773,6 @@ export function App() {
         <GoogleAuthModal
           onClose={() => setShowLoginModal(false)}
           onDemoLogin={handleDemoLogin}
-        />
-      )}
-      {showAddTopic && (
-        <AddTopicModal
-          onClose={() => setShowAddTopic(false)}
-          onSave={handleAddTopic}
         />
       )}
       {showAddLesson && activeTopic?.isCustom && (

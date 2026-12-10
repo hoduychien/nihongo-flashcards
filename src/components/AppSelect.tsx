@@ -61,18 +61,18 @@ export function AppSelect<T extends string = string>({
       width: '100%',
       minWidth: 0,
       flexWrap: 'nowrap',
-      backgroundColor: '#F7F3EA',
-      borderColor: state.isFocused ? '#1F3A5F' : '#DDD4C3',
+      backgroundColor: 'var(--select-bg)',
+      borderColor: state.isFocused ? 'var(--select-focus)' : 'var(--select-border)',
       borderRadius: 6,
-      boxShadow: state.isFocused ? '0 0 0 2px rgba(31, 58, 95, 0.12)' : 'none',
+      boxShadow: state.isFocused ? '0 0 0 2px var(--select-focus-ring)' : 'none',
       cursor: 'pointer',
       fontSize: 12,
       fontWeight: 600,
-      color: '#1F1C18',
+      color: 'var(--select-text)',
       transition: 'border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease',
       '&:hover': {
-        borderColor: state.isFocused ? '#1F3A5F' : '#C5B9A3',
-        backgroundColor: '#FFFDF9',
+        borderColor: state.isFocused ? 'var(--select-focus)' : 'var(--select-border-hover)',
+        backgroundColor: 'var(--select-bg-hover)',
       },
     }),
     valueContainer: (base) => ({
@@ -83,7 +83,7 @@ export function AppSelect<T extends string = string>({
     }),
     singleValue: (base) => ({
       ...base,
-      color: '#1F1C18',
+      color: 'var(--select-text)',
       fontWeight: 600,
       margin: 0,
       minWidth: 0,
@@ -91,7 +91,7 @@ export function AppSelect<T extends string = string>({
     }),
     placeholder: (base) => ({
       ...base,
-      color: '#8A8275',
+      color: 'var(--select-placeholder)',
       fontWeight: 500,
     }),
     indicatorSeparator: () => ({
@@ -110,10 +110,10 @@ export function AppSelect<T extends string = string>({
     }),
     menu: (base) => ({
       ...base,
-      backgroundColor: '#FFFDF9',
-      border: '1px solid #DDD4C3',
+      backgroundColor: 'var(--select-menu-bg)',
+      border: '1px solid var(--select-border)',
       borderRadius: 8,
-      boxShadow: '0 10px 28px rgba(31, 28, 24, 0.12)',
+      boxShadow: 'var(--select-menu-shadow)',
       overflow: 'hidden',
       marginTop: 6,
       padding: 4,
@@ -130,16 +130,18 @@ export function AppSelect<T extends string = string>({
       padding: '8px 10px',
       fontSize: 12,
       fontWeight: state.isSelected ? 700 : 500,
-      color: state.isSelected ? '#1F3A5F' : '#3D3831',
+      color: state.isSelected
+        ? 'var(--select-option-selected-text)'
+        : 'var(--select-option-text)',
       backgroundColor: state.isSelected
-        ? '#EDF2F8'
+        ? 'var(--select-option-selected-bg)'
         : state.isFocused
-          ? '#F7F3EA'
+          ? 'var(--select-option-focused-bg)'
           : 'transparent',
       cursor: 'pointer',
       transition: 'background-color 120ms ease',
       '&:active': {
-        backgroundColor: '#DCE6F2',
+        backgroundColor: 'var(--select-option-active-bg)',
       },
     }),
   }

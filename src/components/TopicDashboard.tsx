@@ -4,7 +4,6 @@ import {
   BookOpen,
   CheckCircle2,
   Download,
-  FolderPlus,
   Languages,
   Layers,
   Play,
@@ -27,7 +26,6 @@ interface TopicDashboardProps {
   onContinueLesson: (topicId: string, lessonId: string) => void
   onOpenGrammarPractice: (topicId?: string | null) => void
   onOpenKanji: (topicId?: string | null) => void
-  onOpenAddTopic: () => void
   onDeleteCustomTopic: (topicId: string) => void
   onImportTopics: (imported: Topic[]) => void
   onExportTopics: () => void
@@ -44,7 +42,6 @@ export function TopicDashboard({
   onContinueLesson,
   onOpenGrammarPractice,
   onOpenKanji,
-  onOpenAddTopic,
   onDeleteCustomTopic,
   onImportTopics,
   onExportTopics,
@@ -271,15 +268,6 @@ export function TopicDashboard({
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
-            onClick={onOpenAddTopic}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#FDF1EE] text-[#C83E2B] border border-[#DDD4C3] hover:border-[#F2C9C0] text-xs font-semibold transition cursor-pointer"
-          >
-            <FolderPlus className="w-3.5 h-3.5" />
-            Thêm chủ đề
-          </button>
-
-          <button
-            type="button"
             onClick={() => fileInputRef.current?.click()}
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] text-[#5B554C] border border-[#DDD4C3] text-xs font-medium transition cursor-pointer"
             title="Nhập chủ đề từ file JSON"
@@ -442,24 +430,6 @@ export function TopicDashboard({
             </div>
           )
         })}
-
-        {/* Compact Add New Topic Card */}
-        <button
-          onClick={onOpenAddTopic}
-          className="rounded-2xl border border-dashed border-[#CBBFA9] hover:border-[#C83E2B] bg-[#FFFDF9]/55 hover:bg-[#FFFDF9] p-6 flex flex-col items-center justify-center text-center gap-2.5 transition-all cursor-pointer min-h-[190px] group"
-        >
-          <div className="w-11 h-11 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] group-hover:border-[#C83E2B]/50 flex items-center justify-center text-[#5B554C] group-hover:text-[#C83E2B] transition">
-            <FolderPlus className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="font-display font-bold text-sm text-[#1F1C18] group-hover:text-[#C83E2B] transition">
-              Tạo chủ đề mới
-            </div>
-            <p className="text-xs text-[#8A8275] mt-0.5 max-w-xs">
-              Thêm chủ đề JLPT N4, Kanji, Giao tiếp hoặc từ vựng riêng của bạn.
-            </p>
-          </div>
-        </button>
       </div>
     </div>
   )

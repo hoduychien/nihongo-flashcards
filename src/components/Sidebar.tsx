@@ -1,9 +1,9 @@
 import {
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   Cloud,
-  FolderPlus,
   GraduationCap,
   Home,
   Languages,
@@ -41,7 +41,6 @@ interface SidebarProps {
   onSelectTopicVocab: (topicId: string) => void
   onSelectTopicGrammar?: (topicId: string) => void
   onSelectTopicKanji: (topicId: string) => void
-  onOpenAddTopic: () => void
   onOpenLogin: () => void
   onLogout: () => void
 }
@@ -65,7 +64,6 @@ export function Sidebar({
   onSelectTopicVocab,
   onSelectTopicGrammar,
   onSelectTopicKanji,
-  onOpenAddTopic,
   onOpenLogin,
   onLogout,
 }: SidebarProps) {
@@ -238,16 +236,6 @@ export function Sidebar({
               <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#8A8275]">
                 Giáo trình ({topics.length})
               </span>
-              <button
-                onClick={() => {
-                  onOpenAddTopic()
-                  onCloseMobile()
-                }}
-                className="p-1 rounded-lg text-[#5B554C] hover:text-[#C83E2B] hover:bg-[#F7F3EA] transition cursor-pointer"
-                title="Thêm chủ đề mới"
-              >
-                <FolderPlus className="w-3.5 h-3.5" />
-              </button>
             </div>
           )}
 
@@ -257,10 +245,13 @@ export function Sidebar({
             const isVocabActive = isTopicSelected && section === 'vocab' && !topicGrammarOpen
             const isGrammarActive = isTopicSelected && section === 'grammar-practice'
             const isKanjiActive = isTopicSelected && section === 'kanji'
-            const hasTopicGrammar = Boolean(topic.grammarSections && topic.grammarSections.length > 0)
+            const hasTopicGrammar = Boolean(
+              (topic.grammarSections && topic.grammarSections.length > 0) ||
+                topic.lessons.some((l) => l.grammar.length > 0),
+            )
 
             return (
-              <div key={topic.id} className="space-y-1">
+              <div key={topic.id} className="space-y-0.5">
                 {/* Direct 1-click topic button */}
                 <button
                   onClick={() => {
@@ -271,11 +262,9 @@ export function Sidebar({
                   className={`group w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition cursor-pointer ${
                     isCompact ? 'justify-center' : ''
                   } ${
-                    isVocabActive
-                      ? 'bg-[#FDF1EE] text-[#C83E2B] border border-[#F2C9C0]'
-                      : isTopicSelected
-                        ? 'bg-[#F7F3EA] text-[#1F1C18] border border-[#DDD4C3]'
-                        : 'text-[#3D3831] hover:bg-[#F7F3EA] border border-transparent'
+                    isTopicSelected
+                      ? 'bg-[#F7F3EA] text-[#1F1C18] border border-[#DDD4C3]'
+                      : 'text-[#3D3831] hover:bg-[#F7F3EA] border border-transparent'
                   }`}
                 >
                   <div className="w-8 h-8 rounded-full bg-[#F3ECE0]/75 flex items-center justify-center shrink-0">
@@ -286,36 +275,46 @@ export function Sidebar({
                     />
                   </div>
                   {!isCompact && (
-                    <div className="min-w-0 flex-1">
-                      <div className="text-xs font-bold truncate leading-snug">
-                        {topic.title}
+                    <>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-xs font-bold truncate leading-snug">
+                          {topic.title}
+                        </div>
+                        <div className="text-[10px] text-[#8A8275] truncate">
+                          {topic.isKanaStudio
+                            ? '208 ký tự • Bảng chữ cái'
+                            : `${topic.lessons.length} bài • ${topic.level}`}
+                        </div>
                       </div>
-                      <div className="text-[10px] text-[#8A8275] truncate">
-                        {topic.isKanaStudio
-                          ? '208 ký tự • Bảng chữ cái'
-                          : `${topic.lessons.length} bài • ${topic.level}`}
-                      </div>
-                    </div>
+                      {isTopicSelected && (
+                        <ChevronDown className="w-3.5 h-3.5 text-[#8A8275] shrink-0" />
+                      )}
+                    </>
                   )}
                 </button>
 
-                {/* Contextual Quick Sub-Actions for the Currently Active Topic */}
+                {/* Vertical Nested Tree Menu (Notion / Linear style) */}
                 {!isCompact && isTopicSelected && (
-                  <div className="ml-4 pl-2.5 border-l-2 border-[#DDD4C3] flex flex-wrap gap-1 py-0.5">
+                  <div className="ml-5 pl-2.5 border-l border-[#E2D9C8] flex flex-col gap-0.5 py-1">
                     <button
                       type="button"
                       onClick={() => {
                         onSelectTopicVocab(topic.id)
                         onCloseMobile()
                       }}
-                      className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                      className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                         isVocabActive
-                          ? 'bg-[#C83E2B] text-white'
-                          : 'bg-[#F7F3EA] text-[#5B554C] hover:text-[#1F1C18]'
+                          ? 'bg-[#FDF1EE] text-[#C83E2B] font-semibold'
+                          : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
                       }`}
                     >
-                      <BookOpen className="w-3 h-3" />
-                      {topic.isKanaStudio ? 'Bảng chữ' : 'Bài học'}
+                      {isVocabActive && (
+                        <span className="absolute -left-[11px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#C83E2B]" />
+                      )}
+                      <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">
+                        {topic.isKanaStudio ? 'Bảng chữ cái' : 'Bài học'}
+                      </span>
                     </button>
 
                     {hasTopicGrammar && onSelectTopicGrammar && (
@@ -325,14 +324,17 @@ export function Sidebar({
                           onSelectTopicGrammar(topic.id)
                           onCloseMobile()
                         }}
-                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                        className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                           isTopicGrammarActive
-                            ? 'bg-[#1F3A5F] text-white'
-                            : 'bg-[#EDF2F8] text-[#1F3A5F] hover:bg-[#DCE6F2]'
+                            ? 'bg-[#EDF2F8] text-[#1F3A5F] font-semibold'
+                            : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
                         }`}
                       >
-                        <GraduationCap className="w-3 h-3" />
-                        Ngữ pháp
+                        {isTopicGrammarActive && (
+                          <span className="absolute -left-[11px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#1F3A5F]" />
+                        )}
+                        <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">Tổng hợp Ngữ pháp</span>
                       </button>
                     )}
 
@@ -342,14 +344,17 @@ export function Sidebar({
                         onOpenGrammarPractice(topic.id)
                         onCloseMobile()
                       }}
-                      className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                      className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                         isGrammarActive
-                          ? 'bg-[#C83E2B] text-white'
-                          : 'bg-[#F7F3EA] text-[#5B554C] hover:text-[#1F1C18]'
+                          ? 'bg-[#FDF1EE] text-[#C83E2B] font-semibold'
+                          : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
                       }`}
                     >
-                      <Puzzle className="w-3 h-3" />
-                      Ghép câu
+                      {isGrammarActive && (
+                        <span className="absolute -left-[11px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#C83E2B]" />
+                      )}
+                      <Puzzle className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate">Luyện ghép câu</span>
                     </button>
 
                     {!topic.hideKanji && (
@@ -359,14 +364,17 @@ export function Sidebar({
                           onSelectTopicKanji(topic.id)
                           onCloseMobile()
                         }}
-                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                        className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                           isKanjiActive
-                            ? 'bg-[#1F3A5F] text-white'
-                            : 'bg-[#EDF2F8] text-[#1F3A5F] hover:bg-[#DCE6F2]'
+                            ? 'bg-[#EDF2F8] text-[#1F3A5F] font-semibold'
+                            : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
                         }`}
                       >
-                        <span className="font-mincho text-[10px]">漢</span>
-                        Kanji
+                        {isKanjiActive && (
+                          <span className="absolute -left-[11px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#1F3A5F]" />
+                        )}
+                        <Languages className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">Kho Kanji</span>
                       </button>
                     )}
                   </div>
@@ -374,19 +382,6 @@ export function Sidebar({
               </div>
             )
           })}
-
-          {!isCompact && (
-            <button
-              onClick={() => {
-                onOpenAddTopic()
-                onCloseMobile()
-              }}
-              className="w-full mt-2 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#5B554C] hover:text-[#C83E2B] hover:bg-[#F7F3EA] border border-dashed border-[#D8CEBC] transition cursor-pointer"
-            >
-              <FolderPlus className="w-3.5 h-3.5" />
-              Thêm chủ đề mới
-            </button>
-          )}
         </div>
       </div>
 

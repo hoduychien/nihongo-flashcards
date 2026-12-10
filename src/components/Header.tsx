@@ -1,53 +1,49 @@
 import {
   ChevronRight,
-  Cloud,
   Home,
   Image,
   ImageOff,
-  Loader2,
   Menu,
+  Moon,
+  Sun,
   Type,
   Volume2,
 } from 'lucide-react'
-import type { GoogleUser } from '../types/auth'
 import type { Lesson, Topic } from '../types/vocab'
-import type { DisplaySettings } from '../utils/storage'
+import type { DisplaySettings, ThemeMode } from '../utils/storage'
 import type { JapaneseVoiceId } from '../utils/speech'
-import type { AppSection, CloudSyncStatus } from './Sidebar'
-import { GoogleLogo } from './GoogleAuthModal'
+import type { AppSection } from './Sidebar'
 
 interface HeaderProps {
   section: AppSection
   activeTopic: Topic | null
   activeLesson: Lesson | null
-  user: GoogleUser | null
-  syncStatus: CloudSyncStatus
   displaySettings: DisplaySettings
   voice: JapaneseVoiceId
+  theme: ThemeMode
   onOpenMobile: () => void
   onGoHome: () => void
   onBackToTopic: () => void
   onToggleVoice: () => void
   onToggleIllustration: () => void
   onToggleRomaji: () => void
-  onOpenLogin: () => void
+  onToggleTheme: () => void
 }
 
 export function Header({
   section,
   activeTopic,
   activeLesson,
-  user,
-  syncStatus,
   displaySettings,
   voice,
+  theme,
   onOpenMobile,
   onGoHome,
   onBackToTopic,
   onToggleVoice,
   onToggleIllustration,
   onToggleRomaji,
-  onOpenLogin,
+  onToggleTheme,
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-20 bg-[#FFFDF9]/92 backdrop-blur-md border-b border-[#DDD4C3] shrink-0">
@@ -205,43 +201,29 @@ export function Header({
             <span className="hidden xl:inline">Romaji</span>
           </button>
 
-          {/* Account / Sync Badge */}
-          <div className="hidden sm:flex items-center pl-1.5 ml-0.5 border-l border-[#EAE2D3]">
-            {user ? (
-              <div
-                className="inline-flex items-center gap-2 px-2 py-1 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3]"
-                title={user.email}
-              >
-                {user.picture ? (
-                  <img
-                    src={user.picture}
-                    alt={user.name}
-                    referrerPolicy="no-referrer"
-                    className="w-6 h-6 rounded-full object-cover border border-[#DDD4C3]"
-                  />
-                ) : (
-                  <div className="w-6 h-6 rounded-full bg-[#1F3A5F] text-white font-bold text-[10px] flex items-center justify-center">
-                    {user.name.slice(0, 1).toUpperCase()}
-                  </div>
-                )}
-                {!user.isDemo && syncStatus === 'syncing' ? (
-                  <Loader2 className="w-3.5 h-3.5 text-[#1F3A5F] animate-spin" />
-                ) : !user.isDemo && syncStatus === 'synced' ? (
-                  <Cloud className="w-3.5 h-3.5 text-[#3F6A4A]" />
-                ) : null}
-              </div>
+          {/* Light / Dark Theme Toggle */}
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-pressed={theme === 'dark'}
+            title={
+              theme === 'dark'
+                ? 'Đang ở chế độ Tối — Nhấn để chuyển Sáng'
+                : 'Đang ở chế độ Sáng — Nhấn để chuyển Tối'
+            }
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+              theme === 'dark'
+                ? 'bg-[#FBF4E4] border-[#E9D5A3] text-[#8E5D12]'
+                : 'bg-[#F7F3EA] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18]'
+            }`}
+          >
+            {theme === 'dark' ? (
+              <Sun className="w-3.5 h-3.5 shrink-0" />
             ) : (
-              <button
-                type="button"
-                onClick={onOpenLogin}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] border border-[#DDD4C3] text-xs font-semibold text-[#1F1C18] transition cursor-pointer"
-                title="Đăng nhập với Google để đồng bộ tiến độ"
-              >
-                <GoogleLogo className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden md:inline">Đăng nhập</span>
-              </button>
+              <Moon className="w-3.5 h-3.5 shrink-0" />
             )}
-          </div>
+            <span className="hidden xl:inline">{theme === 'dark' ? 'Sáng' : 'Tối'}</span>
+          </button>
         </div>
       </div>
     </header>

@@ -11,6 +11,21 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#F7F3EA" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('nihongo_studio_theme_v1');
+          var dark =
+            saved === 'dark' ||
+            (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) {
+            document.documentElement.classList.add('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#141210');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta property="og:title" content="Nihongo Studio — Học Từ Vựng, Ngữ Pháp, Kaiwa & Kanji Tiếng Nhật" />
     <meta property="og:image" content="/og-image-1200x630.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

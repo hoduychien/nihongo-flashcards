@@ -25,6 +25,33 @@
   --jp-ai-deep: #162B47;      /* 勝色 — Deep indigo hover */
   --jp-matcha: #3F6A4A;       /* 抹茶 — Matcha green mastered/success */
   --jp-kitsune: #B87A1E;      /* 山吹 — Autumn ginkgo warm gold */
+
+  /* Select & Kanji pad semantic tokens (auto-switch in html.dark) */
+  --select-bg: #F7F3EA;
+  --select-bg-hover: #FFFDF9;
+  --select-border: #DDD4C3;
+  --select-border-hover: #C5B9A3;
+  --select-focus: #1F3A5F;
+  --select-focus-ring: rgba(31, 58, 95, 0.12);
+  --select-text: #1F1C18;
+  --select-placeholder: #8A8275;
+  --select-menu-bg: #FFFDF9;
+  --select-menu-shadow: 0 10px 28px rgba(31, 28, 24, 0.12);
+  --select-option-text: #3D3831;
+  --select-option-selected-text: #1F3A5F;
+  --select-option-selected-bg: #EDF2F8;
+  --select-option-focused-bg: #F7F3EA;
+  --select-option-active-bg: #DCE6F2;
+
+  --kanji-grid-outer: #EFE9DC;
+  --kanji-grid-axis: #D8CEBC;
+  --kanji-ghost: #E2D9C8;
+  --kanji-stroke-done: #1F1C18;
+  --kanji-stroke-complete: #2F5238;
+  --kanji-stroke-active: #C83E2B;
+  --kanji-dot-ring: #FFFDF9;
+  --kanji-num: #8A8275;
+  --kanji-num-done: #3F6A4A;
 }
 
 @layer base {
@@ -307,6 +334,7 @@
 .chat-slim-scroll::-webkit-scrollbar,
 .washi-scroll::-webkit-scrollbar {
   width: 5px;
+  height: 5px;
 }
 .chat-slim-scroll::-webkit-scrollbar-track,
 .washi-scroll::-webkit-scrollbar-track {
@@ -320,4 +348,290 @@
 .chat-slim-scroll::-webkit-scrollbar-thumb:hover,
 .washi-scroll::-webkit-scrollbar-thumb:hover {
   background: #BFB39E;
+}
+
+/* ==========================================================================
+   DARK MODE — SUMI-YO (墨夜: Warm Japanese Sumi-Ink & Lacquer Night Theme)
+   ========================================================================== */
+html.dark {
+  color-scheme: dark;
+  --jp-washi: #141210;
+  --jp-shironeri: #1C1916;
+  --jp-soshoku: #2B2621;
+  --jp-suna: #352F29;
+  --jp-sumi: #F3EDE2;
+  --jp-nezumi: #B6ACA0;
+  --jp-ash: #8F8578;
+  --jp-shu: #F06A57;
+  --jp-shu-deep: #D94F3C;
+  --jp-ai: #8AB4E8;
+  --jp-ai-deep: #6C9AD6;
+  --jp-matcha: #7BC48E;
+  --jp-kitsune: #E6B45C;
+
+  --select-bg: #24201C;
+  --select-bg-hover: #2C2722;
+  --select-border: #38322B;
+  --select-border-hover: #4F473E;
+  --select-focus: #8AB4E8;
+  --select-focus-ring: rgba(138, 180, 232, 0.2);
+  --select-text: #F3EDE2;
+  --select-placeholder: #8F8578;
+  --select-menu-bg: #1E1B18;
+  --select-menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --select-option-text: #DED5C7;
+  --select-option-selected-text: #9CC2F0;
+  --select-option-selected-bg: rgba(96, 152, 224, 0.18);
+  --select-option-focused-bg: #2A2520;
+  --select-option-active-bg: rgba(96, 152, 224, 0.28);
+
+  --kanji-grid-outer: #2C2722;
+  --kanji-grid-axis: #3E372F;
+  --kanji-ghost: #3A332B;
+  --kanji-stroke-done: #F3EDE2;
+  --kanji-stroke-complete: #7BC48E;
+  --kanji-stroke-active: #F06A57;
+  --kanji-dot-ring: #1C1916;
+  --kanji-num: #9B9082;
+  --kanji-num-done: #7BC48E;
+}
+
+html.dark body {
+  background-color: #141210;
+  color: #F3EDE2;
+  background-image:
+    radial-gradient(rgba(235, 224, 208, 0.045) 0.75px, transparent 0.75px),
+    linear-gradient(180deg, rgba(36, 31, 26, 0.45) 0%, rgba(20, 18, 16, 0) 240px);
+}
+
+html.dark .bg-seigaiha {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%23E8DFD1' stroke-width='0.9' stroke-opacity='0.055'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0M32 32a16 16 0 0 1 32 0M-16 16a16 16 0 0 1 32 0M16 16a16 16 0 0 1 32 0M48 16a16 16 0 0 1 32 0'/%3E%3Cpath d='M5 32a11 11 0 0 1 22 0M37 32a11 11 0 0 1 22 0M-11 16a11 11 0 0 1 22 0M21 16a11 11 0 0 1 22 0M53 16a11 11 0 0 1 22 0'/%3E%3Cpath d='M10 32a6 6 0 0 1 12 0M42 32a6 6 0 0 1 12 0M-6 16a6 6 0 0 1 12 0M26 16a6 6 0 0 1 12 0M58 16a6 6 0 0 1 12 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html.dark .bg-kumiko {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23E6B45C' stroke-width='0.75' stroke-opacity='0.075'%3E%3Cpath d='M0 18h36M18 0v36M0 0l36 36M36 0L0 36'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+html.dark .washi-card {
+  background-color: #1C1916;
+  border-color: #352F29;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .washi-karuta {
+  background-color: #1E1A17;
+  border-color: #3A332C;
+  box-shadow:
+    inset 0 0 0 5px #1E1A17,
+    inset 0 0 0 6px #2F2924,
+    0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .jp-hanko {
+  color: #F06A57;
+  border-color: #F06A57;
+  background: rgba(240, 106, 87, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(240, 106, 87, 0.22);
+}
+
+html.dark .chat-slim-scroll::-webkit-scrollbar-thumb,
+html.dark .washi-scroll::-webkit-scrollbar-thumb {
+  background: #3D362F;
+}
+html.dark .chat-slim-scroll::-webkit-scrollbar-thumb:hover,
+html.dark .washi-scroll::-webkit-scrollbar-thumb:hover {
+  background: #554C42;
+}
+
+/* Core Washi / Shironeri Surfaces */
+html.dark .bg-\[\#FFFDF9\] { background-color: #1C1916; }
+html.dark .bg-\[\#FFFDF9\]\/95 { background-color: rgba(28, 25, 22, 0.95); }
+html.dark .bg-\[\#FFFDF9\]\/92 { background-color: rgba(28, 25, 22, 0.92); }
+html.dark .bg-\[\#FFFDF9\]\/80 { background-color: rgba(28, 25, 22, 0.85); }
+html.dark .bg-\[\#FFFDF9\]\/70 { background-color: rgba(28, 25, 22, 0.72); }
+html.dark .bg-\[\#FFFDF9\]\/50 { background-color: rgba(28, 25, 22, 0.55); }
+html.dark .bg-white\/70 { background-color: rgba(28, 25, 22, 0.75); }
+
+html.dark .bg-\[\#F7F3EA\],
+html.dark .bg-\[\#FAF6EE\],
+html.dark .bg-\[\#FCF9F2\],
+html.dark .bg-\[\#F5F2EB\] { background-color: #24201C; }
+html.dark .bg-\[\#F7F3EA\]\/50 { background-color: rgba(36, 32, 28, 0.55); }
+
+html.dark .bg-\[\#EFE9DC\],
+html.dark .bg-\[\#F3ECE0\],
+html.dark .bg-\[\#E5DEC9\],
+html.dark .bg-\[\#EAE2D3\] { background-color: #2D2823; }
+html.dark .bg-\[\#F3ECE0\]\/80,
+html.dark .bg-\[\#F3ECE0\]\/75 { background-color: rgba(54, 48, 42, 0.72); }
+html.dark .bg-\[\#DDD4C3\],
+html.dark .bg-\[\#DDD4C3\]\/70,
+html.dark .bg-\[\#CBBFA9\] { background-color: #3A332C; }
+
+/* Soft Tinted Accent Surfaces */
+html.dark .bg-\[\#FDF1EE\],
+html.dark .bg-\[\#FAE3DC\],
+html.dark .bg-\[\#FAE3DD\],
+html.dark .bg-\[\#FFF8F6\] { background-color: rgba(200, 62, 43, 0.16); }
+
+html.dark .bg-\[\#EDF2F8\],
+html.dark .bg-\[\#DCE6F2\],
+html.dark .bg-\[\#F4F6FB\],
+html.dark .bg-\[\#E0E7FF\] { background-color: rgba(96, 152, 224, 0.16); }
+
+html.dark .bg-\[\#EEF5F0\],
+html.dark .bg-\[\#F6FAF7\],
+html.dark .bg-\[\#DCECE0\],
+html.dark .bg-\[\#DCECE1\] { background-color: rgba(74, 124, 89, 0.17); }
+html.dark .bg-\[\#EEF5F0\]\/95 { background-color: rgba(31, 49, 37, 0.95); }
+html.dark .bg-\[\#EEF5F0\]\/60 { background-color: rgba(74, 124, 89, 0.12); }
+
+html.dark .bg-\[\#FBF4E4\],
+html.dark .bg-\[\#FCF7EB\],
+html.dark .bg-\[\#F5E8C8\],
+html.dark .bg-\[\#FFF7ED\],
+html.dark .bg-\[\#FFEDD5\] { background-color: rgba(214, 158, 56, 0.14); }
+
+/* Solid Brand Buttons & Active Dark Pills */
+html.dark .bg-\[\#1F3A5F\] { background-color: #2B5285; }
+html.dark .bg-\[\#162B47\] { background-color: #22436E; }
+html.dark .bg-\[\#1F1C18\] { background-color: #EDE4D5; }
+html.dark .bg-\[\#1F1C18\].text-white { color: #181512; }
+html.dark .bg-\[\#1F1C18\] .text-white { color: #181512; }
+
+/* Borders */
+html.dark .border-\[\#DDD4C3\],
+html.dark .border-\[\#D8CEBC\],
+html.dark .border-\[\#D8D2C5\],
+html.dark .border-\[\#DFD8CA\],
+html.dark .border-\[\#D4C8B2\],
+html.dark .border-\[\#D1C6B3\],
+html.dark .border-\[\#CBBFA9\] { border-color: #363029; }
+
+html.dark .border-\[\#EAE2D3\],
+html.dark .border-\[\#E5DEC9\],
+html.dark .border-\[\#EFE9DC\],
+html.dark .border-\[\#F1EBE0\],
+html.dark .border-\[\#ECE7DD\],
+html.dark .border-\[\#E2D9C8\] { border-color: #2C2722; }
+
+html.dark .border-\[\#F2C9C0\],
+html.dark .border-\[\#FCA5A5\] { border-color: rgba(240, 106, 87, 0.36); }
+
+html.dark .border-\[\#C8D6E8\],
+html.dark .border-\[\#DCE3F2\] { border-color: rgba(138, 180, 232, 0.32); }
+
+html.dark .border-\[\#BDD6C4\] { border-color: rgba(123, 196, 142, 0.34); }
+
+html.dark .border-\[\#E9D5A3\],
+html.dark .border-\[\#E7C99E\],
+html.dark .border-\[\#FED7AA\] { border-color: rgba(230, 180, 92, 0.32); }
+
+html.dark .border-\[\#1F1C18\] { border-color: #EDE4D5; }
+html.dark .border-\[\#1F3A5F\] { border-color: #5E92D6; }
+html.dark .border-black\/5 { border-color: rgba(255, 255, 255, 0.08); }
+
+/* Dividers */
+html.dark .divide-\[\#EFE9DC\] > :not(:last-child) { border-color: #2C2722; }
+
+/* Text Hierarchy */
+html.dark .text-\[\#1F1C18\] { color: #F3EDE2; }
+html.dark .text-\[\#3D3831\] { color: #DED5C7; }
+html.dark .text-\[\#5B554C\] { color: #B6ACA0; }
+html.dark .text-\[\#8A8275\] { color: #91877B; }
+html.dark .text-\[\#CBBFA9\],
+html.dark .text-\[\#D1C6B3\] { color: #5E554B; }
+
+html.dark .text-\[\#1F3A5F\] { color: #8AB4E8; }
+html.dark .text-\[\#C83E2B\],
+html.dark .text-\[\#B53322\],
+html.dark .text-\[\#A83020\],
+html.dark .text-\[\#9F2B1C\],
+html.dark .text-\[\#8C2417\] { color: #F06A57; }
+html.dark .text-\[\#3F6A4A\],
+html.dark .text-\[\#2F5238\],
+html.dark .text-\[\#4A7C59\] { color: #7BC48E; }
+html.dark .text-\[\#B87A1E\],
+html.dark .text-\[\#8E5D12\],
+html.dark .text-\[\#7A4F0F\],
+html.dark .text-\[\#6B4410\],
+html.dark .text-\[\#9A3412\] { color: #E6B45C; }
+
+/* Hover & Focus States */
+html.dark .hover\:bg-\[\#F7F3EA\]:hover,
+html.dark .hover\:bg-\[\#F7F3EA\]\/70:hover { background-color: #2B2621; }
+html.dark .hover\:bg-\[\#EFE9DC\]:hover { background-color: #342E28; }
+html.dark .hover\:bg-\[\#FFFDF9\]:hover { background-color: #24201C; }
+html.dark .hover\:bg-\[\#FBF4E4\]:hover,
+html.dark .hover\:bg-\[\#F5E8C8\]:hover,
+html.dark .hover\:bg-\[\#FFEDD5\]:hover { background-color: rgba(214, 158, 56, 0.24); }
+html.dark .hover\:bg-\[\#FDF1EE\]:hover,
+html.dark .hover\:bg-\[\#FAE3DC\]:hover,
+html.dark .hover\:bg-\[\#FAE3DD\]:hover { background-color: rgba(200, 62, 43, 0.26); }
+html.dark .hover\:bg-\[\#DCE6F2\]:hover,
+html.dark .hover\:bg-\[\#E0E7FF\]:hover { background-color: rgba(96, 152, 224, 0.26); }
+html.dark .hover\:bg-\[\#DCECE0\]:hover,
+html.dark .hover\:bg-\[\#DCECE1\]:hover { background-color: rgba(74, 124, 89, 0.28); }
+html.dark .hover\:bg-\[\#1F1C18\]:hover { background-color: #365D94; }
+html.dark .hover\:bg-\[\#162B47\]:hover { background-color: #21406A; }
+html.dark .hover\:bg-black\/5:hover { background-color: rgba(255, 255, 255, 0.08); }
+
+html.dark .hover\:text-\[\#1F1C18\]:hover { color: #F3EDE2; }
+html.dark .hover\:text-\[\#5B554C\]:hover { color: #DED5C7; }
+html.dark .hover\:text-\[\#1F3A5F\]:hover,
+html.dark .group:hover .group-hover\:text-\[\#1F3A5F\] { color: #9CC2F0; }
+html.dark .hover\:text-\[\#C83E2B\]:hover,
+html.dark .hover\:text-\[\#B53322\]:hover,
+html.dark .group:hover .group-hover\:text-\[\#C83E2B\] { color: #F06A57; }
+html.dark .hover\:text-\[\#3F6A4A\]:hover { color: #7BC48E; }
+html.dark .hover\:text-\[\#B87A1E\]:hover { color: #E6B45C; }
+
+html.dark .hover\:border-\[\#1F3A5F\]:hover,
+html.dark .hover\:border-\[\#1F3A5F\]\/60:hover,
+html.dark .hover\:border-\[\#1F3A5F\]\/50:hover,
+html.dark .hover\:border-\[\#1F3A5F\]\/40:hover { border-color: rgba(138, 180, 232, 0.6); }
+html.dark .hover\:border-\[\#DDD4C3\]:hover { border-color: #4E463D; }
+
+html.dark .focus\:bg-\[\#FFFDF9\]:focus { background-color: #1C1916; }
+html.dark .focus\:border-\[\#1F3A5F\]:focus { border-color: #8AB4E8; }
+html.dark .focus\:border-\[\#C83E2B\]:focus { border-color: #F06A57; }
+html.dark .focus\:border-\[\#CBBFA9\]:focus { border-color: #5C5248; }
+
+/* Rings */
+html.dark .ring-\[\#C8D6E8\] { --tw-ring-color: rgba(138, 180, 232, 0.35); }
+html.dark .ring-\[\#DDD4C3\] { --tw-ring-color: #3A332C; }
+html.dark .ring-\[\#1F3A5F\] { --tw-ring-color: #8AB4E8; }
+
+/* Die-cut stickers pop vividly on dark lacquer surfaces */
+html.dark .jp-sticker-xs {
+  filter:
+    drop-shadow(1px 0 0 #ffffff)
+    drop-shadow(-1px 0 0 #ffffff)
+    drop-shadow(0 1px 0 #ffffff)
+    drop-shadow(0 -1px 0 #ffffff)
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+}
+html.dark .jp-sticker-sm {
+  filter:
+    drop-shadow(1.3px 0 0 #ffffff)
+    drop-shadow(-1.3px 0 0 #ffffff)
+    drop-shadow(0 1.3px 0 #ffffff)
+    drop-shadow(0 -1.3px 0 #ffffff)
+    drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+}
+html.dark .jp-sticker-md {
+  filter:
+    drop-shadow(1.65px 0 0 #ffffff)
+    drop-shadow(-1.65px 0 0 #ffffff)
+    drop-shadow(0 1.65px 0 #ffffff)
+    drop-shadow(0 -1.65px 0 #ffffff)
+    drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+html.dark .jp-sticker-lg {
+  filter:
+    drop-shadow(2px 0 0 #ffffff)
+    drop-shadow(-2px 0 0 #ffffff)
+    drop-shadow(0 2px 0 #ffffff)
+    drop-shadow(0 -2px 0 #ffffff)
+    drop-shadow(0 5px 10px rgba(0, 0, 0, 0.55));
 }

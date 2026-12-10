@@ -64,15 +64,28 @@ interface KanjiWritingPadProps {
 }
 
 const INK_COLORS = [
-  { id: 'sumi', label: 'Mực Sumi', hex: '#1F1C18' },
-  { id: 'aizome', label: 'Mực Chàm', hex: '#1F3A5F' },
-  { id: 'shu', label: 'Đỏ son', hex: '#C83E2B' },
+  { id: 'sumi', label: 'Mực Sumi', hex: '#1F1C18', cssVar: 'var(--jp-sumi)' },
+  { id: 'aizome', label: 'Mực Chàm', hex: '#1F3A5F', cssVar: 'var(--jp-ai)' },
+  { id: 'shu', label: 'Đỏ son', hex: '#C83E2B', cssVar: 'var(--jp-shu)' },
 ] as const
 
 const BRUSH_SIZES: Record<BrushSizeKey, { label: string; ratio: number }> = {
   sm: { label: 'Mảnh', ratio: 0.024 },
   md: { label: 'Vừa', ratio: 0.036 },
   lg: { label: 'Đậm', ratio: 0.05 },
+}
+
+const DARK_INK_MAP: Record<string, string> = {
+  '#1F1C18': '#F3EDE2',
+  '#1F3A5F': '#8AB4E8',
+  '#C83E2B': '#F06A57',
+}
+
+function resolveCanvasInk(hex: string): string {
+  if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
+    return DARK_INK_MAP[hex] ?? hex
+  }
+  return hex
 }
 
 function drawCalligraphyStroke(
@@ -84,8 +97,9 @@ function drawCalligraphyStroke(
   if (pts.length === 0) return
 
   const baseW = Math.max(2, stroke.baseWidthRatio * sizePx)
-  ctx.fillStyle = stroke.color
-  ctx.strokeStyle = stroke.color
+  const resolvedColor = resolveCanvasInk(stroke.color)
+  ctx.fillStyle = resolvedColor
+  ctx.strokeStyle = resolvedColor
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
 
@@ -307,9 +321,18 @@ export function KanjiWritingPad({
     return () => observer.disconnect()
   }, [effectiveMode, freeStrokes, redrawCanvas])
 
-  // Redraw whenever freeStrokes or mode changes
+  // Redraw whenever freeStrokes, mode, or light/dark theme changes
   useEffect(() => {
     redrawCanvas(effectiveMode === 'freehand' ? freeStrokes : [], null)
+  }, [effectiveMode, freeStrokes, redrawCanvas])
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return
+    const observer = new MutationObserver(() => {
+      redrawCanvas(effectiveMode === 'freehand' ? freeStrokes : [], liveStrokeRef.current)
+    })
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    return () => observer.disconnect()
   }, [effectiveMode, freeStrokes, redrawCanvas])
 
   // Prevent iPadOS Safari page scroll / bounce / Scribble when writing or resting palm on the canvas
@@ -731,7 +754,7 @@ export function KanjiWritingPad({
                   height="103"
                   rx="4"
                   fill="none"
-                  stroke="#EFE9DC"
+                  stroke="var(--kanji-grid-outer)"
                   strokeWidth="0.6"
                 />
                 {/* Faint diagonal cross */}
@@ -740,7 +763,7 @@ export function KanjiWritingPad({
                   y1="3"
                   x2="106"
                   y2="106"
-                  stroke="#EFE9DC"
+                  stroke="var(--kanji-grid-outer)"
                   strokeWidth="0.45"
                   strokeDasharray="2 2.5"
                 />
@@ -749,7 +772,7 @@ export function KanjiWritingPad({
                   y1="3"
                   x2="3"
                   y2="106"
-                  stroke="#EFE9DC"
+                  stroke="var(--kanji-grid-outer)"
                   strokeWidth="0.45"
                   strokeDasharray="2 2.5"
                 />
@@ -759,7 +782,7 @@ export function KanjiWritingPad({
                   y1="3"
                   x2="54.5"
                   y2="106"
-                  stroke="#D8CEBC"
+                  stroke="var(--kanji-grid-axis)"
                   strokeWidth="0.65"
                   strokeDasharray="2.5 2.5"
                 />
@@ -768,7 +791,7 @@ export function KanjiWritingPad({
                   y1="54.5"
                   x2="106"
                   y2="54.5"
-                  stroke="#D8CEBC"
+                  stroke="var(--kanji-grid-axis)"
                   strokeWidth="0.65"
                   strokeDasharray="2.5 2.5"
                 />
@@ -794,7 +817,7 @@ export function KanjiWritingPad({
                   {showGuide && (
                     <g
                       fill="none"
-                      stroke="#E2D9C8"
+                      stroke="var(--kanji-ghost)"
                       strokeWidth="5.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -809,7 +832,11 @@ export function KanjiWritingPad({
                   {effectiveMode === 'guided' && !isAnimating && (
                     <g
                       fill="none"
-                      stroke={completedKanji ? '#2F5238' : '#1F1C18'}
+                      stroke={
+                        completedKanji
+                          ? 'var(--kanji-stroke-complete)'
+                          : 'var(--kanji-stroke-done)'
+                      }
                       strokeWidth="5.6"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -831,8 +858,8 @@ export function KanjiWritingPad({
                             key={`hint-${guidedIndex}-${hintFlashKey}`}
                             d={activeStrokeHint.d}
                             fill="none"
-                            stroke="#C83E2B"
-                            strokeOpacity={showHintStroke ? 0.85 : 0.32}
+                            stroke="var(--kanji-stroke-active)"
+                            strokeOpacity={showHintStroke ? 0.85 : 0.35}
                             strokeWidth={showHintStroke ? 5.8 : 5.2}
                             strokeLinecap="round"
                             strokeLinejoin="round"
@@ -854,7 +881,7 @@ export function KanjiWritingPad({
                           cx={activeStrokeHint.start.x}
                           cy={activeStrokeHint.start.y}
                           r="4.2"
-                          fill="#C83E2B"
+                          fill="var(--kanji-stroke-active)"
                           fillOpacity="0.25"
                           className="kanji-pulse-ring"
                         />
@@ -862,8 +889,8 @@ export function KanjiWritingPad({
                           cx={activeStrokeHint.start.x}
                           cy={activeStrokeHint.start.y}
                           r="2.4"
-                          fill="#C83E2B"
-                          stroke="#FFFDF9"
+                          fill="var(--kanji-stroke-active)"
+                          stroke="var(--kanji-dot-ring)"
                           strokeWidth="0.9"
                         />
 
@@ -875,7 +902,7 @@ export function KanjiWritingPad({
                             <path
                               d="M 4.5 -1.6 L 7.2 0 L 4.5 1.6"
                               fill="none"
-                              stroke="#C83E2B"
+                              stroke="var(--kanji-stroke-active)"
                               strokeWidth="1.2"
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -890,7 +917,7 @@ export function KanjiWritingPad({
                     <g
                       key={`anim-${animRunId}`}
                       fill="none"
-                      stroke="#C83E2B"
+                      stroke="var(--kanji-stroke-active)"
                       strokeWidth="5.6"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -932,10 +959,10 @@ export function KanjiWritingPad({
                             fontWeight={isActiveNum ? '800' : '600'}
                             fill={
                               isActiveNum
-                                ? '#C83E2B'
+                                ? 'var(--kanji-stroke-active)'
                                 : isDoneNum
-                                  ? '#3F6A4A'
-                                  : '#8A8275'
+                                  ? 'var(--kanji-num-done)'
+                                  : 'var(--kanji-num)'
                             }
                             opacity={isDoneNum ? 0.5 : 0.9}
                           >
@@ -1025,10 +1052,10 @@ export function KanjiWritingPad({
                         aria-label={c.label}
                         className={`w-5 h-5 rounded-full transition cursor-pointer ${
                           inkColor === c.hex
-                            ? 'ring-2 ring-offset-2 ring-[#1F3A5F] scale-105'
+                            ? 'ring-2 ring-offset-1 ring-[#1F3A5F] scale-110'
                             : 'opacity-75 hover:opacity-100'
                         }`}
-                        style={{ backgroundColor: c.hex }}
+                        style={{ backgroundColor: c.cssVar }}
                       />
                     ))}
                   </div>

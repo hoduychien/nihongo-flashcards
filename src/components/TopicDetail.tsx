@@ -1,12 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   GraduationCap,
   Languages,
+  List,
   Play,
   Plus,
   Puzzle,
@@ -20,6 +23,7 @@ import type {
   LearningProgress,
   Topic,
 } from '../types/vocab'
+import { AppSelect } from './AppSelect'
 import { StickerImage } from './StickerImage'
 import { speakJapanese } from '../utils/speech'
 import { kanaToRomaji } from '../utils/romaji'
@@ -85,6 +89,12 @@ export function TopicDetail({
   const [lessonFilter, setLessonFilter] = useState<LessonFilter>('all')
   const [selectedGrammarLessonId, setSelectedGrammarLessonId] = useState<string>('all')
   const [showExtraTables, setShowExtraTables] = useState(true)
+  const grammarTopRef = useRef<HTMLDivElement | null>(null)
+
+  const handleSelectGrammarUnit = (unitId: string) => {
+    setSelectedGrammarLessonId(unitId)
+    grammarTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   useEffect(() => {
     setInternalView('lessons')
@@ -412,7 +422,7 @@ export function TopicDetail({
 
       {/* VIEW: GRAMMAR SUMMARY COMPENDIUM */}
       {activeView === 'grammar-summary' ? (
-        <div className="space-y-5">
+        <div ref={grammarTopRef} className="@container space-y-5 scroll-mt-20">
           {/* Header & Controls */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -457,75 +467,180 @@ export function TopicDetail({
             </div>
           </div>
 
-          {/* Horizontal Section Filter Ribbon */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 washi-scroll">
-            <button
-              type="button"
-              onClick={() => setSelectedGrammarLessonId('all')}
-              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
-                selectedGrammarLessonId === 'all'
-                  ? 'bg-[#1F1C18] text-white border-[#1F1C18]'
-                  : 'bg-[#FFFDF9] text-[#5B554C] border-[#DDD4C3] hover:border-[#1F3A5F]'
-              }`}
-            >
-              Tất cả ({grammarUnits.length} {hasStandaloneGrammar ? 'phần' : 'bài'})
-            </button>
-            {grammarUnits.map((unit) => {
-              const active = selectedGrammarLessonId === unit.id
-              return (
+          {/* Compact Selector Bar (Mobile / iPad with sidebar open: container < 860px) */}
+          <div className="@[860px]:hidden rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-3 flex items-center gap-2 shadow-[0_2px_8px_rgba(31,28,24,0.03)]">
+            <div className="flex-1 min-w-0">
+              <AppSelect
+                ariaLabel="Chọn phần ngữ pháp"
+                value={selectedGrammarLessonId}
+                onChange={handleSelectGrammarUnit}
+                options={[
+                  {
+                    value: 'all',
+                    label: `Tất cả (${grammarUnits.length} ${hasStandaloneGrammar ? 'phần' : 'bài'})`,
+                    badge: `${totalGrammar} mẫu`,
+                  },
+                  ...grammarUnits.map((unit) => ({
+                    value: unit.id,
+                    label: unit.subtitle ? `${unit.title} — ${unit.subtitle}` : unit.title,
+                    badge: `${unit.grammar.length} mẫu`,
+                  })),
+                ]}
+              />
+            </div>
+
+            {selectedGrammarLessonId !== 'all' && grammarUnits.length > 1 && (
+              <div className="flex items-center gap-1 shrink-0">
                 <button
-                  key={unit.id}
                   type="button"
-                  onClick={() => setSelectedGrammarLessonId(unit.id)}
-                  className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
-                    active
-                      ? 'bg-[#1F3A5F] text-white border-[#1F3A5F]'
-                      : 'bg-[#FFFDF9] text-[#5B554C] border-[#DDD4C3] hover:border-[#1F3A5F]'
-                  }`}
+                  onClick={() => {
+                    const idx = grammarUnits.findIndex((u) => u.id === selectedGrammarLessonId)
+                    const prev = grammarUnits[(idx - 1 + grammarUnits.length) % grammarUnits.length]
+                    if (prev) handleSelectGrammarUnit(prev.id)
+                  }}
+                  className="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-[#3D3831] transition cursor-pointer"
+                  title="Phần trước"
+                  aria-label="Phần trước"
                 >
-                  {unit.title}
-                  <span className="opacity-70 ml-1">({unit.grammar.length})</span>
+                  <ChevronLeft className="w-4 h-4" />
                 </button>
-              )
-            })}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const idx = grammarUnits.findIndex((u) => u.id === selectedGrammarLessonId)
+                    const next = grammarUnits[(idx + 1) % grammarUnits.length]
+                    if (next) handleSelectGrammarUnit(next.id)
+                  }}
+                  className="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-[#3D3831] transition cursor-pointer"
+                  title="Phần tiếp theo"
+                  aria-label="Phần tiếp theo"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
           </div>
 
-          {/* Grammar Sections Grouped by Unit */}
-          {filteredGrammarUnits.length === 0 ? (
-            <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center text-sm text-[#5B554C]">
-              Không tìm thấy mẫu ngữ pháp nào khớp với "{searchQuery}".
-            </div>
-          ) : (
-            <div className="space-y-7">
-              {filteredGrammarUnits.map(({ unit, grammar, extras }) => (
-                <section key={unit.id} className="space-y-3.5">
-                  {/* Section Group Header */}
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DDD4C3]">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-8 h-8 rounded-lg bg-[#1F3A5F] text-white font-display font-bold text-xs flex items-center justify-center shrink-0">
+          {/* 2-Column Editorial Handbook Layout on Wide Screens (>= 860px container) */}
+          <div className="grid grid-cols-1 @[860px]:grid-cols-[248px_minmax(0,1fr)] gap-5 items-start">
+            {/* Left Sticky Table of Contents (Desktop / Wide iPad) */}
+            <aside className="hidden @[860px]:block sticky top-20 rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] shadow-[0_3px_14px_rgba(31,28,24,0.03)] overflow-hidden">
+              <div className="px-3.5 py-2.5 bg-[#FAF6EE] border-b border-[#EAE2D3] flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#5B554C]">
+                  <List className="w-3.5 h-3.5 text-[#1F3A5F]" />
+                  Mục lục ({grammarUnits.length})
+                </span>
+                {selectedGrammarLessonId !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => handleSelectGrammarUnit('all')}
+                    className="text-[11px] font-semibold text-[#C83E2B] hover:underline cursor-pointer"
+                  >
+                    Xem hết
+                  </button>
+                )}
+              </div>
+
+              <nav className="p-2 space-y-0.5 max-h-[calc(100vh-11rem)] overflow-y-auto washi-scroll">
+                <button
+                  type="button"
+                  onClick={() => handleSelectGrammarUnit('all')}
+                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left text-xs font-semibold transition cursor-pointer ${
+                    selectedGrammarLessonId === 'all'
+                      ? 'bg-[#1F3A5F] text-white'
+                      : 'text-[#3D3831] hover:bg-[#F7F3EA]'
+                  }`}
+                >
+                  <span>Tất cả ({grammarUnits.length} {hasStandaloneGrammar ? 'phần' : 'bài'})</span>
+                  <span
+                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded-md ${
+                      selectedGrammarLessonId === 'all'
+                        ? 'bg-white/20 text-white'
+                        : 'bg-[#EFE9DC] text-[#5B554C]'
+                    }`}
+                  >
+                    {totalGrammar}
+                  </span>
+                </button>
+
+                {grammarUnits.map((unit) => {
+                  const active = selectedGrammarLessonId === unit.id
+                  return (
+                    <button
+                      key={unit.id}
+                      type="button"
+                      onClick={() => handleSelectGrammarUnit(unit.id)}
+                      className={`w-full flex items-start gap-2 px-2.5 py-2 rounded-xl text-left transition cursor-pointer ${
+                        active
+                          ? 'bg-[#EDF2F8] text-[#1F3A5F] ring-1 ring-[#C8D6E8]'
+                          : 'text-[#3D3831] hover:bg-[#F7F3EA]'
+                      }`}
+                    >
+                      <span
+                        className={`w-6 h-6 rounded-md font-display font-bold text-[10px] flex items-center justify-center shrink-0 mt-0.5 ${
+                          active
+                            ? 'bg-[#1F3A5F] text-white'
+                            : 'bg-[#F3ECE0] text-[#5B554C]'
+                        }`}
+                      >
                         {String(unit.order).padStart(2, '0')}
                       </span>
-                      <div className="min-w-0">
-                        <h3 className="font-display font-bold text-base text-[#1F1C18] leading-snug">
-                          {unit.title}
-                        </h3>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1.5">
+                          <span className="text-xs font-bold truncate">{unit.title}</span>
+                          <span className="text-[10px] font-semibold text-[#8A8275] shrink-0">
+                            {unit.grammar.length}
+                          </span>
+                        </div>
                         {unit.subtitle && (
-                          <p className="text-xs text-[#5B554C] truncate">{unit.subtitle}</p>
+                          <p className="text-[11px] text-[#8A8275] line-clamp-1 mt-0.5 leading-snug">
+                            {unit.subtitle}
+                          </p>
                         )}
                       </div>
-                    </div>
+                    </button>
+                  )
+                })}
+              </nav>
+            </aside>
 
-                    {unit.lessonId && (
-                      <button
-                        type="button"
-                        onClick={() => onSelectLesson(unit.lessonId!)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-xs font-semibold text-[#1F3A5F] transition cursor-pointer shrink-0"
-                      >
-                        Mở bài học
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    )}
-                  </div>
+            {/* Right Column: Grammar Sections Grouped by Unit */}
+            <div className="min-w-0">
+              {filteredGrammarUnits.length === 0 ? (
+                <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center text-sm text-[#5B554C]">
+                  Không tìm thấy mẫu ngữ pháp nào khớp với "{searchQuery}".
+                </div>
+              ) : (
+                <div className="space-y-7">
+                  {filteredGrammarUnits.map(({ unit, grammar, extras }) => (
+                    <section key={unit.id} className="space-y-3.5">
+                      {/* Section Group Header */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DDD4C3]">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="w-8 h-8 rounded-lg bg-[#1F3A5F] text-white font-display font-bold text-xs flex items-center justify-center shrink-0">
+                            {String(unit.order).padStart(2, '0')}
+                          </span>
+                          <div className="min-w-0">
+                            <h3 className="font-display font-bold text-base text-[#1F1C18] leading-snug">
+                              {unit.title}
+                            </h3>
+                            {unit.subtitle && (
+                              <p className="text-xs text-[#5B554C] truncate">{unit.subtitle}</p>
+                            )}
+                          </div>
+                        </div>
+
+                        {unit.lessonId && (
+                          <button
+                            type="button"
+                            onClick={() => onSelectLesson(unit.lessonId!)}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-xs font-semibold text-[#1F3A5F] transition cursor-pointer shrink-0"
+                          >
+                            Mở bài học
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
 
                   {/* Grammar Pattern Cards */}
                   {grammar.map((g, idx) => (
@@ -645,8 +760,48 @@ export function TopicDetail({
                     ))}
                 </section>
               ))}
+                </div>
+              )}
+
+              {/* Bottom Prev / Next bar when viewing a single filtered section */}
+              {selectedGrammarLessonId !== 'all' && grammarUnits.length > 1 && (
+                <div className="mt-6 pt-4 border-t border-[#DDD4C3] flex items-center justify-between gap-2">
+                  {(() => {
+                    const idx = grammarUnits.findIndex((u) => u.id === selectedGrammarLessonId)
+                    const prev = grammarUnits[(idx - 1 + grammarUnits.length) % grammarUnits.length]
+                    const next = grammarUnits[(idx + 1) % grammarUnits.length]
+                    return (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => prev && handleSelectGrammarUnit(prev.id)}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] border border-[#DDD4C3] text-xs font-semibold text-[#3D3831] transition cursor-pointer"
+                        >
+                          <ChevronLeft className="w-4 h-4" />
+                          {prev?.title}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectGrammarUnit('all')}
+                          className="text-xs font-semibold text-[#5B554C] hover:text-[#1F3A5F] transition cursor-pointer"
+                        >
+                          Xem tất cả
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => next && handleSelectGrammarUnit(next.id)}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#162B47] text-xs font-semibold text-white transition cursor-pointer"
+                        >
+                          {next?.title}
+                          <ChevronRight className="w-4 h-4" />
+                        </button>
+                      </>
+                    )
+                  })()}
+                </div>
+              )}
             </div>
-          )}
+          </div>
         </div>
       ) : searchQuery.trim() ? (
         <div>

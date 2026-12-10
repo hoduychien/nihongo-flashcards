@@ -6,6 +6,47 @@ const CUSTOM_TOPICS_KEY = 'nihongo_studio_custom_topics_v1'
 const KANJI_PROGRESS_KEY = 'nihongo_studio_kanji_progress_v1'
 const CUSTOM_KANJI_DECKS_KEY = 'nihongo_studio_custom_kanji_decks_v1'
 const DISPLAY_SETTINGS_KEY = 'nihongo_studio_display_settings_v1'
+const THEME_KEY = 'nihongo_studio_theme_v1'
+
+export type ThemeMode = 'light' | 'dark'
+
+export function loadTheme(): ThemeMode {
+  try {
+    const saved = localStorage.getItem(THEME_KEY)
+    if (saved === 'dark' || saved === 'light') return saved
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-color-scheme: dark)').matches
+    ) {
+      return 'dark'
+    }
+    return 'light'
+  } catch {
+    return 'light'
+  }
+}
+
+export function saveTheme(theme: ThemeMode): void {
+  try {
+    localStorage.setItem(THEME_KEY, theme)
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function applyThemeToDocument(theme: ThemeMode): void {
+  if (typeof document === 'undefined') return
+  const root = document.documentElement
+  if (theme === 'dark') {
+    root.classList.add('dark')
+  } else {
+    root.classList.remove('dark')
+  }
+  const meta = document.querySelector('meta[name="theme-color"]')
+  if (meta) {
+    meta.setAttribute('content', theme === 'dark' ? '#141210' : '#F7F3EA')
+  }
+}
 
 export interface DisplaySettings {
   showIllustration: boolean
