@@ -1,24 +1,30 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
+  AlertCircle,
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   CheckCircle2,
+  GraduationCap,
   Languages,
   Play,
   Plus,
   Puzzle,
   Search,
+  Table2,
   Volume2,
 } from 'lucide-react'
 import type { LearningProgress, Topic } from '../types/vocab'
 import { StickerImage } from './StickerImage'
 import { speakJapanese } from '../utils/speech'
+import { kanaToRomaji } from '../utils/romaji'
 import { CURATED_GRAMMAR_EXERCISES } from '../data/grammarExercises'
 import { buildGrammarExercisePool } from '../utils/sentenceBuilder'
 
 interface TopicDetailProps {
   topic: Topic
   progress: LearningProgress
+  showRomaji?: boolean
   onBack: () => void
   onSelectLesson: (lessonId: string) => void
   onOpenGrammarPractice?: () => void
@@ -27,22 +33,121 @@ interface TopicDetailProps {
 }
 
 type LessonFilter = 'all' | 'incomplete' | 'done'
+type TopicView = 'lessons' | 'grammar-summary'
+
+function normalizeSearch(input: string): string {
+  return input
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+}
 
 export function TopicDetail({
   topic,
   progress,
+  showRomaji = true,
   onBack,
   onSelectLesson,
   onOpenGrammarPractice,
   onOpenKanji,
   onAddLesson,
 }: TopicDetailProps) {
+  const [activeView, setActiveView] = useState<TopicView>('lessons')
   const [searchQuery, setSearchQuery] = useState('')
   const [lessonFilter, setLessonFilter] = useState<LessonFilter>('all')
+  const [selectedGrammarLessonId, setSelectedGrammarLessonId] = useState<string>('all')
+  const [showExtraTables, setShowExtraTables] = useState(true)
+
+  useEffect(() => {
+    setActiveView('lessons')
+    setSearchQuery('')
+    setSelectedGrammarLessonId('all')
+  }, [topic.id])
 
   const grammarExerciseCount = useMemo(
     () => buildGrammarExercisePool([topic], CURATED_GRAMMAR_EXERCISES, topic.id).length,
     [topic],
+  )
+
+  const lessonsWithGrammar = useMemo(
+    () => topic.lessons.filter((l) => l.grammar.length > 0 || (l.grammarExtras?.length ?? 0) > 0),
+    [topic.lessons],
+  )
+
+  const totalGrammar = useMemo(
+    () => topic.lessons.reduce((sum, l) => sum + l.grammar.length, 0),
+    [topic.lessons],
+  )
+
+  const filteredGrammarLessons = useMemo(() => {
+    const qNorm = normalizeSearch(searchQuery.trim())
+    const qRaw = searchQuery.trim().toLowerCase()
+
+    return lessonsWithGrammar
+      .filter((l) => selectedGrammarLessonId === 'all' || l.id === selectedGrammarLessonId)
+      .map((lesson) => {
+        if (!qNorm) {
+          return {
+            lesson,
+            grammar: lesson.grammar,
+            extras: lesson.grammarExtras ?? [],
+          }
+        }
+
+        const lessonMatches =
+          normalizeSearch(lesson.title).includes(qNorm) ||
+          normalizeSearch(lesson.subtitle ?? '').includes(qNorm)
+
+        if (lessonMatches) {
+          return {
+            lesson,
+            grammar: lesson.grammar,
+            extras: lesson.grammarExtras ?? [],
+          }
+        }
+
+        const matchedGrammar = lesson.grammar.filter((g) => {
+          const haystack = [
+            g.pattern,
+            g.meaning,
+            g.explanation ?? '',
+            g.note ?? '',
+            ...(g.examples?.flatMap((e) => [e.japanese, e.reading, e.vietnamese]) ?? []),
+          ].join(' ')
+          return (
+            haystack.toLowerCase().includes(qRaw) || normalizeSearch(haystack).includes(qNorm)
+          )
+        })
+
+        const matchedExtras = (lesson.grammarExtras ?? []).filter((extra) => {
+          const haystack = [
+            extra.title,
+            ...extra.headers,
+            ...extra.rows.flat(),
+          ].join(' ')
+          return (
+            haystack.toLowerCase().includes(qRaw) || normalizeSearch(haystack).includes(qNorm)
+          )
+        })
+
+        return {
+          lesson,
+          grammar: matchedGrammar,
+          extras: matchedExtras,
+        }
+      })
+      .filter((entry) => entry.grammar.length > 0 || (showExtraTables && entry.extras.length > 0))
+  }, [lessonsWithGrammar, selectedGrammarLessonId, searchQuery, showExtraTables])
+
+  const filteredGrammarCount = useMemo(
+    () => filteredGrammarLessons.reduce((sum, entry) => sum + entry.grammar.length, 0),
+    [filteredGrammarLessons],
+  )
+
+  const filteredTablesCount = useMemo(
+    () => filteredGrammarLessons.reduce((sum, entry) => sum + entry.extras.length, 0),
+    [filteredGrammarLessons],
   )
 
   const searchResults = useMemo(() => {
@@ -147,6 +252,7 @@ export function TopicDetail({
                   </span>
                   <span className="text-xs font-medium text-[#8A8275]">
                     {topic.lessons.length} bài • {totalVocab} từ vựng
+                    {totalGrammar > 0 ? ` • ${totalGrammar} mẫu ngữ pháp` : ''}
                   </span>
                 </div>
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1F1C18]">
@@ -183,6 +289,24 @@ export function TopicDetail({
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Học tiếp: {nextLessonToStudy.title}</span>
+                </button>
+              )}
+
+              {totalGrammar > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveView((v) => (v === 'grammar-summary' ? 'lessons' : 'grammar-summary'))
+                    setSearchQuery('')
+                  }}
+                  className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border transition cursor-pointer ${
+                    activeView === 'grammar-summary'
+                      ? 'bg-[#1F3A5F] text-[#FFFDF9] border-[#1F3A5F] shadow-xs'
+                      : 'bg-[#EDF2F8] hover:bg-[#DCE6F2] text-[#1F3A5F] border-[#C8D6E8]'
+                  }`}
+                >
+                  <GraduationCap className="w-4 h-4" />
+                  <span>Tổng hợp Ngữ pháp ({totalGrammar})</span>
                 </button>
               )}
 
@@ -225,7 +349,11 @@ export function TopicDetail({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Tìm từ vựng trong chủ đề..."
+                placeholder={
+                  activeView === 'grammar-summary'
+                    ? 'Tìm mẫu ngữ pháp, trợ từ, nghĩa, ví dụ...'
+                    : 'Tìm từ vựng trong chủ đề...'
+                }
                 className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] focus:border-[#C83E2B] focus:bg-[#FFFDF9] focus:outline-none text-sm text-[#1F1C18] placeholder:text-[#8A8275] transition"
               />
             </div>
@@ -233,8 +361,243 @@ export function TopicDetail({
         </div>
       </div>
 
-      {/* Search Results Overlay List */}
-      {searchQuery.trim() ? (
+      {/* VIEW: GRAMMAR SUMMARY COMPENDIUM */}
+      {activeView === 'grammar-summary' ? (
+        <div className="space-y-5">
+          {/* Header & Controls */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-display text-lg font-bold text-[#1F1C18] flex items-center gap-2">
+                <span className="w-1 h-5 rounded-full bg-[#1F3A5F]" />
+                <GraduationCap className="w-4 h-4 text-[#1F3A5F]" />
+                Tổng hợp Ngữ pháp
+                <span className="font-mincho text-xs text-[#8A8275] font-normal hidden sm:inline">
+                  文法まとめ
+                </span>
+              </h2>
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#EDF2F8] text-[#1F3A5F] border border-[#C8D6E8]">
+                {filteredGrammarCount} mẫu câu
+                {showExtraTables && filteredTablesCount > 0 ? ` • ${filteredTablesCount} bảng tóm tắt` : ''}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setShowExtraTables((v) => !v)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                  showExtraTables
+                    ? 'bg-[#FBF4E4] border-[#E9D5A3] text-[#8E5D12]'
+                    : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:bg-[#F7F3EA]'
+                }`}
+              >
+                <Table2 className="w-3.5 h-3.5" />
+                Bảng tóm tắt
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveView('lessons')
+                  setSearchQuery('')
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FFFDF9] hover:bg-[#F7F3EA] border border-[#DDD4C3] text-[#3D3831] transition cursor-pointer"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                Danh sách bài học
+              </button>
+            </div>
+          </div>
+
+          {/* Horizontal Lesson Filter Ribbon */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 washi-scroll">
+            <button
+              type="button"
+              onClick={() => setSelectedGrammarLessonId('all')}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                selectedGrammarLessonId === 'all'
+                  ? 'bg-[#1F1C18] text-white border-[#1F1C18]'
+                  : 'bg-[#FFFDF9] text-[#5B554C] border-[#DDD4C3] hover:border-[#1F3A5F]'
+              }`}
+            >
+              Tất cả ({lessonsWithGrammar.length} bài)
+            </button>
+            {lessonsWithGrammar.map((lesson) => {
+              const active = selectedGrammarLessonId === lesson.id
+              return (
+                <button
+                  key={lesson.id}
+                  type="button"
+                  onClick={() => setSelectedGrammarLessonId(lesson.id)}
+                  className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                    active
+                      ? 'bg-[#1F3A5F] text-white border-[#1F3A5F]'
+                      : 'bg-[#FFFDF9] text-[#5B554C] border-[#DDD4C3] hover:border-[#1F3A5F]'
+                  }`}
+                >
+                  {lesson.title}
+                  <span className="opacity-70 ml-1">({lesson.grammar.length})</span>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Grammar Sections Grouped by Lesson */}
+          {filteredGrammarLessons.length === 0 ? (
+            <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center text-sm text-[#5B554C]">
+              Không tìm thấy mẫu ngữ pháp nào khớp với "{searchQuery}".
+            </div>
+          ) : (
+            <div className="space-y-7">
+              {filteredGrammarLessons.map(({ lesson, grammar, extras }) => (
+                <section key={lesson.id} className="space-y-3.5">
+                  {/* Lesson Group Header */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DDD4C3]">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-8 h-8 rounded-lg bg-[#1F3A5F] text-white font-display font-bold text-xs flex items-center justify-center shrink-0">
+                        {String(lesson.lessonNumber).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="font-display font-bold text-base text-[#1F1C18] leading-snug">
+                          {lesson.title}
+                        </h3>
+                        {lesson.subtitle && (
+                          <p className="text-xs text-[#5B554C] truncate">{lesson.subtitle}</p>
+                        )}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectLesson(lesson.id)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-xs font-semibold text-[#1F3A5F] transition cursor-pointer shrink-0"
+                    >
+                      Mở bài học
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  {/* Grammar Pattern Cards */}
+                  {grammar.map((g, idx) => (
+                    <article
+                      key={`${lesson.id}-g-${idx}`}
+                      className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-5 sm:p-6 shadow-[0_3px_14px_rgba(31,28,24,0.03)]"
+                    >
+                      <div className="flex flex-wrap items-start gap-3 mb-3">
+                        <span className="w-7 h-7 rounded-lg bg-[#EDF2F8] text-[#1F3A5F] border border-[#C8D6E8] font-bold text-xs flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-jp text-base sm:text-lg font-bold text-[#1F3A5F] leading-snug">
+                            {g.pattern}
+                          </h4>
+                          <div className="text-sm font-semibold text-[#C83E2B] mt-0.5">
+                            {g.meaning}
+                          </div>
+                        </div>
+                      </div>
+
+                      {g.explanation && (
+                        <p className="text-sm text-[#3D3831] leading-relaxed mb-3 pl-0 sm:pl-10">
+                          {g.explanation}
+                        </p>
+                      )}
+
+                      {g.note && (
+                        <div className="sm:ml-10 mb-3.5 rounded-xl bg-[#FCF7EB] border border-[#E9D5A3] px-3.5 py-2.5 flex items-start gap-2 text-xs sm:text-sm text-[#7A4F0F]">
+                          <AlertCircle className="w-4 h-4 text-[#B87A1E] shrink-0 mt-0.5" />
+                          <div>
+                            <strong>Lưu ý:</strong> {g.note}
+                          </div>
+                        </div>
+                      )}
+
+                      {g.examples && g.examples.length > 0 && (
+                        <div className="sm:ml-10 space-y-2">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B554C]">
+                            Ví dụ minh họa
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            {g.examples.map((ex, eIdx) => (
+                              <div
+                                key={eIdx}
+                                className="rounded-2xl bg-[#F7F3EA] border border-[#EAE2D3] p-3 flex items-start justify-between gap-2.5"
+                              >
+                                <div className="min-w-0">
+                                  <p className="font-jp text-sm font-semibold text-[#1F1C18]">
+                                    {ex.japanese}
+                                  </p>
+                                  <p className="font-jp text-xs text-[#5B554C] mt-0.5">
+                                    {ex.reading}
+                                  </p>
+                                  {showRomaji && ex.reading && (
+                                    <p className="text-[11px] italic text-[#8A8275] mt-0.5">
+                                      {kanaToRomaji(ex.reading)}
+                                    </p>
+                                  )}
+                                  <p className="text-xs text-[#3D3831] mt-1.5 pt-1.5 border-t border-[#E5DEC9]">
+                                    {ex.vietnamese}
+                                  </p>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => speakJapanese(ex.japanese)}
+                                  className="p-2 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] text-[#1F3A5F] hover:text-[#C83E2B] hover:border-[#C83E2B]/40 transition cursor-pointer shrink-0"
+                                  title="Nghe ví dụ"
+                                >
+                                  <Volume2 className="w-4 h-4" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </article>
+                  ))}
+
+                  {/* Extra Summary / Conjugation Tables */}
+                  {showExtraTables &&
+                    extras.map((extra, tIdx) => (
+                      <div
+                        key={`${lesson.id}-t-${tIdx}`}
+                        className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] overflow-hidden shadow-xs"
+                      >
+                        <div className="px-5 py-3.5 bg-[#FBF4E4] border-b border-[#E9D5A3]">
+                          <h4 className="font-bold text-[#7A4F0F] text-sm">{extra.title}</h4>
+                        </div>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left border-collapse">
+                            <thead>
+                              <tr className="border-b border-[#EAE2D3] text-[11px] uppercase tracking-wider text-[#5B554C] bg-[#FAF6EE]">
+                                <th className="py-2.5 px-5 font-semibold w-1/3">
+                                  {extra.headers[0]}
+                                </th>
+                                <th className="py-2.5 px-5 font-semibold w-2/3">
+                                  {extra.headers[1]}
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[#EFE9DC] text-xs sm:text-sm">
+                              {extra.rows.map(([col1, col2], rIdx) => (
+                                <tr key={rIdx} className="hover:bg-[#F7F3EA]/70">
+                                  <td className="py-3 px-5 font-semibold text-[#1F1C18] font-jp">
+                                    {col1}
+                                  </td>
+                                  <td className="py-3 px-5 font-jp text-[#1F3A5F] font-medium">
+                                    {col2}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    ))}
+                </section>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : searchQuery.trim() ? (
         <div>
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-base font-bold text-[#1F1C18]">

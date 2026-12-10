@@ -668,6 +668,7 @@ export function App() {
             <TopicDetail
               topic={activeTopic}
               progress={progress}
+              showRomaji={displaySettings.showRomaji}
               onBack={() => setSelectedTopicId(null)}
               onSelectLesson={(lessonId) => setSelectedLessonId(lessonId)}
               onOpenGrammarPractice={() => {

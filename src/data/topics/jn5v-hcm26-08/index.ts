@@ -1,6 +1,7 @@
 import type { Lesson, Topic, VocabItem } from '../../../types/vocab'
 import type { RawVocabTuple } from '../minna-n5/helpers'
 import { JN5V_LESSONS_1_TO_4, JN5V_LESSONS_11_TO_18 } from './extra-lessons'
+import { JN5V_GRAMMAR_BY_LESSON_ID } from './grammar'
 
 function buildVocab(lessonKey: string, rows: RawVocabTuple[]): VocabItem[] {
   return rows.map((row, idx) => ({
@@ -122,13 +123,13 @@ const TRO_TU_DEM: RawVocabTuple[] = [
   ['～本', '～ほん / ぼん / ぽん (~hon)', 'Đếm vật dài', 'fluent-emoji-flat:pencil', 'えんぴつを 三本 かいました。', 'えんぴつを さんぼん かいました。', 'Tôi đã mua 3 cây bút chì.', 'Trợ từ đếm'],
 ]
 
-const lessons: Lesson[] = [
+const rawLessons: Lesson[] = [
   ...JN5V_LESSONS_1_TO_4,
   {
     id: 'jn5v-hcm26-08-bai-5',
     lessonNumber: 5,
     title: 'Bài 5',
-    subtitle: 'Địa điểm quen thuộc',
+    subtitle: 'Địa điểm quen thuộc & Sở thích ăn uống (Marugoto Bài 5)',
     grammar: [],
     vocab: buildVocab('b5', BAI_5),
   },
@@ -136,7 +137,7 @@ const lessons: Lesson[] = [
     id: 'jn5v-hcm26-08-bai-6',
     lessonNumber: 6,
     title: 'Bài 6',
-    subtitle: 'Ẩm thực & giờ ăn',
+    subtitle: 'Ẩm thực, giờ ăn & gọi món (Marugoto Bài 6)',
     grammar: [],
     vocab: buildVocab('b6', BAI_6),
   },
@@ -144,7 +145,7 @@ const lessons: Lesson[] = [
     id: 'jn5v-hcm26-08-bai-7',
     lessonNumber: 7,
     title: 'Bài 7',
-    subtitle: 'Thời gian & ngày tháng',
+    subtitle: 'Thời gian, ngày tháng & mô tả nhà cửa (Marugoto Bài 7)',
     grammar: [],
     vocab: buildVocab('b7', BAI_7),
   },
@@ -152,7 +153,7 @@ const lessons: Lesson[] = [
     id: 'jn5v-hcm26-08-bai-8',
     lessonNumber: 8,
     title: 'Bài 8',
-    subtitle: 'Giờ phút & sinh hoạt',
+    subtitle: 'Giờ phút, sinh hoạt & vị trí đồ vật (Marugoto Bài 8)',
     grammar: [],
     vocab: buildVocab('b8', BAI_8),
   },
@@ -160,7 +161,7 @@ const lessons: Lesson[] = [
     id: 'jn5v-hcm26-08-bai-9',
     lessonNumber: 9,
     title: 'Bài 9',
-    subtitle: 'Thứ trong tuần & làm việc',
+    subtitle: 'Thứ trong tuần, giờ giấc & làm việc (Marugoto Bài 9)',
     grammar: [],
     vocab: buildVocab('b9', BAI_9),
   },
@@ -168,7 +169,7 @@ const lessons: Lesson[] = [
     id: 'jn5v-hcm26-08-bai-10',
     lessonNumber: 10,
     title: 'Bài 10',
-    subtitle: 'Động từ sinh hoạt & học tập',
+    subtitle: 'Động từ sinh hoạt, lịch tuần & tặng quà (Marugoto Bài 10)',
     grammar: [],
     vocab: buildVocab('b10', BAI_10),
   },
@@ -176,7 +177,7 @@ const lessons: Lesson[] = [
     id: 'jn5v-hcm26-08-bai-11-18',
     lessonNumber: 11,
     title: 'Bài 11 ~ 18',
-    subtitle: 'Tính từ mô tả thông dụng',
+    subtitle: 'Tổng hợp Tính từ い & な thông dụng',
     grammar: [],
     vocab: buildVocab('b11-18', BAI_11_18),
   },
@@ -185,19 +186,29 @@ const lessons: Lesson[] = [
     id: 'jn5v-hcm26-08-tro-tu-dem',
     lessonNumber: 19,
     title: 'Trợ từ đếm',
-    subtitle: 'Đếm đồ vật, người, máy móc & vật dài',
+    subtitle: 'Đếm đồ vật, người, máy móc, vật dài & biến âm',
     grammar: [],
     vocab: buildVocab('counters', TRO_TU_DEM),
   },
 ]
 
+const lessons: Lesson[] = rawLessons.map((lesson) => {
+  const bundle = JN5V_GRAMMAR_BY_LESSON_ID[lesson.id]
+  if (!bundle) return lesson
+  return {
+    ...lesson,
+    grammar: bundle.grammar,
+    grammarExtras: bundle.grammarExtras,
+  }
+})
+
 export const JN5V_HCM26_08_TOPIC: Topic = {
   id: 'jn5v-hcm26-08',
   title: 'JN5V_HCM26_08',
-  subtitle: 'Từ vựng lớp JN5V_HCM26_08 — 19 phần (196 từ)',
+  subtitle: 'Từ vựng & Tổng hợp Ngữ pháp Marugoto A1 — 19 phần (196 từ)',
   level: 'JLPT N5',
   description:
-    'Trọn bộ từ vựng ôn tập lớp JN5V_HCM26_08 (Bài 1–2 → Bài 18, Tổng hợp Bài 11~18 & Trợ từ đếm), tập trung học từ vựng, Flashcards 3D và Quiz.',
+    'Trọn bộ từ vựng ôn tập & tổng hợp toàn bộ ngữ pháp giáo trình Marugoto Starter A1 cho lớp JN5V_HCM26_08 (Bài 1–2 → Bài 18, chuyên đề Tính từ & Trợ từ đếm), kèm Flashcards 3D, Quiz và Ghép câu.',
   sticker: 'fluent-emoji-flat:graduation-cap',
   accentColor: '#4F46E5',
   hideKanji: true,

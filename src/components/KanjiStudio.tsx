@@ -8,6 +8,7 @@ import {
   HelpCircle,
   Layers,
   Lightbulb,
+  PenTool,
   Plus,
   Search,
   Volume2,
@@ -17,10 +18,11 @@ import type { KanjiDeck, KanjiItem, KanjiProgress } from '../types/kanji'
 import type { Topic, VocabItem } from '../types/vocab'
 import { KanjiFlashcardDeck } from './KanjiFlashcardDeck'
 import { KanjiQuizMode } from './KanjiQuizMode'
+import { KanjiWritingPad } from './KanjiWritingPad'
 import { AppSelect } from './AppSelect'
 import { speakJapanese } from '../utils/speech'
 
-type KanjiTab = 'explore' | 'flashcards' | 'quiz'
+type KanjiTab = 'explore' | 'write' | 'flashcards' | 'quiz'
 
 interface KanjiStudioProps {
   decks: KanjiDeck[]
@@ -57,6 +59,7 @@ export function KanjiStudio({
   const [searchQuery, setSearchQuery] = useState('')
   const [onlyBookmarked, setOnlyBookmarked] = useState(false)
   const [detailKanjiId, setDetailKanjiId] = useState<string | null>(null)
+  const [writingKanjiId, setWritingKanjiId] = useState<string | null>(null)
   const [showAddModal, setShowAddModal] = useState(false)
 
   const activeDeck = decks.find((d) => d.id === selectedDeckId) ?? decks[0]
@@ -154,6 +157,7 @@ export function KanjiStudio({
             {(
               [
                 { id: 'explore', label: `Bảng Kanji (${filteredItems.length})`, icon: BookOpen },
+                { id: 'write', label: 'Tập viết', icon: PenTool },
                 { id: 'flashcards', label: 'Flashcards 3D', icon: Layers },
                 { id: 'quiz', label: 'Luyện tập Quiz', icon: HelpCircle },
               ] as const
@@ -317,7 +321,18 @@ export function KanjiStudio({
         </>
       )}
 
-      {/* TAB 2: KANJI FLASHCARDS */}
+      {/* TAB 2: KANJI WRITING PRACTICE (iPad / Touch / Apple Pencil) */}
+      {activeTab === 'write' && (
+        <KanjiWritingPad
+          items={filteredItems}
+          initialKanjiId={writingKanjiId}
+          progress={progress}
+          onToggleMastered={onToggleMastered}
+          onToggleBookmark={onToggleBookmark}
+        />
+      )}
+
+      {/* TAB 3: KANJI FLASHCARDS */}
       {activeTab === 'flashcards' && (
         <KanjiFlashcardDeck
           items={filteredItems}
@@ -345,7 +360,7 @@ export function KanjiStudio({
             className="bg-[#FFFDF9] rounded-3xl border border-[#DDD4C3] max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"
           >
             {/* Top Bar */}
-            <div className="flex items-center justify-between gap-3 mb-5">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 mb-5">
               <div className="flex items-center gap-2">
                 <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3]">
                   {detailKanji.category}
@@ -355,7 +370,7 @@ export function KanjiStudio({
                 </span>
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   onClick={() => onToggleBookmark(detailKanji.id)}
                   className={`p-2 rounded-xl transition cursor-pointer ${
@@ -369,6 +384,18 @@ export function KanjiStudio({
                     className="w-4 h-4"
                     fill={progress.bookmarked[detailKanji.id] ? 'currentColor' : 'none'}
                   />
+                </button>
+                <button
+                  onClick={() => {
+                    setWritingKanjiId(detailKanji.id)
+                    setDetailKanjiId(null)
+                    setActiveTab('write')
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FDF1EE] hover:bg-[#FAE3DD] text-[#C83E2B] border border-[#F2C9C0] transition cursor-pointer"
+                  title="Mở bảng tập viết cho chữ Kanji này"
+                >
+                  <PenTool className="w-3.5 h-3.5" />
+                  Tập viết
                 </button>
                 <button
                   onClick={() => onToggleMastered(detailKanji.id)}
