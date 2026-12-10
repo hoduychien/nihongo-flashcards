@@ -173,6 +173,82 @@ export function answerKnowledgeQuery(
   for (const topic of topics) {
     const tBonus = topicBonus(topic)
 
+    // Search standalone topic-level grammar sections (e.g., JN5V_HCM26_08 Marugoto compendium)
+    for (const sec of topic.grammarSections ?? []) {
+      const sMatch = lessonNum !== null && sec.order === lessonNum
+      const fallbackLessonId = topic.lessons[0]?.id ?? sec.id
+
+      if (sMatch && (wantsGrammar || contentTokens.length === 0)) {
+        for (const g of sec.grammar) {
+          grammarHits.push({
+            point: g,
+            topicId: topic.id,
+            topicTitle: topic.title,
+            lessonId: fallbackLessonId,
+            lessonTitle: `Ngữ pháp • ${sec.title}`,
+            score: 35 + tBonus,
+          })
+        }
+        for (const tbl of sec.grammarExtras ?? []) {
+          tableHits.push({
+            table: tbl,
+            matchedRows: tbl.rows.slice(0, 4),
+            topicId: topic.id,
+            topicTitle: topic.title,
+            lessonId: fallbackLessonId,
+            lessonTitle: `Ngữ pháp • ${sec.title}`,
+            score: 30 + tBonus,
+          })
+        }
+      }
+
+      for (const g of sec.grammar) {
+        const s =
+          scoreField(g.pattern, effectiveQueryNorm, effectiveTokens, jpTokens) * 1.4 +
+          scoreField(g.meaning, effectiveQueryNorm, effectiveTokens, jpTokens) * 1.2 +
+          scoreField(g.explanation ?? '', effectiveQueryNorm, effectiveTokens, jpTokens) * 0.8 +
+          scoreField(g.note ?? '', effectiveQueryNorm, effectiveTokens, jpTokens) * 1.1 +
+          (sMatch ? 20 : 0) +
+          tBonus +
+          (wantsGrammar ? 8 : 0)
+        if (s >= 14) {
+          grammarHits.push({
+            point: g,
+            topicId: topic.id,
+            topicTitle: topic.title,
+            lessonId: fallbackLessonId,
+            lessonTitle: `Ngữ pháp • ${sec.title}`,
+            score: s,
+          })
+        }
+      }
+
+      for (const tbl of sec.grammarExtras ?? []) {
+        const titleScore = scoreField(tbl.title, effectiveQueryNorm, effectiveTokens, jpTokens)
+        const matchedRows = tbl.rows.filter(
+          ([c1, c2]) =>
+            scoreField(`${c1} ${c2}`, effectiveQueryNorm, effectiveTokens, jpTokens) >= 8,
+        )
+        const total =
+          titleScore * 1.2 +
+          matchedRows.length * 10 +
+          (sMatch ? 18 : 0) +
+          tBonus +
+          (wantsGrammar ? 6 : 0)
+        if (total >= 16 && (titleScore >= 8 || matchedRows.length > 0)) {
+          tableHits.push({
+            table: tbl,
+            matchedRows: matchedRows.length > 0 ? matchedRows.slice(0, 5) : tbl.rows.slice(0, 4),
+            topicId: topic.id,
+            topicTitle: topic.title,
+            lessonId: fallbackLessonId,
+            lessonTitle: `Ngữ pháp • ${sec.title}`,
+            score: total,
+          })
+        }
+      }
+    }
+
     for (const lesson of topic.lessons) {
       const lMatch = lessonNum !== null && lesson.lessonNumber === lessonNum
 

@@ -14,17 +14,26 @@ import {
   Table2,
   Volume2,
 } from 'lucide-react'
-import type { LearningProgress, Topic } from '../types/vocab'
+import type {
+  GrammarExtraTable,
+  GrammarPoint,
+  LearningProgress,
+  Topic,
+} from '../types/vocab'
 import { StickerImage } from './StickerImage'
 import { speakJapanese } from '../utils/speech'
 import { kanaToRomaji } from '../utils/romaji'
 import { CURATED_GRAMMAR_EXERCISES } from '../data/grammarExercises'
 import { buildGrammarExercisePool } from '../utils/sentenceBuilder'
 
+export type TopicView = 'lessons' | 'grammar-summary'
+
 interface TopicDetailProps {
   topic: Topic
   progress: LearningProgress
   showRomaji?: boolean
+  activeView?: TopicView
+  onViewChange?: (view: TopicView) => void
   onBack: () => void
   onSelectLesson: (lessonId: string) => void
   onOpenGrammarPractice?: () => void
@@ -33,7 +42,16 @@ interface TopicDetailProps {
 }
 
 type LessonFilter = 'all' | 'incomplete' | 'done'
-type TopicView = 'lessons' | 'grammar-summary'
+
+interface GrammarUnit {
+  id: string
+  order: number
+  title: string
+  subtitle?: string
+  lessonId: string | null
+  grammar: GrammarPoint[]
+  grammarExtras?: GrammarExtraTable[]
+}
 
 function normalizeSearch(input: string): string {
   return input
@@ -47,20 +65,29 @@ export function TopicDetail({
   topic,
   progress,
   showRomaji = true,
+  activeView: controlledView,
+  onViewChange,
   onBack,
   onSelectLesson,
   onOpenGrammarPractice,
   onOpenKanji,
   onAddLesson,
 }: TopicDetailProps) {
-  const [activeView, setActiveView] = useState<TopicView>('lessons')
+  const [internalView, setInternalView] = useState<TopicView>('lessons')
+  const activeView = controlledView ?? internalView
+  const setActiveView = (next: TopicView | ((prev: TopicView) => TopicView)) => {
+    const resolved = typeof next === 'function' ? next(activeView) : next
+    setInternalView(resolved)
+    onViewChange?.(resolved)
+  }
+
   const [searchQuery, setSearchQuery] = useState('')
   const [lessonFilter, setLessonFilter] = useState<LessonFilter>('all')
   const [selectedGrammarLessonId, setSelectedGrammarLessonId] = useState<string>('all')
   const [showExtraTables, setShowExtraTables] = useState(true)
 
   useEffect(() => {
-    setActiveView('lessons')
+    setInternalView('lessons')
     setSearchQuery('')
     setSelectedGrammarLessonId('all')
   }, [topic.id])
@@ -70,44 +97,66 @@ export function TopicDetail({
     [topic],
   )
 
-  const lessonsWithGrammar = useMemo(
-    () => topic.lessons.filter((l) => l.grammar.length > 0 || (l.grammarExtras?.length ?? 0) > 0),
-    [topic.lessons],
-  )
+  const hasStandaloneGrammar = Boolean(topic.grammarSections && topic.grammarSections.length > 0)
+
+  const grammarUnits = useMemo<GrammarUnit[]>(() => {
+    if (topic.grammarSections && topic.grammarSections.length > 0) {
+      return topic.grammarSections.map((sec) => ({
+        id: sec.id,
+        order: sec.order,
+        title: sec.title,
+        subtitle: sec.subtitle,
+        lessonId: null,
+        grammar: sec.grammar,
+        grammarExtras: sec.grammarExtras,
+      }))
+    }
+    return topic.lessons
+      .filter((l) => l.grammar.length > 0 || (l.grammarExtras?.length ?? 0) > 0)
+      .map((l) => ({
+        id: l.id,
+        order: l.lessonNumber,
+        title: l.title,
+        subtitle: l.subtitle,
+        lessonId: l.id,
+        grammar: l.grammar,
+        grammarExtras: l.grammarExtras,
+      }))
+  }, [topic.grammarSections, topic.lessons])
 
   const totalGrammar = useMemo(
-    () => topic.lessons.reduce((sum, l) => sum + l.grammar.length, 0),
-    [topic.lessons],
+    () => grammarUnits.reduce((sum, u) => sum + u.grammar.length, 0),
+    [grammarUnits],
   )
 
-  const filteredGrammarLessons = useMemo(() => {
+  const filteredGrammarUnits = useMemo(() => {
     const qNorm = normalizeSearch(searchQuery.trim())
     const qRaw = searchQuery.trim().toLowerCase()
 
-    return lessonsWithGrammar
-      .filter((l) => selectedGrammarLessonId === 'all' || l.id === selectedGrammarLessonId)
-      .map((lesson) => {
+    return grammarUnits
+      .filter((u) => selectedGrammarLessonId === 'all' || u.id === selectedGrammarLessonId)
+      .map((unit) => {
         if (!qNorm) {
           return {
-            lesson,
-            grammar: lesson.grammar,
-            extras: lesson.grammarExtras ?? [],
+            unit,
+            grammar: unit.grammar,
+            extras: unit.grammarExtras ?? [],
           }
         }
 
-        const lessonMatches =
-          normalizeSearch(lesson.title).includes(qNorm) ||
-          normalizeSearch(lesson.subtitle ?? '').includes(qNorm)
+        const unitMatches =
+          normalizeSearch(unit.title).includes(qNorm) ||
+          normalizeSearch(unit.subtitle ?? '').includes(qNorm)
 
-        if (lessonMatches) {
+        if (unitMatches) {
           return {
-            lesson,
-            grammar: lesson.grammar,
-            extras: lesson.grammarExtras ?? [],
+            unit,
+            grammar: unit.grammar,
+            extras: unit.grammarExtras ?? [],
           }
         }
 
-        const matchedGrammar = lesson.grammar.filter((g) => {
+        const matchedGrammar = unit.grammar.filter((g) => {
           const haystack = [
             g.pattern,
             g.meaning,
@@ -120,7 +169,7 @@ export function TopicDetail({
           )
         })
 
-        const matchedExtras = (lesson.grammarExtras ?? []).filter((extra) => {
+        const matchedExtras = (unit.grammarExtras ?? []).filter((extra) => {
           const haystack = [
             extra.title,
             ...extra.headers,
@@ -132,22 +181,22 @@ export function TopicDetail({
         })
 
         return {
-          lesson,
+          unit,
           grammar: matchedGrammar,
           extras: matchedExtras,
         }
       })
       .filter((entry) => entry.grammar.length > 0 || (showExtraTables && entry.extras.length > 0))
-  }, [lessonsWithGrammar, selectedGrammarLessonId, searchQuery, showExtraTables])
+  }, [grammarUnits, selectedGrammarLessonId, searchQuery, showExtraTables])
 
   const filteredGrammarCount = useMemo(
-    () => filteredGrammarLessons.reduce((sum, entry) => sum + entry.grammar.length, 0),
-    [filteredGrammarLessons],
+    () => filteredGrammarUnits.reduce((sum, entry) => sum + entry.grammar.length, 0),
+    [filteredGrammarUnits],
   )
 
   const filteredTablesCount = useMemo(
-    () => filteredGrammarLessons.reduce((sum, entry) => sum + entry.extras.length, 0),
-    [filteredGrammarLessons],
+    () => filteredGrammarUnits.reduce((sum, entry) => sum + entry.extras.length, 0),
+    [filteredGrammarUnits],
   )
 
   const searchResults = useMemo(() => {
@@ -408,7 +457,7 @@ export function TopicDetail({
             </div>
           </div>
 
-          {/* Horizontal Lesson Filter Ribbon */}
+          {/* Horizontal Section Filter Ribbon */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 washi-scroll">
             <button
               type="button"
@@ -419,67 +468,69 @@ export function TopicDetail({
                   : 'bg-[#FFFDF9] text-[#5B554C] border-[#DDD4C3] hover:border-[#1F3A5F]'
               }`}
             >
-              Tất cả ({lessonsWithGrammar.length} bài)
+              Tất cả ({grammarUnits.length} {hasStandaloneGrammar ? 'phần' : 'bài'})
             </button>
-            {lessonsWithGrammar.map((lesson) => {
-              const active = selectedGrammarLessonId === lesson.id
+            {grammarUnits.map((unit) => {
+              const active = selectedGrammarLessonId === unit.id
               return (
                 <button
-                  key={lesson.id}
+                  key={unit.id}
                   type="button"
-                  onClick={() => setSelectedGrammarLessonId(lesson.id)}
+                  onClick={() => setSelectedGrammarLessonId(unit.id)}
                   className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
                     active
                       ? 'bg-[#1F3A5F] text-white border-[#1F3A5F]'
                       : 'bg-[#FFFDF9] text-[#5B554C] border-[#DDD4C3] hover:border-[#1F3A5F]'
                   }`}
                 >
-                  {lesson.title}
-                  <span className="opacity-70 ml-1">({lesson.grammar.length})</span>
+                  {unit.title}
+                  <span className="opacity-70 ml-1">({unit.grammar.length})</span>
                 </button>
               )
             })}
           </div>
 
-          {/* Grammar Sections Grouped by Lesson */}
-          {filteredGrammarLessons.length === 0 ? (
+          {/* Grammar Sections Grouped by Unit */}
+          {filteredGrammarUnits.length === 0 ? (
             <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center text-sm text-[#5B554C]">
               Không tìm thấy mẫu ngữ pháp nào khớp với "{searchQuery}".
             </div>
           ) : (
             <div className="space-y-7">
-              {filteredGrammarLessons.map(({ lesson, grammar, extras }) => (
-                <section key={lesson.id} className="space-y-3.5">
-                  {/* Lesson Group Header */}
+              {filteredGrammarUnits.map(({ unit, grammar, extras }) => (
+                <section key={unit.id} className="space-y-3.5">
+                  {/* Section Group Header */}
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#DDD4C3]">
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className="w-8 h-8 rounded-lg bg-[#1F3A5F] text-white font-display font-bold text-xs flex items-center justify-center shrink-0">
-                        {String(lesson.lessonNumber).padStart(2, '0')}
+                        {String(unit.order).padStart(2, '0')}
                       </span>
                       <div className="min-w-0">
                         <h3 className="font-display font-bold text-base text-[#1F1C18] leading-snug">
-                          {lesson.title}
+                          {unit.title}
                         </h3>
-                        {lesson.subtitle && (
-                          <p className="text-xs text-[#5B554C] truncate">{lesson.subtitle}</p>
+                        {unit.subtitle && (
+                          <p className="text-xs text-[#5B554C] truncate">{unit.subtitle}</p>
                         )}
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => onSelectLesson(lesson.id)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-xs font-semibold text-[#1F3A5F] transition cursor-pointer shrink-0"
-                    >
-                      Mở bài học
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                    {unit.lessonId && (
+                      <button
+                        type="button"
+                        onClick={() => onSelectLesson(unit.lessonId!)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-xs font-semibold text-[#1F3A5F] transition cursor-pointer shrink-0"
+                      >
+                        Mở bài học
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
 
                   {/* Grammar Pattern Cards */}
                   {grammar.map((g, idx) => (
                     <article
-                      key={`${lesson.id}-g-${idx}`}
+                      key={`${unit.id}-g-${idx}`}
                       className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-5 sm:p-6 shadow-[0_3px_14px_rgba(31,28,24,0.03)]"
                     >
                       <div className="flex flex-wrap items-start gap-3 mb-3">
@@ -558,7 +609,7 @@ export function TopicDetail({
                   {showExtraTables &&
                     extras.map((extra, tIdx) => (
                       <div
-                        key={`${lesson.id}-t-${tIdx}`}
+                        key={`${unit.id}-t-${tIdx}`}
                         className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] overflow-hidden shadow-xs"
                       >
                         <div className="px-5 py-3.5 bg-[#FBF4E4] border-b border-[#E9D5A3]">

@@ -1,18 +1,17 @@
-import type { GrammarExtraTable, GrammarPoint } from '../../../types/vocab'
+import type { GrammarExtraTable, GrammarPoint, TopicGrammarSection } from '../../../types/vocab'
 import { MARUGOTO_N5_GRAMMAR } from '../marugoto-n5/grammar'
 
-export interface Jn5vLessonGrammarBundle {
-  grammar: GrammarPoint[]
-  grammarExtras?: GrammarExtraTable[]
-}
-
-function fromMarugoto(
+function fromMarugotoSection(
   lessonNum: number,
   extraGrammar: GrammarPoint[] = [],
   extraTables: GrammarExtraTable[] = [],
-): Jn5vLessonGrammarBundle {
+): TopicGrammarSection {
   const base = MARUGOTO_N5_GRAMMAR[lessonNum]
   return {
+    id: `jn5v-grammar-marugoto-${lessonNum}`,
+    order: lessonNum,
+    title: base?.title ?? `Bài ${lessonNum}`,
+    subtitle: base?.subtitle,
     grammar: [...(base?.grammar ?? []), ...extraGrammar],
     grammarExtras: [
       ...(base?.grammarExtras ?? []),
@@ -22,21 +21,21 @@ function fromMarugoto(
 }
 
 /**
- * Toàn bộ ngữ pháp giáo trình Marugoto Starter A1 (Bài 1–2 → Bài 18)
- * kèm 2 chuyên đề tổng hợp Tính từ (Bài 11~18) & Trợ từ đếm cho lớp JN5V_HCM26_08.
- * Key khớp trực tiếp theo Lesson `id` để tránh trùng lặp lessonNumber.
+ * Tổng hợp toàn bộ ngữ pháp giáo trình Marugoto Starter A1 (Bài 1–2 → Bài 18)
+ * cùng 2 chuyên đề Tính từ & Trợ từ đếm — đặt độc lập ở cấp chủ đề JN5V_HCM26_08
+ * (tách biệt hoàn toàn với 19 bài học từ vựng của lớp).
  */
-export const JN5V_GRAMMAR_BY_LESSON_ID: Record<string, Jn5vLessonGrammarBundle> = {
+export const JN5V_MARUGOTO_GRAMMAR_SECTIONS: TopicGrammarSection[] = [
   // Topic 1: にほんご (Bài 1–2)
-  'jn5v-hcm26-08-bai-1-2': fromMarugoto(1),
+  fromMarugotoSection(1),
 
   // Topic 2: わたし (Bài 3–4)
-  'jn5v-hcm26-08-bai-3': fromMarugoto(3),
-  'jn5v-hcm26-08-bai-4': fromMarugoto(4),
+  fromMarugotoSection(3),
+  fromMarugotoSection(4),
 
   // Topic 3: たべもの (Bài 5–6)
-  'jn5v-hcm26-08-bai-5': fromMarugoto(5),
-  'jn5v-hcm26-08-bai-6': fromMarugoto(6, [
+  fromMarugotoSection(5),
+  fromMarugotoSection(6, [
     {
       pattern: 'これ / それ / あれ — この / その / あの N (Chỉ định đồ vật & gọi món)',
       meaning: 'Cái này / Cái đó / Cái kia — N này / N đó / N kia',
@@ -59,11 +58,11 @@ export const JN5V_GRAMMAR_BY_LESSON_ID: Record<string, Jn5vLessonGrammarBundle> 
   ]),
 
   // Topic 4: いえ (Bài 7–8)
-  'jn5v-hcm26-08-bai-7': fromMarugoto(7),
-  'jn5v-hcm26-08-bai-8': fromMarugoto(8),
+  fromMarugotoSection(7),
+  fromMarugotoSection(8),
 
   // Topic 5: せいかつ (Bài 9–10)
-  'jn5v-hcm26-08-bai-9': fromMarugoto(9, [
+  fromMarugotoSection(9, [
     {
       pattern: 'Vます / Vません (Thể lịch sự Hiện tại & Tương lai)',
       meaning: 'Làm V / Không làm V (thói quen hàng ngày & dự định)',
@@ -84,7 +83,7 @@ export const JN5V_GRAMMAR_BY_LESSON_ID: Record<string, Jn5vLessonGrammarBundle> 
       ],
     },
   ]),
-  'jn5v-hcm26-08-bai-10': fromMarugoto(
+  fromMarugotoSection(
     10,
     [],
     [
@@ -101,8 +100,108 @@ export const JN5V_GRAMMAR_BY_LESSON_ID: Record<string, Jn5vLessonGrammarBundle> 
     ],
   ),
 
-  // Chuyên đề tổng hợp Tính từ (Bài 11 ~ 18)
-  'jn5v-hcm26-08-bai-11-18': {
+  // Topic 6: やすみのひ 1 (Bài 11–12)
+  fromMarugotoSection(11, [
+    {
+      pattern: 'Phó từ tần suất: いつも / よく / ときどき / あまり～ません / ぜんぜん～ません',
+      meaning: 'Luôn luôn / Thường xuyên / Thỉnh thoảng / Ít khi / Không bao giờ',
+      explanation:
+        'Dùng để mô tả tần suất thực hiện sở thích, thể thao và các hoạt động giải trí cuối tuần trong Marugoto Bài 11.',
+      note: 'Thứ tự tần suất giảm dần: いつも (100%) > よく (~80%) > ときどき (~40%) > あまり～ません (~10%) > ぜんぜん～ません (0%).',
+      examples: [
+        {
+          japanese: 'やすみのひに ときどき えいがを 見ます。',
+          reading: 'やすみのひに ときどき えいがを みます。',
+          vietnamese: 'Ngày nghỉ thỉnh thoảng tôi đi xem phim.',
+        },
+        {
+          japanese: 'わたしは テレビを ぜんぜん 見ません。',
+          reading: 'わたしは テレビを ぜんぜん みません。',
+          vietnamese: 'Tôi hoàn toàn không xem tivi.',
+        },
+      ],
+    },
+  ]),
+  fromMarugotoSection(12),
+
+  // Topic 7: まち (Bài 13–14)
+  fromMarugotoSection(13, [
+    {
+      pattern: '[Ga/Trạm] で のりかえます — [A] から [B] まで [Thời lượng] かかります',
+      meaning: 'Chuyển tàu/xe tại [Ga] — Từ [A] đến [B] mất [Thời lượng]',
+      explanation:
+        'Bổ sung thông tin lộ trình di chuyển thực tế ở Nhật: chuyển tuyến tàu dùng 「[Ga] で のりかえます」 và nói thời gian di chuyển dùng 「～から ～まで [～ぷん / ～じかん] かかります」.',
+      note: 'Khoảng thời lượng (30ぷん, 1じかん) KHÔNG dùng trợ từ 「に」 hay 「を」 trước かかります.',
+      examples: [
+        {
+          japanese: 'しんじゅくえきで ちかてつに のりかえます。',
+          reading: 'しんじゅくえきで ちかてつに のりかえます。',
+          vietnamese: 'Tôi chuyển sang tàu điện ngầm ở ga Shinjuku.',
+        },
+        {
+          japanese: 'うちから かいしゃまで バスで 30ぷん かかります。',
+          reading: 'うちから かいしゃまで バスで さんじゅっぷん かかります。',
+          vietnamese: 'Từ nhà đến công ty đi xe buýt mất 30 phút.',
+        },
+      ],
+    },
+  ]),
+  fromMarugotoSection(14),
+
+  // Topic 8: かいもの (Bài 15–16)
+  fromMarugotoSection(15),
+  fromMarugotoSection(16),
+
+  // Topic 9: やすみのひ 2 (Bài 17–18)
+  fromMarugotoSection(17, [
+    {
+      pattern: 'Liên từ kể chuyện ngày nghỉ: それから / そして / でも / ～から',
+      meaning: 'Sau đó / Và rồi / Nhưng mà / Vì ～ nên…',
+      explanation:
+        'Nối các câu kể lại hành trình cuối tuần hoặc chuyến đi chơi một cách tự nhiên, mạch lạc: 「それから」 (sau đó — theo trình tự thời gian), 「でも」 (nhưng — tương phản), 「～から、～」 (vì lý do…).',
+      note: '「それから」 và 「でも」 đứng ở đầu câu mới; còn 「～から」 gắn ngay sau mệnh đề nguyên nhân.',
+      examples: [
+        {
+          japanese: 'こうえんで しゃしんを とりました。それから、カフェで コーヒーを のみました。',
+          reading: 'こうえんで しゃしんを とりました。それから、カフェで コーヒーを のみました。',
+          vietnamese: 'Tôi đã chụp ảnh ở công viên. Sau đó, tôi uống cà phê ở quán.',
+        },
+        {
+          japanese: 'すこし つかれましたから、はやく ねました。',
+          reading: 'すこし つかれましたから、はやく ねました。',
+          vietnamese: 'Vì hơi mệt nên tôi đã đi ngủ sớm.',
+        },
+      ],
+    },
+  ]),
+  fromMarugotoSection(18, [
+    {
+      pattern: 'N の まえに / V(thể từ điển) まえに (Chuẩn bị trước chuyến đi)',
+      meaning: 'Trước khi N / Trước khi làm V',
+      explanation:
+        'Nói về việc chuẩn bị hộ chiếu, đặt khách sạn, đổi tiền trước khi đi du lịch. Với danh từ N (りょこう, しょくじ, じゅぎょう) phải nối bằng 「の」: 「りょこうの まえに」.',
+      note: 'Lưu ý: Dù hành động chính ở quá khứ, động từ trước まえに luôn ở thể nguyên mẫu (hoặc N の まえに).',
+      examples: [
+        {
+          japanese: 'りょこうの まえに、ホテルを よやくしました。',
+          reading: 'りょこうの まえに、ホテルを よやくしました。',
+          vietnamese: 'Trước chuyến du lịch, tôi đã đặt trước khách sạn.',
+        },
+        {
+          japanese: 'にほんへ 行く まえに、パスポートを じゅんびします。',
+          reading: 'にほんへ いく まえに、パスポートを じゅんびします。',
+          vietnamese: 'Trước khi đi Nhật, tôi chuẩn bị hộ chiếu.',
+        },
+      ],
+    },
+  ]),
+
+  // Chuyên đề tổng hợp Tính từ い & な
+  {
+    id: 'jn5v-grammar-adjectives',
+    order: 19,
+    title: 'Tổng hợp Tính từ',
+    subtitle: 'Toàn bộ cách chia 4 thể & nối câu Tính từ い / な trong Marugoto A1',
     grammar: [
       {
         pattern: 'Tổng hợp chia 4 thể Tính từ đuôi い (Aい) trong Marugoto A1',
@@ -189,104 +288,12 @@ export const JN5V_GRAMMAR_BY_LESSON_ID: Record<string, Jn5vLessonGrammarBundle> 
     ],
   },
 
-  // Topic 6: やすみのひ 1 (Bài 11–12)
-  'jn5v-hcm26-08-bai-11': fromMarugoto(11, [
-    {
-      pattern: 'Phó từ tần suất: いつも / よく / ときどき / あまり～ません / ぜんぜん～ません',
-      meaning: 'Luôn luôn / Thường xuyên / Thỉnh thoảng / Ít khi / Không bao giờ',
-      explanation:
-        'Dùng để mô tả tần suất thực hiện sở thích, thể thao và các hoạt động giải trí cuối tuần trong Marugoto Bài 11.',
-      note: 'Thứ tự tần suất giảm dần: いつも (100%) > よく (~80%) > ときどき (~40%) > あまり～ません (~10%) > ぜんぜん～ません (0%).',
-      examples: [
-        {
-          japanese: 'やすみのひに ときどき えいがを 見ます。',
-          reading: 'やすみのひに ときどき えいがを みます。',
-          vietnamese: 'Ngày nghỉ thỉnh thoảng tôi đi xem phim.',
-        },
-        {
-          japanese: 'わたしは テレビを ぜんぜん 見ません。',
-          reading: 'わたしは テレビを ぜんぜん みません。',
-          vietnamese: 'Tôi hoàn toàn không xem tivi.',
-        },
-      ],
-    },
-  ]),
-  'jn5v-hcm26-08-bai-12': fromMarugoto(12),
-
-  // Topic 7: まち (Bài 13–14)
-  'jn5v-hcm26-08-bai-13': fromMarugoto(13, [
-    {
-      pattern: '[Ga/Trạm] で のりかえます — [A] から [B] まで [Thời lượng] かかります',
-      meaning: 'Chuyển tàu/xe tại [Ga] — Từ [A] đến [B] mất [Thời lượng]',
-      explanation:
-        'Bổ sung thông tin lộ trình di chuyển thực tế ở Nhật: chuyển tuyến tàu dùng 「[Ga] で のりかえます」 và nói thời gian di chuyển dùng 「～から ～まで [～ぷん / ～じかん] かかります」.',
-      note: 'Khoảng thời lượng (30ぷん, 1じかん) KHÔNG dùng trợ từ 「に」 hay 「を」 trước かかります.',
-      examples: [
-        {
-          japanese: 'しんじゅくえきで ちかてつに のりかえます。',
-          reading: 'しんじゅくえきで ちかてつに のりかえます。',
-          vietnamese: 'Tôi chuyển sang tàu điện ngầm ở ga Shinjuku.',
-        },
-        {
-          japanese: 'うちから かいしゃまで バスで 30ぷん かかります。',
-          reading: 'うちから かいしゃまで バスで さんじゅっぷん かかります。',
-          vietnamese: 'Từ nhà đến công ty đi xe buýt mất 30 phút.',
-        },
-      ],
-    },
-  ]),
-  'jn5v-hcm26-08-bai-14': fromMarugoto(14),
-
-  // Topic 8: かいもの (Bài 15–16)
-  'jn5v-hcm26-08-bai-15': fromMarugoto(15),
-  'jn5v-hcm26-08-bai-16': fromMarugoto(16),
-
-  // Topic 9: やすみのひ 2 (Bài 17–18)
-  'jn5v-hcm26-08-bai-17': fromMarugoto(17, [
-    {
-      pattern: 'Liên từ kể chuyện ngày nghỉ: それから / そして / でも / ～から',
-      meaning: 'Sau đó / Và rồi / Nhưng mà / Vì ～ nên…',
-      explanation:
-        'Nối các câu kể lại hành trình cuối tuần hoặc chuyến đi chơi một cách tự nhiên, mạch lạc: 「それから」 (sau đó — theo trình tự thời gian), 「でも」 (nhưng — tương phản), 「～から、～」 (vì lý do…).',
-      note: '「それから」 và 「でも」 đứng ở đầu câu mới; còn 「～から」 gắn ngay sau mệnh đề nguyên nhân.',
-      examples: [
-        {
-          japanese: 'こうえんで しゃしんを とりました。それから、カフェで コーヒーを のみました。',
-          reading: 'こうえんで しゃしんを とりました。それから、カフェで コーヒーを のみました。',
-          vietnamese: 'Tôi đã chụp ảnh ở công viên. Sau đó, tôi uống cà phê ở quán.',
-        },
-        {
-          japanese: 'すこし つかれましたから、はやく ねました。',
-          reading: 'すこし つかれましたから、はやく ねました。',
-          vietnamese: 'Vì hơi mệt nên tôi đã đi ngủ sớm.',
-        },
-      ],
-    },
-  ]),
-  'jn5v-hcm26-08-bai-18': fromMarugoto(18, [
-    {
-      pattern: 'N の まえに / V(thể từ điển) まえに (Chuẩn bị trước chuyến đi)',
-      meaning: 'Trước khi N / Trước khi làm V',
-      explanation:
-        'Nói về việc chuẩn bị hộ chiếu, đặt khách sạn, đổi tiền trước khi đi du lịch. Với danh từ N (りょこう, しょくじ, じゅぎょう) phải nối bằng 「の」: 「りょこうの まえに」.',
-      note: 'Lưu ý: Dù hành động chính ở quá khứ, động từ trước まえに luôn ở thể nguyên mẫu (hoặc N の まえに).',
-      examples: [
-        {
-          japanese: 'りょこうの まえに、ホテルを よやくしました。',
-          reading: 'りょこうの まえに、ホテルを よやくしました。',
-          vietnamese: 'Trước chuyến du lịch, tôi đã đặt trước khách sạn.',
-        },
-        {
-          japanese: 'にほんへ 行く まえに、パスポートを じゅんびします。',
-          reading: 'にほんへ いく まえに、パスポートを じゅんびします。',
-          vietnamese: 'Trước khi đi Nhật, tôi chuẩn bị hộ chiếu.',
-        },
-      ],
-    },
-  ]),
-
-  // Chuyên đề tổng hợp Trợ từ đếm (Bài 19)
-  'jn5v-hcm26-08-tro-tu-dem': {
+  // Chuyên đề tổng hợp Trợ từ đếm
+  {
+    id: 'jn5v-grammar-counters',
+    order: 20,
+    title: 'Trợ từ đếm',
+    subtitle: 'Vị trí số lượng từ, các lượng từ thông dụng & quy tắc biến âm 1→10',
     grammar: [
       {
         pattern: 'Vị trí Trợ từ đếm trong câu: N を [Số lượng] Vます / N が [Số lượng] あります・います',
@@ -368,4 +375,4 @@ export const JN5V_GRAMMAR_BY_LESSON_ID: Record<string, Jn5vLessonGrammarBundle> 
       },
     ],
   },
-}
+]

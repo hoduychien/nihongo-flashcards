@@ -36,7 +36,7 @@ import {
 import { Sidebar, type AppSection, type CloudSyncStatus } from './components/Sidebar'
 import { Header } from './components/Header'
 import { TopicDashboard } from './components/TopicDashboard'
-import { TopicDetail } from './components/TopicDetail'
+import { TopicDetail, type TopicView } from './components/TopicDetail'
 import { LessonWorkspace } from './components/LessonWorkspace'
 import { HiraKataStudio } from './components/HiraKataStudio'
 import { KanjiStudio } from './components/KanjiStudio'
@@ -85,6 +85,7 @@ export function App() {
     initialRoute.lessonId,
   )
   const [activeLessonTab, setActiveLessonTab] = useState<LessonTab>(initialRoute.tab)
+  const [topicView, setTopicView] = useState<TopicView>('lessons')
 
   const [customKanjiDecks, setCustomKanjiDecks] = useState<KanjiDeck[]>(() =>
     loadCustomKanjiDecks(userId),
@@ -326,6 +327,7 @@ export function App() {
     setSelectedTopicId(null)
     setSelectedLessonId(null)
     setActiveLessonTab('vocab')
+    setTopicView('lessons')
   }
 
   // Track last studied lesson for 1-click "Tiếp tục học" on Home & Topic views
@@ -491,6 +493,7 @@ export function App() {
         topics={allTopics}
         kanjiDecks={allKanjiDecks}
         selectedTopicId={selectedTopicId}
+        topicGrammarOpen={section === 'vocab' && !selectedLessonId && topicView === 'grammar-summary'}
         progress={progress}
         kanjiProgress={kanjiProgress}
         collapsed={sidebarCollapsed}
@@ -505,6 +508,7 @@ export function App() {
           setSelectedTopicId(topicId)
           setSelectedLessonId(null)
           setActiveLessonTab('vocab')
+          setTopicView('lessons')
         }}
         onSelectTopicVocab={(id) => {
           setUnknownPath(false)
@@ -513,6 +517,16 @@ export function App() {
           setSelectedTopicId(id)
           setSelectedLessonId(null)
           setActiveLessonTab('vocab')
+          setTopicView('lessons')
+        }}
+        onSelectTopicGrammar={(id) => {
+          setUnknownPath(false)
+          if (window.location.pathname !== '/') window.history.replaceState(null, '', '/')
+          setSection('vocab')
+          setSelectedTopicId(id)
+          setSelectedLessonId(null)
+          setActiveLessonTab('vocab')
+          setTopicView('grammar-summary')
         }}
         onSelectTopicKanji={(id) => {
           setUnknownPath(false)
@@ -520,6 +534,7 @@ export function App() {
           setSection('kanji')
           setSelectedTopicId(id)
           setSelectedLessonId(null)
+          setTopicView('lessons')
         }}
         onOpenAddTopic={() => setShowAddTopic(true)}
         onOpenLogin={handleOpenLogin}
@@ -618,6 +633,7 @@ export function App() {
               onSelectTopic={(id) => {
                 setSelectedTopicId(id)
                 setSelectedLessonId(null)
+                setTopicView('lessons')
               }}
               onContinueLesson={(topicId, lessonId) => {
                 setUnknownPath(false)
@@ -669,8 +685,16 @@ export function App() {
               topic={activeTopic}
               progress={progress}
               showRomaji={displaySettings.showRomaji}
-              onBack={() => setSelectedTopicId(null)}
-              onSelectLesson={(lessonId) => setSelectedLessonId(lessonId)}
+              activeView={topicView}
+              onViewChange={setTopicView}
+              onBack={() => {
+                setSelectedTopicId(null)
+                setTopicView('lessons')
+              }}
+              onSelectLesson={(lessonId) => {
+                setSelectedLessonId(lessonId)
+                setTopicView('lessons')
+              }}
               onOpenGrammarPractice={() => {
                 setUnknownPath(false)
                 setSection('grammar-practice')

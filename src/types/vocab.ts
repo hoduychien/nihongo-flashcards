@@ -77,6 +77,15 @@ export interface Lesson {
   vocab: VocabItem[]
 }
 
+export interface TopicGrammarSection {
+  id: string
+  order: number
+  title: string
+  subtitle?: string
+  grammar: GrammarPoint[]
+  grammarExtras?: GrammarExtraTable[]
+}
+
 export interface Topic {
   id: string
   title: string
@@ -93,6 +102,8 @@ export interface Topic {
   hideKanji?: boolean
   /** True for interactive Hiragana/Katakana alphabet studio (hirakata.io style) */
   isKanaStudio?: boolean
+  /** Standalone topic-level grammar compendium (separate from individual vocab lessons) */
+  grammarSections?: TopicGrammarSection[]
   lessons: Lesson[]
 }
 

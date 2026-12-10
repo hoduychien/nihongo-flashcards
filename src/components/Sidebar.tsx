@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   Cloud,
   FolderPlus,
+  GraduationCap,
   Home,
   Languages,
   Loader2,
@@ -27,6 +28,7 @@ interface SidebarProps {
   topics: Topic[]
   kanjiDecks: KanjiDeck[]
   selectedTopicId: string | null
+  topicGrammarOpen?: boolean
   progress: LearningProgress
   kanjiProgress: KanjiProgress
   collapsed: boolean
@@ -37,6 +39,7 @@ interface SidebarProps {
   onGoHome: () => void
   onOpenGrammarPractice: (topicId?: string | null) => void
   onSelectTopicVocab: (topicId: string) => void
+  onSelectTopicGrammar?: (topicId: string) => void
   onSelectTopicKanji: (topicId: string) => void
   onOpenAddTopic: () => void
   onOpenLogin: () => void
@@ -50,6 +53,7 @@ export function Sidebar({
   topics,
   kanjiDecks,
   selectedTopicId,
+  topicGrammarOpen = false,
   progress,
   kanjiProgress,
   collapsed,
@@ -59,6 +63,7 @@ export function Sidebar({
   onGoHome,
   onOpenGrammarPractice,
   onSelectTopicVocab,
+  onSelectTopicGrammar,
   onSelectTopicKanji,
   onOpenAddTopic,
   onOpenLogin,
@@ -248,9 +253,11 @@ export function Sidebar({
 
           {topics.map((topic) => {
             const isTopicSelected = selectedTopicId === topic.id
-            const isVocabActive = isTopicSelected && section === 'vocab'
+            const isTopicGrammarActive = isTopicSelected && section === 'vocab' && topicGrammarOpen
+            const isVocabActive = isTopicSelected && section === 'vocab' && !topicGrammarOpen
             const isGrammarActive = isTopicSelected && section === 'grammar-practice'
             const isKanjiActive = isTopicSelected && section === 'kanji'
+            const hasTopicGrammar = Boolean(topic.grammarSections && topic.grammarSections.length > 0)
 
             return (
               <div key={topic.id} className="space-y-1">
@@ -310,6 +317,24 @@ export function Sidebar({
                       <BookOpen className="w-3 h-3" />
                       {topic.isKanaStudio ? 'Bảng chữ' : 'Bài học'}
                     </button>
+
+                    {hasTopicGrammar && onSelectTopicGrammar && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onSelectTopicGrammar(topic.id)
+                          onCloseMobile()
+                        }}
+                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                          isTopicGrammarActive
+                            ? 'bg-[#1F3A5F] text-white'
+                            : 'bg-[#EDF2F8] text-[#1F3A5F] hover:bg-[#DCE6F2]'
+                        }`}
+                      >
+                        <GraduationCap className="w-3 h-3" />
+                        Ngữ pháp
+                      </button>
+                    )}
 
                     <button
                       type="button"
