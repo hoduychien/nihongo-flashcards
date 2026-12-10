@@ -1,7 +1,7 @@
 // Nihongo Studio Service Worker — Offline App Shell & Static Asset Cache
 // Prevents Chrome's ERR_INTERNET_DISCONNECTED Dino screen when reloading offline.
 
-const CACHE_NAME = 'nihongo-studio-shell-v3'
+const CACHE_NAME = 'nihongo-studio-shell-v4'
 const APP_SHELL = ['/', '/index.html', '/logo.svg', '/favicon.ico']
 
 self.addEventListener('install', (event) => {

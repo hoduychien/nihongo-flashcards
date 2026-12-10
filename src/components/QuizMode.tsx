@@ -113,12 +113,14 @@ export function QuizMode({
     }
   }, [inputMode, typedEval, index, questions.length])
 
-  // Allow pressing Enter to advance to next question once answered (both choice & typing modes)
+  // Keyboard shortcuts: 1-4 to pick choice option, Enter to advance once answered
   useEffect(() => {
     const answered = inputMode === 'choice' ? selectedId !== null : typedEval !== null
-    if (!answered) return
+    const curQ = questions[index]
+    if (!curQ) return
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Enter') {
+      if (answered && e.key === 'Enter') {
         e.preventDefault()
         setSelectedId(null)
         setTypedAnswer('')
@@ -126,11 +128,29 @@ export function QuizMode({
         setOverriddenCorrect(false)
         setShowHint(false)
         setIndex((i) => i + 1)
+        return
+      }
+      if (!answered && inputMode === 'choice') {
+        const num = Number(e.key)
+        if (num >= 1 && num <= curQ.options.length) {
+          const opt = curQ.options[num - 1]
+          if (opt) {
+            e.preventDefault()
+            setSelectedId(opt.id)
+            if (opt.id === curQ.target.id) {
+              setScore((s) => s + 1)
+              setStreak((st) => st + 1)
+              onMarkMastered(curQ.target.id, true)
+            } else {
+              setStreak(0)
+            }
+          }
+        }
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [inputMode, selectedId, typedEval])
+  }, [inputMode, selectedId, typedEval, questions, index, onMarkMastered])
 
   if (vocab.length === 0) {
     return (
@@ -368,10 +388,10 @@ export function QuizMode({
           )}
         </div>
 
-        {/* Mode 1: Multiple Choice Options */}
+        {/* Mode 1: Multiple Choice Options (1-4 keyboard shortcuts supported) */}
         {inputMode === 'choice' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {q.options.map((opt) => {
+            {q.options.map((opt, optIdx) => {
               const isThisSelected = selectedId === opt.id
               const isThisCorrect = opt.id === q.target.id
               const { cleanHiragana: optHiragana, romaji: optRomaji } = getVocabReadings(
@@ -397,22 +417,27 @@ export function QuizMode({
                   type="button"
                   onClick={() => handleChoose(opt.id)}
                   disabled={isAnswered}
-                  className={`p-4 rounded-2xl border-2 text-left transition flex items-center justify-between gap-2 cursor-pointer disabled:cursor-default ${cls}`}
+                  className={`p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between gap-2.5 cursor-pointer disabled:cursor-default ${cls}`}
                 >
-                  <div>
-                    {direction === 'jp-to-vi' ? (
-                      <div className="font-semibold text-sm sm:text-base">{opt.meaning}</div>
-                    ) : (
-                      <>
-                        <div className="font-jp font-bold text-lg">{opt.kanji}</div>
-                        {optHiragana && optHiragana !== opt.kanji && (
-                          <div className="font-jp text-xs opacity-75">{optHiragana}</div>
-                        )}
-                        {showRomaji && optRomaji && (
-                          <div className="text-[11px] opacity-65 mt-0.5">{optRomaji}</div>
-                        )}
-                      </>
-                    )}
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <kbd className="hidden sm:inline-flex items-center justify-center w-5 h-5 rounded bg-[#FFFDF9]/80 border border-[#DDD4C3] text-[10px] font-mono font-bold text-[#8A8275] shrink-0 mt-0.5">
+                      {optIdx + 1}
+                    </kbd>
+                    <div className="min-w-0">
+                      {direction === 'jp-to-vi' ? (
+                        <div className="font-semibold text-sm sm:text-base">{opt.meaning}</div>
+                      ) : (
+                        <>
+                          <div className="font-mincho font-bold text-lg">{opt.kanji}</div>
+                          {optHiragana && optHiragana !== opt.kanji && (
+                            <div className="font-jp text-xs opacity-75">{optHiragana}</div>
+                          )}
+                          {showRomaji && optRomaji && (
+                            <div className="text-[11px] opacity-65 mt-0.5">{optRomaji}</div>
+                          )}
+                        </>
+                      )}
+                    </div>
                   </div>
                   {isAnswered && isThisCorrect && (
                     <CheckCircle2 className="w-5 h-5 text-[#4A7C59] shrink-0" />

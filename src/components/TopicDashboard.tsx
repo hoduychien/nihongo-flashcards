@@ -1,21 +1,32 @@
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
   Download,
   FolderPlus,
+  Languages,
   Layers,
+  Play,
+  Puzzle,
   Trash2,
   Upload,
 } from 'lucide-react'
+import type { KanjiDeck, KanjiProgress } from '../types/kanji'
 import type { LearningProgress, Topic } from '../types/vocab'
+import { CURATED_GRAMMAR_EXERCISES } from '../data/grammarExercises'
+import { buildGrammarExercisePool } from '../utils/sentenceBuilder'
 import { StickerImage } from './StickerImage'
 
 interface TopicDashboardProps {
   topics: Topic[]
+  kanjiDecks: KanjiDeck[]
   progress: LearningProgress
+  kanjiProgress: KanjiProgress
   onSelectTopic: (topicId: string) => void
+  onContinueLesson: (topicId: string, lessonId: string) => void
+  onOpenGrammarPractice: (topicId?: string | null) => void
+  onOpenKanji: (topicId?: string | null) => void
   onOpenAddTopic: () => void
   onDeleteCustomTopic: (topicId: string) => void
   onImportTopics: (imported: Topic[]) => void
@@ -26,8 +37,13 @@ const KANJI_INDEX = ['〇一', '〇二', '〇三', '〇四', '〇五', '〇六',
 
 export function TopicDashboard({
   topics,
+  kanjiDecks,
   progress,
+  kanjiProgress,
   onSelectTopic,
+  onContinueLesson,
+  onOpenGrammarPractice,
+  onOpenKanji,
   onOpenAddTopic,
   onDeleteCustomTopic,
   onImportTopics,
@@ -35,11 +51,36 @@ export function TopicDashboard({
 }: TopicDashboardProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const totalVocab = topics.reduce(
-    (sum, t) => sum + t.lessons.reduce((s, l) => s + l.vocab.length, 0),
-    0,
+  const totalVocab = useMemo(
+    () => topics.reduce((sum, t) => sum + t.lessons.reduce((s, l) => s + l.vocab.length, 0), 0),
+    [topics],
   )
   const totalMastered = Object.values(progress.mastered).filter(Boolean).length
+  const vocabPct = totalVocab > 0 ? Math.round((totalMastered / totalVocab) * 100) : 0
+
+  const totalKanji = useMemo(
+    () => kanjiDecks.reduce((sum, d) => sum + d.items.length, 0),
+    [kanjiDecks],
+  )
+  const masteredKanji = Object.values(kanjiProgress.mastered).filter(Boolean).length
+
+  const totalGrammarCount = useMemo(
+    () => buildGrammarExercisePool(topics, CURATED_GRAMMAR_EXERCISES).length,
+    [topics],
+  )
+
+  // Resolve last studied lesson for 1-click resume
+  const resumeTarget = useMemo(() => {
+    const last = progress.lastStudied
+    if (!last) return null
+    const topic = topics.find((t) => t.id === last.topicId)
+    if (!topic) return null
+    const lesson = topic.lessons.find((l) => l.id === last.lessonId)
+    if (!lesson) return null
+    return { topic, lesson }
+  }, [progress.lastStudied, topics])
+
+  const defaultTopic = topics.find((t) => !t.isKanaStudio) ?? topics[0]
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -73,126 +114,201 @@ export function TopicDashboard({
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
-      {/* Japanese Washi & Seigaiha Editorial Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_6px_28px_rgba(31,28,24,0.045)] mb-9">
-        {/* Top traditional vermilion-indigo trim */}
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      {/* Compact Learning-First Japanese Washi Hero */}
+      <section className="relative overflow-hidden rounded-3xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_6px_26px_rgba(31,28,24,0.04)] mb-8">
         <div className="h-[3px] w-full bg-gradient-to-r from-[#C83E2B] via-[#C83E2B]/70 to-[#1F3A5F]" />
 
-        <div className="relative p-6 sm:p-8 lg:p-9">
+        <div className="relative p-6 sm:p-7">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            {/* Left Copy */}
+            {/* Left Heading & Quick Launch Actions */}
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FBF4E4] border border-[#E9D5A3] text-[#8E5D12] text-xs font-semibold mb-4">
-                <BookOpen className="w-3.5 h-3.5" />
-                Từ vựng • Ngữ pháp • Ghép câu • Kaiwa • Kanji
+              <div className="flex items-center gap-2 mb-2.5">
+                <span className="jp-hanko text-[10px] font-bold leading-none px-1.5 py-0.5 rounded-[2px]">
+                  学
+                </span>
+                <span className="font-mincho text-xs text-[#8A8275] tracking-wider">
+                  日本語の学び舎
+                </span>
+                <span className="text-[#D1C6B3]">•</span>
+                <span className="text-xs font-medium text-[#5B554C]">
+                  Từ vựng • Ngữ pháp • Ghép câu • Kanji
+                </span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1F1C18] tracking-tight leading-tight mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1F1C18] tracking-tight leading-snug mb-2 flex flex-wrap items-baseline gap-x-2.5">
                 <span>Nihongo Studio</span>
-                <span className="font-mincho text-[#C83E2B] font-bold text-2xl sm:text-3xl">
-                  日本語
-                </span>
+                <span className="font-mincho text-[#C83E2B] text-xl sm:text-2xl">日本語</span>
               </h1>
 
-              <p className="text-[#5B554C] text-sm sm:text-[15px] leading-relaxed">
-                Không gian học tiếng Nhật tinh gọn mang phong cách Nhật Bản: thẻ Flashcard 3D dạng giấy Washi, ví dụ ngữ pháp theo bài, luyện ghép câu phản xạ, phát âm bản xứ và tra cứu Kanji trực quan.
+              <p className="text-[#5B554C] text-sm leading-relaxed mb-5">
+                Chọn nhanh chế độ học hoặc tiếp tục đúng bài bạn đang dở — đầy đủ thẻ Flashcard 3D, phát âm bản xứ và hơn {totalGrammarCount.toLocaleString('vi-VN')} câu ghép ngữ pháp.
               </p>
+
+              {/* Primary Learning Launchers */}
+              <div className="flex flex-wrap items-center gap-2.5">
+                {resumeTarget ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onContinueLesson(resumeTarget.topic.id, resumeTarget.lesson.id)
+                    }
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-[#FFFDF9] text-sm font-semibold shadow-xs transition cursor-pointer"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>
+                      Tiếp tục: {resumeTarget.topic.title} · {resumeTarget.lesson.title}
+                    </span>
+                  </button>
+                ) : defaultTopic ? (
+                  <button
+                    type="button"
+                    onClick={() => onSelectTopic(defaultTopic.id)}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-[#FFFDF9] text-sm font-semibold shadow-xs transition cursor-pointer"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>Bắt đầu học: {defaultTopic.title}</span>
+                  </button>
+                ) : null}
+
+                <button
+                  type="button"
+                  onClick={() => onOpenGrammarPractice(null)}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] text-[#1F1C18] border border-[#DDD4C3] hover:border-[#C83E2B]/50 text-sm font-semibold transition cursor-pointer"
+                >
+                  <Puzzle className="w-4 h-4 text-[#C83E2B]" />
+                  <span>Ghép câu ({totalGrammarCount.toLocaleString('vi-VN')})</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenKanji(null)}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#EDF2F8] hover:bg-[#DCE6F2] text-[#1F3A5F] border border-[#C8D6E8] text-sm font-semibold transition cursor-pointer"
+                >
+                  <Languages className="w-4 h-4" />
+                  <span>Kho Kanji ({totalKanji})</span>
+                </button>
+              </div>
             </div>
 
-            {/* Right: Japanese Stationery Stats + Vertical Calligraphy Stamp */}
+            {/* Right: Stationery Progress Slips + Vertical Calligraphy */}
             <div className="flex items-stretch gap-3.5 shrink-0">
-              <div className="flex sm:flex-row gap-3">
-                <div className="rounded-2xl bg-[#FFFDF9]/95 border border-[#DDD4C3] border-t-[3px] border-t-[#1F3A5F] px-4 py-3.5 min-w-[120px] shadow-2xs">
-                  <div className="text-[11px] uppercase tracking-wider text-[#8A8275] font-semibold mb-1">
-                    Tổng từ vựng
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl bg-[#FFFDF9]/95 border border-[#DDD4C3] border-t-[3px] border-t-[#3F6A4A] px-3.5 py-3 min-w-[122px]">
+                  <div className="text-[10px] uppercase tracking-wider text-[#3F6A4A] font-bold mb-1 flex items-center gap-1">
+                    <CheckCircle2 className="w-3 h-3" />
+                    Từ vựng
                   </div>
-                  <div className="font-mincho text-2xl sm:text-3xl font-bold text-[#1F1C18]">
-                    {totalVocab}
+                  <div className="font-display text-xl font-bold text-[#1F1C18] leading-none">
+                    {totalMastered}
+                    <span className="text-xs font-sans font-medium text-[#8A8275]">
+                      /{totalVocab}
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-[#EFE9DC] overflow-hidden mt-2">
+                    <div
+                      className="h-full rounded-full bg-[#4A7C59]"
+                      style={{ width: `${vocabPct}%` }}
+                    />
                   </div>
                 </div>
 
-                <div className="rounded-2xl bg-[#FFFDF9]/95 border border-[#BDD6C4] border-t-[3px] border-t-[#3F6A4A] px-4 py-3.5 min-w-[120px] shadow-2xs">
-                  <div className="text-[11px] uppercase tracking-wider text-[#3F6A4A] font-semibold mb-1 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    Đã thuộc
+                <div className="rounded-xl bg-[#FFFDF9]/95 border border-[#DDD4C3] border-t-[3px] border-t-[#1F3A5F] px-3.5 py-3 min-w-[122px]">
+                  <div className="text-[10px] uppercase tracking-wider text-[#1F3A5F] font-bold mb-1 flex items-center gap-1">
+                    <span className="font-mincho">漢</span>
+                    Kanji
                   </div>
-                  <div className="font-mincho text-2xl sm:text-3xl font-bold text-[#2F5238]">
-                    {totalMastered}
+                  <div className="font-display text-xl font-bold text-[#1F1C18] leading-none">
+                    {masteredKanji}
+                    <span className="text-xs font-sans font-medium text-[#8A8275]">
+                      /{totalKanji}
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-[#EFE9DC] overflow-hidden mt-2">
+                    <div
+                      className="h-full rounded-full bg-[#1F3A5F]"
+                      style={{
+                        width: `${totalKanji > 0 ? Math.round((masteredKanji / totalKanji) * 100) : 0}%`,
+                      }}
+                    />
                   </div>
                 </div>
               </div>
 
-              {/* Authentic Vertical Japanese Accent (Tategaki + Hanko Seal) */}
+              {/* Vertical Japanese Calligraphy Accent */}
               <div
                 aria-hidden="true"
-                className="hidden sm:flex flex-col items-center justify-between pl-3.5 ml-0.5 border-l border-[#E5DEC9] py-0.5 select-none"
+                className="hidden md:flex flex-col items-center justify-between pl-3.5 border-l border-[#E5DEC9] py-0.5 select-none"
               >
                 <span className="jp-vertical font-mincho text-[11px] font-medium text-[#8A8275] leading-none">
                   日々の積み重ね
                 </span>
-                <span className="jp-hanko text-[11px] font-bold leading-none w-5 h-5 flex items-center justify-center rounded-[2px] mt-2">
-                  学
+                <span className="jp-hanko text-[10px] font-bold leading-none w-5 h-5 flex items-center justify-center rounded-[2px] mt-1.5">
+                  和
                 </span>
               </div>
             </div>
           </div>
-
-          {/* Action Bar */}
-          <div className="mt-6 pt-5 border-t border-[#EAE2D3] flex flex-wrap items-center gap-2.5">
-            <button
-              onClick={onOpenAddTopic}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-[#FFFDF9] text-sm font-semibold shadow-xs transition cursor-pointer"
-            >
-              <FolderPlus className="w-4 h-4" />
-              Thêm chủ đề mới
-            </button>
-
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] text-[#3D3831] border border-[#DDD4C3] text-sm font-medium transition cursor-pointer"
-            >
-              <Upload className="w-4 h-4 text-[#5B554C]" />
-              Import JSON
-            </button>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".json,application/json"
-              className="hidden"
-              onChange={handleFileChange}
-            />
-
-            <button
-              onClick={onExportTopics}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] text-[#3D3831] border border-[#DDD4C3] text-sm font-medium transition cursor-pointer"
-            >
-              <Download className="w-4 h-4 text-[#5B554C]" />
-              Export JSON mẫu
-            </button>
-          </div>
         </div>
       </section>
 
-      {/* Section Title with Japanese Subtitle */}
-      <div className="flex items-center justify-between mb-5">
+      {/* Section Header + Secondary Data Utilities (Import/Export/Add Topic) */}
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-2.5">
-          <span className="w-1 h-6 rounded-full bg-[#C83E2B]" />
-          <Layers className="w-4.5 h-4.5 text-[#1F3A5F]" />
-          <h2 className="font-display text-xl font-bold text-[#1F1C18]">
+          <span className="w-1 h-5 rounded-full bg-[#C83E2B]" />
+          <Layers className="w-4 h-4 text-[#1F3A5F]" />
+          <h2 className="font-display text-lg sm:text-xl font-bold text-[#1F1C18]">
             Thư viện Chủ đề
           </h2>
           <span className="font-mincho text-xs text-[#8A8275] hidden sm:inline">
             学習テーマ
           </span>
-          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#EFE9DC] text-[#5B554C] border border-[#E5DEC9]">
-            {topics.length} chủ đề
+          <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#EFE9DC] text-[#5B554C] border border-[#E5DEC9]">
+            {topics.length}
           </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onOpenAddTopic}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#FDF1EE] text-[#C83E2B] border border-[#DDD4C3] hover:border-[#F2C9C0] text-xs font-semibold transition cursor-pointer"
+          >
+            <FolderPlus className="w-3.5 h-3.5" />
+            Thêm chủ đề
+          </button>
+
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] text-[#5B554C] border border-[#DDD4C3] text-xs font-medium transition cursor-pointer"
+            title="Nhập chủ đề từ file JSON"
+          >
+            <Upload className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Import</span>
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json,application/json"
+            className="hidden"
+            onChange={handleFileChange}
+          />
+
+          <button
+            type="button"
+            onClick={onExportTopics}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] text-[#5B554C] border border-[#DDD4C3] text-xs font-medium transition cursor-pointer"
+            title="Xuất file JSON mẫu"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Export</span>
+          </button>
         </div>
       </div>
 
-      {/* Topics Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {/* Topics Grid — Clean Japanese Washi Cards with 1-Click Action Strip */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {topics.map((topic, idx) => {
           const vocabIds = topic.lessons.flatMap((l) => l.vocab.map((v) => v.id))
           const masteredCount = vocabIds.filter((id) => progress.mastered[id]).length
@@ -204,46 +320,47 @@ export function TopicDashboard({
             <div
               key={topic.id}
               onClick={() => onSelectTopic(topic.id)}
-              className="group relative overflow-hidden rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] hover:border-[#C83E2B]/60 shadow-[0_3px_14px_rgba(31,28,24,0.03)] hover:shadow-[0_12px_30px_rgba(31,28,24,0.08)] transition-all duration-200 cursor-pointer flex flex-col justify-between"
+              className="group relative overflow-hidden rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] hover:border-[#C83E2B]/60 shadow-[0_2px_12px_rgba(31,28,24,0.03)] hover:shadow-[0_10px_28px_rgba(31,28,24,0.075)] transition-all duration-200 cursor-pointer flex flex-col justify-between"
             >
-              {/* Subtle top pigment bar */}
               <div
-                className="h-[3px] w-full opacity-80 group-hover:opacity-100 transition-opacity"
+                className="h-[3px] w-full opacity-85 group-hover:opacity-100 transition-opacity"
                 style={{ backgroundColor: topic.accentColor || '#1F3A5F' }}
               />
 
-              <div className="p-6 flex-1 flex flex-col justify-between">
+              <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-start justify-between gap-4 mb-3.5">
-                    <div className="flex items-center gap-4 min-w-0">
-                      <div className="w-15 h-15 rounded-2xl bg-[#F7F3EA] border border-[#E5DEC9] flex items-center justify-center p-2.5 shrink-0 group-hover:scale-105 transition-transform">
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="w-13 h-13 rounded-xl bg-[#F7F3EA] border border-[#E5DEC9] flex items-center justify-center p-2 shrink-0 group-hover:scale-105 transition-transform">
                         <StickerImage sticker={topic.sticker} alt={topic.title} size="md" />
                       </div>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 mb-1">
+                        <div className="flex items-center gap-1.5 mb-0.5">
                           <span
                             className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white"
                             style={{ backgroundColor: topic.accentColor || '#1F3A5F' }}
                           >
                             {topic.level}
                           </span>
+                          <span className="text-[11px] font-medium text-[#8A8275]">
+                            {topic.lessons.length} bài • {vocabIds.length} từ
+                          </span>
                           {topic.isCustom && (
-                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#EDF2F8] text-[#1F3A5F] border border-[#C8D6E8]">
+                            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#EDF2F8] text-[#1F3A5F]">
                               Tự thêm
                             </span>
                           )}
                         </div>
-                        <h3 className="font-display text-lg sm:text-xl font-bold text-[#1F1C18] group-hover:text-[#C83E2B] transition-colors truncate">
+                        <h3 className="font-display text-lg font-bold text-[#1F1C18] group-hover:text-[#C83E2B] transition-colors truncate">
                           {topic.title}
                         </h3>
-                        <p className="text-xs text-[#8A8275] line-clamp-1">{topic.subtitle}</p>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-1 shrink-0">
                       <span
                         aria-hidden="true"
-                        className="font-mincho text-sm font-semibold text-[#D1C6B3] group-hover:text-[#C83E2B]/60 transition-colors select-none"
+                        className="font-mincho text-sm font-semibold text-[#D1C6B3] group-hover:text-[#C83E2B]/65 transition-colors select-none"
                       >
                         {kanjiNo}
                       </span>
@@ -264,36 +381,60 @@ export function TopicDashboard({
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#5B554C] leading-relaxed mb-5 line-clamp-2">
+                  <p className="text-xs sm:text-[13px] text-[#5B554C] leading-relaxed mb-4 line-clamp-2">
                     {topic.description}
                   </p>
                 </div>
 
                 <div>
-                  {/* Progress Bar */}
-                  <div className="flex items-center justify-between text-xs font-medium text-[#5B554C] mb-1.5">
-                    <span className="flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5 text-[#8A8275]" />
-                      {topic.lessons.length} bài học • {vocabIds.length} từ vựng
-                    </span>
+                  {/* Slim Progress Line */}
+                  <div className="flex items-center justify-between text-[11px] font-medium text-[#8A8275] mb-1">
+                    <span>Tiến độ</span>
                     <span className="text-[#3F6A4A] font-semibold">
                       {masteredCount}/{vocabIds.length} ({pct}%)
                     </span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-[#EFE9DC] overflow-hidden mb-4">
+                  <div className="h-1.5 w-full rounded-full bg-[#EFE9DC] overflow-hidden mb-3.5">
                     <div
                       className="h-full rounded-full bg-[#4A7C59] transition-all duration-300"
                       style={{ width: `${pct}%` }}
                     />
                   </div>
 
-                  <div className="pt-3 border-t border-[#F1EBE0] flex items-center justify-between text-sm font-semibold">
-                    <span className="font-mincho text-[11px] text-[#8A8275]">
-                      {topic.isKanaStudio ? '五十音図' : '一覧を開く'}
-                    </span>
-                    <span className="inline-flex items-center text-[#C83E2B] group-hover:gap-2 gap-1 transition-all">
-                      {topic.isKanaStudio ? 'Mở bảng chữ cái' : 'Mở danh sách bài học'}
-                      <ArrowRight className="w-4 h-4" />
+                  {/* Direct 1-Click Action Strip */}
+                  <div className="pt-3 border-t border-[#F1EBE0] flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          onOpenGrammarPractice(topic.id)
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F7F3EA] hover:bg-[#FDF1EE] text-[#5B554C] hover:text-[#C83E2B] border border-[#E5DEC9] hover:border-[#F2C9C0] text-[11px] font-semibold transition cursor-pointer"
+                      >
+                        <Puzzle className="w-3 h-3" />
+                        Ghép câu
+                      </button>
+
+                      {!topic.hideKanji && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            onOpenKanji(topic.id)
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EDF2F8] hover:bg-[#DCE6F2] text-[#1F3A5F] border border-[#C8D6E8] text-[11px] font-semibold transition cursor-pointer"
+                        >
+                          <span className="font-mincho text-[10px]">漢</span>
+                          Kanji
+                        </button>
+                      )}
+                    </div>
+
+                    <span className="inline-flex items-center text-xs sm:text-sm font-semibold text-[#C83E2B] group-hover:gap-1.5 gap-1 transition-all">
+                      <BookOpen className="w-3.5 h-3.5" />
+                      {topic.isKanaStudio ? 'Mở bảng chữ' : 'Mở bài học'}
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </div>
@@ -302,20 +443,20 @@ export function TopicDashboard({
           )
         })}
 
-        {/* Add New Topic Card */}
+        {/* Compact Add New Topic Card */}
         <button
           onClick={onOpenAddTopic}
-          className="rounded-3xl border border-dashed border-[#CBBFA9] hover:border-[#C83E2B] bg-[#FFFDF9]/55 hover:bg-[#FFFDF9] p-8 flex flex-col items-center justify-center text-center gap-3 transition-all cursor-pointer min-h-[220px] group"
+          className="rounded-2xl border border-dashed border-[#CBBFA9] hover:border-[#C83E2B] bg-[#FFFDF9]/55 hover:bg-[#FFFDF9] p-6 flex flex-col items-center justify-center text-center gap-2.5 transition-all cursor-pointer min-h-[190px] group"
         >
-          <div className="w-13 h-13 rounded-2xl bg-[#F7F3EA] border border-[#DDD4C3] group-hover:border-[#C83E2B]/50 flex items-center justify-center text-[#5B554C] group-hover:text-[#C83E2B] transition">
-            <FolderPlus className="w-6 h-6" />
+          <div className="w-11 h-11 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] group-hover:border-[#C83E2B]/50 flex items-center justify-center text-[#5B554C] group-hover:text-[#C83E2B] transition">
+            <FolderPlus className="w-5 h-5" />
           </div>
           <div>
-            <div className="font-display font-bold text-[#1F1C18] group-hover:text-[#C83E2B] transition">
+            <div className="font-display font-bold text-sm text-[#1F1C18] group-hover:text-[#C83E2B] transition">
               Tạo chủ đề mới
             </div>
-            <p className="text-xs text-[#8A8275] mt-1 max-w-xs">
-              Thêm chủ đề JLPT N4, Kanji, Giao tiếp, hoặc chuyên ngành IT của riêng bạn.
+            <p className="text-xs text-[#8A8275] mt-0.5 max-w-xs">
+              Thêm chủ đề JLPT N4, Kanji, Giao tiếp hoặc từ vựng riêng của bạn.
             </p>
           </div>
         </button>

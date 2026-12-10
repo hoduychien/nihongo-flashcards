@@ -28,39 +28,48 @@
 }
 
 @layer base {
+  /*
+   * STRICT BILINGUAL FONT STACK (Vietnamese-first -> Japanese fallback):
+   * - Be Vietnam Pro covers 100% of Latin + all 134 Vietnamese accented glyphs
+   *   and contains zero Kana/Kanji, so Japanese characters fall back cleanly to Noto Sans JP.
+   * - Noto Serif covers 100% of Latin + Vietnamese serif glyphs and contains zero Kana/Kanji,
+   *   so Japanese characters fall back cleanly to Shippori Mincho.
+   * This prevents mixed-glyph / broken Vietnamese diacritic rendering everywhere.
+   */
   body {
-    font-family: 'Be Vietnam Pro', 'Zen Kaku Gothic New', system-ui, -apple-system, sans-serif;
+    font-family: 'Be Vietnam Pro', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
     background-color: var(--jp-washi);
     color: var(--jp-sumi);
     background-image:
-      radial-gradient(rgba(138, 130, 117, 0.08) 0.75px, transparent 0.75px),
-      linear-gradient(180deg, rgba(255, 253, 249, 0.35) 0%, rgba(247, 243, 234, 0) 240px);
-    background-size: 20px 20px, 100% 240px;
+      radial-gradient(rgba(138, 130, 117, 0.07) 0.75px, transparent 0.75px),
+      linear-gradient(180deg, rgba(255, 253, 249, 0.4) 0%, rgba(247, 243, 234, 0) 220px);
+    background-size: 22px 22px, 100% 220px;
+    font-feature-settings: "kern" 1;
   }
 
   .font-jp {
-    font-family: 'Zen Kaku Gothic New', 'Be Vietnam Pro', sans-serif;
+    font-family: 'Be Vietnam Pro', 'Noto Sans JP', sans-serif;
   }
 
   .font-mincho {
-    font-family: 'Shippori Mincho', 'Noto Serif', Georgia, serif;
+    font-family: 'Noto Serif', 'Shippori Mincho', Georgia, serif;
   }
 
   .font-display {
-    font-family: 'Shippori Mincho', 'Noto Serif', Georgia, serif;
-    letter-spacing: -0.015em;
+    font-family: 'Noto Serif', 'Shippori Mincho', Georgia, serif;
+    letter-spacing: -0.01em;
   }
 }
 
 /* Traditional Japanese Seigaiha (青海波 — Ocean Wave) subtle architectural pattern */
 .bg-seigaiha {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%231F3A5F' stroke-width='0.9' stroke-opacity='0.065'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0M32 32a16 16 0 0 1 32 0M-16 16a16 16 0 0 1 32 0M16 16a16 16 0 0 1 32 0M48 16a16 16 0 0 1 32 0'/%3E%3Cpath d='M5 32a11 11 0 0 1 22 0M37 32a11 11 0 0 1 22 0M-11 16a11 11 0 0 1 22 0M21 16a11 11 0 0 1 22 0M53 16a11 11 0 0 1 22 0'/%3E%3Cpath d='M10 32a6 6 0 0 1 12 0M42 32a6 6 0 0 1 12 0M-6 16a6 6 0 0 1 12 0M26 16a6 6 0 0 1 12 0M58 16a6 6 0 0 1 12 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cg fill='none' stroke='%231F3A5F' stroke-width='0.9' stroke-opacity='0.055'%3E%3Cpath d='M0 32a16 16 0 0 1 32 0M32 32a16 16 0 0 1 32 0M-16 16a16 16 0 0 1 32 0M16 16a16 16 0 0 1 32 0M48 16a16 16 0 0 1 32 0'/%3E%3Cpath d='M5 32a11 11 0 0 1 22 0M37 32a11 11 0 0 1 22 0M-11 16a11 11 0 0 1 22 0M21 16a11 11 0 0 1 22 0M53 16a11 11 0 0 1 22 0'/%3E%3Cpath d='M10 32a6 6 0 0 1 12 0M42 32a6 6 0 0 1 12 0M-6 16a6 6 0 0 1 12 0M26 16a6 6 0 0 1 12 0M58 16a6 6 0 0 1 12 0'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 64px 32px;
 }
 
-/* Traditional Japanese Asanoha / Kumiko subtle grid for flashcards & accents */
+/* Traditional Japanese Kumiko subtle wooden lattice for Karuta flashcards */
 .bg-kumiko {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23B87A1E' stroke-width='0.75' stroke-opacity='0.08'%3E%3Cpath d='M0 18h36M18 0v36M0 0l36 36M36 0L0 36'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='none' stroke='%23B87A1E' stroke-width='0.75' stroke-opacity='0.07'%3E%3Cpath d='M0 18h36M18 0v36M0 0l36 36M36 0L0 36'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 36px 36px;
 }
 
@@ -73,18 +82,18 @@
 
 /* Traditional Hanko red ink seal stamp (印鑑) */
 .jp-hanko {
-  font-family: 'Shippori Mincho', 'Noto Serif', serif;
+  font-family: 'Noto Serif', 'Shippori Mincho', serif;
   color: #C83E2B;
   border: 1.5px solid #C83E2B;
   background: rgba(200, 62, 43, 0.04);
   box-shadow: inset 0 0 0 1px rgba(200, 62, 43, 0.14);
 }
 
-/* Karuta / Washi elevated card border & calm shadow */
+/* Karuta / Washi stationery cards */
 .washi-card {
   background-color: #FFFDF9;
   border: 1px solid #DDD4C3;
-  box-shadow: 0 2px 10px rgba(31, 28, 24, 0.035), 0 1px 2px rgba(31, 28, 24, 0.025);
+  box-shadow: 0 2px 10px rgba(31, 28, 24, 0.03), 0 1px 2px rgba(31, 28, 24, 0.02);
 }
 
 .washi-karuta {
@@ -93,7 +102,7 @@
   box-shadow:
     inset 0 0 0 5px #FFFDF9,
     inset 0 0 0 6px #ECE4D5,
-    0 12px 32px rgba(31, 28, 24, 0.07);
+    0 10px 28px rgba(31, 28, 24, 0.065);
 }
 
 /* 3D Flashcard Flip */

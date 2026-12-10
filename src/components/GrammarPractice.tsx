@@ -365,62 +365,58 @@ export function GrammarPractice({
       : 0
 
   return (
-    <div className={isStudio ? 'max-w-5xl mx-auto px-4 sm:px-6 py-7' : 'max-w-3xl mx-auto'}>
-      {/* Studio Top Navigation & Filter Card */}
+    <div className={isStudio ? 'max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5' : 'max-w-3xl mx-auto'}>
+      {/* Studio Top Navigation & Filter Card (Compact for single-viewport practice) */}
       {isStudio && (
         <>
           {onBack && (
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#5B554C] hover:text-[#1F1C18] mb-5 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#5B554C] hover:text-[#1F1C18] mb-3 transition cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               Quay lại
             </button>
           )}
 
-          <div className="relative overflow-hidden rounded-3xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_6px_24px_rgba(31,28,24,0.04)] mb-6">
+          <div className="relative overflow-hidden rounded-2xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_4px_18px_rgba(31,28,24,0.035)] mb-4">
             <div className="h-[3px] w-full bg-gradient-to-r from-[#C83E2B] via-[#C83E2B]/65 to-[#1F3A5F]" />
-            <div className="p-6">
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex items-start sm:items-center gap-4">
-                  <div className="w-13 h-13 rounded-2xl bg-[#FDF1EE] border border-[#F2C9C0] flex items-center justify-center shrink-0">
-                    <Puzzle className="w-6 h-6 text-[#C83E2B]" />
+            <div className="p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#FDF1EE] border border-[#F2C9C0] flex items-center justify-center shrink-0">
+                    <Puzzle className="w-5 h-5 text-[#C83E2B]" />
                   </div>
                   <div>
-                    <div className="flex flex-wrap items-center gap-2 mb-1">
-                      <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#1F3A5F] text-white">
-                        Bài tập Ngữ pháp
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h1 className="font-display text-lg sm:text-xl font-bold text-[#1F1C18]">
+                        Luyện Ghép Câu Ngữ Pháp
+                      </h1>
+                      <span className="font-mincho text-xs text-[#8A8275] hidden sm:inline">
+                        並べ替え問題
                       </span>
-                      <span className="font-mincho text-xs text-[#8A8275]">並べ替え問題</span>
-                      <span className="text-xs font-semibold text-[#5B554C]">
-                        • {grandTotalCount.toLocaleString('vi-VN')} câu trên {topics.length} chủ đề
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#EFE9DC] text-[#5B554C]">
+                        {grandTotalCount.toLocaleString('vi-VN')} câu
                       </span>
                     </div>
-                    <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1F1C18]">
-                      Luyện Ghép Câu Tiếng Nhật
-                    </h1>
-                    <p className="text-sm text-[#5B554C] mt-0.5">
-                      Sắp xếp thẻ từ theo đúng trật tự ngữ pháp và trợ từ tiếng Nhật (N5 / A1).
-                    </p>
                   </div>
                 </div>
 
-              {onToggleVoice && voice && (
-                <button
-                  type="button"
-                  onClick={onToggleVoice}
-                  className="self-start md:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-[#FFF7ED] border-[#FED7AA] text-[#9A3412] hover:bg-[#FFEDD5] transition cursor-pointer shrink-0"
-                >
-                  <Volume2 className="w-3.5 h-3.5" />
-                  <span>{voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}</span>
-                </button>
-              )}
-            </div>
+                {onToggleVoice && voice && (
+                  <button
+                    type="button"
+                    onClick={onToggleVoice}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border bg-[#FBF4E4] border-[#E9D5A3] text-[#8E5D12] hover:bg-[#F5E8C8] transition cursor-pointer shrink-0"
+                  >
+                    <Volume2 className="w-3.5 h-3.5" />
+                    <span>{voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}</span>
+                  </button>
+                )}
+              </div>
 
-            {/* Filter Bar */}
-            <div className="mt-5 pt-5 border-t border-[#EFE9DC] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+              {/* Compact 1-Row Filter Bar */}
+              <div className="mt-3.5 pt-3.5 border-t border-[#EAE2D3] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-end">
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
                   Chủ đề

@@ -104,11 +104,17 @@ export function FlashcardDeck({
       } else if (e.key.toLowerCase() === 'a' && current) {
         const { cleanHiragana } = getVocabReadings(current.kanji, current.hiragana)
         speakJapanese(cleanHiragana || current.kanji, slowMode ? 0.7 : 0.95)
+      } else if (e.key === '1' && current) {
+        onToggleMastered(current.id, false)
+        goNext()
+      } else if (e.key === '2' && current) {
+        onToggleMastered(current.id, true)
+        goNext()
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [goNext, goPrev, current, slowMode])
+  }, [goNext, goPrev, current, slowMode, onToggleMastered])
 
   if (vocab.length === 0) {
     return (
@@ -195,7 +201,7 @@ export function FlashcardDeck({
       {/* 3D Flip Card */}
       <div
         onClick={() => setIsFlipped((f) => !f)}
-        className="perspective-1000 w-full h-[380px] sm:h-[410px] cursor-pointer select-none"
+        className="perspective-1000 w-full h-[340px] sm:h-[365px] cursor-pointer select-none"
       >
         <div
           className={`relative w-full h-full transition-transform duration-500 transform-style-3d ${
@@ -317,45 +323,49 @@ export function FlashcardDeck({
       </div>
 
       {/* Navigation & Mastery Buttons */}
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">
         <button
           onClick={goPrev}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-sm font-semibold text-[#3D3831] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-sm font-semibold text-[#3D3831] transition cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
           Trước
         </button>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             onClick={() => {
               onToggleMastered(current.id, false)
               goNext()
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FDF1EE] hover:bg-[#FAE3DC] text-[#9F2B1C] border border-[#F2C9C0] text-sm font-semibold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FDF1EE] hover:bg-[#FAE3DC] text-[#9F2B1C] border border-[#F2C9C0] text-sm font-semibold transition cursor-pointer"
+            title="Phím tắt: 1"
           >
             <XCircle className="w-4 h-4" />
-            Chưa thuộc
+            <span>Chưa thuộc</span>
+            <kbd className="hidden sm:inline text-[10px] px-1 py-0.5 rounded bg-white/70 border border-[#F2C9C0] font-mono">1</kbd>
           </button>
           <button
             onClick={() => {
               onToggleMastered(current.id, true)
               goNext()
             }}
-            className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
               isCurrentMastered
                 ? 'bg-[#3F6A4A] text-white'
                 : 'bg-[#EEF5F0] hover:bg-[#DCECE0] text-[#3F6A4A] border border-[#BDD6C4]'
             }`}
+            title="Phím tắt: 2"
           >
             <CheckCircle2 className="w-4 h-4" />
-            {isCurrentMastered ? 'Đã thuộc ✓' : 'Đánh dấu đã thuộc'}
+            <span>{isCurrentMastered ? 'Đã thuộc ✓' : 'Đã thuộc'}</span>
+            <kbd className={`hidden sm:inline text-[10px] px-1 py-0.5 rounded font-mono ${isCurrentMastered ? 'bg-white/20 text-white' : 'bg-white/70 border border-[#BDD6C4]'}`}>2</kbd>
           </button>
         </div>
 
         <button
           onClick={goNext}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-sm font-semibold text-[#3D3831] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-sm font-semibold text-[#3D3831] transition cursor-pointer"
         >
           Tiếp
           <ChevronRight className="w-4 h-4" />

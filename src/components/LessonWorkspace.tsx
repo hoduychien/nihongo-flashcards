@@ -56,12 +56,13 @@ export function LessonWorkspace({
   onAddVocab,
 }: LessonWorkspaceProps) {
   const [filterText, setFilterText] = useState('')
-  const [showOnlyBookmarked, setShowOnlyBookmarked] = useState(false)
+  const [vocabFilter, setVocabFilter] = useState<'all' | 'unmastered' | 'bookmarked'>('all')
 
   const filteredVocab = useMemo(() => {
     const q = filterText.trim().toLowerCase()
     return lesson.vocab.filter((v) => {
-      if (showOnlyBookmarked && !progress.bookmarked[v.id]) return false
+      if (vocabFilter === 'bookmarked' && !progress.bookmarked[v.id]) return false
+      if (vocabFilter === 'unmastered' && progress.mastered[v.id]) return false
       if (!q) return true
       return (
         v.kanji.toLowerCase().includes(q) ||
@@ -71,7 +72,7 @@ export function LessonWorkspace({
         v.example.grammarPoint.toLowerCase().includes(q)
       )
     })
-  }, [lesson.vocab, filterText, showOnlyBookmarked, progress.bookmarked])
+  }, [lesson.vocab, filterText, vocabFilter, progress.bookmarked, progress.mastered])
 
   const masteredCount = lesson.vocab.filter((v) => progress.mastered[v.id]).length
   const pct =
@@ -157,29 +158,29 @@ export function LessonWorkspace({
         </div>
       </div>
 
-      {/* Lesson Header Card */}
-      <div className="relative overflow-hidden rounded-3xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_4px_20px_rgba(31,28,24,0.035)] mb-5">
+      {/* Lesson Header Card — Compact Japanese Editorial Strip with Shoji Underline Tabs */}
+      <div className="relative overflow-hidden rounded-2xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_4px_18px_rgba(31,28,24,0.03)] mb-4">
         <div
           className="h-[3px] w-full"
           style={{ backgroundColor: topic.accentColor || '#1F3A5F' }}
         />
-        <div className="p-5">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3]">
+        <div className="px-5 pt-4 pb-0">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pb-3.5">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 mb-0.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3]">
                   {topic.level}
                 </span>
-                <span className="text-xs text-[#5B554C] font-medium">
+                <span className="text-xs text-[#8A8275] font-medium">
                   {lesson.vocab.length} từ vựng
                   {lesson.grammar.length > 0 ? ` • ${lesson.grammar.length} ngữ pháp` : ''}
-                  {lesson.kaiwa ? ' • 1 bài Kaiwa' : ''}
+                  {lesson.kaiwa ? ' • 1 Kaiwa' : ''}
                 </span>
               </div>
-              <h1 className="font-display text-xl sm:text-2xl font-bold text-[#1F1C18]">
+              <h1 className="font-display text-lg sm:text-xl font-bold text-[#1F1C18] truncate">
                 {lesson.title}
                 {lesson.subtitle && (
-                  <span className="font-sans text-sm sm:text-base font-medium text-[#5B554C] ml-2">
+                  <span className="font-sans text-xs sm:text-sm font-medium text-[#5B554C] ml-2">
                     — {lesson.subtitle}
                   </span>
                 )}
@@ -188,51 +189,51 @@ export function LessonWorkspace({
 
             <div className="flex items-center gap-3 shrink-0">
               <div className="text-right">
-                <div className="text-xs font-semibold text-[#3F6A4A]">
+                <div className="text-[11px] font-semibold text-[#3F6A4A]">
                   Đã thuộc {masteredCount}/{lesson.vocab.length} ({pct}%)
                 </div>
-                <div className="w-36 h-1.5 rounded-full bg-[#EFE9DC] overflow-hidden mt-1">
+                <div className="w-32 h-1.5 rounded-full bg-[#EFE9DC] overflow-hidden mt-1">
                   <div
                     className="h-full rounded-full bg-[#4A7C59] transition-all"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
               </div>
+              {onAddVocab && (
+                <button
+                  onClick={onAddVocab}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1F3A5F] hover:bg-[#162B47] text-[#FFFDF9] text-xs font-semibold transition cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  Thêm từ
+                </button>
+              )}
             </div>
           </div>
 
-          {/* Navigation Tabs (Voice/Image/Romaji controls live in sticky Header to save vertical space) */}
-          <div className="mt-4 pt-3.5 border-t border-[#EAE2D3] flex flex-wrap items-center justify-between gap-2.5">
-            <div className="flex flex-wrap gap-2">
-              {tabs.map((tab) => {
-                const Icon = tab.icon
-                const active = activeTab === tab.id
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => onTabChange(tab.id)}
-                    className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-sm font-semibold transition cursor-pointer ${
-                      active
-                        ? 'bg-[#C83E2B] text-[#FFFDF9] shadow-xs'
-                        : 'bg-[#F7F3EA] text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#EFE9DC]'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                    {tab.label}
-                  </button>
-                )
-              })}
-            </div>
-
-            {onAddVocab && (
-              <button
-                onClick={onAddVocab}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#1F3A5F] hover:bg-[#162B47] text-[#FFFDF9] text-xs font-semibold transition cursor-pointer"
-              >
-                <Plus className="w-4 h-4" />
-                Thêm từ vựng
-              </button>
-            )}
+          {/* Crisp Japanese Editorial Underline Tabs */}
+          <div className="border-t border-[#EAE2D3] flex items-center gap-1 overflow-x-auto -mx-1 px-1">
+            {tabs.map((tab) => {
+              const Icon = tab.icon
+              const active = activeTab === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  onClick={() => onTabChange(tab.id)}
+                  className={`relative inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs sm:text-[13px] font-semibold whitespace-nowrap transition cursor-pointer ${
+                    active
+                      ? 'text-[#C83E2B]'
+                      : 'text-[#5B554C] hover:text-[#1F1C18]'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  {tab.label}
+                  {active && (
+                    <span className="absolute inset-x-2 bottom-0 h-[2.5px] rounded-t-full bg-[#C83E2B]" />
+                  )}
+                </button>
+              )
+            })}
           </div>
         </div>
       </div>
@@ -240,7 +241,7 @@ export function LessonWorkspace({
       {/* TAB 1: VOCABULARY LIST */}
       {activeTab === 'vocab' && (
         <div>
-          <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between mb-5">
+          <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between mb-4">
             <div className="relative flex-1 max-w-md">
               <Search className="w-4 h-4 text-[#8A8275] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -252,17 +253,31 @@ export function LessonWorkspace({
               />
             </div>
 
-            <button
-              onClick={() => setShowOnlyBookmarked((b) => !b)}
-              className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-                showOnlyBookmarked
-                  ? 'bg-[#FBF4E4] border-[#E9D5A3] text-[#7A4F0F]'
-                  : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18]'
-              }`}
-            >
-              <Bookmark className="w-3.5 h-3.5" />
-              Chỉ từ đã đánh dấu
-            </button>
+            <div className="flex items-center gap-1 bg-[#FFFDF9] p-1 rounded-xl border border-[#DDD4C3] self-start sm:self-auto">
+              {(
+                [
+                  { id: 'all', label: `Tất cả (${lesson.vocab.length})` },
+                  { id: 'unmastered', label: `Chưa thuộc (${lesson.vocab.length - masteredCount})` },
+                  { id: 'bookmarked', label: 'Đánh dấu' },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setVocabFilter(f.id)}
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    vocabFilter === f.id
+                      ? f.id === 'bookmarked'
+                        ? 'bg-[#B87A1E] text-white'
+                        : 'bg-[#1F3A5F] text-white'
+                      : 'text-[#5B554C] hover:text-[#1F1C18]'
+                  }`}
+                >
+                  {f.id === 'bookmarked' && <Bookmark className="w-3 h-3" />}
+                  {f.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           {filteredVocab.length === 0 ? (
@@ -294,7 +309,7 @@ export function LessonWorkspace({
                         )}
                         <div className="min-w-0">
                           <div className="flex items-baseline gap-2 flex-wrap">
-                            <h3 className="font-jp text-xl font-bold text-[#1F1C18] leading-snug">
+                            <h3 className="font-mincho text-xl font-bold text-[#1F1C18] leading-snug">
                               {item.kanji}
                             </h3>
                             {cleanHiragana && cleanHiragana !== item.kanji && (

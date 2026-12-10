@@ -54,7 +54,7 @@ export function Header({
       {/* Subtle traditional Mizuhiki top hairline accent */}
       <div className="h-[2px] w-full bg-gradient-to-r from-[#C83E2B] via-[#C83E2B]/55 to-[#1F3A5F]" />
 
-      <div className="h-[62px] max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div className="h-[56px] max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
         {/* Left: Mobile Menu Button + Breadcrumb */}
         <div className="flex items-center gap-2.5 min-w-0">
           <button

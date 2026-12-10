@@ -328,6 +328,27 @@ export function App() {
     setActiveLessonTab('vocab')
   }
 
+  // Track last studied lesson for 1-click "Tiếp tục học" on Home & Topic views
+  useEffect(() => {
+    if (section !== 'vocab' || !selectedTopicId || !selectedLessonId) return
+    setProgress((prev) => {
+      if (
+        prev.lastStudied?.topicId === selectedTopicId &&
+        prev.lastStudied?.lessonId === selectedLessonId
+      ) {
+        return prev
+      }
+      return {
+        ...prev,
+        lastStudied: {
+          topicId: selectedTopicId,
+          lessonId: selectedLessonId,
+          timestamp: Date.now(),
+        },
+      }
+    })
+  }, [section, selectedTopicId, selectedLessonId])
+
   const isTopicNotFound = Boolean(
     section === 'vocab' && selectedTopicId && !activeTopic,
   )
@@ -591,9 +612,30 @@ export function App() {
           ) : !activeTopic ? (
             <TopicDashboard
               topics={allTopics}
+              kanjiDecks={allKanjiDecks}
               progress={progress}
+              kanjiProgress={kanjiProgress}
               onSelectTopic={(id) => {
                 setSelectedTopicId(id)
+                setSelectedLessonId(null)
+              }}
+              onContinueLesson={(topicId, lessonId) => {
+                setUnknownPath(false)
+                setSection('vocab')
+                setSelectedTopicId(topicId)
+                setSelectedLessonId(lessonId)
+                setActiveLessonTab('vocab')
+              }}
+              onOpenGrammarPractice={(topicId = null) => {
+                setUnknownPath(false)
+                setSection('grammar-practice')
+                setSelectedTopicId(topicId)
+                setSelectedLessonId(null)
+              }}
+              onOpenKanji={(topicId = null) => {
+                setUnknownPath(false)
+                setSection('kanji')
+                setSelectedTopicId(topicId ?? 'minna-no-nihongo-n5')
                 setSelectedLessonId(null)
               }}
               onOpenAddTopic={() => setShowAddTopic(true)}
@@ -631,6 +673,12 @@ export function App() {
               onOpenGrammarPractice={() => {
                 setUnknownPath(false)
                 setSection('grammar-practice')
+                setSelectedTopicId(activeTopic.id)
+                setSelectedLessonId(null)
+              }}
+              onOpenKanji={() => {
+                setUnknownPath(false)
+                setSection('kanji')
                 setSelectedTopicId(activeTopic.id)
                 setSelectedLessonId(null)
               }}
