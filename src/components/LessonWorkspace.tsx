@@ -137,7 +137,6 @@ export function LessonWorkspace({
               ariaLabel="Chuyển bài học nhanh"
               value={lesson.id}
               minWidth={210}
-              isSearchable
               placeholder="Chọn bài..."
               options={topic.lessons.map((l) => ({
                 value: l.id,

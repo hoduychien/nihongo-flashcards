@@ -32,7 +32,6 @@ interface AppSelectProps<T extends string = string> {
   value: T
   onChange: (value: T) => void
   placeholder?: string
-  isSearchable?: boolean
   className?: string
   minWidth?: number
   ariaLabel?: string
@@ -43,9 +42,8 @@ export function AppSelect<T extends string = string>({
   value,
   onChange,
   placeholder = 'Chọn...',
-  isSearchable = false,
   className = '',
-  minWidth = 220,
+  minWidth,
   ariaLabel,
 }: AppSelectProps<T>) {
   const selected = options.find((o) => o.value === value) ?? null
@@ -53,11 +51,16 @@ export function AppSelect<T extends string = string>({
   const styles: StylesConfig<SelectOption<T>, false> = {
     container: (base) => ({
       ...base,
-      minWidth,
+      ...(minWidth !== undefined
+        ? { minWidth: `min(${minWidth}px, 100%)`, maxWidth: '100%' }
+        : { width: '100%', minWidth: 0, maxWidth: '100%' }),
     }),
     control: (base, state) => ({
       ...base,
-      minHeight: 36,
+      minHeight: 38,
+      width: '100%',
+      minWidth: 0,
+      flexWrap: 'nowrap',
       backgroundColor: '#F7F3EA',
       borderColor: state.isFocused ? '#1F3A5F' : '#DDD4C3',
       borderRadius: 6,
@@ -74,13 +77,17 @@ export function AppSelect<T extends string = string>({
     }),
     valueContainer: (base) => ({
       ...base,
-      padding: '2px 10px',
+      padding: '2px 8px 2px 10px',
+      minWidth: 0,
+      flexWrap: 'nowrap',
     }),
     singleValue: (base) => ({
       ...base,
       color: '#1F1C18',
       fontWeight: 600,
       margin: 0,
+      minWidth: 0,
+      width: '100%',
     }),
     placeholder: (base) => ({
       ...base,
@@ -147,13 +154,13 @@ export function AppSelect<T extends string = string>({
         if (opt) onChange(opt.value)
       }}
       placeholder={placeholder}
-      isSearchable={isSearchable}
+      isSearchable={false}
       styles={styles}
       components={{ DropdownIndicator: SleekDropdownIndicator }}
       menuPortalTarget={typeof document !== 'undefined' ? document.body : undefined}
       menuPosition="fixed"
       formatOptionLabel={(opt) => (
-        <div className="flex items-center justify-between gap-2 min-w-0">
+        <div className="flex items-center justify-between gap-2 min-w-0 w-full">
           <span className="truncate">{opt.label}</span>
           {opt.badge !== undefined && (
             <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EFE9DC] text-[#5B554C] shrink-0">

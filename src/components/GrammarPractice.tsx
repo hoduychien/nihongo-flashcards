@@ -415,119 +415,120 @@ export function GrammarPractice({
                 )}
               </div>
 
-              {/* Compact 1-Row Filter Bar */}
-              <div className="mt-3.5 pt-3.5 border-t border-[#EAE2D3] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 items-end">
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
-                  Chủ đề
-                </label>
-                <AppSelect
-                  ariaLabel="Chọn chủ đề ngữ pháp"
-                  value={selectedTopicId}
-                  onChange={handleTopicChange}
-                  options={[
-                    {
-                      value: 'all',
-                      label: 'Tất cả chủ đề',
-                      badge: `${grandTotalCount} câu`,
-                    },
-                    ...topics.map((t) => {
-                      const cnt = buildGrammarExercisePool(
-                        topics,
-                        CURATED_GRAMMAR_EXERCISES,
-                        t.id,
-                      ).length
-                      return {
-                        value: t.id,
-                        label: t.title,
-                        badge: `${cnt} câu`,
-                      }
-                    }),
-                  ]}
-                />
-              </div>
+              {/* Compact Responsive Filter Bar */}
+              <div className="@container mt-3.5 pt-3.5 border-t border-[#EAE2D3]">
+                <div className="grid grid-cols-1 @[480px]:grid-cols-2 @[880px]:grid-cols-4 gap-3 items-end">
+                  <div className="min-w-0">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
+                      Chủ đề
+                    </label>
+                    <AppSelect
+                      ariaLabel="Chọn chủ đề ngữ pháp"
+                      value={selectedTopicId}
+                      onChange={handleTopicChange}
+                      options={[
+                        {
+                          value: 'all',
+                          label: 'Tất cả chủ đề',
+                          badge: `${grandTotalCount} câu`,
+                        },
+                        ...topics.map((t) => {
+                          const cnt = buildGrammarExercisePool(
+                            topics,
+                            CURATED_GRAMMAR_EXERCISES,
+                            t.id,
+                          ).length
+                          return {
+                            value: t.id,
+                            label: t.title,
+                            badge: `${cnt} câu`,
+                          }
+                        }),
+                      ]}
+                    />
+                  </div>
 
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
-                  Bài học
-                </label>
-                <AppSelect
-                  ariaLabel="Chọn bài học"
-                  value={selectedLessonNum}
-                  onChange={handleLessonChange}
-                  isSearchable={Boolean(activeTopicObj && activeTopicObj.lessons.length > 6)}
-                  options={[
-                    {
-                      value: 'all',
-                      label: activeTopicObj
-                        ? `Tất cả bài (${activeTopicObj.lessons.length})`
-                        : 'Tất cả các bài',
-                    },
-                    ...(activeTopicObj
-                      ? activeTopicObj.lessons.map((l) => ({
-                          value: String(l.lessonNumber),
-                          label: l.subtitle ? `${l.title} — ${l.subtitle}` : l.title,
-                        }))
-                      : []),
-                  ]}
-                />
-              </div>
+                  <div className="min-w-0">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
+                      Bài học
+                    </label>
+                    <AppSelect
+                      ariaLabel="Chọn bài học"
+                      value={selectedLessonNum}
+                      onChange={handleLessonChange}
+                      options={[
+                        {
+                          value: 'all',
+                          label: activeTopicObj
+                            ? `Tất cả bài (${activeTopicObj.lessons.length})`
+                            : 'Tất cả các bài',
+                        },
+                        ...(activeTopicObj
+                          ? activeTopicObj.lessons.map((l) => ({
+                              value: String(l.lessonNumber),
+                              label: l.subtitle ? `${l.title} — ${l.subtitle}` : l.title,
+                            }))
+                          : []),
+                      ]}
+                    />
+                  </div>
 
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
-                  Số câu mỗi lượt
-                </label>
-                <AppSelect
-                  ariaLabel="Số câu mỗi lượt"
-                  value={String(sessionLength)}
-                  onChange={(v) => {
-                    setSessionLength(Number(v) as SessionLength)
-                    restartRound(null)
-                  }}
-                  options={[
-                    { value: '10', label: '10 câu (Nhanh)' },
-                    { value: '20', label: '20 câu (Tiêu chuẩn)' },
-                    { value: '30', label: '30 câu (Chuyên sâu)' },
-                    { value: '50', label: '50 câu (Tổng ôn)' },
-                    { value: '0', label: `Tất cả (${fullPool.length} câu)` },
-                  ]}
-                />
-              </div>
+                  <div className="min-w-0">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
+                      Số câu mỗi lượt
+                    </label>
+                    <AppSelect
+                      ariaLabel="Số câu mỗi lượt"
+                      value={String(sessionLength)}
+                      onChange={(v) => {
+                        setSessionLength(Number(v) as SessionLength)
+                        restartRound(null)
+                      }}
+                      options={[
+                        { value: '10', label: '10 câu (Nhanh)' },
+                        { value: '20', label: '20 câu (Tiêu chuẩn)' },
+                        { value: '30', label: '30 câu (Chuyên sâu)' },
+                        { value: '50', label: '50 câu (Tổng ôn)' },
+                        { value: '0', label: `Tất cả (${fullPool.length} câu)` },
+                      ]}
+                    />
+                  </div>
 
-              <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
-                  Nguồn câu hỏi
-                </label>
-                <div className="flex items-center gap-1 bg-[#F7F3EA] p-1 rounded-xl border border-[#DDD4C3] h-[40px]">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSourceFilter('all')
-                      restartRound(null)
-                    }}
-                    className={`flex-1 h-full rounded-lg text-xs font-semibold transition cursor-pointer ${
-                      sourceFilter === 'all'
-                        ? 'bg-[#1F3A5F] text-white'
-                        : 'text-[#5B554C] hover:text-[#1F1C18]'
-                    }`}
-                  >
-                    Tất cả ({fullPool.length})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSourceFilter('curated')
-                      restartRound(null)
-                    }}
-                    className={`flex-1 h-full rounded-lg text-xs font-semibold transition cursor-pointer ${
-                      sourceFilter === 'curated'
-                        ? 'bg-[#1F3A5F] text-white'
-                        : 'text-[#5B554C] hover:text-[#1F1C18]'
-                    }`}
-                  >
-                    Chọn lọc
-                  </button>
-                </div>
+                  <div className="min-w-0">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
+                      Nguồn câu hỏi
+                    </label>
+                    <div className="flex items-center gap-1 bg-[#F7F3EA] p-1 rounded-[6px] border border-[#DDD4C3] h-[38px]">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSourceFilter('all')
+                          restartRound(null)
+                        }}
+                        className={`flex-1 min-w-0 h-full px-2 rounded-[4px] text-xs font-semibold whitespace-nowrap truncate transition cursor-pointer ${
+                          sourceFilter === 'all'
+                            ? 'bg-[#1F3A5F] text-white'
+                            : 'text-[#5B554C] hover:text-[#1F1C18]'
+                        }`}
+                      >
+                        Tất cả ({fullPool.length})
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSourceFilter('curated')
+                          restartRound(null)
+                        }}
+                        className={`flex-1 min-w-0 h-full px-2 rounded-[4px] text-xs font-semibold whitespace-nowrap truncate transition cursor-pointer ${
+                          sourceFilter === 'curated'
+                            ? 'bg-[#1F3A5F] text-white'
+                            : 'text-[#5B554C] hover:text-[#1F1C18]'
+                        }`}
+                      >
+                        Chọn lọc
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
