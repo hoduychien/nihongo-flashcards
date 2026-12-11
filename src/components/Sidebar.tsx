@@ -1,3 +1,4 @@
+import { useEffect, useMemo, useState } from 'react'
 import {
   BookOpen,
   CheckCircle2,
@@ -16,6 +17,7 @@ import {
 import type { GoogleUser } from '../types/auth'
 import type { KanjiDeck, KanjiProgress } from '../types/kanji'
 import type { LearningProgress, Topic } from '../types/vocab'
+import { groupTopicsByJlptLevel, resolveJlptLevel } from '../utils/jlptLevels'
 import { GoogleLogo } from './GoogleAuthModal'
 import { StickerImage } from './StickerImage'
 
@@ -81,7 +83,22 @@ export function Sidebar({
 
   const isHome = section === 'vocab' && !selectedTopicId
   const kanaTopic = topics.find((t) => t.isKanaStudio) ?? null
-  const courseTopics = topics.filter((t) => !t.isKanaStudio)
+  const courseTopics = useMemo(() => topics.filter((t) => !t.isKanaStudio), [topics])
+  const levelGroups = useMemo(() => groupTopicsByJlptLevel(topics), [topics])
+  const [collapsedLevels, setCollapsedLevels] = useState<Record<string, boolean>>({})
+
+  useEffect(() => {
+    if (!selectedTopicId) return
+    const active = topics.find((t) => t.id === selectedTopicId)
+    if (!active || active.isKanaStudio) return
+    const levelId = resolveJlptLevel(active)
+    setCollapsedLevels((prev) => (prev[levelId] ? { ...prev, [levelId]: false } : prev))
+  }, [selectedTopicId, topics])
+
+  const toggleLevel = (levelId: string) => {
+    setCollapsedLevels((prev) => ({ ...prev, [levelId]: !prev[levelId] }))
+  }
+
   const isKanaActive = Boolean(
     kanaTopic && section === 'vocab' && selectedTopicId === kanaTopic.id,
   )
@@ -272,154 +289,236 @@ export function Sidebar({
           </button>
         </div>
 
-        {/* Textbook / Curriculum Courses List (excluding standalone Hiragana & Katakana) */}
-        <div className="space-y-1">
+        {/* JLPT Level Groups (Collapsible parent folders scaling from N5 -> N4 -> N3...) */}
+        <div className="space-y-2">
           {!isCompact && (
-            <div className="px-2.5 mb-1.5 flex items-center justify-between">
+            <div className="px-2.5 flex items-center justify-between">
               <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#8A8275]">
-                Giáo trình ({courseTopics.length})
+                Giáo trình JLPT
+              </span>
+              <span className="text-[10px] font-medium text-[#8A8275]">
+                {courseTopics.length} bộ
               </span>
             </div>
           )}
 
-          {courseTopics.map((topic) => {
-            const isTopicSelected = selectedTopicId === topic.id
-            const isTopicGrammarActive = isTopicSelected && section === 'vocab' && topicGrammarOpen
-            const isVocabActive = isTopicSelected && section === 'vocab' && !topicGrammarOpen
-            const isGrammarActive = isTopicSelected && section === 'grammar-practice'
-            const isKanjiActive = isTopicSelected && section === 'kanji'
-            const hasTopicGrammar = Boolean(
-              (topic.grammarSections && topic.grammarSections.length > 0) ||
-                topic.lessons.some((l) => l.grammar.length > 0),
-            )
+          {levelGroups.map((group) => {
+            const isLevelExpanded = !collapsedLevels[group.meta.id]
+            const hasActiveTopic = group.topics.some((t) => t.id === selectedTopicId)
 
             return (
-              <div key={topic.id} className="space-y-0.5">
-                {/* Direct 1-click topic button */}
-                <button
-                  onClick={() => {
-                    onSelectTopicVocab(topic.id)
-                    onCloseMobile()
-                  }}
-                  title={topic.title}
-                  className={`group w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition cursor-pointer ${
-                    isCompact ? 'justify-center' : ''
-                  } ${
-                    isTopicSelected
-                      ? 'bg-[#F7F3EA] text-[#1F1C18] border border-[#DDD4C3]'
-                      : 'text-[#3D3831] hover:bg-[#F7F3EA] border border-transparent'
-                  }`}
-                >
-                  <div className="w-8 h-8 rounded-full bg-[#F3ECE0]/75 flex items-center justify-center shrink-0">
-                    <StickerImage
-                      sticker={topic.sticker}
-                      alt={topic.title}
-                      size="xs"
-                    />
-                  </div>
-                  {!isCompact && (
-                    <>
-                      <div className="min-w-0 flex-1">
-                        <div className="text-xs font-bold truncate leading-snug">
-                          {topic.title}
+              <div key={group.meta.id} className="space-y-1">
+                {isCompact ? (
+                  <button
+                    type="button"
+                    onClick={() => toggleLevel(group.meta.id)}
+                    aria-expanded={isLevelExpanded}
+                    title={`${group.meta.title} — ${group.topics.length} giáo trình (${
+                      isLevelExpanded ? 'Thu gọn' : 'Mở rộng'
+                    })`}
+                    className="w-full flex items-center justify-center py-1 cursor-pointer group"
+                  >
+                    <span
+                      className="font-display text-[9px] font-bold tracking-wider px-2 py-0.5 rounded text-white shadow-2xs group-hover:opacity-90 transition"
+                      style={{ backgroundColor: group.meta.accentColor }}
+                    >
+                      {group.meta.shortLabel}
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => toggleLevel(group.meta.id)}
+                    aria-expanded={isLevelExpanded}
+                    title={`${group.meta.title} — ${group.meta.subtitle}`}
+                    className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-left transition cursor-pointer border ${
+                      hasActiveTopic && !isLevelExpanded
+                        ? 'bg-[#F7F3EA] border-[#DDD4C3] text-[#1F1C18]'
+                        : 'bg-[#FAF6EE] hover:bg-[#F7F3EA] border-[#EAE2D3] text-[#1F1C18]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span
+                        className="font-display text-[10px] font-bold tracking-wider px-1.5 py-0.5 rounded text-white shrink-0"
+                        style={{ backgroundColor: group.meta.accentColor }}
+                      >
+                        {group.meta.shortLabel}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-[#1F1C18] truncate leading-tight flex items-center gap-1.5">
+                          <span className="truncate">{group.meta.title}</span>
+                          <span className="font-mincho text-[9px] font-normal text-[#8A8275] shrink-0">
+                            {group.meta.jpLabel}
+                          </span>
                         </div>
                         <div className="text-[10px] text-[#8A8275] truncate">
-                          {topic.isKanaStudio
-                            ? '208 ký tự • Bảng chữ cái'
-                            : `${topic.lessons.length} bài • ${topic.level}`}
+                          {group.topics.length} giáo trình • {group.totalLessons} bài
                         </div>
                       </div>
-                      {isTopicSelected && (
-                        <ChevronDown className="w-3.5 h-3.5 text-[#8A8275] shrink-0" />
-                      )}
-                    </>
-                  )}
-                </button>
-
-                {/* Vertical Nested Tree Menu (Notion / Linear style) */}
-                {!isCompact && isTopicSelected && (
-                  <div className="ml-5 pl-2.5 border-l border-[#E2D9C8] flex flex-col gap-0.5 py-1">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onSelectTopicVocab(topic.id)
-                        onCloseMobile()
-                      }}
-                      className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
-                        isVocabActive
-                          ? 'bg-[#FDF1EE] text-[#C83E2B] font-semibold'
-                          : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
+                    </div>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 text-[#8A8275] shrink-0 transition-transform duration-200 ${
+                        isLevelExpanded ? '' : '-rotate-90'
                       }`}
-                    >
-                      {isVocabActive && (
-                        <span className="absolute -left-[11px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#C83E2B]" />
-                      )}
-                      <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">
-                        {topic.isKanaStudio ? 'Bảng chữ cái' : 'Bài học'}
-                      </span>
-                    </button>
+                    />
+                  </button>
+                )}
 
-                    {hasTopicGrammar && onSelectTopicGrammar && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onSelectTopicGrammar(topic.id)
-                          onCloseMobile()
-                        }}
-                        className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
-                          isTopicGrammarActive
-                            ? 'bg-[#EDF2F8] text-[#1F3A5F] font-semibold'
-                            : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
-                        }`}
-                      >
-                        {isTopicGrammarActive && (
-                          <span className="absolute -left-[11px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#1F3A5F]" />
-                        )}
-                        <GraduationCap className="w-3.5 h-3.5 shrink-0" />
-                        <span className="truncate">Tổng hợp Ngữ pháp</span>
-                      </button>
-                    )}
+                {isLevelExpanded && (
+                  <div
+                    className={
+                      isCompact
+                        ? 'space-y-1'
+                        : 'ml-2 pl-2 border-l border-[#EAE2D3] space-y-1 pt-0.5'
+                    }
+                  >
+                    {group.topics.map((topic) => {
+                      const isTopicSelected = selectedTopicId === topic.id
+                      const isTopicGrammarActive =
+                        isTopicSelected && section === 'vocab' && topicGrammarOpen
+                      const isVocabActive =
+                        isTopicSelected && section === 'vocab' && !topicGrammarOpen
+                      const isGrammarActive =
+                        isTopicSelected && section === 'grammar-practice'
+                      const isKanjiActive = isTopicSelected && section === 'kanji'
+                      const hasTopicGrammar = Boolean(
+                        (topic.grammarSections && topic.grammarSections.length > 0) ||
+                          topic.lessons.some((l) => l.grammar.length > 0),
+                      )
+                      const topicVocabCount = topic.lessons.reduce(
+                        (sum, l) => sum + l.vocab.length,
+                        0,
+                      )
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onOpenGrammarPractice(topic.id)
-                        onCloseMobile()
-                      }}
-                      className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
-                        isGrammarActive
-                          ? 'bg-[#FDF1EE] text-[#C83E2B] font-semibold'
-                          : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
-                      }`}
-                    >
-                      {isGrammarActive && (
-                        <span className="absolute -left-[11px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#C83E2B]" />
-                      )}
-                      <Puzzle className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">Luyện ghép câu</span>
-                    </button>
+                      return (
+                        <div key={topic.id} className="space-y-0.5">
+                          {/* Direct 1-click topic button */}
+                          <button
+                            onClick={() => {
+                              onSelectTopicVocab(topic.id)
+                              onCloseMobile()
+                            }}
+                            title={`${group.meta.shortLabel} · ${topic.title}`}
+                            className={`group w-full flex items-center gap-2 px-2 py-1.5 rounded-xl text-left transition cursor-pointer ${
+                              isCompact ? 'justify-center px-1.5' : ''
+                            } ${
+                              isTopicSelected
+                                ? 'bg-[#F7F3EA] text-[#1F1C18] border border-[#DDD4C3]'
+                                : 'text-[#3D3831] hover:bg-[#F7F3EA] border border-transparent'
+                            }`}
+                          >
+                            <div className="w-7 h-7 rounded-full bg-[#F3ECE0]/75 flex items-center justify-center shrink-0">
+                              <StickerImage
+                                sticker={topic.sticker}
+                                alt={topic.title}
+                                size="xs"
+                              />
+                            </div>
+                            {!isCompact && (
+                              <>
+                                <div className="min-w-0 flex-1">
+                                  <div className="text-xs font-bold truncate leading-snug">
+                                    {topic.title}
+                                  </div>
+                                  <div className="text-[10px] text-[#8A8275] truncate">
+                                    {topic.lessons.length} bài •{' '}
+                                    {topicVocabCount.toLocaleString('vi-VN')} từ
+                                  </div>
+                                </div>
+                                {isTopicSelected && (
+                                  <ChevronDown className="w-3.5 h-3.5 text-[#8A8275] shrink-0" />
+                                )}
+                              </>
+                            )}
+                          </button>
 
-                    {!topic.hideKanji && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          onSelectTopicKanji(topic.id)
-                          onCloseMobile()
-                        }}
-                        className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
-                          isKanjiActive
-                            ? 'bg-[#EDF2F8] text-[#1F3A5F] font-semibold'
-                            : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
-                        }`}
-                      >
-                        {isKanjiActive && (
-                          <span className="absolute -left-[11px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#1F3A5F]" />
-                        )}
-                        <Languages className="w-3.5 h-3.5 shrink-0" />
-                        <span className="truncate">Kho Kanji</span>
-                      </button>
-                    )}
+                          {/* Vertical Nested Tree Menu (Notion / Linear style) */}
+                          {!isCompact && isTopicSelected && (
+                            <div className="ml-4 pl-2 border-l border-[#E2D9C8] flex flex-col gap-0.5 py-1">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onSelectTopicVocab(topic.id)
+                                  onCloseMobile()
+                                }}
+                                className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
+                                  isVocabActive
+                                    ? 'bg-[#FDF1EE] text-[#C83E2B] font-semibold'
+                                    : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
+                                }`}
+                              >
+                                {isVocabActive && (
+                                  <span className="absolute -left-[9px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#C83E2B]" />
+                                )}
+                                <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                                <span className="truncate">Bài học</span>
+                              </button>
+
+                              {hasTopicGrammar && onSelectTopicGrammar && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    onSelectTopicGrammar(topic.id)
+                                    onCloseMobile()
+                                  }}
+                                  className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
+                                    isTopicGrammarActive
+                                      ? 'bg-[#EDF2F8] text-[#1F3A5F] font-semibold'
+                                      : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
+                                  }`}
+                                >
+                                  {isTopicGrammarActive && (
+                                    <span className="absolute -left-[9px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#1F3A5F]" />
+                                  )}
+                                  <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+                                  <span className="truncate">Tổng hợp Ngữ pháp</span>
+                                </button>
+                              )}
+
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onOpenGrammarPractice(topic.id)
+                                  onCloseMobile()
+                                }}
+                                className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
+                                  isGrammarActive
+                                    ? 'bg-[#FDF1EE] text-[#C83E2B] font-semibold'
+                                    : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
+                                }`}
+                              >
+                                {isGrammarActive && (
+                                  <span className="absolute -left-[9px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#C83E2B]" />
+                                )}
+                                <Puzzle className="w-3.5 h-3.5 shrink-0" />
+                                <span className="truncate">Luyện ghép câu</span>
+                              </button>
+
+                              {!topic.hideKanji && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    onSelectTopicKanji(topic.id)
+                                    onCloseMobile()
+                                  }}
+                                  className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
+                                    isKanjiActive
+                                      ? 'bg-[#EDF2F8] text-[#1F3A5F] font-semibold'
+                                      : 'text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] font-medium'
+                                  }`}
+                                >
+                                  {isKanjiActive && (
+                                    <span className="absolute -left-[9px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[#1F3A5F]" />
+                                  )}
+                                  <Languages className="w-3.5 h-3.5 shrink-0" />
+                                  <span className="truncate">Kho Kanji</span>
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )
+                    })}
                   </div>
                 )}
               </div>

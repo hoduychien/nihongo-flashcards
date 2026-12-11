@@ -1,8 +1,9 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import {
   ArrowRight,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
   Download,
   Grid3X3,
   Languages,
@@ -15,6 +16,12 @@ import {
 import type { KanjiDeck, KanjiProgress } from '../types/kanji'
 import type { LearningProgress, Topic } from '../types/vocab'
 import { CURATED_GRAMMAR_EXERCISES } from '../data/grammarExercises'
+import {
+  JLPT_LEVEL_META,
+  getJlptGroupMastery,
+  groupTopicsByJlptLevel,
+  type JlptLevelId,
+} from '../utils/jlptLevels'
 import { buildGrammarExercisePool } from '../utils/sentenceBuilder'
 import { StickerImage } from './StickerImage'
 
@@ -86,6 +93,35 @@ export function TopicDashboard({
     () => topics.filter((t) => !t.isKanaStudio),
     [topics],
   )
+  const levelGroups = useMemo(() => groupTopicsByJlptLevel(topics), [topics])
+  const [selectedLevel, setSelectedLevel] = useState<'ALL' | JlptLevelId>('ALL')
+  const [collapsedLevels, setCollapsedLevels] = useState<Record<string, boolean>>({})
+
+  const activeFilterLevel: 'ALL' | JlptLevelId =
+    selectedLevel !== 'ALL' && !levelGroups.some((g) => g.meta.id === selectedLevel)
+      ? 'ALL'
+      : selectedLevel
+
+  const visibleLevelGroups = useMemo(
+    () =>
+      activeFilterLevel === 'ALL'
+        ? levelGroups
+        : levelGroups.filter((g) => g.meta.id === activeFilterLevel),
+    [levelGroups, activeFilterLevel],
+  )
+
+  const upcomingLevels = useMemo(
+    () =>
+      (['N5', 'N4', 'N3', 'N2', 'N1'] as JlptLevelId[]).filter(
+        (lvl) => !levelGroups.some((g) => g.meta.id === lvl),
+      ),
+    [levelGroups],
+  )
+
+  const toggleLevelGroup = (levelId: JlptLevelId) => {
+    setCollapsedLevels((prev) => ({ ...prev, [levelId]: !prev[levelId] }))
+  }
+
   const defaultTopic = courseTopics[0] ?? topics[0]
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -269,19 +305,19 @@ export function TopicDashboard({
         </div>
       </section>
 
-      {/* Section Header + Secondary Data Utilities (Import/Export/Add Topic) */}
+      {/* Section Header + Secondary Data Utilities (Import/Export) */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-2.5">
           <span className="w-1 h-5 rounded-full bg-[#C83E2B]" />
           <Layers className="w-4 h-4 text-[#1F3A5F]" />
           <h2 className="font-display text-lg sm:text-xl font-bold text-[#1F1C18]">
-            Thư viện Chủ đề
+            Lộ trình theo cấp độ
           </h2>
           <span className="font-mincho text-xs text-[#8A8275] hidden sm:inline">
-            学習テーマ
+            JLPT レベル別
           </span>
           <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#EFE9DC] text-[#5B554C] border border-[#E5DEC9]">
-            {courseTopics.length}
+            {courseTopics.length} giáo trình
           </span>
         </div>
 
@@ -315,142 +351,312 @@ export function TopicDashboard({
         </div>
       </div>
 
-      {/* Topics Grid — Clean Japanese Washi Cards with 1-Click Action Strip */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {courseTopics.map((topic, idx) => {
-          const vocabIds = topic.lessons.flatMap((l) => l.vocab.map((v) => v.id))
-          const masteredCount = vocabIds.filter((id) => progress.mastered[id]).length
-          const pct =
-            vocabIds.length > 0 ? Math.round((masteredCount / vocabIds.length) * 100) : 0
-          const kanjiNo = KANJI_INDEX[idx] ?? String(idx + 1).padStart(2, '0')
+      {/* Level Filter Pills (auto-activates when 2+ JLPT levels exist) */}
+      {levelGroups.length > 1 && (
+        <div className="flex flex-wrap items-center gap-2 mb-5">
+          <button
+            type="button"
+            onClick={() => setSelectedLevel('ALL')}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer border ${
+              activeFilterLevel === 'ALL'
+                ? 'bg-[#1F1C18] text-[#FFFDF9] border-[#1F1C18]'
+                : 'bg-[#FFFDF9] hover:bg-[#F7F3EA] text-[#5B554C] border-[#DDD4C3]'
+            }`}
+          >
+            <span>Tất cả cấp độ</span>
+            <span className="text-[10px] opacity-80">({courseTopics.length})</span>
+          </button>
+
+          {levelGroups.map((group) => {
+            const isSelected = activeFilterLevel === group.meta.id
+            return (
+              <button
+                key={group.meta.id}
+                type="button"
+                onClick={() => setSelectedLevel(group.meta.id)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer border ${
+                  isSelected
+                    ? 'bg-[#1F1C18] text-[#FFFDF9] border-[#1F1C18]'
+                    : 'bg-[#FFFDF9] hover:bg-[#F7F3EA] text-[#5B554C] border-[#DDD4C3]'
+                }`}
+              >
+                <span
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: group.meta.accentColor }}
+                />
+                <span>{group.meta.title}</span>
+                <span className="text-[10px] opacity-80">({group.topics.length})</span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+
+      {/* JLPT Level Grouped Sections */}
+      <div className="space-y-6">
+        {visibleLevelGroups.map((group) => {
+          const groupMastery = getJlptGroupMastery(group, progress)
+          const isCollapsed = Boolean(collapsedLevels[group.meta.id])
 
           return (
-            <div
-              key={topic.id}
-              onClick={() => onSelectTopic(topic.id)}
-              className="group relative overflow-hidden rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] hover:border-[#C83E2B]/60 shadow-[0_2px_12px_rgba(31,28,24,0.03)] hover:shadow-[0_10px_28px_rgba(31,28,24,0.075)] transition-all duration-200 cursor-pointer flex flex-col justify-between"
+            <section
+              key={group.meta.id}
+              className="rounded-3xl bg-[#FAF6EE] border border-[#DDD4C3] overflow-hidden shadow-[0_3px_18px_rgba(31,28,24,0.03)]"
             >
               <div
-                className="h-[3px] w-full opacity-85 group-hover:opacity-100 transition-opacity"
-                style={{ backgroundColor: topic.accentColor || '#1F3A5F' }}
+                className="h-[2.5px] w-full"
+                style={{ backgroundColor: group.meta.accentColor }}
               />
 
-              <div className="p-5 flex-1 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-start justify-between gap-3 mb-3">
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="w-14 h-14 rounded-full bg-[#F3ECE0]/80 flex items-center justify-center shrink-0">
-                        <StickerImage sticker={topic.sticker} alt={topic.title} size="md" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 mb-0.5">
-                          <span
-                            className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white"
-                            style={{ backgroundColor: topic.accentColor || '#1F3A5F' }}
-                          >
-                            {topic.level}
-                          </span>
-                          <span className="text-[11px] font-medium text-[#8A8275]">
-                            {topic.lessons.length} bài • {vocabIds.length} từ
-                          </span>
-                          {topic.isCustom && (
-                            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#EDF2F8] text-[#1F3A5F]">
-                              Tự thêm
-                            </span>
-                          )}
-                        </div>
-                        <h3 className="font-display text-lg font-bold text-[#1F1C18] group-hover:text-[#C83E2B] transition-colors truncate">
-                          {topic.title}
-                        </h3>
-                      </div>
-                    </div>
+              {/* Collapsible Level Group Header with Aggregate Progress */}
+              <button
+                type="button"
+                onClick={() => toggleLevelGroup(group.meta.id)}
+                aria-expanded={!isCollapsed}
+                className="w-full px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 text-left hover:bg-[#F7F3EA] transition cursor-pointer"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div
+                    className="w-11 h-11 rounded-2xl text-white font-display font-bold text-base flex items-center justify-center shrink-0 shadow-xs"
+                    style={{ backgroundColor: group.meta.accentColor }}
+                  >
+                    {group.meta.shortLabel}
+                  </div>
 
-                    <div className="flex items-center gap-1 shrink-0">
-                      <span
-                        aria-hidden="true"
-                        className="font-mincho text-sm font-semibold text-[#D1C6B3] group-hover:text-[#C83E2B]/65 transition-colors select-none"
-                      >
-                        {kanjiNo}
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-[#1F1C18] leading-tight">
+                        {group.meta.title}
+                      </h3>
+                      <span className="font-mincho text-xs text-[#8A8275]">
+                        {group.meta.jpLabel}
                       </span>
-                      {topic.isCustom && (
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            if (confirm(`Xóa chủ đề "${topic.title}"?`)) {
-                              onDeleteCustomTopic(topic.id)
-                            }
-                          }}
-                          className="p-1.5 rounded-lg text-[#8A8275] hover:text-[#C83E2B] hover:bg-[#FDF1EE] transition cursor-pointer"
-                          title="Xóa chủ đề tùy chỉnh"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      )}
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#EFE9DC] text-[#5B554C] border border-[#E5DEC9] hidden sm:inline">
+                        {group.meta.subtitle}
+                      </span>
+                    </div>
+                    <div className="text-xs font-medium text-[#5B554C] mt-0.5">
+                      {group.topics.length} giáo trình • {group.totalLessons} bài học •{' '}
+                      {group.totalVocab.toLocaleString('vi-VN')} từ vựng
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between sm:justify-end gap-3.5 shrink-0">
+                  <div className="min-w-[144px] sm:min-w-[168px]">
+                    <div className="flex items-center justify-between gap-2 text-[11px] mb-1">
+                      <span className="font-medium text-[#8A8275]">
+                        Tổng tiến độ {group.meta.shortLabel}
+                      </span>
+                      <span className="font-bold text-[#3F6A4A]">
+                        {groupMastery.mastered}/{groupMastery.total} ({groupMastery.pct}%)
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-[#E5DEC9] overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-[#4A7C59] transition-all duration-300"
+                        style={{ width: `${groupMastery.pct}%` }}
+                      />
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-[13px] text-[#5B554C] leading-relaxed mb-4 line-clamp-2">
-                    {topic.description}
-                  </p>
-                </div>
-
-                <div>
-                  {/* Slim Progress Line */}
-                  <div className="flex items-center justify-between text-[11px] font-medium text-[#8A8275] mb-1">
-                    <span>Tiến độ</span>
-                    <span className="text-[#3F6A4A] font-semibold">
-                      {masteredCount}/{vocabIds.length} ({pct}%)
-                    </span>
-                  </div>
-                  <div className="h-1.5 w-full rounded-full bg-[#EFE9DC] overflow-hidden mb-3.5">
-                    <div
-                      className="h-full rounded-full bg-[#4A7C59] transition-all duration-300"
-                      style={{ width: `${pct}%` }}
+                  <span className="w-8 h-8 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] flex items-center justify-center text-[#5B554C] shrink-0">
+                    <ChevronDown
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        isCollapsed ? '-rotate-90' : ''
+                      }`}
                     />
-                  </div>
+                  </span>
+                </div>
+              </button>
 
-                  {/* Direct 1-Click Action Strip */}
-                  <div className="pt-3 border-t border-[#F1EBE0] flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          onOpenGrammarPractice(topic.id)
-                        }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F7F3EA] hover:bg-[#FDF1EE] text-[#5B554C] hover:text-[#C83E2B] border border-[#E5DEC9] hover:border-[#F2C9C0] text-[11px] font-semibold transition cursor-pointer"
-                      >
-                        <Puzzle className="w-3 h-3" />
-                        Ghép câu
-                      </button>
+              {/* Courses Grid inside JLPT Level */}
+              {!isCollapsed && (
+                <div className="px-4 sm:px-5 pb-5 pt-1 border-t border-[#EAE2D3]">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                    {group.topics.map((topic, idx) => {
+                      const vocabIds = topic.lessons.flatMap((l) => l.vocab.map((v) => v.id))
+                      const masteredCount = vocabIds.filter((id) => progress.mastered[id]).length
+                      const pct =
+                        vocabIds.length > 0
+                          ? Math.round((masteredCount / vocabIds.length) * 100)
+                          : 0
+                      const kanjiNo = KANJI_INDEX[idx] ?? String(idx + 1).padStart(2, '0')
 
-                      {!topic.hideKanji && (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            onOpenKanji(topic.id)
-                          }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EDF2F8] hover:bg-[#DCE6F2] text-[#1F3A5F] border border-[#C8D6E8] text-[11px] font-semibold transition cursor-pointer"
+                      return (
+                        <div
+                          key={topic.id}
+                          onClick={() => onSelectTopic(topic.id)}
+                          className="group relative overflow-hidden rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] hover:border-[#C83E2B]/60 shadow-[0_2px_12px_rgba(31,28,24,0.03)] hover:shadow-[0_10px_28px_rgba(31,28,24,0.075)] transition-all duration-200 cursor-pointer flex flex-col justify-between"
                         >
-                          <span className="font-mincho text-[10px]">漢</span>
-                          Kanji
-                        </button>
-                      )}
-                    </div>
+                          <div
+                            className="h-[3px] w-full opacity-85 group-hover:opacity-100 transition-opacity"
+                            style={{ backgroundColor: topic.accentColor || '#1F3A5F' }}
+                          />
 
-                    <span className="inline-flex items-center text-xs sm:text-sm font-semibold text-[#C83E2B] group-hover:gap-1.5 gap-1 transition-all">
-                      <BookOpen className="w-3.5 h-3.5" />
-                      {topic.isKanaStudio ? 'Mở bảng chữ' : 'Mở bài học'}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
+                          <div className="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                              <div className="flex items-start justify-between gap-3 mb-3">
+                                <div className="flex items-center gap-3.5 min-w-0">
+                                  <div className="w-14 h-14 rounded-full bg-[#F3ECE0]/80 flex items-center justify-center shrink-0">
+                                    <StickerImage
+                                      sticker={topic.sticker}
+                                      alt={topic.title}
+                                      size="md"
+                                    />
+                                  </div>
+                                  <div className="min-w-0">
+                                    <div className="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                                      <span
+                                        className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded text-white"
+                                        style={{ backgroundColor: topic.accentColor || '#1F3A5F' }}
+                                      >
+                                        {topic.level}
+                                      </span>
+                                      <span className="text-[11px] font-medium text-[#8A8275]">
+                                        {topic.lessons.length} bài • {vocabIds.length} từ
+                                      </span>
+                                      {topic.isCustom && (
+                                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#EDF2F8] text-[#1F3A5F]">
+                                          Tự thêm
+                                        </span>
+                                      )}
+                                    </div>
+                                    <h4 className="font-display text-lg font-bold text-[#1F1C18] group-hover:text-[#C83E2B] transition-colors truncate">
+                                      {topic.title}
+                                    </h4>
+                                  </div>
+                                </div>
+
+                                <div className="flex items-center gap-1 shrink-0">
+                                  <span
+                                    aria-hidden="true"
+                                    className="font-mincho text-sm font-semibold text-[#D1C6B3] group-hover:text-[#C83E2B]/65 transition-colors select-none"
+                                  >
+                                    {kanjiNo}
+                                  </span>
+                                  {topic.isCustom && (
+                                    <button
+                                      onClick={(e) => {
+                                        e.stopPropagation()
+                                        if (confirm(`Xóa chủ đề "${topic.title}"?`)) {
+                                          onDeleteCustomTopic(topic.id)
+                                        }
+                                      }}
+                                      className="p-1.5 rounded-lg text-[#8A8275] hover:text-[#C83E2B] hover:bg-[#FDF1EE] transition cursor-pointer"
+                                      title="Xóa chủ đề tùy chỉnh"
+                                    >
+                                      <Trash2 className="w-4 h-4" />
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+
+                              <p className="text-xs sm:text-[13px] text-[#5B554C] leading-relaxed mb-4 line-clamp-2">
+                                {topic.description}
+                              </p>
+                            </div>
+
+                            <div>
+                              {/* Slim Progress Line */}
+                              <div className="flex items-center justify-between text-[11px] font-medium text-[#8A8275] mb-1">
+                                <span>Tiến độ</span>
+                                <span className="text-[#3F6A4A] font-semibold">
+                                  {masteredCount}/{vocabIds.length} ({pct}%)
+                                </span>
+                              </div>
+                              <div className="h-1.5 w-full rounded-full bg-[#EFE9DC] overflow-hidden mb-3.5">
+                                <div
+                                  className="h-full rounded-full bg-[#4A7C59] transition-all duration-300"
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </div>
+
+                              {/* Direct 1-Click Action Strip */}
+                              <div className="pt-3 border-t border-[#F1EBE0] flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation()
+                                      onOpenGrammarPractice(topic.id)
+                                    }}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F7F3EA] hover:bg-[#FDF1EE] text-[#5B554C] hover:text-[#C83E2B] border border-[#E5DEC9] hover:border-[#F2C9C0] text-[11px] font-semibold transition cursor-pointer"
+                                  >
+                                    <Puzzle className="w-3 h-3" />
+                                    Ghép câu
+                                  </button>
+
+                                  {!topic.hideKanji && (
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation()
+                                        onOpenKanji(topic.id)
+                                      }}
+                                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EDF2F8] hover:bg-[#DCE6F2] text-[#1F3A5F] border border-[#C8D6E8] text-[11px] font-semibold transition cursor-pointer"
+                                    >
+                                      <span className="font-mincho text-[10px]">漢</span>
+                                      Kanji
+                                    </button>
+                                  )}
+                                </div>
+
+                                <span className="inline-flex items-center text-xs sm:text-sm font-semibold text-[#C83E2B] group-hover:gap-1.5 gap-1 transition-all">
+                                  <BookOpen className="w-3.5 h-3.5" />
+                                  Mở bài học
+                                  <ArrowRight className="w-3.5 h-3.5" />
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )
+                    })}
                   </div>
                 </div>
-              </div>
-            </div>
+              )}
+            </section>
           )
         })}
       </div>
+
+      {/* Upcoming JLPT Levels Roadmap Strip */}
+      {activeFilterLevel === 'ALL' && upcomingLevels.length > 0 && (
+        <div className="mt-5 rounded-2xl bg-[#FFFDF9] border border-dashed border-[#D8CEBC] px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div className="text-xs font-bold text-[#1F1C18] flex items-center gap-2">
+              <span>Lộ trình mở rộng tiếp theo</span>
+              <span className="font-mincho text-[11px] font-normal text-[#8A8275]">
+                今後のレベル
+              </span>
+            </div>
+            <p className="text-[11px] text-[#8A8275] mt-0.5">
+              Khi thêm giáo trình N4, N3, N2 hoặc N1 mới, hệ thống sẽ tự động gom nhóm theo từng cấp độ tương ứng.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            {upcomingLevels.map((lvl) => {
+              const meta = JLPT_LEVEL_META[lvl]
+              return (
+                <span
+                  key={lvl}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F7F3EA] border border-[#EAE2D3] text-[11px] font-semibold text-[#5B554C]"
+                  title={`${meta.title} — ${meta.subtitle} (Sắp ra mắt)`}
+                >
+                  <span
+                    className="w-2 h-2 rounded-full opacity-75"
+                    style={{ backgroundColor: meta.accentColor }}
+                  />
+                  <span>{meta.title}</span>
+                  <span className="font-mincho text-[10px] text-[#8A8275]">{meta.jpLabel}</span>
+                </span>
+              )
+            })}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

@@ -91,6 +91,8 @@ export interface Topic {
   title: string
   subtitle: string
   level: string
+  /** Optional canonical JLPT level bucket for grouping (auto-inferred from `level` if omitted) */
+  jlptLevel?: 'N5' | 'N4' | 'N3' | 'N2' | 'N1' | 'OTHER'
   description: string
   /** Iconify sticker key or direct image URL (e.g. Flaticon) */
   sticker: string

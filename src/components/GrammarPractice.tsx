@@ -19,6 +19,11 @@ import {
 import type { Topic } from '../types/vocab'
 import { CURATED_GRAMMAR_EXERCISES } from '../data/grammarExercises'
 import {
+  groupTopicsByJlptLevel,
+  resolveJlptLevel,
+  type JlptLevelId,
+} from '../utils/jlptLevels'
+import {
   buildGrammarExercisePool,
   checkAssembledSentence,
   normalizeSentenceForCompare,
@@ -128,31 +133,111 @@ export function GrammarPractice({
     return map
   }, [topics])
 
+  const levelGroups = useMemo(() => groupTopicsByJlptLevel(topics), [topics])
+
+  const isLevelFilter = selectedTopicId.startsWith('level:')
+  const selectedLevelId = isLevelFilter
+    ? (selectedTopicId.slice('level:'.length) as JlptLevelId)
+    : null
+
   const activeTopicObj =
-    selectedTopicId !== 'all' ? topicMap.get(selectedTopicId) ?? null : null
+    selectedTopicId !== 'all' && !isLevelFilter
+      ? topicMap.get(selectedTopicId) ?? null
+      : null
 
   // Full exercise pool matching current filters
   const fullPool = useMemo(() => {
-    const topicFilter = selectedTopicId === 'all' ? null : selectedTopicId
     const lessonFilter =
       selectedLessonNum === 'all' ? null : Number(selectedLessonNum)
-    const raw = buildGrammarExercisePool(
-      topics,
-      CURATED_GRAMMAR_EXERCISES,
-      topicFilter,
-      lessonFilter,
-    )
+
+    let raw: GrammarExercise[]
+    if (selectedLevelId) {
+      const levelTopicIds = new Set(
+        topics
+          .filter((t) => !t.isKanaStudio && resolveJlptLevel(t) === selectedLevelId)
+          .map((t) => t.id),
+      )
+      raw = buildGrammarExercisePool(topics, CURATED_GRAMMAR_EXERCISES).filter((ex) =>
+        levelTopicIds.has(ex.topicId),
+      )
+    } else {
+      const topicFilter = selectedTopicId === 'all' ? null : selectedTopicId
+      raw = buildGrammarExercisePool(
+        topics,
+        CURATED_GRAMMAR_EXERCISES,
+        topicFilter,
+        lessonFilter,
+      )
+    }
     if (sourceFilter === 'curated') {
       return raw.filter((ex) => ex.curated)
     }
     return raw
-  }, [topics, selectedTopicId, selectedLessonNum, sourceFilter])
+  }, [topics, selectedTopicId, selectedLevelId, selectedLessonNum, sourceFilter])
 
   // Total across all topics (for studio badge)
   const grandTotalCount = useMemo(
     () => buildGrammarExercisePool(topics, CURATED_GRAMMAR_EXERCISES).length,
     [topics],
   )
+
+  const topicExerciseCounts = useMemo(() => {
+    const counts = new Map<string, number>()
+    for (const t of topics) {
+      if (t.isKanaStudio) continue
+      counts.set(
+        t.id,
+        buildGrammarExercisePool(topics, CURATED_GRAMMAR_EXERCISES, t.id).length,
+      )
+    }
+    return counts
+  }, [topics])
+
+  const topicSelectOptions = useMemo(() => {
+    const opts: { value: string; label: string; badge: string }[] = []
+
+    if (levelGroups.length === 1) {
+      const only = levelGroups[0]
+      opts.push({
+        value: 'all',
+        label: `Tất cả ${only.meta.title} (${only.topics.length} giáo trình)`,
+        badge: `${grandTotalCount} câu`,
+      })
+      for (const t of only.topics) {
+        opts.push({
+          value: t.id,
+          label: `${only.meta.shortLabel} · ${t.title}`,
+          badge: `${topicExerciseCounts.get(t.id) ?? 0} câu`,
+        })
+      }
+      return opts
+    }
+
+    opts.push({
+      value: 'all',
+      label: 'Tất cả cấp độ',
+      badge: `${grandTotalCount} câu`,
+    })
+    for (const group of levelGroups) {
+      const levelCount = group.topics.reduce(
+        (sum, t) => sum + (topicExerciseCounts.get(t.id) ?? 0),
+        0,
+      )
+      opts.push({
+        value: `level:${group.meta.id}`,
+        label: `Tất cả ${group.meta.title} (${group.topics.length} giáo trình)`,
+        badge: `${levelCount} câu`,
+      })
+      for (const t of group.topics) {
+        opts.push({
+          value: t.id,
+          label: `${group.meta.shortLabel} · ${t.title}`,
+          badge: `${topicExerciseCounts.get(t.id) ?? 0} câu`,
+        })
+      }
+    }
+    return opts
+  }, [levelGroups, grandTotalCount, topicExerciseCounts])
 
   // Session questions (shuffled, prioritizing a healthy mix of curated + derived)
   const questions = useMemo(() => {
@@ -420,33 +505,13 @@ export function GrammarPractice({
                 <div className="grid grid-cols-1 @[480px]:grid-cols-2 @[880px]:grid-cols-4 gap-3 items-end">
                   <div className="min-w-0">
                     <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
-                      Chủ đề
+                      Cấp độ / Giáo trình
                     </label>
                     <AppSelect
-                      ariaLabel="Chọn chủ đề ngữ pháp"
+                      ariaLabel="Chọn cấp độ hoặc giáo trình ngữ pháp"
                       value={selectedTopicId}
                       onChange={handleTopicChange}
-                      options={[
-                        {
-                          value: 'all',
-                          label: 'Tất cả chủ đề',
-                          badge: `${grandTotalCount} câu`,
-                        },
-                        ...topics
-                          .filter((t) => !t.isKanaStudio)
-                          .map((t) => {
-                            const cnt = buildGrammarExercisePool(
-                              topics,
-                              CURATED_GRAMMAR_EXERCISES,
-                              t.id,
-                            ).length
-                            return {
-                              value: t.id,
-                              label: t.title,
-                              badge: `${cnt} câu`,
-                            }
-                          }),
-                      ]}
+                      options={topicSelectOptions}
                     />
                   </div>
 
