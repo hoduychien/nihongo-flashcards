@@ -677,12 +677,6 @@ export function App() {
                 }))
               }
               onToggleMastered={handleToggleMastered}
-              onOpenGrammarPractice={() => {
-                setUnknownPath(false)
-                setSection('grammar-practice')
-                setSelectedTopicId(activeTopic.id)
-                setSelectedLessonId(null)
-              }}
               onBack={() => setSelectedTopicId(null)}
             />
           ) : !activeLesson ? (
