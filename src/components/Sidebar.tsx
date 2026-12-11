@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   Cloud,
   GraduationCap,
+  Grid3X3,
   Home,
   Languages,
   Loader2,
@@ -79,8 +80,13 @@ export function Sidebar({
   const kanjiPct = totalKanji > 0 ? Math.round((masteredKanji / totalKanji) * 100) : 0
 
   const isHome = section === 'vocab' && !selectedTopicId
+  const kanaTopic = topics.find((t) => t.isKanaStudio) ?? null
+  const courseTopics = topics.filter((t) => !t.isKanaStudio)
+  const isKanaActive = Boolean(
+    kanaTopic && section === 'vocab' && selectedTopicId === kanaTopic.id,
+  )
   const defaultKanjiTopicId =
-    topics.find((t) => !t.hideKanji && !t.isKanaStudio)?.id ?? 'minna-no-nihongo-n5'
+    courseTopics.find((t) => !t.hideKanji)?.id ?? 'minna-no-nihongo-n5'
 
   const navContent = (isCompact: boolean) => (
     <div className="relative flex flex-col h-full bg-[#FFFDF9] border-r border-[#DDD4C3]">
@@ -146,7 +152,7 @@ export function Sidebar({
 
       {/* Main Navigation */}
       <div className="flex-1 overflow-y-auto washi-scroll px-3 py-3.5 space-y-4">
-        {/* Core 3 Quick Destinations (Always 1-click) */}
+        {/* Core 4 Top-Level Destinations (Always 1-click) */}
         <div className="space-y-1">
           <button
             onClick={() => {
@@ -154,7 +160,7 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Trang chủ"
-            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] font-semibold transition cursor-pointer ${
+            className={`w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-[12.5px] font-semibold transition cursor-pointer ${
               isCompact ? 'justify-center' : ''
             } ${
               isHome
@@ -166,13 +172,46 @@ export function Sidebar({
             {!isCompact && <span className="truncate">Trang chủ</span>}
           </button>
 
+          {kanaTopic && (
+            <button
+              onClick={() => {
+                onSelectTopicVocab(kanaTopic.id)
+                onCloseMobile()
+              }}
+              title="Hiragana & Katakana — 208 ký tự bảng chữ cái"
+              className={`w-full flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-xl text-[12.5px] font-semibold transition cursor-pointer ${
+                isCompact ? 'justify-center' : ''
+              } ${
+                isKanaActive
+                  ? 'bg-[#C83E2B] text-[#FFFDF9] shadow-xs'
+                  : 'text-[#5B554C] hover:bg-[#F7F3EA] hover:text-[#1F1C18]'
+              }`}
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <Grid3X3 className="w-4 h-4 shrink-0" />
+                {!isCompact && <span className="truncate">Hiragana & Katakana</span>}
+              </span>
+              {!isCompact && (
+                <span
+                  className={`font-mincho text-[10px] px-1.5 py-0.5 rounded font-bold shrink-0 ${
+                    isKanaActive
+                      ? 'bg-white/20 text-white'
+                      : 'bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3]'
+                  }`}
+                >
+                  あア
+                </span>
+              )}
+            </button>
+          )}
+
           <button
             onClick={() => {
               onOpenGrammarPractice(null)
               onCloseMobile()
             }}
             title="Bài tập Ngữ pháp (Ghép câu)"
-            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[13px] font-semibold transition cursor-pointer ${
+            className={`w-full flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-xl text-[12.5px] font-semibold transition cursor-pointer ${
               isCompact ? 'justify-center' : ''
             } ${
               section === 'grammar-practice' && !selectedTopicId
@@ -180,30 +219,34 @@ export function Sidebar({
                 : 'text-[#5B554C] hover:bg-[#F7F3EA] hover:text-[#1F1C18]'
             }`}
           >
-            <span className="flex items-center gap-2.5 truncate">
+            <span className="flex items-center gap-2 min-w-0">
               <Puzzle className="w-4 h-4 shrink-0" />
-              {!isCompact && <span className="truncate">Bài tập Ngữ pháp</span>}
+              {!isCompact && <span className="truncate">Luyện ghép câu</span>}
             </span>
             {!isCompact && (
               <span
-                className={`text-[10px] px-1.5 py-0.5 rounded font-bold shrink-0 ${
+                className={`font-mincho text-[10px] px-1.5 py-0.5 rounded font-bold shrink-0 ${
                   section === 'grammar-practice' && !selectedTopicId
                     ? 'bg-white/20 text-white'
                     : 'bg-[#FDF1EE] text-[#C83E2B] border border-[#F2C9C0]'
                 }`}
               >
-                Ghép câu
+                文法
               </span>
             )}
           </button>
 
           <button
             onClick={() => {
-              onSelectTopicKanji(selectedTopicId || defaultKanjiTopicId)
+              onSelectTopicKanji(
+                selectedTopicId && selectedTopicId !== kanaTopic?.id
+                  ? selectedTopicId
+                  : defaultKanjiTopicId,
+              )
               onCloseMobile()
             }}
             title="Kho Kanji"
-            className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[13px] font-semibold transition cursor-pointer ${
+            className={`w-full flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-xl text-[12.5px] font-semibold transition cursor-pointer ${
               isCompact ? 'justify-center' : ''
             } ${
               section === 'kanji'
@@ -211,7 +254,7 @@ export function Sidebar({
                 : 'text-[#5B554C] hover:bg-[#F7F3EA] hover:text-[#1F1C18]'
             }`}
           >
-            <span className="flex items-center gap-2.5 truncate">
+            <span className="flex items-center gap-2 min-w-0">
               <Languages className="w-4 h-4 shrink-0" />
               {!isCompact && <span className="truncate">Kho Kanji</span>}
             </span>
@@ -229,17 +272,17 @@ export function Sidebar({
           </button>
         </div>
 
-        {/* Topics List — Direct 1-Click Navigation + Contextual Sub-links for Active Topic */}
+        {/* Textbook / Curriculum Courses List (excluding standalone Hiragana & Katakana) */}
         <div className="space-y-1">
           {!isCompact && (
             <div className="px-2.5 mb-1.5 flex items-center justify-between">
               <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#8A8275]">
-                Giáo trình ({topics.length})
+                Giáo trình ({courseTopics.length})
               </span>
             </div>
           )}
 
-          {topics.map((topic) => {
+          {courseTopics.map((topic) => {
             const isTopicSelected = selectedTopicId === topic.id
             const isTopicGrammarActive = isTopicSelected && section === 'vocab' && topicGrammarOpen
             const isVocabActive = isTopicSelected && section === 'vocab' && !topicGrammarOpen

@@ -4,6 +4,7 @@ import {
   BookOpen,
   CheckCircle2,
   Download,
+  Grid3X3,
   Languages,
   Layers,
   Play,
@@ -77,7 +78,15 @@ export function TopicDashboard({
     return { topic, lesson }
   }, [progress.lastStudied, topics])
 
-  const defaultTopic = topics.find((t) => !t.isKanaStudio) ?? topics[0]
+  const kanaTopic = useMemo(
+    () => topics.find((t) => t.isKanaStudio) ?? null,
+    [topics],
+  )
+  const courseTopics = useMemo(
+    () => topics.filter((t) => !t.isKanaStudio),
+    [topics],
+  )
+  const defaultTopic = courseTopics[0] ?? topics[0]
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -167,6 +176,17 @@ export function TopicDashboard({
                     <span>Bắt đầu học: {defaultTopic.title}</span>
                   </button>
                 ) : null}
+
+                {kanaTopic && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectTopic(kanaTopic.id)}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FBF4E4] hover:bg-[#F5E8C8] text-[#8E5D12] border border-[#E9D5A3] text-sm font-semibold transition cursor-pointer"
+                  >
+                    <Grid3X3 className="w-4 h-4" />
+                    <span>Hiragana & Katakana</span>
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -261,7 +281,7 @@ export function TopicDashboard({
             学習テーマ
           </span>
           <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#EFE9DC] text-[#5B554C] border border-[#E5DEC9]">
-            {topics.length}
+            {courseTopics.length}
           </span>
         </div>
 
@@ -297,7 +317,7 @@ export function TopicDashboard({
 
       {/* Topics Grid — Clean Japanese Washi Cards with 1-Click Action Strip */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {topics.map((topic, idx) => {
+        {courseTopics.map((topic, idx) => {
           const vocabIds = topic.lessons.flatMap((l) => l.vocab.map((v) => v.id))
           const masteredCount = vocabIds.filter((id) => progress.mastered[id]).length
           const pct =
