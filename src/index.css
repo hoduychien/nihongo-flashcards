@@ -495,9 +495,12 @@ html.dark .bg-\[\#FFEDD5\] { background-color: rgba(214, 158, 56, 0.14); }
 /* Solid Brand Buttons & Active Dark Pills */
 html.dark .bg-\[\#1F3A5F\] { background-color: #2B5285; }
 html.dark .bg-\[\#162B47\] { background-color: #22436E; }
-html.dark .bg-\[\#1F1C18\] { background-color: #EDE4D5; }
-html.dark .bg-\[\#1F1C18\].text-white { color: #181512; }
-html.dark .bg-\[\#1F1C18\] .text-white { color: #181512; }
+html.dark .bg-\[\#1F1C18\] { background-color: #EDE4D5; color: #181512; }
+html.dark .bg-\[\#1F1C18\].text-white,
+html.dark .bg-\[\#1F1C18\].text-\[\#FFFDF9\],
+html.dark .bg-\[\#1F1C18\] .text-white,
+html.dark .bg-\[\#1F1C18\] .text-\[\#FFFDF9\] { color: #181512; }
+html.dark pre.bg-\[\#1F1C18\] { background-color: #141210; color: #EDE4D5; border: 1px solid #352F29; }
 
 /* Borders */
 html.dark .border-\[\#DDD4C3\],
