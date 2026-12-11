@@ -432,18 +432,20 @@ export function GrammarPractice({
                           label: 'Tất cả chủ đề',
                           badge: `${grandTotalCount} câu`,
                         },
-                        ...topics.map((t) => {
-                          const cnt = buildGrammarExercisePool(
-                            topics,
-                            CURATED_GRAMMAR_EXERCISES,
-                            t.id,
-                          ).length
-                          return {
-                            value: t.id,
-                            label: t.title,
-                            badge: `${cnt} câu`,
-                          }
-                        }),
+                        ...topics
+                          .filter((t) => !t.isKanaStudio)
+                          .map((t) => {
+                            const cnt = buildGrammarExercisePool(
+                              topics,
+                              CURATED_GRAMMAR_EXERCISES,
+                              t.id,
+                            ).length
+                            return {
+                              value: t.id,
+                              label: t.title,
+                              badge: `${cnt} câu`,
+                            }
+                          }),
                       ]}
                     />
                   </div>
