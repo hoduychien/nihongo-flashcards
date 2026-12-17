@@ -61,6 +61,8 @@ import {
   AddVocabModal,
 } from './components/AddContentModal'
 
+const ENABLE_SENSEI_CHAT = false
+
 export function App() {
   const initialRoute = useMemo(() => parseRouteFromUrl(), [])
   const [section, setSection] = useState<AppSection>(initialRoute.section)
@@ -748,24 +750,26 @@ export function App() {
         </footer>
       </div>
 
-      {/* Floating Knowledge Chatbox */}
-      <SenseiChat
-        topics={allTopics}
-        kanjiDecks={allKanjiDecks}
-        onNavigateToLesson={(topicId, lessonId, tab = 'vocab') => {
-          setUnknownPath(false)
-          setSection('vocab')
-          setSelectedTopicId(topicId)
-          setSelectedLessonId(lessonId)
-          setActiveLessonTab(tab)
-        }}
-        onNavigateToKanji={(topicId) => {
-          setUnknownPath(false)
-          setSection('kanji')
-          setSelectedTopicId(topicId ?? 'minna-no-nihongo-n5')
-          setSelectedLessonId(null)
-        }}
-      />
+      {/* Floating Knowledge Chatbox (temporarily hidden via ENABLE_SENSEI_CHAT) */}
+      {ENABLE_SENSEI_CHAT && (
+        <SenseiChat
+          topics={allTopics}
+          kanjiDecks={allKanjiDecks}
+          onNavigateToLesson={(topicId, lessonId, tab = 'vocab') => {
+            setUnknownPath(false)
+            setSection('vocab')
+            setSelectedTopicId(topicId)
+            setSelectedLessonId(lessonId)
+            setActiveLessonTab(tab)
+          }}
+          onNavigateToKanji={(topicId) => {
+            setUnknownPath(false)
+            setSection('kanji')
+            setSelectedTopicId(topicId ?? 'minna-no-nihongo-n5')
+            setSelectedLessonId(null)
+          }}
+        />
+      )}
 
       {/* Offline / Network Status Overlay & Banner */}
       <NetworkStatus />
