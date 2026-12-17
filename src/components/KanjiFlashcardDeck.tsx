@@ -157,8 +157,8 @@ export function KanjiFlashcardDeck({
             isFlipped ? 'rotate-y-180' : ''
           }`}
         >
-          {/* FRONT — Clean Apple Card */}
-          <div className="absolute inset-0 backface-hidden rounded-3xl apple-card p-7 sm:p-10 flex flex-col items-center justify-between">
+          {/* FRONT — Clean Apple Focus Card */}
+          <div className="absolute inset-0 backface-hidden rounded-[28px] apple-card-focus p-7 sm:p-10 flex flex-col items-center justify-between">
             <div className="w-full flex items-center justify-between">
               <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
                 {current.category}
@@ -184,7 +184,7 @@ export function KanjiFlashcardDeck({
           </div>
 
           {/* BACK */}
-          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl apple-card p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
+          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-[28px] apple-card-focus p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <div className="w-16 h-16 rounded-2xl bg-[#F7F3EA] border border-[#DDD4C3] flex items-center justify-center font-mincho text-4xl font-bold text-[#1F1C18] shrink-0">

@@ -18,6 +18,7 @@ import type { KanjiDeck, KanjiProgress } from '../types/kanji'
 import type { LearningProgress, Topic } from '../types/vocab'
 import { groupTopicsByJlptLevel, resolveJlptLevel } from '../utils/jlptLevels'
 import { GoogleLogo } from './GoogleAuthModal'
+import { ProgressRing } from './ProgressRing'
 import { StickerImage } from './StickerImage'
 
 export type AppSection = 'vocab' | 'kanji' | 'grammar-practice'
@@ -78,7 +79,6 @@ export function Sidebar({
 
   const totalKanji = kanjiDecks.reduce((sum, d) => sum + d.items.length, 0)
   const masteredKanji = Object.values(kanjiProgress.mastered).filter(Boolean).length
-  const kanjiPct = totalKanji > 0 ? Math.round((masteredKanji / totalKanji) * 100) : 0
 
   const isHome = section === 'vocab' && !selectedTopicId
   const kanaTopic = topics.find((t) => t.isKanaStudio) ?? null
@@ -106,25 +106,33 @@ export function Sidebar({
   const defaultKanjiTopicId =
     courseTopics.find((t) => !t.hideKanji)?.id ?? 'minna-no-nihongo-n5'
 
-  const navContent = (isCompact: boolean) => (
-    <div className="relative flex flex-col h-full bg-[var(--surface-sidebar)] border-r border-[var(--border-subtle)]">
+  const navContent = (isCompact: boolean, isFloatingDesktop: boolean) => (
+    <div
+      className={`relative flex flex-col h-full ${
+        isFloatingDesktop
+          ? 'apple-card rounded-[22px]'
+          : 'bg-[var(--surface-card)] border-r border-[var(--border-subtle)]'
+      }`}
+    >
       {/* Desktop Collapse Toggle */}
-      <button
-        onClick={onToggleCollapse}
-        className="hidden lg:flex items-center justify-center w-6 h-6 rounded-full bg-[var(--surface-card)] border border-[var(--border-default)] shadow-xs text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] transition absolute -right-3 top-4 z-20 cursor-pointer"
-        title={isCompact ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}
-        aria-label={isCompact ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}
-      >
-        <ChevronLeft
-          className={`w-3.5 h-3.5 transition-transform duration-200 ${
-            isCompact ? 'rotate-180' : ''
-          }`}
-        />
-      </button>
+      {isFloatingDesktop && (
+        <button
+          onClick={onToggleCollapse}
+          className="hidden lg:flex items-center justify-center w-6 h-6 rounded-full bg-[var(--surface-card)] border border-[var(--border-default)] shadow-xs text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] transition absolute -right-3 top-5 z-20 cursor-pointer"
+          title={isCompact ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}
+          aria-label={isCompact ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}
+        >
+          <ChevronLeft
+            className={`w-3.5 h-3.5 transition-transform duration-200 ${
+              isCompact ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+      )}
 
       {/* Brand Header */}
       <div
-        className={`h-14 px-4 flex items-center shrink-0 ${
+        className={`h-15 px-4 flex items-center shrink-0 ${
           isCompact ? 'justify-center' : 'justify-between'
         }`}
       >
@@ -143,36 +151,35 @@ export function Sidebar({
           />
           {!isCompact && (
             <span className="font-display font-bold text-[15px] text-[var(--ink-primary)] tracking-tight truncate">
-              Nihongo Studio
+              Nihongo
             </span>
           )}
         </button>
 
         <button
           onClick={onCloseMobile}
-          className="lg:hidden p-1.5 rounded-lg text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
+          className="lg:hidden p-1.5 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
           title="Đóng menu"
         >
           <X className="w-5 h-5" />
         </button>
       </div>
 
-      {/* Navigation */}
-      <div className="flex-1 overflow-y-auto washi-scroll px-2.5 py-2 space-y-5">
-        {/* Primary Destinations */}
-        <div className="space-y-0.5">
+      {/* Navigation Source List (Things 3 rhythm) */}
+      <div className="flex-1 overflow-y-auto washi-scroll px-2.5 pb-3 space-y-6">
+        <div className="space-y-1">
           <button
             onClick={() => {
               onGoHome()
               onCloseMobile()
             }}
             title="Trang chủ"
-            className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] transition cursor-pointer ${
-              isCompact ? 'justify-center' : ''
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition cursor-pointer ${
+              isCompact ? 'justify-center px-0' : ''
             } ${
               isHome
                 ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] font-semibold'
-                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/70 hover:text-[var(--ink-primary)] font-medium'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/65 hover:text-[var(--ink-primary)] font-medium'
             }`}
           >
             <Home
@@ -190,12 +197,12 @@ export function Sidebar({
                 onCloseMobile()
               }}
               title="Hiragana & Katakana"
-              className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] transition cursor-pointer ${
-                isCompact ? 'justify-center' : ''
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition cursor-pointer ${
+                isCompact ? 'justify-center px-0' : ''
               } ${
                 isKanaActive
                   ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] font-semibold'
-                  : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/70 hover:text-[var(--ink-primary)] font-medium'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/65 hover:text-[var(--ink-primary)] font-medium'
               }`}
             >
               <Grid3X3
@@ -213,12 +220,12 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Luyện ghép câu"
-            className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] transition cursor-pointer ${
-              isCompact ? 'justify-center' : ''
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition cursor-pointer ${
+              isCompact ? 'justify-center px-0' : ''
             } ${
               isGrammarStudioActive
                 ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] font-semibold'
-                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/70 hover:text-[var(--ink-primary)] font-medium'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/65 hover:text-[var(--ink-primary)] font-medium'
             }`}
           >
             <Puzzle
@@ -239,12 +246,12 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Kho Kanji"
-            className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-[13px] transition cursor-pointer ${
-              isCompact ? 'justify-center' : ''
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition cursor-pointer ${
+              isCompact ? 'justify-center px-0' : ''
             } ${
               isKanjiSectionActive
                 ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] font-semibold'
-                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/70 hover:text-[var(--ink-primary)] font-medium'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/65 hover:text-[var(--ink-primary)] font-medium'
             }`}
           >
             <Languages
@@ -257,12 +264,12 @@ export function Sidebar({
         </div>
 
         {/* Collapsible JLPT Level Groups */}
-        <div className="space-y-3">
+        <div className="space-y-4">
           {levelGroups.map((group) => {
             const isLevelExpanded = !collapsedLevels[group.meta.id]
 
             return (
-              <div key={group.meta.id} className="space-y-0.5">
+              <div key={group.meta.id} className="space-y-1">
                 {isCompact ? (
                   <button
                     type="button"
@@ -271,7 +278,7 @@ export function Sidebar({
                     title={`${group.meta.title} (${group.topics.length} giáo trình)`}
                     className="w-full flex items-center justify-center py-1 cursor-pointer"
                   >
-                    <span className="text-[10px] font-bold text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] px-1.5 py-0.5 rounded-md bg-[var(--surface-subtle)]">
+                    <span className="text-[10px] font-bold text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] px-1.5 py-0.5 rounded-full bg-[var(--surface-subtle)]">
                       {group.meta.shortLabel}
                     </span>
                   </button>
@@ -280,18 +287,15 @@ export function Sidebar({
                     type="button"
                     onClick={() => toggleLevel(group.meta.id)}
                     aria-expanded={isLevelExpanded}
-                    className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left hover:bg-[var(--surface-subtle)]/60 transition cursor-pointer group"
+                    className="w-full flex items-center justify-between gap-2 px-3 py-1 rounded-lg text-left hover:bg-[var(--surface-subtle)]/60 transition cursor-pointer group"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span
-                        className="w-1.5 h-1.5 rounded-full shrink-0"
+                        className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: group.meta.accentColor }}
                       />
                       <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-tertiary)] group-hover:text-[var(--ink-secondary)] truncate">
                         {group.meta.title}
-                      </span>
-                      <span className="text-[11px] text-[var(--ink-tertiary)]/80">
-                        {group.topics.length}
                       </span>
                     </div>
                     <ChevronDown
@@ -326,12 +330,12 @@ export function Sidebar({
                               onCloseMobile()
                             }}
                             title={topic.title}
-                            className={`group w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-left transition cursor-pointer ${
-                              isCompact ? 'justify-center px-1.5' : ''
+                            className={`group w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left transition cursor-pointer ${
+                              isCompact ? 'justify-center px-0' : ''
                             } ${
                               isTopicSelected
                                 ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] font-semibold'
-                                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/70 hover:text-[var(--ink-primary)] font-medium'
+                                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/65 hover:text-[var(--ink-primary)] font-medium'
                             }`}
                           >
                             <div className="w-5 h-5 flex items-center justify-center shrink-0">
@@ -353,19 +357,18 @@ export function Sidebar({
                             )}
                           </button>
 
-                          {/* Clean Nested Sub-items */}
                           {!isCompact && isTopicSelected && (
-                            <div className="ml-5 pl-3 border-l border-[var(--border-default)] flex flex-col gap-0.5 py-1">
+                            <div className="pl-7 pr-1 flex flex-col gap-0.5 py-1">
                               <button
                                 type="button"
                                 onClick={() => {
                                   onSelectTopicVocab(topic.id)
                                   onCloseMobile()
                                 }}
-                                className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
+                                className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                                   isVocabActive
                                     ? 'text-[var(--accent)] bg-[var(--accent-soft)] font-semibold'
-                                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/70 font-medium'
+                                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/65 font-medium'
                                 }`}
                               >
                                 <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -379,14 +382,14 @@ export function Sidebar({
                                     onSelectTopicGrammar(topic.id)
                                     onCloseMobile()
                                   }}
-                                  className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
+                                  className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                                     isTopicGrammarActive
                                       ? 'text-[var(--accent)] bg-[var(--accent-soft)] font-semibold'
-                                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/70 font-medium'
+                                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/65 font-medium'
                                   }`}
                                 >
                                   <GraduationCap className="w-3.5 h-3.5 shrink-0" />
-                                  <span className="truncate">Tổng hợp Ngữ pháp</span>
+                                  <span className="truncate">Ngữ pháp</span>
                                 </button>
                               )}
 
@@ -396,14 +399,14 @@ export function Sidebar({
                                   onOpenGrammarPractice(topic.id)
                                   onCloseMobile()
                                 }}
-                                className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
+                                className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                                   isGrammarActive
                                     ? 'text-[var(--accent)] bg-[var(--accent-soft)] font-semibold'
-                                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/70 font-medium'
+                                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/65 font-medium'
                                 }`}
                               >
                                 <Puzzle className="w-3.5 h-3.5 shrink-0" />
-                                <span className="truncate">Luyện ghép câu</span>
+                                <span className="truncate">Ghép câu</span>
                               </button>
 
                               {!topic.hideKanji && (
@@ -413,14 +416,14 @@ export function Sidebar({
                                     onSelectTopicKanji(topic.id)
                                     onCloseMobile()
                                   }}
-                                  className={`relative w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
+                                  className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                                     isKanjiActive
                                       ? 'text-[var(--accent)] bg-[var(--accent-soft)] font-semibold'
-                                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/70 font-medium'
+                                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/65 font-medium'
                                   }`}
                                 >
                                   <Languages className="w-3.5 h-3.5 shrink-0" />
-                                  <span className="truncate">Kho Kanji</span>
+                                  <span className="truncate">Kanji</span>
                                 </button>
                               )}
                             </div>
@@ -436,47 +439,26 @@ export function Sidebar({
         </div>
       </div>
 
-      {/* Quiet Minimal Footer: Progress & Account */}
-      <div className="p-3 border-t border-[var(--border-subtle)] shrink-0 space-y-3">
+      {/* Minimal Footer with Compact Progress Ring + Account */}
+      <div className="p-3 border-t border-[var(--border-subtle)] shrink-0 space-y-2.5">
         {!isCompact && (
-          <div className="px-1.5 space-y-2">
-            <div>
-              <div className="flex justify-between text-[11px] mb-1">
-                <span className="text-[var(--ink-tertiary)] font-medium">Từ vựng</span>
-                <span className="font-semibold text-[var(--ink-primary)] tabular-nums">
-                  {masteredVocab}/{totalVocab}
-                </span>
+          <div className="flex items-center gap-3 px-2 py-1">
+            <ProgressRing percent={vocabPct} size={34} strokeWidth={3.5} showLabel />
+            <div className="min-w-0 flex-1 text-[11px] leading-snug">
+              <div className="font-semibold text-[var(--ink-primary)] truncate tabular-nums">
+                {masteredVocab.toLocaleString('vi-VN')}/{totalVocab.toLocaleString('vi-VN')} từ
               </div>
-              <div className="h-1 rounded-full bg-[var(--surface-subtle)] overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-[var(--accent)] transition-all"
-                  style={{ width: `${vocabPct}%` }}
-                />
-              </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-[11px] mb-1">
-                <span className="text-[var(--ink-tertiary)] font-medium">Kanji</span>
-                <span className="font-semibold text-[var(--ink-primary)] tabular-nums">
-                  {masteredKanji}/{totalKanji}
-                </span>
-              </div>
-              <div className="h-1 rounded-full bg-[var(--surface-subtle)] overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-[var(--ink-primary)] transition-all"
-                  style={{ width: `${kanjiPct}%` }}
-                />
+              <div className="text-[var(--ink-tertiary)] truncate tabular-nums">
+                {masteredKanji}/{totalKanji} Kanji
               </div>
             </div>
           </div>
         )}
 
-        {/* User / Login Row */}
         {user ? (
           <div
-            className={`flex items-center gap-2.5 px-1.5 py-1 rounded-xl ${
-              isCompact ? 'justify-center' : ''
+            className={`flex items-center gap-2.5 px-2 py-1 rounded-xl ${
+              isCompact ? 'justify-center px-0' : ''
             }`}
           >
             {user.picture ? (
@@ -507,7 +489,7 @@ export function Sidebar({
                     ) : !user.isDemo && syncStatus === 'synced' ? (
                       <span className="inline-flex items-center gap-1 text-[var(--success)]">
                         <Cloud className="w-2.5 h-2.5" />
-                        Đã đồng bộ
+                        Cloud Sync
                       </span>
                     ) : (
                       <span className="truncate">{user.email}</span>
@@ -516,7 +498,7 @@ export function Sidebar({
                 </div>
                 <button
                   onClick={onLogout}
-                  className="p-1.5 rounded-lg text-[var(--ink-tertiary)] hover:text-[var(--accent)] hover:bg-[var(--surface-subtle)] transition cursor-pointer shrink-0"
+                  className="p-1.5 rounded-full text-[var(--ink-tertiary)] hover:text-[var(--accent)] hover:bg-[var(--surface-subtle)] transition cursor-pointer shrink-0"
                   title="Đăng xuất"
                 >
                   <LogOut className="w-3.5 h-3.5" />
@@ -531,7 +513,7 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Đăng nhập Google"
-            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] border border-[var(--border-default)] text-xs font-semibold text-[var(--ink-primary)] transition cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-xs font-semibold text-[var(--ink-primary)] transition cursor-pointer"
           >
             <GoogleLogo className="w-3.5 h-3.5 shrink-0" />
             {!isCompact && <span className="truncate">Đăng nhập Google</span>}
@@ -553,23 +535,23 @@ export function Sidebar({
             onClick={(e) => e.stopPropagation()}
             className="w-72 max-w-[85vw] h-full shadow-2xl"
           >
-            {navContent(false)}
+            {navContent(false, false)}
           </aside>
         </div>
       )}
 
-      {/* Desktop Fixed Left Sidebar */}
+      {/* Desktop Floating Inset macOS Sidebar */}
       <aside
-        className={`hidden lg:block fixed top-0 left-0 h-dvh z-30 transition-all duration-200 ${
-          collapsed ? 'w-[68px]' : 'w-60'
+        className={`hidden lg:block fixed top-0 left-0 h-dvh p-3 z-30 transition-all duration-200 ${
+          collapsed ? 'w-[86px]' : 'w-[264px]'
         }`}
       >
-        {navContent(collapsed)}
+        {navContent(collapsed, true)}
       </aside>
       <div
         aria-hidden="true"
         className={`hidden lg:block shrink-0 transition-all duration-200 ${
-          collapsed ? 'w-[68px]' : 'w-60'
+          collapsed ? 'w-[86px]' : 'w-[264px]'
         }`}
       />
     </>

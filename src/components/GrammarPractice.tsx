@@ -546,151 +546,123 @@ export function GrammarPractice({
       : 0
 
   return (
-    <div className={isStudio ? 'max-w-5xl mx-auto px-4 sm:px-6 py-6' : 'max-w-3xl mx-auto'}>
-      {/* Studio Top Navigation & Filter Card */}
+    <div className={isStudio ? 'max-w-4xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6' : 'max-w-3xl mx-auto'}>
+      {/* Open-Canvas Studio Header + Compact Inline Filter Row (No Heavy Outer Card!) */}
       {isStudio && (
-        <>
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] mb-4 transition cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Quay lại
-            </button>
-          )}
-
-          <div className="apple-card rounded-2xl p-5 mb-5">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] flex items-center justify-center shrink-0">
-                  <Puzzle className="w-5 h-5 text-[var(--accent)]" />
-                </div>
-                <div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h1 className="font-display text-lg sm:text-xl font-bold text-[var(--ink-primary)] tracking-tight">
-                      Luyện ghép câu ngữ pháp
-                    </h1>
-                    <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
-                      {grandTotalCount.toLocaleString('vi-VN')} câu
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {onToggleVoice && voice && (
+        <header className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="space-y-1">
+              {onBack && (
                 <button
                   type="button"
-                  onClick={onToggleVoice}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] transition cursor-pointer shrink-0"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] transition cursor-pointer mb-1"
                 >
-                  <Volume2 className="w-3.5 h-3.5" />
-                  <span>{voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}</span>
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Quay lại
                 </button>
               )}
+              <div className="flex items-baseline gap-2.5 flex-wrap">
+                <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight">
+                  Luyện ghép câu
+                </h1>
+                <span className="text-xs font-medium text-[var(--ink-tertiary)] tabular-nums">
+                  {grandTotalCount.toLocaleString('vi-VN')} câu ngữ pháp
+                </span>
+              </div>
             </div>
 
-            {/* Compact Responsive Filter Bar */}
-            <div className="@container mt-4 pt-4 border-t border-[var(--border-subtle)]">
-              <div className="grid grid-cols-1 @[480px]:grid-cols-2 @[880px]:grid-cols-4 gap-3 items-end">
-                <div className="min-w-0">
-                  <label className="block text-[11px] font-semibold text-[var(--ink-tertiary)] mb-1.5">
-                    Cấp độ / Giáo trình
-                  </label>
-                  <AppSelect
-                    ariaLabel="Chọn cấp độ hoặc giáo trình ngữ pháp"
-                    value={selectedTopicId}
-                    onChange={handleTopicChange}
-                    options={topicSelectOptions}
-                  />
-                </div>
+            {onToggleVoice && voice && (
+              <button
+                type="button"
+                onClick={onToggleVoice}
+                className="apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium text-[var(--ink-primary)] transition cursor-pointer shrink-0"
+              >
+                <Volume2 className="w-3.5 h-3.5 text-[var(--accent)]" />
+                <span>{voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}</span>
+              </button>
+            )}
+          </div>
 
-                <div className="min-w-0">
-                  <label className="block text-[11px] font-semibold text-[var(--ink-tertiary)] mb-1.5">
-                    Bài học
-                  </label>
-                  <AppSelect
-                    ariaLabel="Chọn bài học"
-                    value={selectedLessonNum}
-                    onChange={handleLessonChange}
-                    options={[
-                      {
-                        value: 'all',
-                        label: activeTopicObj
-                          ? `Tất cả bài (${activeTopicObj.lessons.length})`
-                          : 'Tất cả các bài',
-                      },
-                      ...(activeTopicObj
-                        ? activeTopicObj.lessons.map((l) => ({
-                            value: String(l.lessonNumber),
-                            label: l.subtitle ? `${l.title} — ${l.subtitle}` : l.title,
-                          }))
-                        : []),
-                    ]}
-                  />
-                </div>
+          {/* Clean Inline Filter Strip Directly on Canvas */}
+          <div className="@container">
+            <div className="grid grid-cols-1 @[480px]:grid-cols-2 @[820px]:grid-cols-4 gap-2.5 items-center">
+              <AppSelect
+                ariaLabel="Chọn cấp độ hoặc giáo trình ngữ pháp"
+                value={selectedTopicId}
+                onChange={handleTopicChange}
+                options={topicSelectOptions}
+              />
 
-                <div className="min-w-0">
-                  <label className="block text-[11px] font-semibold text-[var(--ink-tertiary)] mb-1.5">
-                    Số câu mỗi lượt
-                  </label>
-                  <AppSelect
-                    ariaLabel="Số câu mỗi lượt"
-                    value={String(sessionLength)}
-                    onChange={(v) => {
-                      setSessionLength(Number(v) as SessionLength)
-                      restartRound(null)
-                    }}
-                    options={[
-                      { value: '10', label: '10 câu (Nhanh)' },
-                      { value: '20', label: '20 câu (Tiêu chuẩn)' },
-                      { value: '30', label: '30 câu (Chuyên sâu)' },
-                      { value: '50', label: '50 câu (Tổng ôn)' },
-                      { value: '0', label: `Tất cả (${fullPool.length} câu)` },
-                    ]}
-                  />
-                </div>
+              <AppSelect
+                ariaLabel="Chọn bài học"
+                value={selectedLessonNum}
+                onChange={handleLessonChange}
+                options={[
+                  {
+                    value: 'all',
+                    label: activeTopicObj
+                      ? `Tất cả bài (${activeTopicObj.lessons.length})`
+                      : 'Tất cả các bài',
+                  },
+                  ...(activeTopicObj
+                    ? activeTopicObj.lessons.map((l) => ({
+                        value: String(l.lessonNumber),
+                        label: l.subtitle ? `${l.title} — ${l.subtitle}` : l.title,
+                      }))
+                    : []),
+                ]}
+              />
 
-                <div className="min-w-0">
-                  <label className="block text-[11px] font-semibold text-[var(--ink-tertiary)] mb-1.5">
-                    Nguồn câu hỏi
-                  </label>
-                  <div className="flex items-center gap-0.5 bg-[var(--surface-subtle)] p-0.5 rounded-[10px] h-[38px]">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSourceFilter('all')
-                        restartRound(null)
-                      }}
-                      className={`flex-1 min-w-0 h-full px-2 rounded-lg text-xs font-semibold whitespace-nowrap truncate transition cursor-pointer ${
-                        sourceFilter === 'all'
-                          ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
-                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                      }`}
-                    >
-                      Tất cả ({fullPool.length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSourceFilter('curated')
-                        restartRound(null)
-                      }}
-                      className={`flex-1 min-w-0 h-full px-2 rounded-lg text-xs font-semibold whitespace-nowrap truncate transition cursor-pointer ${
-                        sourceFilter === 'curated'
-                          ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
-                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                      }`}
-                    >
-                      Chọn lọc
-                    </button>
-                  </div>
-                </div>
+              <AppSelect
+                ariaLabel="Số câu mỗi lượt"
+                value={String(sessionLength)}
+                onChange={(v) => {
+                  setSessionLength(Number(v) as SessionLength)
+                  restartRound(null)
+                }}
+                options={[
+                  { value: '10', label: '10 câu (Nhanh)' },
+                  { value: '20', label: '20 câu (Tiêu chuẩn)' },
+                  { value: '30', label: '30 câu (Chuyên sâu)' },
+                  { value: '50', label: '50 câu (Tổng ôn)' },
+                  { value: '0', label: `Tất cả (${fullPool.length} câu)` },
+                ]}
+              />
+
+              <div className="flex items-center gap-0.5 bg-[var(--surface-subtle)] p-1 rounded-full h-[38px]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSourceFilter('all')
+                    restartRound(null)
+                  }}
+                  className={`flex-1 min-w-0 h-full px-2.5 rounded-full text-xs font-semibold whitespace-nowrap truncate transition cursor-pointer ${
+                    sourceFilter === 'all'
+                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  Tất cả ({fullPool.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSourceFilter('curated')
+                    restartRound(null)
+                  }}
+                  className={`flex-1 min-w-0 h-full px-2.5 rounded-full text-xs font-semibold whitespace-nowrap truncate transition cursor-pointer ${
+                    sourceFilter === 'curated'
+                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  Chọn lọc
+                </button>
               </div>
             </div>
           </div>
-        </>
+        </header>
       )}
 
       {/* Embedded Lesson Mode Header Bar */}
@@ -852,23 +824,25 @@ export function GrammarPractice({
               />
             </div>
 
-            {/* Main Sentence Builder Card */}
-            <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-5 sm:p-6 shadow-sm">
-              {/* Metadata Badges */}
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-                <div className="flex flex-wrap items-center gap-2">
+            {/* Floating Focus Stage Card */}
+            <div className="apple-card-focus rounded-[28px] p-6 sm:p-8">
+              {/* Quiet Metadata Row */}
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-tertiary)]">
                   {topicMap.get(currentQuestion.topicId) && (
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EDF2F8] text-[#1F3A5F] border border-[#C8D6E8]">
+                    <span className="font-medium text-[var(--ink-secondary)]">
                       {topicMap.get(currentQuestion.topicId)!.title}
                     </span>
                   )}
                   {currentQuestion.lessonTitle && (
-                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#F7F3EA] text-[#5B554C] border border-[#DDD4C3]">
-                      {currentQuestion.lessonTitle}
-                    </span>
+                    <>
+                      <span>·</span>
+                      <span>{currentQuestion.lessonTitle}</span>
+                    </>
                   )}
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3] font-jp">
-                    <GraduationCap className="w-3 h-3" />
+                  <span>·</span>
+                  <span className="inline-flex items-center gap-1 font-medium text-[var(--accent)] font-jp">
+                    <GraduationCap className="w-3.5 h-3.5" />
                     {currentQuestion.grammarPoint}
                   </span>
                 </div>
@@ -878,7 +852,7 @@ export function GrammarPractice({
                   onClick={() =>
                     speakJapanese(currentQuestion.reading || currentQuestion.japanese)
                   }
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3EA] hover:bg-[#FBF4E4] text-[#1F3A5F] text-xs font-semibold border border-[#DDD4C3] transition cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] text-xs font-medium transition cursor-pointer"
                   title="Nghe phát âm tiếng Nhật"
                 >
                   <Volume2 className="w-3.5 h-3.5" />
@@ -887,13 +861,13 @@ export function GrammarPractice({
               </div>
 
               {/* Vietnamese Prompt */}
-              <div className="mb-4">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#8A8275] mb-1">
+              <div className="mb-6">
+                <div className="text-xs font-medium text-[var(--ink-tertiary)] mb-1.5">
                   {inputMode === 'typing'
                     ? 'Gõ câu tiếng Nhật tương ứng'
                     : 'Ghép thành câu tiếng Nhật tương ứng'}
                 </div>
-                <h2 className="text-lg sm:text-xl font-bold text-[#1F1C18] leading-snug">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)] leading-snug tracking-tight">
                   {currentQuestion.vietnamese}
                 </h2>
               </div>
@@ -976,19 +950,17 @@ export function GrammarPractice({
                 </div>
               ) : (
                 <div
-                  className={`min-h-[68px] rounded-2xl border-2 p-3 sm:p-3.5 mb-4 transition-colors flex flex-wrap items-center gap-2 ${
+                  className={`min-h-[72px] rounded-2xl p-3.5 sm:p-4 mb-5 transition-colors flex flex-wrap items-center gap-2 ${
                     status === 'correct'
-                      ? 'bg-[#EEF5F0] border-[#4A7C59]'
+                      ? 'bg-[var(--success-soft)] ring-1.5 ring-[var(--success)]/40'
                       : status === 'wrong'
-                        ? 'bg-[#FDF1EE] border-[#C83E2B]'
-                        : placedTiles.length > 0
-                          ? 'bg-[#F7F3EA] border-[#1F3A5F]/40'
-                          : 'bg-[#F7F3EA] border-dashed border-[#D1C6B3]'
+                        ? 'bg-[var(--accent-soft)] ring-1.5 ring-[var(--accent)]/40'
+                        : 'bg-[var(--surface-subtle)]'
                   }`}
                 >
                   {placedTiles.length === 0 ? (
-                    <span className="text-sm text-[#8A8275] select-none px-1">
-                      Nhấn vào các thẻ từ bên dưới theo đúng thứ tự ngữ pháp tiếng Nhật...
+                    <span className="text-sm text-[var(--ink-tertiary)] select-none px-1">
+                      Chọn các từ bên dưới theo đúng thứ tự ngữ pháp...
                     </span>
                   ) : (
                     placedTiles.map((tile) => (
@@ -997,12 +969,12 @@ export function GrammarPractice({
                         type="button"
                         disabled={status !== null}
                         onClick={() => handleRemoveTile(tile.uid)}
-                        className={`font-jp px-3 py-1.5 rounded-xl text-sm sm:text-base font-semibold border transition select-none ${
+                        className={`font-jp px-4 py-2 rounded-full text-sm sm:text-base font-semibold transition select-none ${
                           status === 'correct'
-                            ? 'bg-[#FFFDF9] border-[#4A7C59] text-[#2F5238]'
+                            ? 'bg-[var(--surface-card)] text-[var(--success)] shadow-2xs'
                             : status === 'wrong'
-                              ? 'bg-[#FFFDF9] border-[#FCA5A5] text-[#8C2417]'
-                              : 'bg-[#FFFDF9] border-[#CBBFA9] border-b-2 text-[#1F1C18] hover:border-[#C83E2B] hover:text-[#C83E2B] cursor-pointer active:translate-y-[1px]'
+                              ? 'bg-[var(--surface-card)] text-[var(--accent)] shadow-2xs'
+                              : 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs hover:text-[var(--accent)] cursor-pointer active:scale-95'
                         }`}
                       >
                         {tile.text}
@@ -1017,17 +989,17 @@ export function GrammarPractice({
                 <>
                   {/* Word Tile Bank (only in tile mode) */}
                   {inputMode === 'tiles' && (
-                    <div className="mb-4">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A8275]">
-                          Kho thẻ từ ({bankTiles.length - placedUids.length}/{bankTiles.length} còn lại)
+                    <div className="mb-5">
+                      <div className="flex items-center justify-between mb-2.5">
+                        <span className="text-xs font-medium text-[var(--ink-tertiary)]">
+                          Chọn từ ({bankTiles.length - placedUids.length}/{bankTiles.length} còn lại)
                         </span>
                         {placedUids.length > 0 && (
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-3">
                             <button
                               type="button"
                               onClick={handleUndo}
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B554C] hover:text-[#1F1C18] cursor-pointer"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
                             >
                               <Undo2 className="w-3.5 h-3.5" />
                               Hoàn tác
@@ -1035,7 +1007,7 @@ export function GrammarPractice({
                             <button
                               type="button"
                               onClick={handleClear}
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B554C] hover:text-[#B53322] cursor-pointer"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--accent)] cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               Xóa hết
@@ -1053,10 +1025,10 @@ export function GrammarPractice({
                               type="button"
                               disabled={isUsed}
                               onClick={() => handlePlaceTile(tile.uid)}
-                              className={`font-jp px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold border transition select-none ${
+                              className={`font-jp px-4 py-2 rounded-full text-sm sm:text-base font-medium transition select-none ${
                                 isUsed
-                                  ? 'bg-[#F5F2EB] border-dashed border-[#DFD8CA] text-transparent cursor-default'
-                                  : 'bg-[#FFFDF9] border-[#D1C6B3] border-b-[3px] text-[#1F1C18] hover:border-[#1F3A5F] hover:bg-[#F7F3EA] hover:-translate-y-[1px] active:translate-y-0 cursor-pointer shadow-2xs'
+                                  ? 'bg-[var(--surface-subtle)] text-transparent cursor-default'
+                                  : 'bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] cursor-pointer active:scale-95'
                               }`}
                             >
                               {tile.text}
@@ -1068,7 +1040,7 @@ export function GrammarPractice({
                   )}
 
                   {/* Action Controls (Before Checking) */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-[#EFE9DC]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border-subtle)]">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
@@ -1078,15 +1050,15 @@ export function GrammarPractice({
                             ? usedHintCount >= currentQuestion.chunks.length
                             : placedUids.length >= bankTiles.length
                         }
-                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#7A4F0F] bg-[#FCF7EB] hover:bg-[#FBF4E4] border border-[#E9D5A3] transition cursor-pointer disabled:opacity-50 disabled:cursor-default"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium text-[var(--ink-secondary)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] transition cursor-pointer disabled:opacity-45 disabled:cursor-default"
                       >
-                        <Lightbulb className="w-3.5 h-3.5 text-[#B87A1E]" />
-                        Gợi ý 1 từ{usedHintCount > 0 ? ` (${usedHintCount})` : ''}
+                        <Lightbulb className="w-3.5 h-3.5" />
+                        Gợi ý{usedHintCount > 0 ? ` (${usedHintCount})` : ''}
                       </button>
                       <button
                         type="button"
                         onClick={handleRevealAnswer}
-                        className="px-3 py-2 rounded-xl text-xs font-semibold text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] transition cursor-pointer"
+                        className="px-3.5 py-2 rounded-full text-xs font-medium text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer"
                       >
                         Xem đáp án
                       </button>
@@ -1100,10 +1072,10 @@ export function GrammarPractice({
                           ? !typedAnswer.trim()
                           : placedUids.length < bankTiles.length
                       }
-                      className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] disabled:bg-[#CBBFA9] text-white text-sm font-semibold transition cursor-pointer disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-35 text-white text-sm font-semibold transition cursor-pointer disabled:cursor-not-allowed shadow-xs"
                     >
                       Kiểm tra
-                      <CornerDownLeft className="w-3.5 h-3.5 opacity-80" />
+                      <CornerDownLeft className="w-3.5 h-3.5 opacity-85" />
                     </button>
                   </div>
                 </>

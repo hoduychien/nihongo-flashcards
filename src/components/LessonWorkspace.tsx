@@ -23,6 +23,7 @@ import { QuizMode } from './QuizMode'
 import { KaiwaPractice } from './KaiwaPractice'
 import { GrammarPractice } from './GrammarPractice'
 import { AppSelect } from './AppSelect'
+import { ProgressRing } from './ProgressRing'
 import { CURATED_GRAMMAR_EXERCISES } from '../data/grammarExercises'
 import { buildGrammarExercisePool } from '../utils/sentenceBuilder'
 import { speakJapanese } from '../utils/speech'
@@ -97,8 +98,8 @@ export function LessonWorkspace({
   )
 
   const tabs: { id: LessonTab; label: string; icon: typeof BookOpen }[] = [
-    { id: 'vocab', label: 'Từ vựng & Ví dụ', icon: BookOpen },
-    { id: 'flashcards', label: 'Flashcards 3D', icon: Layers },
+    { id: 'vocab', label: 'Từ vựng', icon: BookOpen },
+    { id: 'flashcards', label: 'Flashcards', icon: Layers },
     ...(lesson.grammar.length > 0
       ? [{ id: 'grammar' as const, label: `Ngữ pháp (${lesson.grammar.length})`, icon: GraduationCap }]
       : []),
@@ -106,18 +107,18 @@ export function LessonWorkspace({
       ? [{ id: 'grammar-practice' as const, label: `Ghép câu (${grammarExerciseCount})`, icon: Puzzle }]
       : []),
     ...(lesson.kaiwa
-      ? [{ id: 'kaiwa' as const, label: 'Kaiwa (Luyện nói)', icon: MessageSquare }]
+      ? [{ id: 'kaiwa' as const, label: 'Kaiwa', icon: MessageSquare }]
       : []),
-    { id: 'quiz', label: 'Luyện tập Quiz', icon: HelpCircle },
+    { id: 'quiz', label: 'Quiz', icon: HelpCircle },
   ]
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-5">
-      {/* Top Bar */}
+    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-7">
+      {/* Top Navigation Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={onBackToTopic}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           {topic.title}
@@ -127,7 +128,7 @@ export function LessonWorkspace({
           {prevLesson && (
             <button
               onClick={() => onSelectLesson(prevLesson.id)}
-              className="px-3 py-2 rounded-xl bg-[var(--surface-card)] border border-[var(--border-default)] hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
+              className="px-3.5 py-2 rounded-full apple-card hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
             >
               ← {prevLesson.title}
             </button>
@@ -136,7 +137,7 @@ export function LessonWorkspace({
             <AppSelect
               ariaLabel="Chuyển bài học nhanh"
               value={lesson.id}
-              minWidth={210}
+              minWidth={205}
               placeholder="Chọn bài..."
               options={topic.lessons.map((l) => ({
                 value: l.id,
@@ -149,7 +150,7 @@ export function LessonWorkspace({
           {nextLesson && (
             <button
               onClick={() => onSelectLesson(nextLesson.id)}
-              className="px-3 py-2 rounded-xl bg-[var(--surface-card)] border border-[var(--border-default)] hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
+              className="px-3.5 py-2 rounded-full apple-card hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
             >
               {nextLesson.title} →
             </button>
@@ -157,59 +158,60 @@ export function LessonWorkspace({
         </div>
       </div>
 
-      {/* Clean Apple Lesson Header Card + Crisp Underline Tabs */}
-      <div className="apple-card rounded-2xl overflow-hidden">
-        <div className="px-5 pt-5 pb-0">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)]">
-                  {topic.level}
-                </span>
-                <span className="text-xs text-[var(--ink-tertiary)]">
-                  {lesson.vocab.length} từ vựng
-                  {lesson.grammar.length > 0 ? ` · ${lesson.grammar.length} ngữ pháp` : ''}
-                  {lesson.kaiwa ? ' · 1 Kaiwa' : ''}
-                </span>
-              </div>
-              <h1 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)] truncate tracking-tight">
-                {lesson.title}
-                {lesson.subtitle && (
-                  <span className="text-sm font-medium text-[var(--ink-secondary)] ml-2">
-                    — {lesson.subtitle}
-                  </span>
-                )}
-              </h1>
-            </div>
-
-            <div className="flex items-center gap-3 shrink-0">
-              <div className="text-right">
-                <div className="text-xs font-semibold text-[var(--ink-primary)] tabular-nums">
-                  {masteredCount}/{lesson.vocab.length} ({pct}%)
-                </div>
-                <div className="w-28 h-1.5 rounded-full bg-[var(--surface-subtle)] overflow-hidden mt-1">
-                  <div
-                    className="h-full rounded-full transition-all"
-                    style={{
-                      width: `${pct}%`,
-                      backgroundColor: pct === 100 ? 'var(--success)' : 'var(--accent)',
-                    }}
-                  />
-                </div>
-              </div>
-              {onAddVocab && (
-                <button
-                  onClick={onAddVocab}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--ink-primary)] text-[var(--surface-card)] text-xs font-semibold transition cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  Thêm từ
-                </button>
+      {/* Open-Canvas Lesson Title + Floating Apple Segmented Pill Bar */}
+      <header className="space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="min-w-0 space-y-1">
+            <div className="flex items-center gap-2 text-xs text-[var(--ink-tertiary)]">
+              <span className="font-semibold text-[var(--accent)]">{topic.level}</span>
+              <span>·</span>
+              <span>{lesson.vocab.length} từ vựng</span>
+              {lesson.grammar.length > 0 && (
+                <>
+                  <span>·</span>
+                  <span>{lesson.grammar.length} ngữ pháp</span>
+                </>
+              )}
+              {lesson.kaiwa && (
+                <>
+                  <span>·</span>
+                  <span>Kaiwa</span>
+                </>
               )}
             </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight leading-tight">
+              {lesson.title}
+              {lesson.subtitle && (
+                <span className="font-medium text-lg sm:text-xl text-[var(--ink-secondary)] ml-2">
+                  {lesson.subtitle}
+                </span>
+              )}
+            </h1>
           </div>
 
-          <div className="border-t border-[var(--border-subtle)] flex items-center gap-1 overflow-x-auto -mx-1 px-1">
+          <div className="flex items-center gap-3 shrink-0">
+            <ProgressRing percent={pct} size={46} strokeWidth={4} showLabel />
+            <div className="text-xs leading-snug">
+              <div className="font-semibold text-[var(--ink-primary)] tabular-nums">
+                {masteredCount}/{lesson.vocab.length} từ
+              </div>
+              <div className="text-[var(--ink-tertiary)]">Đã thuộc</div>
+            </div>
+            {onAddVocab && (
+              <button
+                onClick={onAddVocab}
+                className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--ink-primary)] text-[var(--surface-card)] text-xs font-semibold transition cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                Thêm từ
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Floating Apple Segmented Pill Navigation */}
+        <div className="overflow-x-auto pb-1 -mx-1 px-1">
+          <div className="inline-flex items-center p-1 rounded-full bg-[var(--surface-subtle)] gap-0.5">
             {tabs.map((tab) => {
               const Icon = tab.icon
               const active = activeTab === tab.id
@@ -217,40 +219,41 @@ export function LessonWorkspace({
                 <button
                   key={tab.id}
                   onClick={() => onTabChange(tab.id)}
-                  className={`relative inline-flex items-center gap-1.5 px-3.5 py-3 text-[13px] font-semibold whitespace-nowrap transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition cursor-pointer ${
                     active
-                      ? 'text-[var(--accent)]'
+                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon
+                    className={`w-3.5 h-3.5 ${
+                      active ? 'text-[var(--accent)]' : 'text-[var(--ink-tertiary)]'
+                    }`}
+                  />
                   {tab.label}
-                  {active && (
-                    <span className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-[var(--accent)]" />
-                  )}
                 </button>
               )
             })}
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* TAB 1: VOCABULARY LIST */}
+      {/* TAB 1: VOCABULARY — Clean Apple Dictionary Split Inset Grouped List */}
       {activeTab === 'vocab' && (
-        <div>
-          <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between mb-4">
-            <div className="relative flex-1 max-w-md">
+        <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+            <div className="relative flex-1 max-w-sm">
               <Search className="w-4 h-4 text-[var(--ink-tertiary)] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={filterText}
                 onChange={(e) => setFilterText(e.target.value)}
                 placeholder="Lọc từ trong bài..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl bg-[var(--surface-card)] border border-[var(--border-default)] focus:border-[var(--ink-primary)] focus:outline-none text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] transition"
+                className="w-full pl-10 pr-4 py-2 rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] shadow-2xs focus:border-[var(--border-strong)] focus:outline-none text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] transition"
               />
             </div>
 
-            <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--surface-subtle)] self-start sm:self-auto">
+            <div className="inline-flex items-center p-1 rounded-full bg-[var(--surface-subtle)] self-start sm:self-auto">
               {(
                 [
                   { id: 'all', label: `Tất cả (${lesson.vocab.length})` },
@@ -262,7 +265,7 @@ export function LessonWorkspace({
                   key={f.id}
                   type="button"
                   onClick={() => setVocabFilter(f.id)}
-                  className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
                     vocabFilter === f.id
                       ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -276,11 +279,11 @@ export function LessonWorkspace({
           </div>
 
           {filteredVocab.length === 0 ? (
-            <div className="apple-card rounded-2xl p-10 text-center text-sm text-[var(--ink-secondary)]">
+            <div className="apple-card rounded-[22px] p-12 text-center text-sm text-[var(--ink-secondary)]">
               Không có từ vựng nào phù hợp với bộ lọc.
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="apple-grouped-list divide-y divide-[var(--border-subtle)]">
               {filteredVocab.map((item) => {
                 const isMastered = Boolean(progress.mastered[item.id])
                 const isBookmarked = Boolean(progress.bookmarked[item.id])
@@ -289,50 +292,84 @@ export function LessonWorkspace({
                 return (
                   <article
                     key={item.id}
-                    className={`group apple-card rounded-2xl p-5 transition-all flex flex-col justify-between ${
-                      isMastered ? 'ring-1 ring-[var(--success)]/35' : ''
+                    className={`group px-5 sm:px-6 py-5 transition-colors hover:bg-[var(--surface-subtle)]/35 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start ${
+                      isMastered ? 'bg-[var(--success-soft)]/30' : ''
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        {displaySettings.showIllustration && (
-                          <div className="w-12 h-12 rounded-xl bg-[var(--surface-subtle)] flex items-center justify-center shrink-0">
-                            <StickerImage sticker={item.sticker} alt={item.meaning} size="sm" />
+                    {/* Left 5 cols: Word, Reading, Meaning */}
+                    <div className="md:col-span-5 flex items-start gap-3.5 min-w-0">
+                      {displaySettings.showIllustration && (
+                        <div className="w-11 h-11 rounded-2xl bg-[var(--surface-subtle)] flex items-center justify-center shrink-0 mt-0.5">
+                          <StickerImage sticker={item.sticker} alt={item.meaning} size="sm" />
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline gap-2 flex-wrap">
+                          <h3 className="font-jp text-xl font-bold text-[var(--ink-primary)] leading-snug">
+                            {item.kanji}
+                          </h3>
+                          {cleanHiragana && cleanHiragana !== item.kanji && (
+                            <span className="font-jp text-sm text-[var(--ink-secondary)]">
+                              {cleanHiragana}
+                            </span>
+                          )}
+                        </div>
+                        {displaySettings.showRomaji && romaji && (
+                          <div className="text-xs text-[var(--ink-tertiary)] mt-0.5">
+                            {romaji}
                           </div>
                         )}
-                        <div className="min-w-0">
-                          <div className="flex items-baseline gap-2 flex-wrap">
-                            <h3 className="font-jp text-xl font-bold text-[var(--ink-primary)] leading-snug">
-                              {item.kanji}
-                            </h3>
-                            {cleanHiragana && cleanHiragana !== item.kanji && (
-                              <span className="font-jp text-sm text-[var(--ink-secondary)]">
-                                {cleanHiragana}
-                              </span>
-                            )}
-                          </div>
-                          {displaySettings.showRomaji && romaji && (
-                            <div className="text-xs text-[var(--ink-tertiary)] mt-0.5">
-                              {romaji}
-                            </div>
-                          )}
-                          <div className="text-[15px] font-semibold text-[var(--accent)] mt-1">
-                            {item.meaning}
-                          </div>
+                        <div className="text-[15px] font-semibold text-[var(--accent)] mt-1">
+                          {item.meaning}
                         </div>
+                      </div>
+                    </div>
+
+                    {/* Right 7 cols: Borderless Quote-Bar Example + Clean Actions */}
+                    <div className="md:col-span-7 md:border-l md:border-[var(--border-subtle)] md:pl-5 flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="text-[11px] font-medium text-[var(--ink-tertiary)]">
+                            {item.example.grammarPoint}
+                          </span>
+                          <button
+                            onClick={() => speakJapanese(item.example.japanese)}
+                            className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--ink-tertiary)] hover:text-[var(--accent)] transition cursor-pointer"
+                            title="Nghe câu ví dụ"
+                          >
+                            <Volume2 className="w-3 h-3" />
+                            Đọc câu
+                          </button>
+                        </div>
+                        <p className="font-jp text-[15px] font-medium text-[var(--ink-primary)] leading-snug">
+                          {item.example.japanese}
+                        </p>
+                        {item.example.reading && item.example.reading !== item.example.japanese && (
+                          <p className="font-jp text-xs text-[var(--ink-tertiary)]">
+                            {item.example.reading}
+                          </p>
+                        )}
+                        {displaySettings.showRomaji && item.example.reading && (
+                          <p className="text-[11px] text-[var(--ink-tertiary)]/90">
+                            {kanaToRomaji(item.example.reading)}
+                          </p>
+                        )}
+                        <p className="text-[13px] text-[var(--ink-secondary)] pt-0.5">
+                          {item.example.vietnamese}
+                        </p>
                       </div>
 
                       <div className="flex items-center gap-0.5 shrink-0">
                         <button
                           onClick={() => speakJapanese(cleanHiragana || item.kanji)}
-                          className="p-2 rounded-xl text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer"
+                          className="p-2 rounded-full text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer"
                           title="Nghe phát âm từ vựng"
                         >
                           <Volume2 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => onToggleBookmark(item.id)}
-                          className={`p-2 rounded-xl transition cursor-pointer ${
+                          className={`p-2 rounded-full transition cursor-pointer ${
                             isBookmarked
                               ? 'text-[var(--accent)] bg-[var(--accent-soft)]'
                               : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]'
@@ -343,7 +380,7 @@ export function LessonWorkspace({
                         </button>
                         <button
                           onClick={() => onToggleMastered(item.id)}
-                          className={`p-2 rounded-xl transition cursor-pointer ${
+                          className={`p-2 rounded-full transition cursor-pointer ${
                             isMastered
                               ? 'text-[var(--success)] bg-[var(--success-soft)]'
                               : 'text-[var(--ink-tertiary)] hover:text-[var(--success)] hover:bg-[var(--surface-subtle)]'
@@ -353,36 +390,6 @@ export function LessonWorkspace({
                           <CheckCircle2 className="w-4 h-4" />
                         </button>
                       </div>
-                    </div>
-
-                    <div className="mt-4 rounded-xl bg-[var(--surface-subtle)]/75 p-3.5 space-y-1">
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="text-[11px] font-medium text-[var(--ink-tertiary)]">
-                          {item.example.grammarPoint}
-                        </span>
-                        <button
-                          onClick={() => speakJapanese(item.example.japanese)}
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--accent)] transition cursor-pointer shrink-0"
-                          title="Nghe câu ví dụ"
-                        >
-                          <Volume2 className="w-3.5 h-3.5" />
-                          Đọc câu
-                        </button>
-                      </div>
-                      <p className="font-jp text-sm sm:text-[15px] font-semibold text-[var(--ink-primary)]">
-                        {item.example.japanese}
-                      </p>
-                      <p className="font-jp text-xs text-[var(--ink-secondary)]">
-                        {item.example.reading}
-                      </p>
-                      {displaySettings.showRomaji && item.example.reading && (
-                        <p className="text-[11px] text-[var(--ink-tertiary)]">
-                          {kanaToRomaji(item.example.reading)}
-                        </p>
-                      )}
-                      <p className="text-xs sm:text-sm text-[var(--ink-secondary)] pt-1.5 mt-1.5 border-t border-[var(--border-subtle)]">
-                        {item.example.vietnamese}
-                      </p>
                     </div>
                   </article>
                 )

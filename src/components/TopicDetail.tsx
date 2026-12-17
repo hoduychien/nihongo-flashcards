@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   GraduationCap,
@@ -24,6 +23,7 @@ import type {
   Topic,
 } from '../types/vocab'
 import { AppSelect } from './AppSelect'
+import { ProgressRing } from './ProgressRing'
 import { StickerImage } from './StickerImage'
 import { speakJapanese } from '../utils/speech'
 import { kanaToRomaji } from '../utils/romaji'
@@ -279,67 +279,65 @@ export function TopicDetail({
   }, [topic.lessons, progress.mastered, lessonFilter])
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
-      {/* Top Back Link */}
-      <button
-        onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        Trang chủ
-      </button>
+    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-8">
+      {/* Open-Canvas Things 3 Project Header (No Outer Card Box!) */}
+      <header className="space-y-5">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Trang chủ
+        </button>
 
-      {/* Clean Apple Course Header Card */}
-      <div className="apple-card rounded-2xl p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="flex items-start sm:items-center gap-4 min-w-0">
-            <div className="w-14 h-14 rounded-2xl bg-[var(--surface-subtle)] flex items-center justify-center shrink-0">
+            <div className="w-14 h-14 rounded-[18px] apple-card flex items-center justify-center shrink-0">
               <StickerImage sticker={topic.sticker} alt={topic.title} size="md" />
             </div>
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2 mb-1">
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-[var(--accent-soft)] text-[var(--accent)]">
-                  {topic.level}
-                </span>
-                <span className="text-xs text-[var(--ink-tertiary)]">
-                  {topic.lessons.length} bài · {totalVocab.toLocaleString('vi-VN')} từ
-                  {totalGrammar > 0 ? ` · ${totalGrammar} ngữ pháp` : ''}
-                </span>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-tertiary)] mb-1">
+                <span className="font-semibold text-[var(--accent)]">{topic.level}</span>
+                <span>·</span>
+                <span>{topic.lessons.length} bài</span>
+                <span>·</span>
+                <span>{totalVocab.toLocaleString('vi-VN')} từ</span>
+                {totalGrammar > 0 && (
+                  <>
+                    <span>·</span>
+                    <span>{totalGrammar} ngữ pháp</span>
+                  </>
+                )}
               </div>
               <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight">
                 {topic.title}
               </h1>
-              <p className="text-[13px] sm:text-sm text-[var(--ink-secondary)] mt-1 max-w-2xl leading-relaxed">
+              <p className="text-sm text-[var(--ink-secondary)] mt-1 max-w-2xl leading-relaxed">
                 {topic.description}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:items-end gap-1.5 shrink-0 min-w-[180px]">
-            <div className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
-              <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
-              {masteredVocab}/{totalVocab} ({pct}%)
-            </div>
-            <div className="w-full sm:w-44 h-1.5 rounded-full bg-[var(--surface-subtle)] overflow-hidden">
-              <div
-                className="h-full rounded-full transition-all duration-300"
-                style={{
-                  width: `${pct}%`,
-                  backgroundColor: pct === 100 ? 'var(--success)' : 'var(--accent)',
-                }}
-              />
+          <div className="flex items-center gap-3 shrink-0 self-start sm:self-center">
+            <ProgressRing percent={pct} size={56} strokeWidth={5} showLabel />
+            <div className="text-xs leading-snug">
+              <div className="font-semibold text-[var(--ink-primary)] tabular-nums">
+                {masteredVocab}/{totalVocab} từ
+              </div>
+              <div className="text-[var(--ink-tertiary)]">Đã thuộc</div>
             </div>
           </div>
         </div>
 
-        {/* Actions + Search */}
-        <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+        {/* Clean Action Pills + Floating Pill Search */}
+        <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
           <div className="flex flex-wrap items-center gap-2">
             {nextLessonToStudy && (
               <button
                 type="button"
                 onClick={() => onSelectLesson(nextLessonToStudy.id)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition cursor-pointer shadow-xs"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition cursor-pointer shadow-sm"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Học tiếp · {nextLessonToStudy.title}</span>
@@ -353,10 +351,10 @@ export function TopicDetail({
                   setActiveView((v) => (v === 'grammar-summary' ? 'lessons' : 'grammar-summary'))
                   setSearchQuery('')
                 }}
-                className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium border transition cursor-pointer ${
+                className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium transition cursor-pointer ${
                   activeView === 'grammar-summary'
-                    ? 'bg-[var(--ink-primary)] text-[var(--surface-card)] border-[var(--ink-primary)]'
-                    : 'bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] text-[var(--ink-primary)] border-[var(--border-default)]'
+                    ? 'bg-[var(--ink-primary)] text-[var(--surface-card)]'
+                    : 'apple-card text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]'
                 }`}
               >
                 <GraduationCap className="w-4 h-4" />
@@ -368,7 +366,7 @@ export function TopicDetail({
               <button
                 type="button"
                 onClick={onOpenGrammarPractice}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] text-[var(--ink-primary)] border border-[var(--border-default)] text-sm font-medium transition cursor-pointer"
+                className="apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-[var(--ink-primary)] text-sm font-medium transition cursor-pointer"
               >
                 <Puzzle className="w-4 h-4 text-[var(--accent)]" />
                 <span>Ghép câu ({grammarExerciseCount})</span>
@@ -379,7 +377,7 @@ export function TopicDetail({
               <button
                 type="button"
                 onClick={onOpenKanji}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] text-[var(--ink-primary)] border border-[var(--border-default)] text-sm font-medium transition cursor-pointer"
+                className="apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-[var(--ink-primary)] text-sm font-medium transition cursor-pointer"
               >
                 <Languages className="w-4 h-4" />
                 <span>Kanji</span>
@@ -389,7 +387,7 @@ export function TopicDetail({
             {onAddLesson && (
               <button
                 onClick={onAddLesson}
-                className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--ink-primary)] text-[var(--surface-card)] text-sm font-medium transition cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--ink-primary)] text-[var(--surface-card)] text-sm font-medium transition cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 Thêm bài
@@ -406,13 +404,13 @@ export function TopicDetail({
               placeholder={
                 activeView === 'grammar-summary'
                   ? 'Tìm mẫu ngữ pháp...'
-                  : 'Tìm từ vựng trong chủ đề...'
+                  : 'Tìm từ vựng trong giáo trình...'
               }
-              className="w-full pl-9 pr-4 py-2 rounded-xl bg-[var(--surface-subtle)] border border-transparent focus:border-[var(--border-strong)] focus:bg-[var(--surface-card)] focus:outline-none text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] transition"
+              className="w-full pl-9 pr-4 py-2.5 rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] shadow-2xs focus:border-[var(--border-strong)] focus:outline-none text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] transition"
             />
           </div>
         </div>
-      </div>
+      </header>
 
       {/* VIEW: GRAMMAR SUMMARY COMPENDIUM */}
       {activeView === 'grammar-summary' ? (
@@ -859,15 +857,15 @@ export function TopicDetail({
           )}
         </div>
       ) : (
-        /* Lessons Grid with Quick Status Filter */
-        <div>
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+        /* Things 3 / iOS Inset Grouped Lesson List */
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
               Danh sách bài học
             </h2>
 
             {topic.lessons.length > 0 && (
-              <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--surface-subtle)]">
+              <div className="inline-flex items-center p-1 rounded-full bg-[var(--surface-subtle)]">
                 {(
                   [
                     { id: 'all', label: `Tất cả (${topic.lessons.length})` },
@@ -879,7 +877,7 @@ export function TopicDetail({
                     key={f.id}
                     type="button"
                     onClick={() => setLessonFilter(f.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    className={`px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
                       lessonFilter === f.id
                         ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -893,7 +891,7 @@ export function TopicDetail({
           </div>
 
           {filteredLessons.length === 0 ? (
-            <div className="apple-card rounded-2xl p-10 text-center">
+            <div className="apple-card rounded-[22px] p-10 text-center">
               <p className="text-[var(--ink-secondary)] text-sm mb-3">
                 {topic.lessons.length === 0
                   ? 'Chủ đề này chưa có bài học nào. Hãy tạo bài học đầu tiên!'
@@ -918,7 +916,7 @@ export function TopicDetail({
               ) : null}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div className="apple-grouped-list divide-y divide-[var(--border-subtle)]">
               {filteredLessons.map((lesson) => {
                 const total = lesson.vocab.length
                 const mastered = lesson.vocab.filter((v) => progress.mastered[v.id]).length
@@ -931,63 +929,46 @@ export function TopicDetail({
                   <button
                     key={lesson.id}
                     onClick={() => onSelectLesson(lesson.id)}
-                    className={`group text-left apple-card-interactive rounded-2xl p-4 cursor-pointer flex flex-col justify-between gap-3.5 ${
-                      isLastStudied ? 'ring-1.5 ring-[var(--accent)]/40' : ''
-                    }`}
+                    className="group w-full text-left px-5 sm:px-6 py-4 hover:bg-[var(--surface-subtle)]/55 transition flex items-center justify-between gap-4 cursor-pointer"
                   >
-                    <div className="flex items-start justify-between gap-2.5">
-                      <div className="flex items-start gap-3 min-w-0">
-                        <span
-                          className={`w-9 h-9 rounded-xl font-display font-bold text-xs flex items-center justify-center shrink-0 transition tabular-nums ${
-                            lessonPct === 100 && total > 0
-                              ? 'bg-[var(--success-soft)] text-[var(--success)]'
-                              : isLastStudied
-                                ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                                : 'bg-[var(--surface-subtle)] text-[var(--ink-secondary)] group-hover:bg-[var(--accent)] group-hover:text-white'
-                          }`}
-                        >
-                          {String(lesson.lessonNumber).padStart(2, '0')}
-                        </span>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <h3 className="font-display font-bold text-[15px] text-[var(--ink-primary)] group-hover:text-[var(--accent)] transition truncate">
-                              {lesson.title}
-                            </h3>
-                            {isLastStudied && (
-                              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" title="Đang học" />
-                            )}
-                          </div>
-                          <p className="text-xs text-[var(--ink-secondary)] line-clamp-2 mt-0.5 leading-snug">
-                            {lesson.subtitle || 'Từ vựng & ngữ pháp'}
-                          </p>
+                    <div className="flex items-center gap-4 min-w-0">
+                      <ProgressRing
+                        percent={lessonPct}
+                        size={32}
+                        strokeWidth={3}
+                        color={lessonPct === 100 ? 'var(--success)' : 'var(--accent)'}
+                      />
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-display font-semibold text-[15px] text-[var(--ink-primary)] group-hover:text-[var(--accent)] transition">
+                            {lesson.title}
+                          </span>
+                          {lesson.subtitle && (
+                            <span className="text-[13px] text-[var(--ink-secondary)] truncate">
+                              {lesson.subtitle}
+                            </span>
+                          )}
+                          {isLastStudied && (
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
+                              Đang học
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-xs text-[var(--ink-tertiary)] mt-0.5 sm:hidden tabular-nums">
+                          {mastered}/{total} từ
+                          {lesson.grammar.length > 0 ? ` · ${lesson.grammar.length} ngữ pháp` : ''}
                         </div>
                       </div>
-
-                      {lessonPct === 100 && total > 0 && (
-                        <CheckCircle2 className="w-4 h-4 text-[var(--success)] shrink-0 mt-0.5" />
-                      )}
                     </div>
 
-                    <div className="pt-2.5 border-t border-[var(--border-subtle)] space-y-1.5">
-                      <div className="flex items-center justify-between text-[11px] text-[var(--ink-tertiary)]">
-                        <span>
-                          {total} từ
-                          {lesson.grammar.length > 0 ? ` · ${lesson.grammar.length} ngữ pháp` : ''}
-                        </span>
-                        <span className="font-semibold text-[var(--ink-primary)] tabular-nums">
-                          {lessonPct}%
+                    <div className="flex items-center gap-3 shrink-0">
+                      <div className="hidden sm:flex items-center gap-3 text-xs text-[var(--ink-tertiary)] tabular-nums">
+                        {lesson.grammar.length > 0 && <span>{lesson.grammar.length} ngữ pháp</span>}
+                        <span className="font-medium text-[var(--ink-secondary)] min-w-[60px] text-right">
+                          {mastered}/{total} từ
                         </span>
                       </div>
-                      <div className="h-1 w-full rounded-full bg-[var(--surface-subtle)] overflow-hidden">
-                        <div
-                          className="h-full rounded-full transition-all"
-                          style={{
-                            width: `${lessonPct}%`,
-                            backgroundColor:
-                              lessonPct === 100 ? 'var(--success)' : 'var(--accent)',
-                          }}
-                        />
-                      </div>
+                      <ChevronRight className="w-4 h-4 text-[var(--ink-tertiary)] group-hover:text-[var(--ink-primary)] group-hover:translate-x-0.5 transition" />
                     </div>
                   </button>
                 )

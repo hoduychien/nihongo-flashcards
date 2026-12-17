@@ -198,18 +198,18 @@ export function FlashcardDeck({
         </div>
       </div>
 
-      {/* 3D Flip Card */}
+      {/* 3D Flip Card — Floating Apple Focus Card */}
       <div
         onClick={() => setIsFlipped((f) => !f)}
-        className="perspective-1000 w-full h-[340px] sm:h-[365px] cursor-pointer select-none"
+        className="perspective-1000 w-full h-[360px] sm:h-[390px] cursor-pointer select-none"
       >
         <div
           className={`relative w-full h-full transition-transform duration-500 transform-style-3d ${
             isFlipped ? 'rotate-y-180' : ''
           }`}
         >
-          {/* FRONT — Clean Apple Elevated Card */}
-          <div className="absolute inset-0 backface-hidden rounded-3xl apple-card p-7 sm:p-10 flex flex-col items-center justify-between">
+          {/* FRONT — Clean Apple Elevated Focus Card */}
+          <div className="absolute inset-0 backface-hidden rounded-[28px] apple-card-focus p-7 sm:p-10 flex flex-col items-center justify-between">
             <div className="w-full flex items-center justify-between">
               <span className="text-xs font-medium text-[var(--ink-tertiary)]">
                 Mặt trước · Chạm để lật
@@ -219,7 +219,7 @@ export function FlashcardDeck({
                   e.stopPropagation()
                   speakJapanese(currentHiragana || current.kanji, slowMode ? 0.7 : 0.95)
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] text-xs font-medium transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] text-xs font-medium transition cursor-pointer"
               >
                 <Volume2 className="w-3.5 h-3.5" />
                 Nghe (A)
@@ -249,12 +249,12 @@ export function FlashcardDeck({
 
             <div className="text-xs text-[var(--ink-tertiary)] flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5" />
-              Nhấn Space hoặc chạm thẻ để xem nghĩa
+              Space hoặc chạm thẻ để lật
             </div>
           </div>
 
-          {/* BACK — Clean Apple Card Back */}
-          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl apple-card p-6 sm:p-8 flex flex-col justify-between">
+          {/* BACK — Clean Borderless Apple Back */}
+          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-[28px] apple-card-focus p-7 sm:p-9 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-3">
                 {showIllustration && (
@@ -270,31 +270,26 @@ export function FlashcardDeck({
                   </div>
                 </div>
               </div>
-              <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+              <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
                 {current.example.grammarPoint}
               </span>
             </div>
 
-            <div className="text-center my-3">
-              <div className="text-xs text-[var(--ink-tertiary)] font-medium mb-1">
-                Nghĩa tiếng Việt
-              </div>
+            <div className="text-center my-2">
               <div className="font-display text-2xl sm:text-3xl font-bold text-[var(--accent)]">
                 {current.meaning}
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[var(--surface-subtle)]/75 p-4 space-y-1">
+            <div className="pt-4 border-t border-[var(--border-subtle)] space-y-1">
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-medium text-[var(--ink-tertiary)]">
-                  Ví dụ ngữ pháp
-                </span>
+                <span className="text-xs font-medium text-[var(--ink-tertiary)]">Ví dụ</span>
                 <button
                   onClick={(e) => {
                     e.stopPropagation()
                     speakJapanese(current.example.japanese, slowMode ? 0.7 : 0.95)
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--surface-card)] text-[var(--ink-primary)] text-xs font-medium shadow-2xs transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] text-xs font-medium transition cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" />
                   Đọc câu
@@ -311,7 +306,7 @@ export function FlashcardDeck({
                   {kanaToRomaji(current.example.reading)}
                 </div>
               )}
-              <div className="text-sm text-[var(--ink-secondary)] mt-2 pt-2 border-t border-[var(--border-subtle)]">
+              <div className="text-sm text-[var(--ink-secondary)] pt-1.5">
                 {current.example.vietnamese}
               </div>
             </div>
@@ -319,11 +314,11 @@ export function FlashcardDeck({
         </div>
       </div>
 
-      {/* Navigation & Mastery Buttons */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5">
+      {/* Navigation & Mastery Pill Bar */}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5">
         <button
           onClick={goPrev}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-sm font-semibold text-[#3D3831] transition cursor-pointer"
+          className="apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] transition cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
           Trước
@@ -335,34 +330,32 @@ export function FlashcardDeck({
               onToggleMastered(current.id, false)
               goNext()
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#FDF1EE] hover:bg-[#FAE3DC] text-[#9F2B1C] border border-[#F2C9C0] text-sm font-semibold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)]/15 text-[var(--accent)] text-sm font-semibold transition cursor-pointer"
             title="Phím tắt: 1"
           >
             <XCircle className="w-4 h-4" />
             <span>Chưa thuộc</span>
-            <kbd className="hidden sm:inline text-[10px] px-1 py-0.5 rounded bg-white/70 border border-[#F2C9C0] font-mono">1</kbd>
           </button>
           <button
             onClick={() => {
               onToggleMastered(current.id, true)
               goNext()
             }}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer ${
               isCurrentMastered
-                ? 'bg-[#3F6A4A] text-white'
-                : 'bg-[#EEF5F0] hover:bg-[#DCECE0] text-[#3F6A4A] border border-[#BDD6C4]'
+                ? 'bg-[var(--success)] text-white'
+                : 'bg-[var(--success-soft)] hover:bg-[var(--success)]/15 text-[var(--success)]'
             }`}
             title="Phím tắt: 2"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>{isCurrentMastered ? 'Đã thuộc ✓' : 'Đã thuộc'}</span>
-            <kbd className={`hidden sm:inline text-[10px] px-1 py-0.5 rounded font-mono ${isCurrentMastered ? 'bg-white/20 text-white' : 'bg-white/70 border border-[#BDD6C4]'}`}>2</kbd>
           </button>
         </div>
 
         <button
           onClick={goNext}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-sm font-semibold text-[#3D3831] transition cursor-pointer"
+          className="apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] transition cursor-pointer"
         >
           Tiếp
           <ChevronRight className="w-4 h-4" />

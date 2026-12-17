@@ -352,37 +352,37 @@ export function QuizMode({
         </div>
       </div>
 
-      {/* Question Card */}
-      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-5 sm:p-6 shadow-sm">
-        <div className="flex flex-col items-center text-center mb-5">
+      {/* Question Focus Card */}
+      <div className="apple-card-focus rounded-[28px] p-6 sm:p-8">
+        <div className="flex flex-col items-center text-center mb-6">
           {showIllustration && (
-            <div className="w-18 h-18 rounded-full bg-[#F3ECE0]/80 flex items-center justify-center mb-3">
-              <StickerImage sticker={q.target.sticker} alt={q.target.meaning} size="lg" className="w-14 h-14" />
+            <div className="w-16 h-16 rounded-2xl bg-[var(--surface-subtle)] flex items-center justify-center mb-3.5">
+              <StickerImage sticker={q.target.sticker} alt={q.target.meaning} size="md" />
             </div>
           )}
 
           {direction === 'jp-to-vi' ? (
             <>
-              <div className="font-jp text-3xl sm:text-4xl font-bold text-[#1F1C18]">
+              <div className="font-jp text-3xl sm:text-4xl font-bold text-[var(--ink-primary)] tracking-tight">
                 {q.target.kanji}
               </div>
               {targetHiragana && targetHiragana !== q.target.kanji && (
-                <div className="font-jp text-base text-[#5B554C] mt-1">{targetHiragana}</div>
+                <div className="font-jp text-base text-[var(--ink-secondary)] mt-1">{targetHiragana}</div>
               )}
               {showRomaji && targetRomaji && (
-                <div className="text-xs font-medium text-[#8A8275] mt-1">{targetRomaji}</div>
+                <div className="text-xs text-[var(--ink-tertiary)] mt-1">{targetRomaji}</div>
               )}
               <button
                 type="button"
                 onClick={() => speakJapanese(targetHiragana || q.target.kanji)}
-                className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F3EA] hover:bg-[#FBF4E4] text-[#1F3A5F] text-xs font-semibold border border-[#DDD4C3] cursor-pointer"
+                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] text-xs font-medium cursor-pointer transition"
               >
                 <Volume2 className="w-3.5 h-3.5" />
                 Nghe phát âm
               </button>
             </>
           ) : (
-            <div className="text-2xl sm:text-3xl font-bold text-[#1F1C18]">
+            <div className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight">
               {q.target.meaning}
             </div>
           )}
@@ -400,14 +400,14 @@ export function QuizMode({
               )
 
               let cls =
-                'bg-[#F7F3EA] hover:bg-[#EFE9DC] border-[#DDD4C3] text-[#1F1C18]'
+                'bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] border-transparent text-[var(--ink-primary)]'
               if (isAnswered) {
                 if (isThisCorrect) {
-                  cls = 'bg-[#EEF5F0] border-[#4A7C59] text-[#2F5238]'
+                  cls = 'bg-[var(--success-soft)] border-[var(--success)]/50 text-[var(--success)]'
                 } else if (isThisSelected) {
-                  cls = 'bg-[#FDF1EE] border-[#C83E2B] text-[#8C2417]'
+                  cls = 'bg-[var(--accent-soft)] border-[var(--accent)]/50 text-[var(--accent)]'
                 } else {
-                  cls = 'bg-[#F7F3EA] border-[#DDD4C3] text-[#8A8275] opacity-60'
+                  cls = 'bg-[var(--surface-subtle)] border-transparent text-[var(--ink-tertiary)] opacity-55'
                 }
               }
 
@@ -417,18 +417,18 @@ export function QuizMode({
                   type="button"
                   onClick={() => handleChoose(opt.id)}
                   disabled={isAnswered}
-                  className={`p-3.5 rounded-2xl border-2 text-left transition flex items-center justify-between gap-2.5 cursor-pointer disabled:cursor-default ${cls}`}
+                  className={`p-4 rounded-2xl border text-left transition flex items-center justify-between gap-2.5 cursor-pointer disabled:cursor-default ${cls}`}
                 >
-                  <div className="flex items-start gap-2.5 min-w-0">
-                    <kbd className="hidden sm:inline-flex items-center justify-center w-5 h-5 rounded bg-[#FFFDF9]/80 border border-[#DDD4C3] text-[10px] font-mono font-bold text-[#8A8275] shrink-0 mt-0.5">
+                  <div className="flex items-start gap-3 min-w-0">
+                    <kbd className="hidden sm:inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--surface-card)] text-[10px] font-mono font-semibold text-[var(--ink-tertiary)] shrink-0 mt-0.5 shadow-2xs">
                       {optIdx + 1}
                     </kbd>
                     <div className="min-w-0">
                       {direction === 'jp-to-vi' ? (
-                        <div className="font-semibold text-sm sm:text-base">{opt.meaning}</div>
+                        <div className="font-semibold text-sm sm:text-[15px]">{opt.meaning}</div>
                       ) : (
                         <>
-                          <div className="font-mincho font-bold text-lg">{opt.kanji}</div>
+                          <div className="font-jp font-bold text-lg">{opt.kanji}</div>
                           {optHiragana && optHiragana !== opt.kanji && (
                             <div className="font-jp text-xs opacity-75">{optHiragana}</div>
                           )}
@@ -440,10 +440,10 @@ export function QuizMode({
                     </div>
                   </div>
                   {isAnswered && isThisCorrect && (
-                    <CheckCircle2 className="w-5 h-5 text-[#4A7C59] shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-[var(--success)] shrink-0" />
                   )}
                   {isAnswered && isThisSelected && !isThisCorrect && (
-                    <XCircle className="w-5 h-5 text-[#C83E2B] shrink-0" />
+                    <XCircle className="w-5 h-5 text-[var(--accent)] shrink-0" />
                   )}
                 </button>
               )

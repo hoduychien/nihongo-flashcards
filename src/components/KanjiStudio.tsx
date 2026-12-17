@@ -20,6 +20,7 @@ import { KanjiFlashcardDeck } from './KanjiFlashcardDeck'
 import { KanjiQuizMode } from './KanjiQuizMode'
 import { KanjiWritingPad } from './KanjiWritingPad'
 import { AppSelect } from './AppSelect'
+import { ProgressRing } from './ProgressRing'
 import { speakJapanese } from '../utils/speech'
 
 type KanjiTab = 'explore' | 'write' | 'flashcards' | 'quiz'
@@ -117,11 +118,11 @@ export function KanjiStudio({
   }, [detailKanji, topics])
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-      {/* Header Banner */}
-      <section className="apple-card rounded-2xl p-6 mb-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div>
+    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-7">
+      {/* Open-Canvas Kanji Header + Floating Segmented Pill Tabs */}
+      <header className="space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="min-w-0">
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight">
               {activeDeck?.title}
             </h1>
@@ -130,26 +131,19 @@ export function KanjiStudio({
             </p>
           </div>
 
-          <div className="flex flex-col sm:items-end gap-1.5 shrink-0 min-w-[180px]">
-            <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
-              <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
-              {masteredCount}/{allItems.length} chữ ({pct}%)
-            </div>
-            <div className="w-full sm:w-44 h-1.5 rounded-full bg-[var(--surface-subtle)] overflow-hidden">
-              <div
-                className="h-full rounded-full transition-all duration-300"
-                style={{
-                  width: `${pct}%`,
-                  backgroundColor: pct === 100 ? 'var(--success)' : 'var(--accent)',
-                }}
-              />
+          <div className="flex items-center gap-3 shrink-0 self-start sm:self-center">
+            <ProgressRing percent={pct} size={52} strokeWidth={4.5} showLabel />
+            <div className="text-xs leading-snug">
+              <div className="font-semibold text-[var(--ink-primary)] tabular-nums">
+                {masteredCount}/{allItems.length} chữ
+              </div>
+              <div className="text-[var(--ink-tertiary)]">Đã thuộc</div>
             </div>
           </div>
         </div>
 
-        {/* Deck switcher + Tabs + Add Kanji */}
-        <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex flex-wrap items-center p-0.5 rounded-xl bg-[var(--surface-subtle)]">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex flex-wrap items-center p-1 rounded-full bg-[var(--surface-subtle)] gap-0.5">
             {(
               [
                 { id: 'explore', label: `Bảng Kanji (${filteredItems.length})`, icon: BookOpen },
@@ -164,13 +158,17 @@ export function KanjiStudio({
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition cursor-pointer ${
                     active
-                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon
+                    className={`w-3.5 h-3.5 ${
+                      active ? 'text-[var(--accent)]' : 'text-[var(--ink-tertiary)]'
+                    }`}
+                  />
                   {tab.label}
                 </button>
               )
@@ -182,7 +180,7 @@ export function KanjiStudio({
               <AppSelect
                 ariaLabel="Chọn bộ Kanji"
                 value={selectedDeckId}
-                minWidth={230}
+                minWidth={220}
                 options={decks.map((d) => ({
                   value: d.id,
                   label: d.title,
@@ -197,14 +195,14 @@ export function KanjiStudio({
 
             <button
               onClick={() => setShowAddModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold transition cursor-pointer shadow-xs"
             >
               <Plus className="w-3.5 h-3.5" />
               Thêm Kanji
             </button>
           </div>
         </div>
-      </section>
+      </header>
 
       {/* Category Pills & Search */}
       <div className="mb-6 space-y-3">

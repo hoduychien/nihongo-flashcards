@@ -34,6 +34,7 @@ import {
   speakJapanese,
   type JapaneseVoiceId,
 } from '../utils/speech'
+import { ProgressRing } from './ProgressRing'
 
 type StudioMode = 'review' | 'study' | 'quiz' | 'match'
 type ScriptFilter = 'hiragana' | 'katakana' | 'both'
@@ -165,9 +166,9 @@ export function HiraKataStudio({
         </div>
       </div>
 
-      {/* Studio Header Card */}
-      <div className="apple-card rounded-2xl p-6 mb-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      {/* Open-Canvas Header + Floating Controls */}
+      <header className="space-y-5 mb-7">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="text-xs font-medium text-[var(--ink-tertiary)] mb-1">
               Đang chọn {activeChars.length} ký tự
@@ -177,150 +178,131 @@ export function HiraKataStudio({
             </h1>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="text-right">
-              <div className="text-xs font-semibold text-[var(--ink-primary)] tabular-nums">
-                Đã thuộc {masteredInPool}/{activeChars.length} ({poolPct}%)
+          <div className="flex items-center gap-3 shrink-0 self-start sm:self-center">
+            <ProgressRing percent={poolPct} size={48} strokeWidth={4} showLabel />
+            <div className="text-xs leading-snug">
+              <div className="font-semibold text-[var(--ink-primary)] tabular-nums">
+                {masteredInPool}/{activeChars.length} ký tự
               </div>
-              <div className="w-40 h-1.5 rounded-full bg-[var(--surface-subtle)] overflow-hidden mt-1.5">
-                <div
-                  className="h-full rounded-full transition-all"
-                  style={{
-                    width: `${poolPct}%`,
-                    backgroundColor: poolPct === 100 ? 'var(--success)' : 'var(--accent)',
-                  }}
-                />
-              </div>
+              <div className="text-[var(--ink-tertiary)]">Đã thuộc</div>
             </div>
           </div>
         </div>
 
-        {/* Script & Group Filter Controls */}
-        <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
-          {/* Script Switcher */}
-          <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--surface-subtle)]">
-            {(
-              [
-                { id: 'hiragana', label: 'Hiragana (あ)' },
-                { id: 'katakana', label: 'Katakana (ア)' },
-                { id: 'both', label: 'Cả hai' },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                onClick={() => setScriptFilter(opt.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                  scriptFilter === opt.id
-                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
-                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Group Toggles */}
-          <div className="flex flex-wrap items-center gap-2">
-            {(
-              [
-                { id: 'basic', label: 'Cơ bản (46)' },
-                { id: 'dakuten', label: 'Biến âm (25)' },
-                { id: 'yoon', label: 'Ảo âm (33)' },
-              ] as const
-            ).map((g) => {
-              const on = activeGroups[g.id]
+        {/* Floating Apple Mode Segmented Control */}
+        <div className="overflow-x-auto pb-1 -mx-1 px-1">
+          <div className="inline-flex items-center p-1 rounded-full bg-[var(--surface-subtle)] gap-0.5">
+            {modeTabs.map((t) => {
+              const Icon = t.icon
+              const active = mode === t.id
               return (
                 <button
-                  key={g.id}
-                  onClick={() => toggleGroup(g.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-                    on
-                      ? 'bg-[#FBF4E4] border-[#E7C99E] text-[#7A4F0F]'
-                      : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#8A8275] hover:text-[#5B554C]'
+                  key={t.id}
+                  onClick={() => setMode(t.id)}
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition cursor-pointer ${
+                    active
+                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
-                  <span
-                    className={`w-3.5 h-3.5 rounded flex items-center justify-center border ${
-                      on
-                        ? 'bg-[#B87A1E] border-[#B87A1E] text-white'
-                        : 'border-[#CBBFA9] bg-[#FFFDF9]'
+                  <Icon
+                    className={`w-3.5 h-3.5 ${
+                      active ? 'text-[var(--accent)]' : 'text-[var(--ink-tertiary)]'
                     }`}
-                  >
-                    {on && <Check className="w-2.5 h-2.5 stroke-[3]" />}
-                  </span>
-                  {g.label}
+                  />
+                  {t.label}
                 </button>
               )
             })}
           </div>
         </div>
 
-        {/* Row Filter Pills (Target specific rows like hirakata.io) */}
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-semibold text-[#8A8275] mr-1">Lọc hàng:</span>
-          <button
-            onClick={() => setSelectedRows([])}
-            className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
-              selectedRows.length === 0
-                ? 'bg-[#1F1C18] text-white'
-                : 'bg-[#F7F3EA] text-[#5B554C] hover:text-[#1F1C18] border border-[#DDD4C3]'
-            }`}
-          >
-            Tất cả
-          </button>
-          {availableRows.map((row) => {
-            const active = selectedRows.includes(row.rowId)
-            const displayLabel =
-              scriptFilter === 'katakana' ? row.labelKata : row.labelHira
-            return (
-              <button
-                key={row.rowId}
-                onClick={() => toggleRow(row.rowId)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold font-jp transition cursor-pointer ${
-                  active
-                    ? 'bg-[#C83E2B] text-white'
-                    : 'bg-[#F7F3EA] text-[#5B554C] hover:bg-[#EFE9DC] border border-[#E5DEC9]'
-                }`}
-                title={`Hàng ${row.romaji}`}
-              >
-                {displayLabel}
-              </button>
-            )
-          })}
-        </div>
+        {/* Compact Filter Card (Script + Groups + Rows) */}
+        <div className="apple-card rounded-[22px] p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center p-0.5 rounded-full bg-[var(--surface-subtle)]">
+              {(
+                [
+                  { id: 'hiragana', label: 'Hiragana (あ)' },
+                  { id: 'katakana', label: 'Katakana (ア)' },
+                  { id: 'both', label: 'Cả hai' },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  onClick={() => setScriptFilter(opt.id)}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
+                    scriptFilter === opt.id
+                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
 
-        {/* Mode Tabs: Review | Study | Quiz | Match */}
-        <div className="mt-5 pt-4 border-t border-[#EFE9DC] grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          {modeTabs.map((t) => {
-            const Icon = t.icon
-            const active = mode === t.id
-            return (
-              <button
-                key={t.id}
-                onClick={() => setMode(t.id)}
-                className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-left border transition cursor-pointer ${
-                  active
-                    ? 'bg-[#C83E2B] border-[#C83E2B] text-white shadow-xs'
-                    : 'bg-[#F7F3EA] border-[#E5DEC9] text-[#5B554C] hover:bg-[#EFE9DC] hover:text-[#1F1C18]'
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" />
-                <div className="min-w-0">
-                  <div className="text-sm font-bold leading-tight">{t.label}</div>
-                  <div
-                    className={`text-[11px] truncate ${
-                      active ? 'text-white/80' : 'text-[#8A8275]'
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(
+                [
+                  { id: 'basic', label: 'Cơ bản (46)' },
+                  { id: 'dakuten', label: 'Biến âm (25)' },
+                  { id: 'yoon', label: 'Ảo âm (33)' },
+                ] as const
+              ).map((g) => {
+                const on = activeGroups[g.id]
+                return (
+                  <button
+                    key={g.id}
+                    onClick={() => toggleGroup(g.id)}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
+                      on
+                        ? 'bg-[var(--ink-primary)] text-[var(--surface-card)]'
+                        : 'bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
-                    {t.desc}
-                  </div>
-                </div>
-              </button>
-            )
-          })}
+                    {on && <Check className="w-3 h-3 stroke-[2.75]" />}
+                    {g.label}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-[var(--border-subtle)]">
+            <span className="text-[11px] font-medium text-[var(--ink-tertiary)] mr-1">Hàng:</span>
+            <button
+              onClick={() => setSelectedRows([])}
+              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
+                selectedRows.length === 0
+                  ? 'bg-[var(--ink-primary)] text-[var(--surface-card)]'
+                  : 'bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+              }`}
+            >
+              Tất cả
+            </button>
+            {availableRows.map((row) => {
+              const active = selectedRows.includes(row.rowId)
+              const displayLabel =
+                scriptFilter === 'katakana' ? row.labelKata : row.labelHira
+              return (
+                <button
+                  key={row.rowId}
+                  onClick={() => toggleRow(row.rowId)}
+                  className={`px-2.5 py-1 rounded-full text-xs font-semibold font-jp transition cursor-pointer ${
+                    active
+                      ? 'bg-[var(--accent)] text-white'
+                      : 'bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:bg-[var(--surface-hover)]'
+                  }`}
+                  title={`Hàng ${row.romaji}`}
+                >
+                  {displayLabel}
+                </button>
+              )
+            })}
+          </div>
         </div>
-      </div>
+      </header>
 
       {/* MODE 1: REVIEW (INTERACTIVE CHART) */}
       {mode === 'review' && (
