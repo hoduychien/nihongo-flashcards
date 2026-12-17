@@ -299,7 +299,12 @@ export function LessonWorkspace({
                     {/* Left 5 cols: Word, Reading, Meaning */}
                     <div className="md:col-span-5 flex items-center gap-4 min-w-0">
                       {displaySettings.showIllustration && (
-                        <StickerImage sticker={item.sticker} alt={item.meaning} size="md" />
+                        <StickerImage
+                          sticker={item.sticker}
+                          alt={item.meaning}
+                          wordHints={[item.id, item.kanji, cleanHiragana]}
+                          size="md"
+                        />
                       )}
                       <div className="min-w-0 flex-1">
                         <div className="flex items-baseline gap-2 flex-wrap">

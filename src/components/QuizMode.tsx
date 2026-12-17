@@ -359,6 +359,7 @@ export function QuizMode({
             <StickerImage
               sticker={q.target.sticker}
               alt={q.target.meaning}
+              wordHints={[q.target.id, q.target.kanji, targetHiragana]}
               size="lg"
               className="mb-3"
             />

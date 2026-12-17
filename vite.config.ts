@@ -2,6 +2,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { MsEdgeTTS, OUTPUT_FORMAT } from 'msedge-tts'
+import { irasutoyaStickerPlugin } from './scripts/vite-irasutoya-plugin.mjs'
 
 const EDGE_VOICES: Record<string, string> = {
   nanami: 'ja-JP-NanamiNeural',
@@ -120,5 +121,5 @@ function japaneseTtsDevPlugin(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), japaneseTtsDevPlugin()],
+  plugins: [react(), tailwindcss(), japaneseTtsDevPlugin(), irasutoyaStickerPlugin()],
 })

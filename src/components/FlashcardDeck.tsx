@@ -231,6 +231,7 @@ export function FlashcardDeck({
                 <StickerImage
                   sticker={current.sticker}
                   alt={current.meaning}
+                  wordHints={[current.id, current.kanji, currentHiragana]}
                   size="xl"
                   className="mb-4"
                 />
@@ -261,7 +262,12 @@ export function FlashcardDeck({
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-3">
                 {showIllustration && (
-                  <StickerImage sticker={current.sticker} alt={current.meaning} size="sm" />
+                  <StickerImage
+                    sticker={current.sticker}
+                    alt={current.meaning}
+                    wordHints={[current.id, current.kanji, currentHiragana]}
+                    size="sm"
+                  />
                 )}
                 <div>
                   <div className="font-jp font-bold text-lg text-[var(--ink-primary)] leading-tight">

@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { resolveStickerCandidates } from '../utils/stickers'
+import { isLocalIrasutoyaUrl, resolveStickerCandidates } from '../utils/stickers'
 
 interface StickerImageProps {
   sticker: string
   alt: string
+  /** Optional Japanese word / vocab ID hints for per-word Irasutoya overrides (e.g. `病院.png`) */
+  wordHints?: (string | undefined)[]
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
   className?: string
 }
@@ -19,17 +21,24 @@ const SIZE_CLASSES: Record<NonNullable<StickerImageProps['size']>, string> = {
 export function StickerImage({
   sticker,
   alt,
+  wordHints,
   size = 'md',
   className = '',
 }: StickerImageProps) {
-  const candidates = useMemo(() => resolveStickerCandidates(sticker), [sticker])
+  const hintKey = wordHints?.filter(Boolean).join('|') ?? ''
+  const candidates = useMemo(
+    () => resolveStickerCandidates(sticker, wordHints),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [sticker, hintKey],
+  )
   const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     setAttempt(0)
-  }, [sticker])
+  }, [sticker, hintKey])
 
   const src = candidates[attempt] ?? null
+  const isIrasutoya = isLocalIrasutoyaUrl(src)
 
   if (!src) {
     return (
@@ -50,7 +59,9 @@ export function StickerImage({
       decoding="async"
       draggable={false}
       onError={() => setAttempt((a) => a + 1)}
-      className={`${SIZE_CLASSES[size]} jp-sticker object-contain select-none shrink-0 ${className}`}
+      className={`${SIZE_CLASSES[size]} ${
+        isIrasutoya ? 'irasutoya-img' : 'jp-sticker'
+      } object-contain select-none shrink-0 ${className}`}
     />
   )
 }
