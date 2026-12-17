@@ -360,10 +360,10 @@ async function main() {
     <div class="controls">
       <input class="search" id="searchInput" type="search" placeholder="Tìm tên file, từ tiếng Nhật hoặc nghĩa tiếng Việt..." />
       <div class="tabs" id="filterTabs">
-        <button class="tab active" data-filter="missing">Chưa tải (${totalSlugCount - installedSlugCount})</button>
+        <button class="tab${installedSlugCount < totalSlugCount ? ' active' : ''}" data-filter="missing">Chưa tải (${totalSlugCount - installedSlugCount})</button>
         <button class="tab" data-filter="top">Top 50 ưu tiên</button>
         <button class="tab" data-filter="done">Đã tải (${installedSlugCount})</button>
-        <button class="tab" data-filter="all">Tất cả (${totalSlugCount})</button>
+        <button class="tab${installedSlugCount >= totalSlugCount ? ' active' : ''}" data-filter="all">Tất cả (${totalSlugCount})</button>
       </div>
     </div>
 
@@ -373,7 +373,7 @@ async function main() {
   <script>
     const ROWS = ${rowsJson};
     const SAVE_DIR = ${JSON.stringify(IRASUTOYA_DIR)};
-    let currentFilter = 'missing';
+    let currentFilter = ${JSON.stringify(installedSlugCount >= totalSlugCount ? 'all' : 'missing')};
     let query = '';
 
     const listEl = document.getElementById('list');

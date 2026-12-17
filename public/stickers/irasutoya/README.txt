@@ -1,9 +1,11 @@
-Thư mục lưu hình ảnh Irasutoya tự host cho Nihongo Studio.
+Thư mục lưu hình ảnh minh họa Irasutoya (https://www.irasutoya.com/) tự host cho Nihongo Studio.
 
-Cách dùng:
-1. Mở file `docs/irasutoya-picker.html` bằng trình duyệt.
-2. Nhấn "Tìm trên Irasutoya", tải ảnh PNG từ irasutoya.com và lưu vào thư mục này với đúng tên file (ví dụ: `books.png`, `hospital.png`, `bento-box.png`).
-   - Hỗ trợ định dạng: .png, .webp, .jpg, .jpeg, .svg
-   - Hoặc lưu theo chính xác từ tiếng Nhật (ví dụ: `病院.png`, `学校.png`) để gắn riêng cho từng từ.
-3. Ứng dụng sẽ tự động nhận ảnh ngay lập tức (không cần sửa code, ảnh nào chưa có sẽ tự fallback về Fluent 3D).
-4. Chạy `npm run stickers:report` để xem tiến độ và cập nhật lại trang `docs/irasutoya-picker.html`.
+Bản quyền & Nguồn gốc:
+- Tác giả minh họa: Takashi Mifune — いらすとや (https://www.irasutoya.com/)
+- Theo điều khoản Irasutoya: miễn phí không giới hạn số lượng cho mục đích cá nhân / học tập / phi thương mại khi tự tải về host (không hotlink). Nếu thương mại hóa ứng dụng, lưu ý giới hạn 20 hình miễn phí / dự án của Irasutoya.
+
+Cách tùy chỉnh hoặc đổi ảnh bất kỳ:
+1. Mở `docs/irasutoya-picker.html` bằng trình duyệt để xem trước toàn bộ 411 hình đã cài.
+2. Muốn đổi một biểu tượng: lưu ảnh PNG/WebP mới từ irasutoya.com ghi đè đúng tên file (ví dụ: `hospital.png`, `books.png`).
+3. Muốn gắn ảnh riêng cho một từ vựng cụ thể: lưu theo đúng từ tiếng Nhật hoặc vocab ID (ví dụ: `病院.png`, `学校.png`).
+4. Chạy `npm run stickers:report` để cập nhật lại trang xem trước `docs/irasutoya-picker.html`.
