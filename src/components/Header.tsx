@@ -68,7 +68,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenMobile}
-            className="lg:hidden p-2 -ml-2 rounded-full text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer shrink-0"
+            className="lg:hidden w-9 h-9 -ml-1.5 inline-flex items-center justify-center rounded-full text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer shrink-0"
             title="Mở menu điều hướng"
             aria-label="Mở menu điều hướng"
           >
@@ -150,21 +150,21 @@ export function Header({
           </nav>
         </div>
 
-        {/* Right: Single Floating Pill Settings Button */}
+        {/* Right: Single Circular Settings Button */}
         <div ref={settingsRef} className="relative shrink-0">
           <button
             type="button"
             onClick={() => setSettingsOpen((prev) => !prev)}
             aria-expanded={settingsOpen}
+            aria-label="Cài đặt"
             title="Cài đặt"
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
+            className={`w-9 h-9 inline-flex items-center justify-center rounded-full transition cursor-pointer ${
               settingsOpen
                 ? 'bg-[var(--ink-primary)] text-[var(--surface-card)]'
                 : 'apple-card text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            <Settings className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden sm:inline">Cài đặt</span>
+            <Settings className="w-4 h-4 shrink-0" />
           </button>
 
           <SettingsPanel
