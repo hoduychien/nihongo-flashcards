@@ -157,37 +157,34 @@ export function KanjiFlashcardDeck({
             isFlipped ? 'rotate-y-180' : ''
           }`}
         >
-          {/* FRONT — Japanese Genkouyoushi Karuta Card */}
-          <div className="absolute inset-0 backface-hidden rounded-3xl washi-karuta bg-kumiko p-7 sm:p-10 flex flex-col items-center justify-between">
+          {/* FRONT — Clean Apple Card */}
+          <div className="absolute inset-0 backface-hidden rounded-3xl apple-card p-7 sm:p-10 flex flex-col items-center justify-between">
             <div className="w-full flex items-center justify-between">
-              <span className="text-xs font-semibold px-3 py-1 rounded bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3]">
+              <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
                 {current.category}
               </span>
-              <span className="text-xs font-medium text-[#8A8275] flex items-center gap-1.5">
-                <span className="jp-hanko text-[10px] font-bold leading-none px-1 py-0.5 rounded-[2px]">
-                  漢
-                </span>
-                Mặt trước • Kanji
+              <span className="text-xs font-medium text-[var(--ink-tertiary)]">
+                Mặt trước · Kanji
               </span>
             </div>
 
-            {/* Kanji in Genkouyoushi writing grid box */}
-            <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-[#F7F3EA] border-2 border-[#D4C8B2] flex items-center justify-center shadow-inner">
-              <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-[#CBBFA9] pointer-events-none" />
-              <div className="absolute inset-y-0 left-1/2 border-l border-dashed border-[#CBBFA9] pointer-events-none" />
-              <span className="relative font-mincho text-8xl sm:text-9xl font-bold text-[#1F1C18] leading-none">
+            {/* Kanji in clean writing grid box */}
+            <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-default)] flex items-center justify-center">
+              <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-[var(--border-strong)] pointer-events-none" />
+              <div className="absolute inset-y-0 left-1/2 border-l border-dashed border-[var(--border-strong)] pointer-events-none" />
+              <span className="relative font-mincho text-8xl sm:text-9xl font-bold text-[var(--ink-primary)] leading-none">
                 {current.kanji}
               </span>
             </div>
 
-            <div className="text-xs text-[#8A8275] flex items-center gap-1.5">
+            <div className="text-xs text-[var(--ink-tertiary)] flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5" />
-              Nhấn Space hoặc chạm thẻ để xem Hán Việt, cách nhớ & từ vựng
+              Nhấn Space hoặc chạm thẻ để xem Hán Việt & cách nhớ
             </div>
           </div>
 
           {/* BACK */}
-          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl washi-karuta border-[#1F3A5F]/40 p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
+          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl apple-card p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <div className="w-16 h-16 rounded-2xl bg-[#F7F3EA] border border-[#DDD4C3] flex items-center justify-center font-mincho text-4xl font-bold text-[#1F1C18] shrink-0">

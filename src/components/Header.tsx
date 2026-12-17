@@ -61,17 +61,14 @@ export function Header({
   }, [settingsOpen])
 
   return (
-    <header className="sticky top-0 z-30 bg-[#FFFDF9]/92 backdrop-blur-md border-b border-[#DDD4C3] shrink-0">
-      {/* Subtle traditional Mizuhiki top hairline accent */}
-      <div className="h-[2px] w-full bg-gradient-to-r from-[#C83E2B] via-[#C83E2B]/55 to-[#1F3A5F]" />
-
-      <div className="h-[56px] max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
-        {/* Left: Mobile Menu Button + Breadcrumb */}
-        <div className="flex items-center gap-2.5 min-w-0">
+    <header className="sticky top-0 z-30 bg-[var(--surface-canvas)]/82 backdrop-blur-xl border-b border-[var(--border-subtle)] shrink-0">
+      <div className="h-14 max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
+        {/* Left: Mobile Menu + Clean Breadcrumb */}
+        <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={onOpenMobile}
-            className="lg:hidden p-2 -ml-1 rounded-xl text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA] transition cursor-pointer shrink-0"
+            className="lg:hidden p-2 -ml-1.5 rounded-xl text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer shrink-0"
             title="Mở menu điều hướng"
             aria-label="Mở menu điều hướng"
           >
@@ -80,71 +77,71 @@ export function Header({
 
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-sm min-w-0 overflow-hidden"
+            className="flex items-center gap-1.5 text-[13px] min-w-0 overflow-hidden"
           >
             <button
               type="button"
               onClick={onGoHome}
-              className={`inline-flex items-center gap-1.5 font-semibold transition cursor-pointer shrink-0 ${
+              className={`inline-flex items-center gap-1.5 transition cursor-pointer shrink-0 ${
                 !activeTopic && section === 'vocab'
-                  ? 'text-[#1F1C18]'
-                  : 'text-[#8A8275] hover:text-[#C83E2B]'
+                  ? 'text-[var(--ink-primary)] font-semibold'
+                  : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] font-medium'
               }`}
             >
-              <Home className="w-4 h-4 shrink-0" />
+              <Home className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">Trang chủ</span>
             </button>
 
             {section === 'grammar-practice' ? (
               <>
-                <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/60 shrink-0" />
                 {activeTopic ? (
                   <>
                     <button
                       type="button"
                       onClick={onBackToTopic}
-                      className="text-[#8A8275] font-medium hover:text-[#C83E2B] truncate max-w-[140px] sm:max-w-[200px] transition cursor-pointer"
+                      className="text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] font-medium truncate max-w-[140px] sm:max-w-[200px] transition cursor-pointer"
                     >
                       {activeTopic.title}
                     </button>
-                    <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/60 shrink-0" />
                   </>
                 ) : null}
-                <span className="font-mincho font-bold text-[#C83E2B] truncate">
-                  Bài tập Ngữ pháp
+                <span className="font-semibold text-[var(--ink-primary)] truncate">
+                  Luyện ghép câu
                 </span>
               </>
             ) : section === 'kanji' ? (
               <>
-                <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/60 shrink-0" />
                 {activeTopic ? (
                   <>
-                    <span className="text-[#8A8275] font-medium truncate max-w-[140px] sm:max-w-[200px]">
+                    <span className="text-[var(--ink-tertiary)] font-medium truncate max-w-[140px] sm:max-w-[200px]">
                       {activeTopic.title}
                     </span>
-                    <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/60 shrink-0" />
                   </>
                 ) : null}
-                <span className="font-mincho font-bold text-[#1F3A5F] truncate">Học Kanji</span>
+                <span className="font-semibold text-[var(--ink-primary)] truncate">Kho Kanji</span>
               </>
             ) : activeTopic ? (
               <>
-                <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/60 shrink-0" />
                 <button
                   type="button"
                   onClick={onBackToTopic}
                   className={`truncate max-w-[140px] sm:max-w-[220px] transition cursor-pointer ${
                     activeLesson
-                      ? 'text-[#8A8275] font-medium hover:text-[#C83E2B]'
-                      : 'font-mincho text-[#1F1C18] font-bold'
+                      ? 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] font-medium'
+                      : 'text-[var(--ink-primary)] font-semibold'
                   }`}
                 >
                   {activeTopic.title}
                 </button>
                 {activeLesson && (
                   <>
-                    <ChevronRight className="w-4 h-4 text-[#CBBFA9] shrink-0" />
-                    <span className="font-mincho font-bold text-[#C83E2B] truncate max-w-[140px] sm:max-w-[220px]">
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/60 shrink-0" />
+                    <span className="font-semibold text-[var(--ink-primary)] truncate max-w-[140px] sm:max-w-[220px]">
                       {activeLesson.title}
                     </span>
                   </>
@@ -161,10 +158,10 @@ export function Header({
             onClick={() => setSettingsOpen((prev) => !prev)}
             aria-expanded={settingsOpen}
             title="Cài đặt"
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
               settingsOpen
-                ? 'bg-[#1F1C18] border-[#1F1C18] text-[#FFFDF9]'
-                : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA]'
+                ? 'bg-[var(--ink-primary)] border-[var(--ink-primary)] text-[var(--surface-card)]'
+                : 'bg-[var(--surface-card)] border-[var(--border-default)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] shadow-2xs'
             }`}
           >
             <Settings className="w-3.5 h-3.5 shrink-0" />

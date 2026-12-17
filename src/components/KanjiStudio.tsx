@@ -117,49 +117,45 @@ export function KanjiStudio({
   }, [detailKanji, topics])
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
       {/* Header Banner */}
-      <section className="relative overflow-hidden rounded-3xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_6px_24px_rgba(31,28,24,0.04)] mb-7">
-        <div className="h-[3px] w-full bg-gradient-to-r from-[#1F3A5F] via-[#1F3A5F]/70 to-[#C83E2B]" />
-        <div className="p-6 sm:p-8">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EDF2F8] border border-[#C8D6E8] text-[#1F3A5F] text-xs font-semibold mb-3">
-                <BookOpen className="w-3.5 h-3.5" />
-                Học Kanji qua Chiết tự • Hình tượng cách nhớ • Từ vựng liên quan
-              </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1F1C18] flex items-center gap-2.5 flex-wrap">
-                <span>{activeDeck?.title}</span>
-                <span className="font-mincho text-[#C83E2B]">漢字</span>
-              </h1>
-              <p className="text-sm text-[#5B554C] mt-1.5 max-w-2xl">
-                {activeDeck?.description}
-              </p>
-            </div>
+      <section className="apple-card rounded-2xl p-6 mb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight">
+              {activeDeck?.title}
+            </h1>
+            <p className="text-sm text-[var(--ink-secondary)] mt-1.5 max-w-2xl leading-relaxed">
+              {activeDeck?.description}
+            </p>
+          </div>
 
-          <div className="flex flex-col sm:items-end gap-2 shrink-0 min-w-[200px]">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#2F5238]">
-              <CheckCircle2 className="w-4 h-4 text-[#4A7C59]" />
-              Đã thuộc {masteredCount}/{allItems.length} chữ ({pct}%)
+          <div className="flex flex-col sm:items-end gap-1.5 shrink-0 min-w-[180px]">
+            <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
+              <CheckCircle2 className="w-4 h-4 text-[var(--success)]" />
+              {masteredCount}/{allItems.length} chữ ({pct}%)
             </div>
-            <div className="w-full sm:w-52 h-2.5 rounded-full bg-[#EFE9DC] overflow-hidden">
+            <div className="w-full sm:w-44 h-1.5 rounded-full bg-[var(--surface-subtle)] overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#4A7C59] transition-all duration-300"
-                style={{ width: `${pct}%` }}
+                className="h-full rounded-full transition-all duration-300"
+                style={{
+                  width: `${pct}%`,
+                  backgroundColor: pct === 100 ? 'var(--success)' : 'var(--accent)',
+                }}
               />
             </div>
           </div>
         </div>
 
-        {/* Deck switcher (if multiple decks) + Tabs + Add Kanji */}
-        <div className="mt-6 pt-5 border-t border-[#EFE9DC] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
+        {/* Deck switcher + Tabs + Add Kanji */}
+        <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex flex-wrap items-center p-0.5 rounded-xl bg-[var(--surface-subtle)]">
             {(
               [
                 { id: 'explore', label: `Bảng Kanji (${filteredItems.length})`, icon: BookOpen },
                 { id: 'write', label: 'Tập viết', icon: PenTool },
-                { id: 'flashcards', label: 'Flashcards 3D', icon: Layers },
-                { id: 'quiz', label: 'Luyện tập Quiz', icon: HelpCircle },
+                { id: 'flashcards', label: 'Flashcards', icon: Layers },
+                { id: 'quiz', label: 'Quiz', icon: HelpCircle },
               ] as const
             ).map((tab) => {
               const Icon = tab.icon
@@ -168,13 +164,13 @@ export function KanjiStudio({
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer ${
                     active
-                      ? 'bg-[#1F3A5F] text-white shadow-xs'
-                      : 'bg-[#F7F3EA] text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#EFE9DC]'
+                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-3.5 h-3.5" />
                   {tab.label}
                 </button>
               )
@@ -201,13 +197,12 @@ export function KanjiStudio({
 
             <button
               onClick={() => setShowAddModal(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-[#FFFDF9] text-xs font-semibold transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold transition cursor-pointer"
             >
-              <Plus className="w-4 h-4" />
-              Thêm chữ Kanji
+              <Plus className="w-3.5 h-3.5" />
+              Thêm Kanji
             </button>
           </div>
-        </div>
         </div>
       </section>
 

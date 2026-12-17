@@ -546,151 +546,145 @@ export function GrammarPractice({
       : 0
 
   return (
-    <div className={isStudio ? 'max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5' : 'max-w-3xl mx-auto'}>
-      {/* Studio Top Navigation & Filter Card (Compact for single-viewport practice) */}
+    <div className={isStudio ? 'max-w-5xl mx-auto px-4 sm:px-6 py-6' : 'max-w-3xl mx-auto'}>
+      {/* Studio Top Navigation & Filter Card */}
       {isStudio && (
         <>
           {onBack && (
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#5B554C] hover:text-[#1F1C18] mb-3 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] mb-4 transition cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               Quay lại
             </button>
           )}
 
-          <div className="relative overflow-hidden rounded-2xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_4px_18px_rgba(31,28,24,0.035)] mb-4">
-            <div className="h-[3px] w-full bg-gradient-to-r from-[#C83E2B] via-[#C83E2B]/65 to-[#1F3A5F]" />
-            <div className="p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FDF1EE] border border-[#F2C9C0] flex items-center justify-center shrink-0">
-                    <Puzzle className="w-5 h-5 text-[#C83E2B]" />
-                  </div>
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h1 className="font-display text-lg sm:text-xl font-bold text-[#1F1C18]">
-                        Luyện Ghép Câu Ngữ Pháp
-                      </h1>
-                      <span className="font-mincho text-xs text-[#8A8275] hidden sm:inline">
-                        並べ替え問題
-                      </span>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[#EFE9DC] text-[#5B554C]">
-                        {grandTotalCount.toLocaleString('vi-VN')} câu
-                      </span>
-                    </div>
+          <div className="apple-card rounded-2xl p-5 mb-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[var(--accent-soft)] flex items-center justify-center shrink-0">
+                  <Puzzle className="w-5 h-5 text-[var(--accent)]" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h1 className="font-display text-lg sm:text-xl font-bold text-[var(--ink-primary)] tracking-tight">
+                      Luyện ghép câu ngữ pháp
+                    </h1>
+                    <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+                      {grandTotalCount.toLocaleString('vi-VN')} câu
+                    </span>
                   </div>
                 </div>
-
-                {onToggleVoice && voice && (
-                  <button
-                    type="button"
-                    onClick={onToggleVoice}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border bg-[#FBF4E4] border-[#E9D5A3] text-[#8E5D12] hover:bg-[#F5E8C8] transition cursor-pointer shrink-0"
-                  >
-                    <Volume2 className="w-3.5 h-3.5" />
-                    <span>{voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}</span>
-                  </button>
-                )}
               </div>
 
-              {/* Compact Responsive Filter Bar */}
-              <div className="@container mt-3.5 pt-3.5 border-t border-[#EAE2D3]">
-                <div className="grid grid-cols-1 @[480px]:grid-cols-2 @[880px]:grid-cols-4 gap-3 items-end">
-                  <div className="min-w-0">
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
-                      Cấp độ / Giáo trình
-                    </label>
-                    <AppSelect
-                      ariaLabel="Chọn cấp độ hoặc giáo trình ngữ pháp"
-                      value={selectedTopicId}
-                      onChange={handleTopicChange}
-                      options={topicSelectOptions}
-                    />
-                  </div>
+              {onToggleVoice && voice && (
+                <button
+                  type="button"
+                  onClick={onToggleVoice}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] transition cursor-pointer shrink-0"
+                >
+                  <Volume2 className="w-3.5 h-3.5" />
+                  <span>{voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}</span>
+                </button>
+              )}
+            </div>
 
-                  <div className="min-w-0">
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
-                      Bài học
-                    </label>
-                    <AppSelect
-                      ariaLabel="Chọn bài học"
-                      value={selectedLessonNum}
-                      onChange={handleLessonChange}
-                      options={[
-                        {
-                          value: 'all',
-                          label: activeTopicObj
-                            ? `Tất cả bài (${activeTopicObj.lessons.length})`
-                            : 'Tất cả các bài',
-                        },
-                        ...(activeTopicObj
-                          ? activeTopicObj.lessons.map((l) => ({
-                              value: String(l.lessonNumber),
-                              label: l.subtitle ? `${l.title} — ${l.subtitle}` : l.title,
-                            }))
-                          : []),
-                      ]}
-                    />
-                  </div>
+            {/* Compact Responsive Filter Bar */}
+            <div className="@container mt-4 pt-4 border-t border-[var(--border-subtle)]">
+              <div className="grid grid-cols-1 @[480px]:grid-cols-2 @[880px]:grid-cols-4 gap-3 items-end">
+                <div className="min-w-0">
+                  <label className="block text-[11px] font-semibold text-[var(--ink-tertiary)] mb-1.5">
+                    Cấp độ / Giáo trình
+                  </label>
+                  <AppSelect
+                    ariaLabel="Chọn cấp độ hoặc giáo trình ngữ pháp"
+                    value={selectedTopicId}
+                    onChange={handleTopicChange}
+                    options={topicSelectOptions}
+                  />
+                </div>
 
-                  <div className="min-w-0">
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
-                      Số câu mỗi lượt
-                    </label>
-                    <AppSelect
-                      ariaLabel="Số câu mỗi lượt"
-                      value={String(sessionLength)}
-                      onChange={(v) => {
-                        setSessionLength(Number(v) as SessionLength)
+                <div className="min-w-0">
+                  <label className="block text-[11px] font-semibold text-[var(--ink-tertiary)] mb-1.5">
+                    Bài học
+                  </label>
+                  <AppSelect
+                    ariaLabel="Chọn bài học"
+                    value={selectedLessonNum}
+                    onChange={handleLessonChange}
+                    options={[
+                      {
+                        value: 'all',
+                        label: activeTopicObj
+                          ? `Tất cả bài (${activeTopicObj.lessons.length})`
+                          : 'Tất cả các bài',
+                      },
+                      ...(activeTopicObj
+                        ? activeTopicObj.lessons.map((l) => ({
+                            value: String(l.lessonNumber),
+                            label: l.subtitle ? `${l.title} — ${l.subtitle}` : l.title,
+                          }))
+                        : []),
+                    ]}
+                  />
+                </div>
+
+                <div className="min-w-0">
+                  <label className="block text-[11px] font-semibold text-[var(--ink-tertiary)] mb-1.5">
+                    Số câu mỗi lượt
+                  </label>
+                  <AppSelect
+                    ariaLabel="Số câu mỗi lượt"
+                    value={String(sessionLength)}
+                    onChange={(v) => {
+                      setSessionLength(Number(v) as SessionLength)
+                      restartRound(null)
+                    }}
+                    options={[
+                      { value: '10', label: '10 câu (Nhanh)' },
+                      { value: '20', label: '20 câu (Tiêu chuẩn)' },
+                      { value: '30', label: '30 câu (Chuyên sâu)' },
+                      { value: '50', label: '50 câu (Tổng ôn)' },
+                      { value: '0', label: `Tất cả (${fullPool.length} câu)` },
+                    ]}
+                  />
+                </div>
+
+                <div className="min-w-0">
+                  <label className="block text-[11px] font-semibold text-[var(--ink-tertiary)] mb-1.5">
+                    Nguồn câu hỏi
+                  </label>
+                  <div className="flex items-center gap-0.5 bg-[var(--surface-subtle)] p-0.5 rounded-[10px] h-[38px]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSourceFilter('all')
                         restartRound(null)
                       }}
-                      options={[
-                        { value: '10', label: '10 câu (Nhanh)' },
-                        { value: '20', label: '20 câu (Tiêu chuẩn)' },
-                        { value: '30', label: '30 câu (Chuyên sâu)' },
-                        { value: '50', label: '50 câu (Tổng ôn)' },
-                        { value: '0', label: `Tất cả (${fullPool.length} câu)` },
-                      ]}
-                    />
-                  </div>
-
-                  <div className="min-w-0">
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-1.5">
-                      Nguồn câu hỏi
-                    </label>
-                    <div className="flex items-center gap-1 bg-[#F7F3EA] p-1 rounded-[6px] border border-[#DDD4C3] h-[38px]">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSourceFilter('all')
-                          restartRound(null)
-                        }}
-                        className={`flex-1 min-w-0 h-full px-2 rounded-[4px] text-xs font-semibold whitespace-nowrap truncate transition cursor-pointer ${
-                          sourceFilter === 'all'
-                            ? 'bg-[#1F3A5F] text-white'
-                            : 'text-[#5B554C] hover:text-[#1F1C18]'
-                        }`}
-                      >
-                        Tất cả ({fullPool.length})
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSourceFilter('curated')
-                          restartRound(null)
-                        }}
-                        className={`flex-1 min-w-0 h-full px-2 rounded-[4px] text-xs font-semibold whitespace-nowrap truncate transition cursor-pointer ${
-                          sourceFilter === 'curated'
-                            ? 'bg-[#1F3A5F] text-white'
-                            : 'text-[#5B554C] hover:text-[#1F1C18]'
-                        }`}
-                      >
-                        Chọn lọc
-                      </button>
-                    </div>
+                      className={`flex-1 min-w-0 h-full px-2 rounded-lg text-xs font-semibold whitespace-nowrap truncate transition cursor-pointer ${
+                        sourceFilter === 'all'
+                          ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      Tất cả ({fullPool.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSourceFilter('curated')
+                        restartRound(null)
+                      }}
+                      className={`flex-1 min-w-0 h-full px-2 rounded-lg text-xs font-semibold whitespace-nowrap truncate transition cursor-pointer ${
+                        sourceFilter === 'curated'
+                          ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      Chọn lọc
+                    </button>
                   </div>
                 </div>
               </div>
@@ -809,14 +803,14 @@ export function GrammarPractice({
 
               <div className="flex flex-wrap items-center gap-2">
                 {/* Compact Input Mode Toggle: Chọn thẻ | Gõ tay */}
-                <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F7F3EA] border border-[#DDD4C3]">
+                <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--surface-subtle)]">
                   <button
                     type="button"
                     onClick={() => handleChangeInputMode('tiles')}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
+                    className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
                       inputMode === 'tiles'
-                        ? 'bg-[#1F1C18] text-[#FFFDF9]'
-                        : 'text-[#5B554C] hover:text-[#1F1C18]'
+                        ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
                     <Puzzle className="w-3.5 h-3.5" />
@@ -825,10 +819,10 @@ export function GrammarPractice({
                   <button
                     type="button"
                     onClick={() => handleChangeInputMode('typing')}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
+                    className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
                       inputMode === 'typing'
-                        ? 'bg-[#1F1C18] text-[#FFFDF9]'
-                        : 'text-[#5B554C] hover:text-[#1F1C18]'
+                        ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
                     <Keyboard className="w-3.5 h-3.5" />

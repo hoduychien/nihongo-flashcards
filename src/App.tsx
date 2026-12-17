@@ -743,12 +743,8 @@ export function App() {
           )}
         </main>
 
-        <footer className="border-t border-[#DDD4C3] py-5 px-4 text-center text-xs text-[#8A8275] bg-[#FFFDF9]/50">
-          <span className="font-mincho font-semibold text-[#5B554C]">Nihongo Studio</span>
-          <span className="mx-2 text-[#CBBFA9]">•</span>
-          <span className="font-mincho">日本語の学び舎</span>
-          <span className="mx-2 text-[#CBBFA9]">—</span>
-          <span className="font-mincho text-[#5B554C]">一歩ずつ、毎日少しずつ</span>
+        <footer className="py-6 px-4 text-center text-xs text-[var(--ink-tertiary)]">
+          Nihongo Studio
         </footer>
       </div>
 

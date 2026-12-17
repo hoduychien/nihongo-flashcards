@@ -208,113 +208,110 @@ export function FlashcardDeck({
             isFlipped ? 'rotate-y-180' : ''
           }`}
         >
-          {/* FRONT — Japanese Washi Karuta Stationery Card */}
-          <div className="absolute inset-0 backface-hidden rounded-3xl washi-karuta bg-kumiko p-7 sm:p-10 flex flex-col items-center justify-between">
+          {/* FRONT — Clean Apple Elevated Card */}
+          <div className="absolute inset-0 backface-hidden rounded-3xl apple-card p-7 sm:p-10 flex flex-col items-center justify-between">
             <div className="w-full flex items-center justify-between">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8A8275] flex items-center gap-2">
-                <span className="jp-hanko text-[10px] font-bold leading-none px-1 py-0.5 rounded-[2px]">
-                  表
-                </span>
-                Mặt trước • Nhấn để lật
+              <span className="text-xs font-medium text-[var(--ink-tertiary)]">
+                Mặt trước · Chạm để lật
               </span>
               <button
                 onClick={(e) => {
                   e.stopPropagation()
                   speakJapanese(currentHiragana || current.kanji, slowMode ? 0.7 : 0.95)
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F7F3EA] hover:bg-[#FBF4E4] text-[#1F3A5F] text-xs font-semibold border border-[#DDD4C3] transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] text-xs font-medium transition cursor-pointer"
               >
-                <Volume2 className="w-4 h-4" />
+                <Volume2 className="w-3.5 h-3.5" />
                 Nghe (A)
               </button>
             </div>
 
             <div className="flex flex-col items-center text-center my-auto">
               {showIllustration && (
-                <div className="w-24 h-24 rounded-full bg-[#F3ECE0]/80 flex items-center justify-center mb-5">
-                  <StickerImage sticker={current.sticker} alt={current.meaning} size="xl" />
+                <div className="w-20 h-20 rounded-2xl bg-[var(--surface-subtle)] flex items-center justify-center mb-5">
+                  <StickerImage sticker={current.sticker} alt={current.meaning} size="lg" />
                 </div>
               )}
-              <div className="font-mincho text-4xl sm:text-5xl font-bold text-[#1F1C18] tracking-wide mb-2">
+              <div className="font-jp text-4xl sm:text-5xl font-bold text-[var(--ink-primary)] tracking-tight mb-2">
                 {current.kanji}
               </div>
               {currentHiragana && currentHiragana !== current.kanji && (
-                <div className="font-jp text-lg text-[#5B554C] font-medium">
+                <div className="font-jp text-lg text-[var(--ink-secondary)] font-medium">
                   {currentHiragana}
                 </div>
               )}
               {showRomaji && currentRomaji && (
-                <div className="text-sm text-[#8A8275] font-medium mt-1">
+                <div className="text-sm text-[var(--ink-tertiary)] mt-1">
                   {currentRomaji}
                 </div>
               )}
             </div>
 
-            <div className="text-xs text-[#8A8275] flex items-center gap-1.5">
+            <div className="text-xs text-[var(--ink-tertiary)] flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5" />
-              Nhấn Space hoặc chạm vào thẻ để xem nghĩa & ví dụ ngữ pháp
+              Nhấn Space hoặc chạm thẻ để xem nghĩa
             </div>
           </div>
 
-          {/* BACK — Vermilion-accented Washi Back */}
-          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl washi-karuta border-[#C83E2B]/40 p-6 sm:p-8 flex flex-col justify-between">
+          {/* BACK — Clean Apple Card Back */}
+          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl apple-card p-6 sm:p-8 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-3">
                 {showIllustration && (
                   <StickerImage sticker={current.sticker} alt={current.meaning} size="sm" />
                 )}
                 <div>
-                  <div className="font-mincho font-bold text-lg text-[#1F1C18] leading-tight">
+                  <div className="font-jp font-bold text-lg text-[var(--ink-primary)] leading-tight">
                     {current.kanji}
                   </div>
-                  <div className="font-jp text-xs text-[#5B554C]">
+                  <div className="font-jp text-xs text-[var(--ink-secondary)]">
                     {currentHiragana}
                     {showRomaji && currentRomaji ? ` (${currentRomaji})` : ''}
                   </div>
                 </div>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded bg-[#FBF4E4] text-[#8E5D12] border border-[#E9D5A3]">
+              <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
                 {current.example.grammarPoint}
               </span>
             </div>
 
             <div className="text-center my-3">
-              <div className="text-[11px] uppercase tracking-[0.14em] text-[#8A8275] font-semibold mb-1">
+              <div className="text-xs text-[var(--ink-tertiary)] font-medium mb-1">
                 Nghĩa tiếng Việt
               </div>
-              <div className="font-display text-2xl sm:text-3xl font-bold text-[#C83E2B]">
+              <div className="font-display text-2xl sm:text-3xl font-bold text-[var(--accent)]">
                 {current.meaning}
               </div>
             </div>
 
-            <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-4">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#1F3A5F]">
-                  Ví dụ câu áp dụng ngữ pháp
+            <div className="rounded-2xl bg-[var(--surface-subtle)]/75 p-4 space-y-1">
+              <div className="flex items-center justify-between mb-1">
+                <span className="text-xs font-medium text-[var(--ink-tertiary)]">
+                  Ví dụ ngữ pháp
                 </span>
                 <button
                   onClick={(e) => {
                     e.stopPropagation()
                     speakJapanese(current.example.japanese, slowMode ? 0.7 : 0.95)
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F7F3EA] hover:bg-[#FBF4E4] text-[#1F3A5F] text-xs font-semibold transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--surface-card)] text-[var(--ink-primary)] text-xs font-medium shadow-2xs transition cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" />
                   Đọc câu
                 </button>
               </div>
-              <div className="font-jp text-base sm:text-lg font-semibold text-[#1F1C18]">
+              <div className="font-jp text-base sm:text-lg font-semibold text-[var(--ink-primary)]">
                 {current.example.japanese}
               </div>
-              <div className="font-jp text-xs text-[#5B554C] mt-0.5">
+              <div className="font-jp text-xs text-[var(--ink-secondary)]">
                 {current.example.reading}
               </div>
               {showRomaji && current.example.reading && (
-                <div className="text-[11px] italic text-[#8A8275] mt-0.5">
+                <div className="text-[11px] text-[var(--ink-tertiary)]">
                   {kanaToRomaji(current.example.reading)}
                 </div>
               )}
-              <div className="text-sm text-[#3D3831] mt-2 pt-2 border-t border-[#EFE9DC]">
+              <div className="text-sm text-[var(--ink-secondary)] mt-2 pt-2 border-t border-[var(--border-subtle)]">
                 {current.example.vietnamese}
               </div>
             </div>

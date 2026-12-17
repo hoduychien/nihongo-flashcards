@@ -127,23 +127,23 @@ export function HiraKataStudio({
   ]
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
       {/* Top Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#5B554C] hover:text-[#1F1C18] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
-          Quay lại Trang chủ
+          Trang chủ
         </button>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={onToggleVoice}
-            title="Đổi giọng đọc bản xứ Nhật (Nanami Nữ / Keita Nam)"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border bg-[#FFF7ED] border-[#FED7AA] text-[#9A3412] hover:bg-[#FFEDD5] transition cursor-pointer"
+            title="Đổi giọng đọc (Nanami Nữ / Keita Nam)"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--surface-card)] border border-[var(--border-default)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
           >
             <Volume2 className="w-3.5 h-3.5" />
             <span>{voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}</span>
@@ -153,59 +153,42 @@ export function HiraKataStudio({
             type="button"
             onClick={onToggleRomaji}
             aria-pressed={showRomaji}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
               showRomaji
-                ? 'bg-[#EEF5F0] border-[#BDD6C4] text-[#2F5238]'
-                : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#8A8275] hover:text-[#5B554C]'
+                ? 'bg-[var(--ink-primary)] border-[var(--ink-primary)] text-[var(--surface-card)]'
+                : 'bg-[var(--surface-card)] border-[var(--border-default)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             <Type className="w-3.5 h-3.5" />
             <span>Romaji</span>
-            <span
-              className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
-                showRomaji
-                  ? 'bg-[#2F5238]/10 text-[#2F5238]'
-                  : 'bg-[#DDD4C3]/70 text-[#5B554C]'
-              }`}
-            >
-              {showRomaji ? 'Bật' : 'Tắt'}
-            </span>
           </button>
         </div>
       </div>
 
       {/* Studio Header Card */}
-      <div className="relative overflow-hidden rounded-3xl bg-[#FFFDF9] bg-seigaiha border border-[#DDD4C3] shadow-[0_4px_20px_rgba(31,28,24,0.035)] mb-6">
-        <div className="h-[3px] w-full bg-gradient-to-r from-[#C83E2B] via-[#C83E2B]/65 to-[#1F3A5F]" />
-        <div className="p-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#FDF1EE] text-[#C83E2B] border border-[#F2C9C0]">
-                  Hiragana & Katakana
-                </span>
-                <span className="font-mincho text-xs text-[#8A8275]">五十音図</span>
-                <span className="text-xs text-[#5B554C] font-medium">
-                  • Đang chọn {activeChars.length} ký tự
-                </span>
-              </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1F1C18]">
-                Bảng chữ cái Hiragana & Katakana
-                <span className="font-mincho text-base sm:text-lg font-medium text-[#8A8275] ml-2.5">
-                  ひらがな・カタカナ
-                </span>
-              </h1>
+      <div className="apple-card rounded-2xl p-6 mb-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div className="text-xs font-medium text-[var(--ink-tertiary)] mb-1">
+              Đang chọn {activeChars.length} ký tự
             </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight">
+              Hiragana & Katakana
+            </h1>
+          </div>
 
           <div className="flex items-center gap-3 shrink-0">
             <div className="text-right">
-              <div className="text-xs font-semibold text-[#2F5238]">
+              <div className="text-xs font-semibold text-[var(--ink-primary)] tabular-nums">
                 Đã thuộc {masteredInPool}/{activeChars.length} ({poolPct}%)
               </div>
-              <div className="w-40 h-2 rounded-full bg-[#EFE9DC] overflow-hidden mt-1">
+              <div className="w-40 h-1.5 rounded-full bg-[var(--surface-subtle)] overflow-hidden mt-1.5">
                 <div
-                  className="h-full rounded-full bg-[#4A7C59] transition-all"
-                  style={{ width: `${poolPct}%` }}
+                  className="h-full rounded-full transition-all"
+                  style={{
+                    width: `${poolPct}%`,
+                    backgroundColor: poolPct === 100 ? 'var(--success)' : 'var(--accent)',
+                  }}
                 />
               </div>
             </div>
@@ -213,14 +196,14 @@ export function HiraKataStudio({
         </div>
 
         {/* Script & Group Filter Controls */}
-        <div className="mt-5 pt-4 border-t border-[#EFE9DC] flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-3">
           {/* Script Switcher */}
-          <div className="flex items-center gap-1 bg-[#F7F3EA] p-1 rounded-xl border border-[#DDD4C3]">
+          <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--surface-subtle)]">
             {(
               [
                 { id: 'hiragana', label: 'Hiragana (あ)' },
                 { id: 'katakana', label: 'Katakana (ア)' },
-                { id: 'both', label: 'Cả hai (Mix)' },
+                { id: 'both', label: 'Cả hai' },
               ] as const
             ).map((opt) => (
               <button
@@ -228,8 +211,8 @@ export function HiraKataStudio({
                 onClick={() => setScriptFilter(opt.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   scriptFilter === opt.id
-                    ? 'bg-[#1F3A5F] text-white shadow-2xs'
-                    : 'text-[#5B554C] hover:text-[#1F1C18]'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {opt.label}
@@ -336,7 +319,6 @@ export function HiraKataStudio({
               </button>
             )
           })}
-        </div>
         </div>
       </div>
 

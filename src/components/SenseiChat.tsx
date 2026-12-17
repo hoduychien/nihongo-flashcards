@@ -461,10 +461,10 @@ export function SenseiChat({
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? 'Đóng hỏi đáp' : 'Mở hỏi đáp Nihongo'}
         title={open ? 'Đóng' : 'Hỏi đáp kiến thức'}
-        className={`fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full shadow-[0_8px_24px_rgba(31,28,24,0.2)] flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
+        className={`fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
           open
-            ? 'bg-[#1F1C18] text-white'
-            : 'bg-[#C83E2B] hover:bg-[#A83020] text-white shadow-[0_8px_24px_rgba(217,79,61,0.32)]'
+            ? 'bg-[var(--ink-primary)] text-[var(--surface-card)] shadow-[var(--shadow-float)]'
+            : 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white shadow-[0_8px_24px_rgba(229,72,77,0.32)]'
         }`}
       >
         {open ? <X className="w-5 h-5" /> : <MessageCircle className="w-5 h-5" />}

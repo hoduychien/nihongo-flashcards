@@ -20,7 +20,7 @@ function SleekDropdownIndicator<T extends string>(
       <ChevronDown
         strokeWidth={1.75}
         className={`w-3.5 h-3.5 transition-transform duration-200 ease-out ${
-          isOpen ? 'rotate-180 text-[#1F3A5F]' : 'rotate-0 text-[#8A8275]'
+          isOpen ? 'rotate-180 text-[var(--ink-primary)]' : 'rotate-0 text-[var(--ink-tertiary)]'
         }`}
       />
     </components.DropdownIndicator>
@@ -63,8 +63,8 @@ export function AppSelect<T extends string = string>({
       flexWrap: 'nowrap',
       backgroundColor: 'var(--select-bg)',
       borderColor: state.isFocused ? 'var(--select-focus)' : 'var(--select-border)',
-      borderRadius: 6,
-      boxShadow: state.isFocused ? '0 0 0 2px var(--select-focus-ring)' : 'none',
+      borderRadius: 10,
+      boxShadow: state.isFocused ? '0 0 0 3px var(--select-focus-ring)' : 'none',
       cursor: 'pointer',
       fontSize: 'calc(12px * var(--font-scale, 1))',
       fontWeight: 600,
@@ -112,7 +112,7 @@ export function AppSelect<T extends string = string>({
       ...base,
       backgroundColor: 'var(--select-menu-bg)',
       border: '1px solid var(--select-border)',
-      borderRadius: 8,
+      borderRadius: 12,
       boxShadow: 'var(--select-menu-shadow)',
       overflow: 'hidden',
       marginTop: 6,
@@ -165,7 +165,7 @@ export function AppSelect<T extends string = string>({
         <div className="flex items-center justify-between gap-2 min-w-0 w-full">
           <span className="truncate">{opt.label}</span>
           {opt.badge !== undefined && (
-            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#EFE9DC] text-[#5B554C] shrink-0">
+            <span className="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-[var(--surface-subtle)] text-[var(--ink-secondary)] shrink-0">
               {opt.badge}
             </span>
           )}

@@ -297,14 +297,14 @@ export function QuizMode({
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Input Mode Toggle: Choice vs Keyboard Typing */}
-          <div className="flex items-center gap-1 bg-[#FFFDF9] p-1 rounded-xl border border-[#DDD4C3]">
+          <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--surface-subtle)]">
             <button
               type="button"
               onClick={() => restart(undefined, 'choice')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                 inputMode === 'choice'
-                  ? 'bg-[#C83E2B] text-white'
-                  : 'text-[#5B554C] hover:text-[#1F1C18]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               <ListChecks className="w-3.5 h-3.5" />
@@ -313,10 +313,10 @@ export function QuizMode({
             <button
               type="button"
               onClick={() => restart(undefined, 'typing')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                 inputMode === 'typing'
-                  ? 'bg-[#C83E2B] text-white'
-                  : 'text-[#5B554C] hover:text-[#1F1C18]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               <Keyboard className="w-3.5 h-3.5" />
@@ -325,14 +325,14 @@ export function QuizMode({
           </div>
 
           {/* Direction Toggle */}
-          <div className="flex items-center gap-1 bg-[#FFFDF9] p-1 rounded-xl border border-[#DDD4C3]">
+          <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--surface-subtle)]">
             <button
               type="button"
               onClick={() => restart('jp-to-vi')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                 direction === 'jp-to-vi'
-                  ? 'bg-[#1F3A5F] text-white'
-                  : 'text-[#5B554C] hover:text-[#1F1C18]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               Nhật → Việt
@@ -340,10 +340,10 @@ export function QuizMode({
             <button
               type="button"
               onClick={() => restart('vi-to-jp')}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                 direction === 'vi-to-jp'
-                  ? 'bg-[#1F3A5F] text-white'
-                  : 'text-[#5B554C] hover:text-[#1F1C18]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               Việt → Nhật

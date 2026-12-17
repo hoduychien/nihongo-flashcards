@@ -42,24 +42,25 @@ export function SettingsPanel({
     <div
       role="dialog"
       aria-label="Cài đặt hiển thị"
-      className="absolute right-0 top-full mt-2 z-40 w-[276px] max-w-[calc(100vw-2rem)] rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] shadow-[0_12px_32px_rgba(31,28,24,0.12)] p-3.5 space-y-3"
+      className="absolute right-0 top-full mt-2 z-40 w-[276px] max-w-[calc(100vw-2rem)] rounded-2xl bg-[var(--surface-card)] border border-[var(--border-default)] shadow-[var(--shadow-float)] p-4 space-y-3.5"
+      style={{ animation: 'selectMenuIn 150ms cubic-bezier(0.16, 1, 0.3, 1)' }}
     >
       {/* Font Size */}
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-[#1F1C18]">Cỡ chữ</span>
+          <span className="text-xs font-semibold text-[var(--ink-primary)]">Cỡ chữ</span>
           <div className="flex items-center gap-1.5">
             {fontScale !== DEFAULT_FONT_SCALE && (
               <button
                 type="button"
                 onClick={() => onChangeFontScale(DEFAULT_FONT_SCALE)}
                 title="Đặt lại 100%"
-                className="p-1 rounded-lg text-[#8A8275] hover:text-[#C83E2B] hover:bg-[#F7F3EA] transition cursor-pointer"
+                className="p-1 rounded-lg text-[var(--ink-tertiary)] hover:text-[var(--accent)] hover:bg-[var(--surface-subtle)] transition cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
               </button>
             )}
-            <span className="text-xs font-bold text-[#1F1C18] tabular-nums">
+            <span className="text-xs font-semibold text-[var(--ink-primary)] tabular-nums">
               {fontScale}%
             </span>
           </div>
@@ -71,7 +72,7 @@ export function SettingsPanel({
             onClick={() => onChangeFontScale(fontScale - FONT_SCALE_STEP)}
             disabled={!canDecrease}
             aria-label="Giảm cỡ chữ"
-            className="w-7 h-7 rounded-lg bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-[#1F1C18] font-bold text-[11px] flex items-center justify-center transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+            className="w-7 h-7 rounded-lg bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] font-semibold text-[11px] flex items-center justify-center transition cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed shrink-0"
           >
             A−
           </button>
@@ -92,27 +93,27 @@ export function SettingsPanel({
             onClick={() => onChangeFontScale(fontScale + FONT_SCALE_STEP)}
             disabled={!canIncrease}
             aria-label="Tăng cỡ chữ"
-            className="w-7 h-7 rounded-lg bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-[#1F1C18] font-bold text-xs flex items-center justify-center transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+            className="w-7 h-7 rounded-lg bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] font-semibold text-xs flex items-center justify-center transition cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed shrink-0"
           >
             A+
           </button>
         </div>
       </div>
 
-      <div className="border-t border-[#EAE2D3]" />
+      <div className="border-t border-[var(--border-subtle)]" />
 
-      {/* Theme & Voice (compact inline segmented controls) */}
+      {/* Theme & Voice */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs font-semibold text-[#1F1C18]">Giao diện</span>
-          <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F7F3EA] border border-[#E5DEC9]">
+          <span className="text-xs font-medium text-[var(--ink-secondary)]">Giao diện</span>
+          <div className="inline-flex items-center p-0.5 rounded-lg bg-[var(--surface-subtle)]">
             <button
               type="button"
               onClick={() => onSelectTheme('light')}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer ${
                 theme === 'light'
-                  ? 'bg-[#1F1C18] text-[#FFFDF9]'
-                  : 'text-[#5B554C] hover:text-[#1F1C18]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                  : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               <Sun className="w-3 h-3" />
@@ -121,10 +122,10 @@ export function SettingsPanel({
             <button
               type="button"
               onClick={() => onSelectTheme('dark')}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer ${
                 theme === 'dark'
-                  ? 'bg-[#1F1C18] text-[#FFFDF9]'
-                  : 'text-[#5B554C] hover:text-[#1F1C18]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                  : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               <Moon className="w-3 h-3" />
@@ -134,16 +135,16 @@ export function SettingsPanel({
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs font-semibold text-[#1F1C18]">Giọng đọc</span>
-          <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F7F3EA] border border-[#E5DEC9]">
+          <span className="text-xs font-medium text-[var(--ink-secondary)]">Giọng đọc</span>
+          <div className="inline-flex items-center p-0.5 rounded-lg bg-[var(--surface-subtle)]">
             <button
               type="button"
               onClick={() => onSelectVoice('nanami')}
               title="Nanami (Nữ)"
               className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer ${
                 voice === 'nanami'
-                  ? 'bg-[#1F1C18] text-[#FFFDF9]'
-                  : 'text-[#5B554C] hover:text-[#1F1C18]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                  : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               Nữ
@@ -154,8 +155,8 @@ export function SettingsPanel({
               title="Keita (Nam)"
               className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer ${
                 voice === 'keita'
-                  ? 'bg-[#1F1C18] text-[#FFFDF9]'
-                  : 'text-[#5B554C] hover:text-[#1F1C18]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                  : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               Nam
@@ -164,19 +165,19 @@ export function SettingsPanel({
         </div>
       </div>
 
-      <div className="border-t border-[#EAE2D3]" />
+      <div className="border-t border-[var(--border-subtle)]" />
 
       {/* Display Toggles */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs font-semibold text-[#1F1C18]">Phiên âm Romaji</span>
+          <span className="text-xs font-medium text-[var(--ink-secondary)]">Phiên âm Romaji</span>
           <button
             type="button"
             role="switch"
             aria-checked={showRomaji}
             onClick={onToggleRomaji}
             className={`relative w-9 h-5 rounded-full transition-colors cursor-pointer shrink-0 ${
-              showRomaji ? 'bg-[#3F6A4A]' : 'bg-[#DDD4C3]'
+              showRomaji ? 'bg-[var(--accent)]' : 'bg-[var(--border-strong)]'
             }`}
           >
             <span
@@ -188,14 +189,14 @@ export function SettingsPanel({
         </div>
 
         <div className="flex items-center justify-between gap-3">
-          <span className="text-xs font-semibold text-[#1F1C18]">Hình minh họa</span>
+          <span className="text-xs font-medium text-[var(--ink-secondary)]">Hình minh họa</span>
           <button
             type="button"
             role="switch"
             aria-checked={showIllustration}
             onClick={onToggleIllustration}
             className={`relative w-9 h-5 rounded-full transition-colors cursor-pointer shrink-0 ${
-              showIllustration ? 'bg-[#1F3A5F]' : 'bg-[#DDD4C3]'
+              showIllustration ? 'bg-[var(--accent)]' : 'bg-[var(--border-strong)]'
             }`}
           >
             <span

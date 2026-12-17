@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nihongo Studio — 日本語の学び舎 • Học Tiếng Nhật</title>
+    <title>Nihongo Studio — Học Tiếng Nhật</title>
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#F7F3EA" />
+    <meta name="theme-color" content="#F5F5F7" />
     <script>
       (function () {
         try {
@@ -21,7 +21,7 @@
           if (dark) {
             document.documentElement.classList.add('dark');
             var meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', '#141210');
+            if (meta) meta.setAttribute('content', '#0D0D0F');
           }
           var displayRaw = localStorage.getItem('nihongo_studio_display_settings_v1');
           if (displayRaw) {
@@ -44,7 +44,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F7F3EA] text-[#1F1C18] antialiased selection:bg-[#C83E2B]/15 selection:text-[#9F2B1C]">
+  <body class="bg-[#F5F5F7] text-[#1D1D1F] antialiased selection:bg-[#E5484D]/15 selection:text-[#E5484D]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
