@@ -523,16 +523,16 @@ export function KanjiStudio({
             )}
 
             {/* Prev / Next Navigation */}
-            <div className="flex items-center justify-between pt-4 border-t border-[#EFE9DC]">
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:items-center sm:justify-between pt-4 border-t border-[#EFE9DC]">
               <button
                 onClick={() => {
                   const prevIdx =
                     (detailIndex - 1 + filteredItems.length) % filteredItems.length
                   setDetailKanjiId(filteredItems[prevIdx].id)
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] text-xs font-semibold text-[#3D3831] cursor-pointer"
+                className="w-full sm:w-[10.5rem] min-h-10 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] text-xs font-semibold text-[#3D3831] whitespace-nowrap transition cursor-pointer"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4 shrink-0" />
                 Chữ trước
               </button>
               <button
@@ -540,10 +540,10 @@ export function KanjiStudio({
                   const nextIdx = (detailIndex + 1) % filteredItems.length
                   setDetailKanjiId(filteredItems[nextIdx].id)
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-xs font-semibold text-white cursor-pointer"
+                className="w-full sm:w-[10.5rem] min-h-10 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-xs font-semibold text-white whitespace-nowrap transition cursor-pointer"
               >
                 Chữ tiếp theo
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4 shrink-0" />
               </button>
             </div>
           </div>
@@ -730,17 +730,17 @@ function AddKanjiModal({
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 pt-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:justify-end pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-sm text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
+              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-medium text-[#5B554C] bg-[#F7F3EA]/70 hover:bg-[#EFE9DC] whitespace-nowrap transition cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#C83E2B] text-white text-sm font-semibold cursor-pointer"
+              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
             >
               Lưu chữ Kanji
             </button>

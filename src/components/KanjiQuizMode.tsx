@@ -104,23 +104,23 @@ export function KanjiQuizMode({ items, onMarkMastered }: KanjiQuizModeProps) {
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 bg-[#FFFDF9] p-1 rounded-xl border border-[#DDD4C3]">
+        <div className="grid grid-cols-2 p-0.5 rounded-xl bg-[var(--surface-subtle)] w-full sm:w-auto">
           <button
             onClick={() => restart('kanji-to-meaning')}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
               direction === 'kanji-to-meaning'
-                ? 'bg-[#1F3A5F] text-white'
-                : 'text-[#5B554C] hover:text-[#1F1C18]'
+                ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
-            Kanji → Hán Việt / Nghĩa
+            Kanji → Nghĩa
           </button>
           <button
             onClick={() => restart('meaning-to-kanji')}
-            className={`px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
               direction === 'meaning-to-kanji'
-                ? 'bg-[#1F3A5F] text-white'
-                : 'text-[#5B554C] hover:text-[#1F1C18]'
+                ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             Nghĩa → Kanji

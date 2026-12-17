@@ -323,51 +323,50 @@ export function FlashcardDeck({
         </div>
       </div>
 
-      {/* Navigation & Mastery Pill Bar */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5">
+      {/* Navigation & Mastery Pill Bar — Symmetric Equal Sizing Across All Devices */}
+      <div className="mt-5 grid grid-cols-2 sm:grid-cols-[7.25rem_minmax(0,1fr)_minmax(0,1fr)_7.25rem] gap-2.5 items-stretch">
         <button
           onClick={goPrev}
-          className="apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] transition cursor-pointer"
+          className="order-3 sm:order-1 min-h-11 w-full apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
         >
-          <ChevronLeft className="w-4 h-4" />
-          Trước
+          <ChevronLeft className="w-4 h-4 shrink-0" />
+          <span>Trước</span>
         </button>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => {
-              onToggleMastered(current.id, false)
-              goNext()
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)]/15 text-[var(--accent)] text-sm font-semibold transition cursor-pointer"
-            title="Phím tắt: 1"
-          >
-            <XCircle className="w-4 h-4" />
-            <span>Chưa thuộc</span>
-          </button>
-          <button
-            onClick={() => {
-              onToggleMastered(current.id, true)
-              goNext()
-            }}
-            className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-semibold transition cursor-pointer ${
-              isCurrentMastered
-                ? 'bg-[var(--success)] text-white'
-                : 'bg-[var(--success-soft)] hover:bg-[var(--success)]/15 text-[var(--success)]'
-            }`}
-            title="Phím tắt: 2"
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            <span>{isCurrentMastered ? 'Đã thuộc ✓' : 'Đã thuộc'}</span>
-          </button>
-        </div>
+        <button
+          onClick={() => {
+            onToggleMastered(current.id, false)
+            goNext()
+          }}
+          className="order-1 sm:order-2 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)]/15 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+          title="Phím tắt: 1"
+        >
+          <XCircle className="w-4 h-4 shrink-0" />
+          <span>Chưa thuộc</span>
+        </button>
+
+        <button
+          onClick={() => {
+            onToggleMastered(current.id, true)
+            goNext()
+          }}
+          className={`order-2 sm:order-3 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
+            isCurrentMastered
+              ? 'bg-[var(--success)] text-white'
+              : 'bg-[var(--success-soft)] hover:bg-[var(--success)]/15 text-[var(--success)]'
+          }`}
+          title="Phím tắt: 2"
+        >
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <span>{isCurrentMastered ? 'Đã thuộc ✓' : 'Đã thuộc'}</span>
+        </button>
 
         <button
           onClick={goNext}
-          className="apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] transition cursor-pointer"
+          className="order-4 sm:order-4 min-h-11 w-full apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
         >
-          Tiếp
-          <ChevronRight className="w-4 h-4" />
+          <span>Tiếp</span>
+          <ChevronRight className="w-4 h-4 shrink-0" />
         </button>
       </div>
     </div>

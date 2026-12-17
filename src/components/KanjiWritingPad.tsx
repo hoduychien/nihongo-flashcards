@@ -577,7 +577,7 @@ export function KanjiWritingPad({
       {/* Top Practice Mode & iPad Tool Strip */}
       <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5 shadow-[0_2px_10px_rgba(31,28,24,0.03)]">
         {/* Mode switcher */}
-        <div className="flex items-center gap-1 bg-[#F7F3EA] p-1 rounded-xl border border-[#DDD4C3]">
+        <div className="grid grid-cols-2 gap-1 bg-[#F7F3EA] p-1 rounded-xl border border-[#DDD4C3] w-full sm:w-auto">
           <button
             type="button"
             onClick={() => {
@@ -585,13 +585,13 @@ export function KanjiWritingPad({
               setFeedback(null)
             }}
             disabled={!strokeData && !loadingStrokes}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
               effectiveMode === 'guided'
                 ? 'bg-[#1F3A5F] text-white shadow-2xs'
                 : 'text-[#5B554C] hover:text-[#1F1C18]'
             }`}
           >
-            <ListOrdered className="w-3.5 h-3.5" />
+            <ListOrdered className="w-3.5 h-3.5 shrink-0" />
             Tập từng nét
           </button>
           <button
@@ -600,13 +600,13 @@ export function KanjiWritingPad({
               setMode('freehand')
               setFeedback(null)
             }}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
               effectiveMode === 'freehand'
                 ? 'bg-[#1F3A5F] text-white shadow-2xs'
                 : 'text-[#5B554C] hover:text-[#1F1C18]'
             }`}
           >
-            <PenTool className="w-3.5 h-3.5" />
+            <PenTool className="w-3.5 h-3.5 shrink-0" />
             Viết tự do
           </button>
         </div>
@@ -995,18 +995,18 @@ export function KanjiWritingPad({
                     <CheckCircle2 className="w-4 h-4 text-[#4A7C59] shrink-0" />
                     <span className="truncate">Hoàn thành chữ「{current.kanji}」!</span>
                   </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="grid grid-cols-2 gap-1.5 shrink-0">
                     <button
                       type="button"
                       onClick={handleClearBoard}
-                      className="px-2.5 py-1 rounded-lg bg-[#FFFDF9] border border-[#BDD6C4] text-[11px] font-semibold text-[#2F5238] hover:bg-[#F7F3EA] cursor-pointer"
+                      className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#FFFDF9] border border-[#BDD6C4] text-[11px] font-semibold text-[#2F5238] hover:bg-[#F7F3EA] whitespace-nowrap cursor-pointer"
                     >
                       Viết lại
                     </button>
                     <button
                       type="button"
                       onClick={goNext}
-                      className="px-2.5 py-1 rounded-lg bg-[#3F6A4A] text-[11px] font-semibold text-white hover:bg-[#2F5238] cursor-pointer"
+                      className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#3F6A4A] border border-transparent text-[11px] font-semibold text-white hover:bg-[#2F5238] whitespace-nowrap cursor-pointer"
                     >
                       Chữ tiếp →
                     </button>
@@ -1061,13 +1061,13 @@ export function KanjiWritingPad({
                   </div>
 
                   {/* Brush size */}
-                  <div className="flex items-center gap-1 bg-[#FFFDF9] border border-[#DDD4C3] rounded-xl p-1">
+                  <div className="grid grid-cols-3 gap-1 bg-[#FFFDF9] border border-[#DDD4C3] rounded-xl p-1">
                     {(['sm', 'md', 'lg'] as BrushSizeKey[]).map((sz) => (
                       <button
                         key={sz}
                         type="button"
                         onClick={() => setBrushSize(sz)}
-                        className={`px-2 py-0.5 rounded-lg text-[11px] font-semibold transition cursor-pointer ${
+                        className={`inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
                           brushSize === sz
                             ? 'bg-[#1F1C18] text-white'
                             : 'text-[#5B554C] hover:bg-[#F7F3EA]'
@@ -1108,29 +1108,31 @@ export function KanjiWritingPad({
                     Xong 1 lượt
                   </button>
                 )}
-                <button
-                  type="button"
-                  onClick={handleUndo}
-                  disabled={effectiveMode === 'freehand' ? freeStrokes.length === 0 : guidedIndex === 0}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] border border-[#DDD4C3] text-xs font-semibold text-[#3D3831] transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-                  title="Hoàn tác nét vừa viết"
-                >
-                  <Undo2 className="w-3.5 h-3.5" />
-                  Hoàn tác
-                </button>
-                <button
-                  type="button"
-                  onClick={handleClearBoard}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#FDF1EE] border border-[#DDD4C3] hover:border-[#F2C9C0] text-xs font-semibold text-[#5B554C] hover:text-[#C83E2B] transition cursor-pointer"
-                  title="Xóa toàn bộ bảng"
-                >
-                  {effectiveMode === 'guided' ? (
-                    <RotateCcw className="w-3.5 h-3.5" />
-                  ) : (
-                    <Eraser className="w-3.5 h-3.5" />
-                  )}
-                  Xóa
-                </button>
+                <div className="grid grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={handleUndo}
+                    disabled={effectiveMode === 'freehand' ? freeStrokes.length === 0 : guidedIndex === 0}
+                    className="inline-flex items-center justify-center gap-1 min-w-[5.5rem] px-2.5 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] border border-[#DDD4C3] text-xs font-semibold text-[#3D3831] whitespace-nowrap transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    title="Hoàn tác nét vừa viết"
+                  >
+                    <Undo2 className="w-3.5 h-3.5 shrink-0" />
+                    Hoàn tác
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleClearBoard}
+                    className="inline-flex items-center justify-center gap-1 min-w-[5.5rem] px-2.5 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#FDF1EE] border border-[#DDD4C3] hover:border-[#F2C9C0] text-xs font-semibold text-[#5B554C] hover:text-[#C83E2B] whitespace-nowrap transition cursor-pointer"
+                    title="Xóa toàn bộ bảng"
+                  >
+                    {effectiveMode === 'guided' ? (
+                      <RotateCcw className="w-3.5 h-3.5 shrink-0" />
+                    ) : (
+                      <Eraser className="w-3.5 h-3.5 shrink-0" />
+                    )}
+                    Xóa
+                  </button>
+                </div>
               </div>
             </div>
 
@@ -1267,18 +1269,18 @@ export function KanjiWritingPad({
               <button
                 type="button"
                 onClick={goPrev}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-xs font-semibold text-[#3D3831] transition cursor-pointer"
+                className="min-h-10 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-xs font-semibold text-[#3D3831] whitespace-nowrap transition cursor-pointer"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-4 h-4 shrink-0" />
                 Chữ trước
               </button>
               <button
                 type="button"
                 onClick={goNext}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#162B47] text-xs font-semibold text-white transition cursor-pointer"
+                className="min-h-10 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#162B47] border border-transparent text-xs font-semibold text-white whitespace-nowrap transition cursor-pointer"
               >
                 Chữ tiếp theo
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-4 h-4 shrink-0" />
               </button>
             </div>
           </div>

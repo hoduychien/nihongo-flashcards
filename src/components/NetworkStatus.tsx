@@ -102,23 +102,23 @@ export function NetworkStatus() {
           Kiểm tra lại Wi-Fi hoặc mạng của bạn. Bạn vẫn có thể tiếp tục ôn bài ở chế độ Offline — tiến độ sẽ tự đồng bộ khi có mạng lại.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-sm mx-auto">
           <button
             type="button"
             onClick={handleRetry}
             disabled={checking}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1F1C18] hover:bg-[#0F172A] text-white text-sm font-medium transition cursor-pointer disabled:opacity-60"
+            className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1F1C18] hover:bg-[#0F172A] text-white text-sm font-medium whitespace-nowrap transition cursor-pointer disabled:opacity-60"
           >
-            <RefreshCw className={`w-4 h-4 ${checking ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-4 h-4 shrink-0 ${checking ? 'animate-spin' : ''}`} />
             {checking ? 'Đang kiểm tra...' : 'Thử kết nối lại'}
           </button>
 
           <button
             type="button"
             onClick={() => setDismissedModal(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[#5B554C] hover:text-[#1F1C18] hover:bg-black/5 text-sm font-medium transition cursor-pointer"
+            className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-black/[0.04] text-[#5B554C] hover:text-[#1F1C18] hover:bg-black/10 text-sm font-medium whitespace-nowrap transition cursor-pointer"
           >
-            <BookOpen className="w-4 h-4" />
+            <BookOpen className="w-4 h-4 shrink-0" />
             Tiếp tục học Offline
           </button>
         </div>

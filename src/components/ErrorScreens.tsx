@@ -52,21 +52,21 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             Tiến độ học của bạn vẫn an toàn. Hãy thử tải lại trang hoặc quay về Trang chủ.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
+          <div className="grid grid-cols-2 gap-2.5 max-w-xs mx-auto">
             <button
               type="button"
               onClick={this.handleReload}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1F1C18] hover:bg-[#0F172A] text-white text-sm font-medium transition cursor-pointer"
+              className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1F1C18] hover:bg-[#0F172A] text-white text-sm font-medium whitespace-nowrap transition cursor-pointer"
             >
-              <RefreshCw className="w-4 h-4" />
+              <RefreshCw className="w-4 h-4 shrink-0" />
               Tải lại trang
             </button>
             <button
               type="button"
               onClick={this.handleGoHome}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[#5B554C] hover:text-[#1F1C18] hover:bg-black/5 text-sm font-medium transition cursor-pointer"
+              className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-black/[0.04] text-[#5B554C] hover:text-[#1F1C18] hover:bg-black/10 text-sm font-medium whitespace-nowrap transition cursor-pointer"
             >
-              <Home className="w-4 h-4" />
+              <Home className="w-4 h-4 shrink-0" />
               Về trang chủ
             </button>
           </div>
@@ -121,20 +121,28 @@ export function NotFoundView({
         <h1 className="text-xl sm:text-2xl font-bold text-[#1F1C18] mb-2">{title}</h1>
         <p className="text-sm text-[#5B554C] leading-relaxed mb-7">{description}</p>
 
-        <div className="flex flex-wrap items-center justify-center gap-2.5">
+        <div
+          className={
+            onGoBack
+              ? 'grid grid-cols-2 gap-2.5 max-w-xs mx-auto'
+              : 'flex justify-center'
+          }
+        >
           <button
             type="button"
             onClick={onGoHome}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1F1C18] hover:bg-[#0F172A] text-white text-sm font-medium transition cursor-pointer"
+            className={`min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1F1C18] hover:bg-[#0F172A] text-white text-sm font-medium whitespace-nowrap transition cursor-pointer ${
+              onGoBack ? 'w-full' : ''
+            }`}
           >
-            <Home className="w-4 h-4" />
+            <Home className="w-4 h-4 shrink-0" />
             Về Trang chủ
           </button>
           {onGoBack && (
             <button
               type="button"
               onClick={onGoBack}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[#5B554C] hover:text-[#1F1C18] hover:bg-black/5 text-sm font-medium transition cursor-pointer"
+              className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-black/[0.04] text-[#5B554C] hover:text-[#1F1C18] hover:bg-black/10 text-sm font-medium whitespace-nowrap transition cursor-pointer"
             >
               Quay lại
             </button>

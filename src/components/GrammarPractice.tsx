@@ -675,7 +675,7 @@ export function GrammarPractice({
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-[#FFFDF9] p-1 rounded-xl border border-[#DDD4C3]">
+          <div className="grid grid-cols-3 gap-0.5 bg-[var(--surface-subtle)] p-1 rounded-xl w-full sm:w-auto">
             {([10, 20, 0] as SessionLength[]).map((len) => (
               <button
                 key={len}
@@ -684,10 +684,10 @@ export function GrammarPractice({
                   setSessionLength(len)
                   restartRound(null)
                 }}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                className={`inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                   sessionLength === len
-                    ? 'bg-[#1F3A5F] text-white'
-                    : 'text-[#5B554C] hover:text-[#1F1C18]'
+                    ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {len === 0 ? `Tất cả (${fullPool.length})` : `${len} câu`}
@@ -731,24 +731,32 @@ export function GrammarPractice({
             {bestStreak >= 2 ? ` • Chuỗi đúng dài nhất: ${bestStreak}` : ''}.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div
+            className={
+              missedList.length > 0
+                ? 'grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md mx-auto'
+                : 'flex justify-center'
+            }
+          >
             {missedList.length > 0 && (
               <button
                 type="button"
                 onClick={() => restartRound(missedList)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-white text-sm font-semibold transition cursor-pointer"
+                className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
               >
-                <RotateCcw className="w-4 h-4" />
-                Ôn lại {missedList.length} câu làm sai
+                <RotateCcw className="w-4 h-4 shrink-0" />
+                Ôn lại {missedList.length} câu sai
               </button>
             )}
             <button
               type="button"
               onClick={() => restartRound(null)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-white text-sm font-semibold transition cursor-pointer"
+              className={`min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
+                missedList.length > 0 ? 'w-full' : ''
+              }`}
             >
-              <Shuffle className="w-4 h-4" />
-              Làm lượt mới (xáo trộn)
+              <Shuffle className="w-4 h-4 shrink-0" />
+              Làm lượt mới
             </button>
           </div>
         </div>
@@ -775,29 +783,29 @@ export function GrammarPractice({
 
               <div className="flex flex-wrap items-center gap-2">
                 {/* Compact Input Mode Toggle: Chọn thẻ | Gõ tay */}
-                <div className="inline-flex items-center p-0.5 rounded-xl bg-[var(--surface-subtle)]">
+                <div className="grid grid-cols-2 p-0.5 rounded-xl bg-[var(--surface-subtle)]">
                   <button
                     type="button"
                     onClick={() => handleChangeInputMode('tiles')}
-                    className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                       inputMode === 'tiles'
                         ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
-                    <Puzzle className="w-3.5 h-3.5" />
+                    <Puzzle className="w-3.5 h-3.5 shrink-0" />
                     Chọn thẻ
                   </button>
                   <button
                     type="button"
                     onClick={() => handleChangeInputMode('typing')}
-                    className={`inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                       inputMode === 'typing'
                         ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
-                    <Keyboard className="w-3.5 h-3.5" />
+                    <Keyboard className="w-3.5 h-3.5 shrink-0" />
                     Gõ tay
                   </button>
                 </div>
@@ -995,21 +1003,21 @@ export function GrammarPractice({
                           Chọn từ ({bankTiles.length - placedUids.length}/{bankTiles.length} còn lại)
                         </span>
                         {placedUids.length > 0 && (
-                          <div className="flex items-center gap-3">
+                          <div className="inline-grid grid-cols-2 gap-2">
                             <button
                               type="button"
                               onClick={handleUndo}
-                              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                              className="inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] whitespace-nowrap transition cursor-pointer"
                             >
-                              <Undo2 className="w-3.5 h-3.5" />
+                              <Undo2 className="w-3.5 h-3.5 shrink-0" />
                               Hoàn tác
                             </button>
                             <button
                               type="button"
                               onClick={handleClear}
-                              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--accent)] cursor-pointer"
+                              className="inline-flex items-center justify-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--accent)] hover:bg-[var(--accent-soft)] whitespace-nowrap transition cursor-pointer"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-3.5 h-3.5 shrink-0" />
                               Xóa hết
                             </button>
                           </div>
@@ -1040,8 +1048,8 @@ export function GrammarPractice({
                   )}
 
                   {/* Action Controls (Before Checking) */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--border-subtle)]">
-                    <div className="flex items-center gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[var(--border-subtle)]">
+                    <div className="grid grid-cols-2 gap-2 w-full sm:w-auto">
                       <button
                         type="button"
                         onClick={handleHint}
@@ -1050,15 +1058,15 @@ export function GrammarPractice({
                             ? usedHintCount >= currentQuestion.chunks.length
                             : placedUids.length >= bankTiles.length
                         }
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium text-[var(--ink-secondary)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] transition cursor-pointer disabled:opacity-45 disabled:cursor-default"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-9 px-3.5 py-2 rounded-full text-xs font-medium text-[var(--ink-secondary)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer disabled:opacity-45 disabled:cursor-default"
                       >
-                        <Lightbulb className="w-3.5 h-3.5" />
+                        <Lightbulb className="w-3.5 h-3.5 shrink-0" />
                         Gợi ý{usedHintCount > 0 ? ` (${usedHintCount})` : ''}
                       </button>
                       <button
                         type="button"
                         onClick={handleRevealAnswer}
-                        className="px-3.5 py-2 rounded-full text-xs font-medium text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer"
+                        className="inline-flex items-center justify-center min-h-9 px-3.5 py-2 rounded-full text-xs font-medium text-[var(--ink-secondary)] bg-[var(--surface-subtle)]/65 hover:bg-[var(--surface-hover)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
                       >
                         Xem đáp án
                       </button>
@@ -1072,7 +1080,7 @@ export function GrammarPractice({
                           ? !typedAnswer.trim()
                           : placedUids.length < bankTiles.length
                       }
-                      className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-35 text-white text-sm font-semibold transition cursor-pointer disabled:cursor-not-allowed shadow-xs"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-10 w-full sm:w-auto px-6 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-35 text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer disabled:cursor-not-allowed shadow-xs"
                     >
                       Kiểm tra
                       <CornerDownLeft className="w-3.5 h-3.5 opacity-85" />

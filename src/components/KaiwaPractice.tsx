@@ -158,20 +158,22 @@ export function KaiwaPractice({ kaiwa, showRomaji = true }: KaiwaPracticeProps) 
             >
               Tốc độ: {slowMode ? '0.75x (Chậm)' : '1.0x'}
             </button>
-            <button
-              onClick={() => setShowReading((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F7F3EA] border border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] cursor-pointer"
-            >
-              {showReading ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-              Hiragana
-            </button>
-            <button
-              onClick={() => setShowVietnamese((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F7F3EA] border border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] cursor-pointer"
-            >
-              {showVietnamese ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-              Dịch Việt
-            </button>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => setShowReading((v) => !v)}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F7F3EA] border border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] whitespace-nowrap transition cursor-pointer"
+              >
+                {showReading ? <Eye className="w-3.5 h-3.5 shrink-0" /> : <EyeOff className="w-3.5 h-3.5 shrink-0" />}
+                Hiragana
+              </button>
+              <button
+                onClick={() => setShowVietnamese((v) => !v)}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F7F3EA] border border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] whitespace-nowrap transition cursor-pointer"
+              >
+                {showVietnamese ? <Eye className="w-3.5 h-3.5 shrink-0" /> : <EyeOff className="w-3.5 h-3.5 shrink-0" />}
+                Dịch Việt
+              </button>
+            </div>
           </div>
 
           {/* Role-play Selector */}

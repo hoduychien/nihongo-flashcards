@@ -124,33 +124,35 @@ export function LessonWorkspace({
           {topic.title}
         </button>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          {topic.lessons.length > 1 && (
+            <div className="w-full sm:w-auto sm:order-2">
+              <AppSelect
+                ariaLabel="Chuyển bài học nhanh"
+                value={lesson.id}
+                minWidth={205}
+                placeholder="Chọn bài..."
+                options={topic.lessons.map((l) => ({
+                  value: l.id,
+                  label: l.subtitle ? `${l.title} — ${l.subtitle}` : l.title,
+                  badge: `${l.vocab.length} từ`,
+                }))}
+                onChange={(nextId) => onSelectLesson(nextId)}
+              />
+            </div>
+          )}
           {prevLesson && (
             <button
               onClick={() => onSelectLesson(prevLesson.id)}
-              className="px-3.5 py-2 rounded-full apple-card hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
+              className="sm:order-1 flex-1 sm:flex-none min-w-[6.75rem] h-[38px] inline-flex items-center justify-center px-3.5 rounded-full apple-card hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
             >
               ← {prevLesson.title}
             </button>
           )}
-          {topic.lessons.length > 1 && (
-            <AppSelect
-              ariaLabel="Chuyển bài học nhanh"
-              value={lesson.id}
-              minWidth={205}
-              placeholder="Chọn bài..."
-              options={topic.lessons.map((l) => ({
-                value: l.id,
-                label: l.subtitle ? `${l.title} — ${l.subtitle}` : l.title,
-                badge: `${l.vocab.length} từ`,
-              }))}
-              onChange={(nextId) => onSelectLesson(nextId)}
-            />
-          )}
           {nextLesson && (
             <button
               onClick={() => onSelectLesson(nextLesson.id)}
-              className="px-3.5 py-2 rounded-full apple-card hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
+              className="sm:order-3 flex-1 sm:flex-none min-w-[6.75rem] h-[38px] inline-flex items-center justify-center px-3.5 rounded-full apple-card hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
             >
               {nextLesson.title} →
             </button>
@@ -253,7 +255,7 @@ export function LessonWorkspace({
               />
             </div>
 
-            <div className="inline-flex items-center p-1 rounded-full bg-[var(--surface-subtle)] self-start sm:self-auto">
+            <div className="grid grid-cols-3 p-1 rounded-full bg-[var(--surface-subtle)] w-full sm:w-auto">
               {(
                 [
                   { id: 'all', label: `Tất cả (${lesson.vocab.length})` },
@@ -265,14 +267,14 @@ export function LessonWorkspace({
                   key={f.id}
                   type="button"
                   onClick={() => setVocabFilter(f.id)}
-                  className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                     vocabFilter === f.id
                       ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
-                  {f.id === 'bookmarked' && <Bookmark className="w-3 h-3" />}
-                  {f.label}
+                  {f.id === 'bookmarked' && <Bookmark className="w-3 h-3 shrink-0" />}
+                  <span className="truncate">{f.label}</span>
                 </button>
               ))}
             </div>

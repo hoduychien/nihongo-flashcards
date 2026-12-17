@@ -330,14 +330,14 @@ export function TopicDetail({
 
         {/* Clean Action Pills + Floating Pill Search */}
         <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             {nextLessonToStudy && (
               <button
                 type="button"
                 onClick={() => onSelectLesson(nextLessonToStudy.id)}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition cursor-pointer shadow-sm"
+                className="col-span-2 sm:col-span-1 min-h-10 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer shadow-sm"
               >
-                <Play className="w-3.5 h-3.5 fill-current" />
+                <Play className="w-3.5 h-3.5 fill-current shrink-0" />
                 <span>Học tiếp · {nextLessonToStudy.title}</span>
               </button>
             )}
@@ -349,13 +349,13 @@ export function TopicDetail({
                   setActiveView((v) => (v === 'grammar-summary' ? 'lessons' : 'grammar-summary'))
                   setSearchQuery('')
                 }}
-                className={`inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium transition cursor-pointer ${
+                className={`min-h-10 sm:min-w-[7.5rem] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium whitespace-nowrap transition cursor-pointer ${
                   activeView === 'grammar-summary'
                     ? 'bg-[var(--ink-primary)] text-[var(--surface-card)]'
                     : 'apple-card text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]'
                 }`}
               >
-                <GraduationCap className="w-4 h-4" />
+                <GraduationCap className="w-4 h-4 shrink-0" />
                 <span>Ngữ pháp ({totalGrammar})</span>
               </button>
             )}
@@ -364,9 +364,9 @@ export function TopicDetail({
               <button
                 type="button"
                 onClick={onOpenGrammarPractice}
-                className="apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-[var(--ink-primary)] text-sm font-medium transition cursor-pointer"
+                className="min-h-10 sm:min-w-[7.5rem] apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-[var(--ink-primary)] text-sm font-medium whitespace-nowrap transition cursor-pointer"
               >
-                <Puzzle className="w-4 h-4 text-[var(--accent)]" />
+                <Puzzle className="w-4 h-4 text-[var(--accent)] shrink-0" />
                 <span>Ghép câu ({grammarExerciseCount})</span>
               </button>
             )}
@@ -375,9 +375,9 @@ export function TopicDetail({
               <button
                 type="button"
                 onClick={onOpenKanji}
-                className="apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-[var(--ink-primary)] text-sm font-medium transition cursor-pointer"
+                className="min-h-10 sm:min-w-[7.5rem] apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-[var(--ink-primary)] text-sm font-medium whitespace-nowrap transition cursor-pointer"
               >
-                <Languages className="w-4 h-4" />
+                <Languages className="w-4 h-4 shrink-0" />
                 <span>Kanji</span>
               </button>
             )}
@@ -385,9 +385,9 @@ export function TopicDetail({
             {onAddLesson && (
               <button
                 onClick={onAddLesson}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--ink-primary)] text-[var(--surface-card)] text-sm font-medium transition cursor-pointer"
+                className="min-h-10 sm:min-w-[7.5rem] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[var(--ink-primary)] text-[var(--surface-card)] text-sm font-medium whitespace-nowrap transition cursor-pointer"
               >
-                <Plus className="w-4 h-4" />
+                <Plus className="w-4 h-4 shrink-0" />
                 Thêm bài
               </button>
             )}

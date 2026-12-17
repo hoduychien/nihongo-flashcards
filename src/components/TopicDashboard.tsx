@@ -184,12 +184,18 @@ export function TopicDashboard({
             )}
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div
+            className={
+              resumeTarget
+                ? 'grid grid-cols-2 sm:inline-grid gap-2.5 w-full sm:w-auto'
+                : 'flex flex-wrap items-center gap-3'
+            }
+          >
             {resumeTarget ? (
               <button
                 type="button"
                 onClick={() => onContinueLesson(resumeTarget.topic.id, resumeTarget.lesson.id)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+                className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold shadow-sm whitespace-nowrap transition cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current shrink-0" />
                 <span>Tiếp tục bài học</span>
@@ -198,7 +204,7 @@ export function TopicDashboard({
               <button
                 type="button"
                 onClick={() => onSelectTopic(defaultTopic.id)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold shadow-sm transition cursor-pointer"
+                className="min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold shadow-sm whitespace-nowrap transition cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current shrink-0" />
                 <span>Bắt đầu · {defaultTopic.title}</span>
@@ -209,7 +215,7 @@ export function TopicDashboard({
               <button
                 type="button"
                 onClick={() => onSelectTopic(resumeTarget.topic.id)}
-                className="px-4 py-2.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] text-sm font-medium transition cursor-pointer"
+                className="w-full min-h-11 inline-flex items-center justify-center px-4 sm:px-5 py-2.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] text-sm font-medium whitespace-nowrap transition cursor-pointer"
               >
                 Xem danh sách bài
               </button>
@@ -243,28 +249,36 @@ export function TopicDashboard({
       </section>
 
       {/* Row 2: Clean Floating Pill Dock (Quick Tools — zero bulky cards) */}
-      <section className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2.5">
+      <section className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div
+          className={`grid grid-cols-1 ${
+            kanaTopic ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
+          } gap-2.5 flex-1`}
+        >
           {kanaTopic && (
             <button
               type="button"
               onClick={() => onSelectTopic(kanaTopic.id)}
-              className="group apple-card-interactive inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] cursor-pointer"
+              className="group apple-card-interactive min-h-11 w-full inline-flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap cursor-pointer"
             >
-              <Grid3X3 className="w-4 h-4 text-[var(--ink-tertiary)] group-hover:text-[var(--accent)] transition" />
-              <span>Hiragana & Katakana</span>
-              <span className="text-xs text-[var(--ink-tertiary)] tabular-nums">208</span>
+              <span className="inline-flex items-center gap-2 min-w-0">
+                <Grid3X3 className="w-4 h-4 text-[var(--ink-tertiary)] group-hover:text-[var(--accent)] transition shrink-0" />
+                <span className="truncate">Hiragana & Katakana</span>
+              </span>
+              <span className="text-xs text-[var(--ink-tertiary)] tabular-nums shrink-0">208</span>
             </button>
           )}
 
           <button
             type="button"
             onClick={() => onOpenGrammarPractice(null)}
-            className="group apple-card-interactive inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] cursor-pointer"
+            className="group apple-card-interactive min-h-11 w-full inline-flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap cursor-pointer"
           >
-            <Puzzle className="w-4 h-4 text-[var(--ink-tertiary)] group-hover:text-[var(--accent)] transition" />
-            <span>Luyện ghép câu</span>
-            <span className="text-xs text-[var(--ink-tertiary)] tabular-nums">
+            <span className="inline-flex items-center gap-2 min-w-0">
+              <Puzzle className="w-4 h-4 text-[var(--ink-tertiary)] group-hover:text-[var(--accent)] transition shrink-0" />
+              <span className="truncate">Luyện ghép câu</span>
+            </span>
+            <span className="text-xs text-[var(--ink-tertiary)] tabular-nums shrink-0">
               {totalGrammarCount.toLocaleString('vi-VN')}
             </span>
           </button>
@@ -272,42 +286,44 @@ export function TopicDashboard({
           <button
             type="button"
             onClick={() => onOpenKanji(null)}
-            className="group apple-card-interactive inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] cursor-pointer"
+            className="group apple-card-interactive min-h-11 w-full inline-flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap cursor-pointer"
           >
-            <Languages className="w-4 h-4 text-[var(--ink-tertiary)] group-hover:text-[var(--accent)] transition" />
-            <span>Kho Kanji</span>
-            <span className="text-xs text-[var(--ink-tertiary)] tabular-nums">{totalKanji}</span>
+            <span className="inline-flex items-center gap-2 min-w-0">
+              <Languages className="w-4 h-4 text-[var(--ink-tertiary)] group-hover:text-[var(--accent)] transition shrink-0" />
+              <span className="truncate">Kho Kanji</span>
+            </span>
+            <span className="text-xs text-[var(--ink-tertiary)] tabular-nums shrink-0">{totalKanji}</span>
           </button>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="inline-grid grid-cols-2 gap-1 self-end md:self-auto shrink-0">
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] whitespace-nowrap transition cursor-pointer"
             title="Nhập chủ đề từ file JSON"
           >
-            <Upload className="w-3.5 h-3.5" />
+            <Upload className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">Import</span>
           </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".json,application/json"
-            className="hidden"
-            onChange={handleFileChange}
-          />
 
           <button
             type="button"
             onClick={onExportTopics}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] whitespace-nowrap transition cursor-pointer"
             title="Xuất file JSON mẫu"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">Export</span>
           </button>
         </div>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".json,application/json"
+          className="hidden"
+          onChange={handleFileChange}
+        />
       </section>
 
       {/* Row 3: Curriculum by JLPT Level */}
@@ -442,16 +458,22 @@ export function TopicDashboard({
                           </div>
 
                           <div className="flex items-center justify-between gap-2 pt-1">
-                            <div className="flex items-center gap-2">
+                            <div
+                              className={
+                                !topic.hideKanji
+                                  ? 'inline-grid grid-cols-2 gap-2'
+                                  : 'flex items-center gap-2'
+                              }
+                            >
                               <button
                                 type="button"
                                 onClick={(e) => {
                                   e.stopPropagation()
                                   onOpenGrammarPractice(topic.id)
                                 }}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
+                                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
                               >
-                                <Puzzle className="w-3.5 h-3.5" />
+                                <Puzzle className="w-3.5 h-3.5 shrink-0" />
                                 Ghép câu
                               </button>
 
@@ -462,9 +484,9 @@ export function TopicDashboard({
                                     e.stopPropagation()
                                     onOpenKanji(topic.id)
                                   }}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
+                                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
                                 >
-                                  <Languages className="w-3.5 h-3.5" />
+                                  <Languages className="w-3.5 h-3.5 shrink-0" />
                                   Kanji
                                 </button>
                               )}

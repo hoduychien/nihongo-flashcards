@@ -86,17 +86,17 @@ export function AddLessonModal({ nextNumber, onClose, onSave }: AddLessonModalPr
               className="w-full px-3.5 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
             />
           </div>
-          <div className="flex items-center justify-end gap-2 pt-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:justify-end pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-sm font-medium text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
+              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-medium text-[#5B554C] bg-[#F7F3EA]/70 hover:bg-[#EFE9DC] whitespace-nowrap transition cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#1F3A5F] text-white text-sm font-semibold cursor-pointer"
+              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
             >
               Thêm bài học
             </button>
@@ -239,17 +239,17 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2 pt-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:flex sm:justify-end pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-sm font-medium text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
+              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-medium text-[#5B554C] bg-[#F7F3EA]/70 hover:bg-[#EFE9DC] whitespace-nowrap transition cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-[#C83E2B] text-white text-sm font-semibold cursor-pointer"
+              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
             >
               Lưu từ vựng
             </button>

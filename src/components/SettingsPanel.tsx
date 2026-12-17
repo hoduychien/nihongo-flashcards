@@ -106,29 +106,29 @@ export function SettingsPanel({
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs font-medium text-[var(--ink-secondary)]">Giao diện</span>
-          <div className="inline-flex items-center p-0.5 rounded-lg bg-[var(--surface-subtle)]">
+          <div className="grid grid-cols-2 w-[8.5rem] p-0.5 rounded-lg bg-[var(--surface-subtle)]">
             <button
               type="button"
               onClick={() => onSelectTheme('light')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
                 theme === 'light'
                   ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'
               }`}
             >
-              <Sun className="w-3 h-3" />
+              <Sun className="w-3 h-3 shrink-0" />
               Sáng
             </button>
             <button
               type="button"
               onClick={() => onSelectTheme('dark')}
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
                 theme === 'dark'
                   ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'
               }`}
             >
-              <Moon className="w-3 h-3" />
+              <Moon className="w-3 h-3 shrink-0" />
               Tối
             </button>
           </div>
@@ -136,12 +136,12 @@ export function SettingsPanel({
 
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs font-medium text-[var(--ink-secondary)]">Giọng đọc</span>
-          <div className="inline-flex items-center p-0.5 rounded-lg bg-[var(--surface-subtle)]">
+          <div className="grid grid-cols-2 w-[8.5rem] p-0.5 rounded-lg bg-[var(--surface-subtle)]">
             <button
               type="button"
               onClick={() => onSelectVoice('nanami')}
               title="Nanami (Nữ)"
-              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center justify-center py-1 rounded-md text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
                 voice === 'nanami'
                   ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'
@@ -153,7 +153,7 @@ export function SettingsPanel({
               type="button"
               onClick={() => onSelectVoice('keita')}
               title="Keita (Nam)"
-              className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center justify-center py-1 rounded-md text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
                 voice === 'keita'
                   ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'

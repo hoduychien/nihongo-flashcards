@@ -219,8 +219,8 @@ export function HiraKataStudio({
 
         {/* Compact Filter Card (Script + Groups + Rows) */}
         <div className="apple-card rounded-[22px] p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex items-center p-0.5 rounded-full bg-[var(--surface-subtle)]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="grid grid-cols-3 p-0.5 rounded-full bg-[var(--surface-subtle)] w-full sm:w-auto">
               {(
                 [
                   { id: 'hiragana', label: 'Hiragana (あ)' },
@@ -231,7 +231,7 @@ export function HiraKataStudio({
                 <button
                   key={opt.id}
                   onClick={() => setScriptFilter(opt.id)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
+                  className={`inline-flex items-center justify-center px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                     scriptFilter === opt.id
                       ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -242,7 +242,7 @@ export function HiraKataStudio({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="grid grid-cols-3 gap-1.5 w-full sm:w-auto">
               {(
                 [
                   { id: 'basic', label: 'Cơ bản (46)' },
@@ -255,14 +255,14 @@ export function HiraKataStudio({
                   <button
                     key={g.id}
                     onClick={() => toggleGroup(g.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition cursor-pointer ${
                       on
                         ? 'bg-[var(--ink-primary)] text-[var(--surface-card)]'
                         : 'bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
-                    {on && <Check className="w-3 h-3 stroke-[2.75]" />}
-                    {g.label}
+                    {on && <Check className="w-3 h-3 stroke-[2.75] shrink-0" />}
+                    <span className="truncate">{g.label}</span>
                   </button>
                 )
               })}
@@ -833,49 +833,48 @@ function KanaStudyDeck({
         </div>
       </div>
 
-      {/* Bottom Controls */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+      {/* Bottom Controls — Symmetric Equal Sizing Across All Devices */}
+      <div className="mt-5 grid grid-cols-2 sm:grid-cols-[7.25rem_minmax(0,1fr)_minmax(0,1fr)_7.25rem] gap-2.5 items-stretch">
         <button
           onClick={goPrev}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-sm font-semibold text-[#3D3831] cursor-pointer"
+          className="order-3 sm:order-1 min-h-11 w-full apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
         >
-          <ChevronLeft className="w-4 h-4" />
-          Trước
+          <ChevronLeft className="w-4 h-4 shrink-0" />
+          <span>Trước</span>
         </button>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => {
-              onToggleMastered(current.id, false)
-              goNext()
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FDF1EE] hover:bg-[#FAE3DC] text-[#9F2B1C] border border-[#F2C9C0] text-sm font-semibold cursor-pointer"
-          >
-            <XCircle className="w-4 h-4" />
-            Chưa thuộc
-          </button>
-          <button
-            onClick={() => {
-              onToggleMastered(current.id, true)
-              goNext()
-            }}
-            className={`inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer ${
-              isMastered
-                ? 'bg-[#3F6A4A] text-white'
-                : 'bg-[#EEF5F0] hover:bg-[#DCECE0] text-[#3F6A4A] border border-[#BDD6C4]'
-            }`}
-          >
-            <CheckCircle2 className="w-4 h-4" />
-            {isMastered ? 'Đã thuộc ✓' : 'Đã thuộc'}
-          </button>
-        </div>
+        <button
+          onClick={() => {
+            onToggleMastered(current.id, false)
+            goNext()
+          }}
+          className="order-1 sm:order-2 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)]/15 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+        >
+          <XCircle className="w-4 h-4 shrink-0" />
+          <span>Chưa thuộc</span>
+        </button>
+
+        <button
+          onClick={() => {
+            onToggleMastered(current.id, true)
+            goNext()
+          }}
+          className={`order-2 sm:order-3 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
+            isMastered
+              ? 'bg-[var(--success)] text-white'
+              : 'bg-[var(--success-soft)] hover:bg-[var(--success)]/15 text-[var(--success)]'
+          }`}
+        >
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <span>{isMastered ? 'Đã thuộc ✓' : 'Đã thuộc'}</span>
+        </button>
 
         <button
           onClick={goNext}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:bg-[#F7F3EA] text-sm font-semibold text-[#3D3831] cursor-pointer"
+          className="order-4 sm:order-4 min-h-11 w-full apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
         >
-          Tiếp
-          <ChevronRight className="w-4 h-4" />
+          <span>Tiếp</span>
+          <ChevronRight className="w-4 h-4 shrink-0" />
         </button>
       </div>
     </div>
@@ -1040,7 +1039,7 @@ function KanaQuizMode({
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 bg-[#FFFDF9] p-1 rounded-xl border border-[#DDD4C3]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-[var(--surface-subtle)] p-1 rounded-xl w-full sm:w-auto">
           {(
             [
               { id: 'kana-to-romaji', label: 'Kana → Romaji' },
@@ -1052,10 +1051,10 @@ function KanaQuizMode({
             <button
               key={m.id}
               onClick={() => restart(m.id)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${
+              className={`inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                 subMode === m.id
-                  ? 'bg-[#1F3A5F] text-white'
-                  : 'text-[#5B554C] hover:text-[#1F1C18]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
               {m.label}
