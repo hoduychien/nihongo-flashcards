@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
   CheckCircle2,
   CornerDownLeft,
   Flame,
   GraduationCap,
+  Keyboard,
   Lightbulb,
   Puzzle,
   RotateCcw,
@@ -26,6 +28,7 @@ import {
 import {
   buildGrammarExercisePool,
   checkAssembledSentence,
+  checkTypedSentence,
   normalizeSentenceForCompare,
   type GrammarExercise,
 } from '../utils/sentenceBuilder'
@@ -54,6 +57,18 @@ interface BankTile {
 
 type SessionLength = 10 | 20 | 30 | 50 | 0 // 0 = all
 type SourceFilter = 'all' | 'curated'
+type PracticeInputMode = 'tiles' | 'typing'
+
+const INPUT_MODE_STORAGE_KEY = 'nihongo_studio_grammar_input_mode_v1'
+
+function loadPracticeInputMode(): PracticeInputMode {
+  try {
+    const saved = localStorage.getItem(INPUT_MODE_STORAGE_KEY)
+    return saved === 'typing' ? 'typing' : 'tiles'
+  } catch {
+    return 'tiles'
+  }
+}
 
 function shuffleArray<T>(arr: T[]): T[] {
   const copy = [...arr]
@@ -100,6 +115,7 @@ export function GrammarPractice({
     mode === 'lesson' ? 10 : 20,
   )
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>('all')
+  const [inputMode, setInputMode] = useState<PracticeInputMode>(() => loadPracticeInputMode())
   const [seed, setSeed] = useState(0)
 
   // Sync if embedded lesson or route topic changes
@@ -114,18 +130,26 @@ export function GrammarPractice({
     setMissedList([])
     setRetryPool(null)
     setStatus(null)
+    setTypedAnswer('')
+    setOverriddenCorrect(false)
+    setDidReveal(false)
     setUsedHintCount(0)
   }, [initialTopicId, initialLessonNumber])
 
   const [retryPool, setRetryPool] = useState<GrammarExercise[] | null>(null)
   const [index, setIndex] = useState(0)
   const [placedUids, setPlacedUids] = useState<number[]>([])
+  const [typedAnswer, setTypedAnswer] = useState('')
+  const [overriddenCorrect, setOverriddenCorrect] = useState(false)
+  const [didReveal, setDidReveal] = useState(false)
   const [status, setStatus] = useState<'correct' | 'wrong' | null>(null)
   const [score, setScore] = useState(0)
   const [streak, setStreak] = useState(0)
   const [bestStreak, setBestStreak] = useState(0)
   const [missedList, setMissedList] = useState<GrammarExercise[]>([])
   const [usedHintCount, setUsedHintCount] = useState(0)
+
+  const inputRef = useRef<HTMLInputElement>(null)
 
   const topicMap = useMemo(() => {
     const map = new Map<string, Topic>()
@@ -279,12 +303,22 @@ export function GrammarPractice({
     return buildShuffledTiles(currentQuestion.chunks)
   }, [currentQuestion, seed])
 
-  // Reset placed tiles whenever question changes
+  // Reset placed tiles / typed answer whenever question changes
   useEffect(() => {
     setPlacedUids([])
+    setTypedAnswer('')
+    setOverriddenCorrect(false)
+    setDidReveal(false)
     setStatus(null)
     setUsedHintCount(0)
   }, [index, seed, retryPool])
+
+  // Auto-focus typing input when ready for next answer
+  useEffect(() => {
+    if (inputMode === 'typing' && status === null && currentQuestion) {
+      inputRef.current?.focus()
+    }
+  }, [inputMode, status, currentQuestion])
 
   // Prefetch audio for current & next sentence
   useEffect(() => {
@@ -306,12 +340,30 @@ export function GrammarPractice({
     setSeed((s) => s + 1)
     setIndex(0)
     setPlacedUids([])
+    setTypedAnswer('')
+    setOverriddenCorrect(false)
+    setDidReveal(false)
     setStatus(null)
     setScore(0)
     setStreak(0)
     setBestStreak(0)
     setMissedList([])
     setUsedHintCount(0)
+  }
+
+  const handleChangeInputMode = (nextMode: PracticeInputMode) => {
+    if (nextMode === inputMode) return
+    setInputMode(nextMode)
+    try {
+      localStorage.setItem(INPUT_MODE_STORAGE_KEY, nextMode)
+    } catch {
+      // Ignore storage quota errors
+    }
+    if (status === null) {
+      setPlacedUids([])
+      setTypedAnswer('')
+      setUsedHintCount(0)
+    }
   }
 
   const handleTopicChange = (nextTopicId: string) => {
@@ -345,8 +397,16 @@ export function GrammarPractice({
     setPlacedUids([])
   }
 
-  const handleHintNextTile = () => {
+  const handleHint = () => {
     if (status !== null || !currentQuestion) return
+
+    if (inputMode === 'typing') {
+      if (usedHintCount < currentQuestion.chunks.length) {
+        setUsedHintCount((c) => c + 1)
+      }
+      inputRef.current?.focus()
+      return
+    }
 
     const expected = currentQuestion.chunks
     // Find first index where user's placed tile diverges from canonical expected order
@@ -379,9 +439,20 @@ export function GrammarPractice({
   }
 
   const handleCheck = () => {
-    if (status !== null || !currentQuestion || placedTiles.length === 0) return
-    const assembled = placedTiles.map((t) => t.text)
-    const ok = checkAssembledSentence(assembled, currentQuestion)
+    if (status !== null || !currentQuestion) return
+
+    let ok = false
+    if (inputMode === 'typing') {
+      if (!typedAnswer.trim()) return
+      ok = checkTypedSentence(typedAnswer, currentQuestion).isCorrect
+    } else {
+      if (placedTiles.length === 0) return
+      const assembled = placedTiles.map((t) => t.text)
+      ok = checkAssembledSentence(assembled, currentQuestion)
+    }
+
+    setDidReveal(false)
+    setOverriddenCorrect(false)
     setStatus(ok ? 'correct' : 'wrong')
     if (ok) {
       setScore((s) => s + 1)
@@ -399,8 +470,23 @@ export function GrammarPractice({
     }
   }
 
+  const handleOverrideCorrect = () => {
+    if (status !== 'wrong' || !currentQuestion || didReveal) return
+    setStatus('correct')
+    setOverriddenCorrect(true)
+    setScore((s) => s + 1)
+    setStreak((st) => {
+      const next = st + 1
+      setBestStreak((b) => Math.max(b, next))
+      return next
+    })
+    setMissedList((prev) => prev.filter((m) => m.id !== currentQuestion.id))
+    speakJapanese(currentQuestion.reading || currentQuestion.japanese)
+  }
+
   const handleRevealAnswer = () => {
     if (status !== null || !currentQuestion) return
+    setDidReveal(true)
     setStatus('wrong')
     setStreak(0)
     setMissedList((prev) =>
@@ -413,10 +499,11 @@ export function GrammarPractice({
     setIndex((i) => i + 1)
   }
 
-  // Keyboard shortcuts: Backspace = undo tile; Enter = check or next
+  // Keyboard shortcuts: Backspace = undo tile (tile mode); Enter = check or next
   useEffect(() => {
     if (!currentQuestion) return
     const onKeyDown = (e: KeyboardEvent) => {
+      if (e.isComposing || e.keyCode === 229) return
       const target = e.target as HTMLElement | null
       if (
         target &&
@@ -426,14 +513,23 @@ export function GrammarPractice({
       ) {
         return
       }
-      if (e.key === 'Backspace' && status === null && placedUids.length > 0) {
+      if (
+        inputMode === 'tiles' &&
+        e.key === 'Backspace' &&
+        status === null &&
+        placedUids.length > 0
+      ) {
         e.preventDefault()
         setPlacedUids((prev) => prev.slice(0, -1))
       } else if (e.key === 'Enter') {
         if (status !== null) {
           e.preventDefault()
           setIndex((i) => i + 1)
-        } else if (placedUids.length === bankTiles.length && bankTiles.length > 0) {
+        } else if (
+          inputMode === 'tiles' &&
+          placedUids.length === bankTiles.length &&
+          bankTiles.length > 0
+        ) {
           e.preventDefault()
           handleCheck()
         }
@@ -694,8 +790,8 @@ export function GrammarPractice({
         /* Active Question Card */
         currentQuestion && (
           <div>
-            {/* Progress & Streak Bar */}
-            <div className="flex items-center justify-between gap-4 mb-3">
+            {/* Progress, Mode Switcher & Streak Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3">
               <div className="flex items-center gap-3 text-sm font-semibold text-[#5B554C]">
                 <span>
                   Câu <strong className="text-[#1F1C18]">{index + 1}</strong>/{questions.length}
@@ -711,7 +807,35 @@ export function GrammarPractice({
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                {/* Compact Input Mode Toggle: Chọn thẻ | Gõ tay */}
+                <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F7F3EA] border border-[#DDD4C3]">
+                  <button
+                    type="button"
+                    onClick={() => handleChangeInputMode('tiles')}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
+                      inputMode === 'tiles'
+                        ? 'bg-[#1F1C18] text-[#FFFDF9]'
+                        : 'text-[#5B554C] hover:text-[#1F1C18]'
+                    }`}
+                  >
+                    <Puzzle className="w-3.5 h-3.5" />
+                    Chọn thẻ
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleChangeInputMode('typing')}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${
+                      inputMode === 'typing'
+                        ? 'bg-[#1F1C18] text-[#FFFDF9]'
+                        : 'text-[#5B554C] hover:text-[#1F1C18]'
+                    }`}
+                  >
+                    <Keyboard className="w-3.5 h-3.5" />
+                    Gõ tay
+                  </button>
+                </div>
+
                 <span className="text-xs font-semibold text-[#3F6A4A]">
                   Đúng: {score}
                 </span>
@@ -771,110 +895,195 @@ export function GrammarPractice({
               {/* Vietnamese Prompt */}
               <div className="mb-4">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#8A8275] mb-1">
-                  Ghép thành câu tiếng Nhật tương ứng
+                  {inputMode === 'typing'
+                    ? 'Gõ câu tiếng Nhật tương ứng'
+                    : 'Ghép thành câu tiếng Nhật tương ứng'}
                 </div>
                 <h2 className="text-lg sm:text-xl font-bold text-[#1F1C18] leading-snug">
                   {currentQuestion.vietnamese}
                 </h2>
               </div>
 
-              {/* Answer Assembly Tray */}
-              <div
-                className={`min-h-[68px] rounded-2xl border-2 p-3 sm:p-3.5 mb-4 transition-colors flex flex-wrap items-center gap-2 ${
-                  status === 'correct'
-                    ? 'bg-[#EEF5F0] border-[#4A7C59]'
-                    : status === 'wrong'
-                      ? 'bg-[#FDF1EE] border-[#C83E2B]'
-                      : placedTiles.length > 0
-                        ? 'bg-[#F7F3EA] border-[#1F3A5F]/40'
-                        : 'bg-[#F7F3EA] border-dashed border-[#D1C6B3]'
-                }`}
-              >
-                {placedTiles.length === 0 ? (
-                  <span className="text-sm text-[#8A8275] select-none px-1">
-                    Nhấn vào các thẻ từ bên dưới theo đúng thứ tự ngữ pháp tiếng Nhật...
-                  </span>
-                ) : (
-                  placedTiles.map((tile) => (
-                    <button
-                      key={tile.uid}
-                      type="button"
+              {/* Answer Input Area: Tile Tray OR Manual Keyboard Input */}
+              {inputMode === 'typing' ? (
+                <div className="mb-4 space-y-2">
+                  <div className="relative">
+                    <input
+                      ref={inputRef}
+                      type="text"
+                      value={typedAnswer}
                       disabled={status !== null}
-                      onClick={() => handleRemoveTile(tile.uid)}
-                      className={`font-jp px-3 py-1.5 rounded-xl text-sm sm:text-base font-semibold border transition select-none ${
+                      onChange={(e) => setTypedAnswer(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (
+                          e.key === 'Enter' &&
+                          !e.nativeEvent.isComposing &&
+                          e.keyCode !== 229 &&
+                          status === null &&
+                          typedAnswer.trim()
+                        ) {
+                          e.preventDefault()
+                          handleCheck()
+                        }
+                      }}
+                      placeholder="Gõ bằng Hiragana, Kanji hoặc Romaji..."
+                      autoComplete="off"
+                      autoCorrect="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                      className={`w-full font-jp text-base sm:text-lg font-semibold pl-4 pr-11 py-3.5 rounded-2xl border-2 outline-none transition-colors ${
                         status === 'correct'
-                          ? 'bg-[#FFFDF9] border-[#4A7C59] text-[#2F5238]'
+                          ? 'bg-[#EEF5F0] border-[#4A7C59] text-[#2F5238]'
                           : status === 'wrong'
-                            ? 'bg-[#FFFDF9] border-[#FCA5A5] text-[#8C2417]'
-                            : 'bg-[#FFFDF9] border-[#CBBFA9] border-b-2 text-[#1F1C18] hover:border-[#C83E2B] hover:text-[#C83E2B] cursor-pointer active:translate-y-[1px]'
+                            ? 'bg-[#FDF1EE] border-[#C83E2B] text-[#8C2417]'
+                            : 'bg-[#F7F3EA] border-[#D1C6B3] focus:bg-[#FFFDF9] focus:border-[#1F3A5F] text-[#1F1C18] placeholder:text-[#8A8275] placeholder:font-normal'
                       }`}
-                    >
-                      {tile.text}
-                    </button>
-                  ))
-                )}
-              </div>
+                    />
+                    {status === null && typedAnswer && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTypedAnswer('')
+                          inputRef.current?.focus()
+                        }}
+                        title="Xóa nội dung"
+                        aria-label="Xóa nội dung"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-[#8A8275] hover:text-[#B53322] hover:bg-[#EFE9DC] transition cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
+                  </div>
 
-              {/* Swappable Lower Slot: Word Bank (before checking) OR Compact Feedback + Next (after checking) so card height stays constant */}
-              {status === null ? (
-                <>
-                  {/* Word Tile Bank */}
-                  <div className="mb-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A8275]">
-                        Kho thẻ từ ({bankTiles.length - placedUids.length}/{bankTiles.length} còn lại)
+                  {status === null && usedHintCount > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 px-1">
+                      <span className="text-[11px] font-semibold text-[#8E5D12] mr-0.5">
+                        Gợi ý:
                       </span>
-                      {placedUids.length > 0 && (
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={handleUndo}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B554C] hover:text-[#1F1C18] cursor-pointer"
-                          >
-                            <Undo2 className="w-3.5 h-3.5" />
-                            Hoàn tác
-                          </button>
-                          <button
-                            type="button"
-                            onClick={handleClear}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B554C] hover:text-[#B53322] cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                            Xóa hết
-                          </button>
-                        </div>
+                      {currentQuestion.chunks.slice(0, usedHintCount).map((chunk, cIdx) => (
+                        <span
+                          key={cIdx}
+                          className="font-jp px-2 py-0.5 rounded-lg bg-[#FBF4E4] border border-[#E9D5A3] text-xs font-semibold text-[#7A4F0F]"
+                        >
+                          {chunk}
+                        </span>
+                      ))}
+                      {usedHintCount < currentQuestion.chunks.length && (
+                        <span className="text-xs text-[#8A8275]">...</span>
                       )}
                     </div>
+                  )}
 
-                    <div className="flex flex-wrap gap-2">
-                      {bankTiles.map((tile) => {
-                        const isUsed = placedUidSet.has(tile.uid)
-                        return (
-                          <button
-                            key={tile.uid}
-                            type="button"
-                            disabled={isUsed}
-                            onClick={() => handlePlaceTile(tile.uid)}
-                            className={`font-jp px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold border transition select-none ${
-                              isUsed
-                                ? 'bg-[#F5F2EB] border-dashed border-[#DFD8CA] text-transparent cursor-default'
-                                : 'bg-[#FFFDF9] border-[#D1C6B3] border-b-[3px] text-[#1F1C18] hover:border-[#1F3A5F] hover:bg-[#F7F3EA] hover:-translate-y-[1px] active:translate-y-0 cursor-pointer shadow-2xs'
-                            }`}
-                          >
-                            {tile.text}
-                          </button>
-                        )
-                      })}
+                  {status === null && usedHintCount === 0 && (
+                    <div className="text-[11px] text-[#8A8275] px-1">
+                      Chấp nhận Hiragana, Kanji hoặc Romaji • Nhấn Enter để kiểm tra
                     </div>
-                  </div>
+                  )}
+                </div>
+              ) : (
+                <div
+                  className={`min-h-[68px] rounded-2xl border-2 p-3 sm:p-3.5 mb-4 transition-colors flex flex-wrap items-center gap-2 ${
+                    status === 'correct'
+                      ? 'bg-[#EEF5F0] border-[#4A7C59]'
+                      : status === 'wrong'
+                        ? 'bg-[#FDF1EE] border-[#C83E2B]'
+                        : placedTiles.length > 0
+                          ? 'bg-[#F7F3EA] border-[#1F3A5F]/40'
+                          : 'bg-[#F7F3EA] border-dashed border-[#D1C6B3]'
+                  }`}
+                >
+                  {placedTiles.length === 0 ? (
+                    <span className="text-sm text-[#8A8275] select-none px-1">
+                      Nhấn vào các thẻ từ bên dưới theo đúng thứ tự ngữ pháp tiếng Nhật...
+                    </span>
+                  ) : (
+                    placedTiles.map((tile) => (
+                      <button
+                        key={tile.uid}
+                        type="button"
+                        disabled={status !== null}
+                        onClick={() => handleRemoveTile(tile.uid)}
+                        className={`font-jp px-3 py-1.5 rounded-xl text-sm sm:text-base font-semibold border transition select-none ${
+                          status === 'correct'
+                            ? 'bg-[#FFFDF9] border-[#4A7C59] text-[#2F5238]'
+                            : status === 'wrong'
+                              ? 'bg-[#FFFDF9] border-[#FCA5A5] text-[#8C2417]'
+                              : 'bg-[#FFFDF9] border-[#CBBFA9] border-b-2 text-[#1F1C18] hover:border-[#C83E2B] hover:text-[#C83E2B] cursor-pointer active:translate-y-[1px]'
+                        }`}
+                      >
+                        {tile.text}
+                      </button>
+                    ))
+                  )}
+                </div>
+              )}
+
+              {/* Swappable Lower Slot: Word Bank (tile mode) / Action Bar (before checking) OR Compact Feedback + Next (after checking) */}
+              {status === null ? (
+                <>
+                  {/* Word Tile Bank (only in tile mode) */}
+                  {inputMode === 'tiles' && (
+                    <div className="mb-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#8A8275]">
+                          Kho thẻ từ ({bankTiles.length - placedUids.length}/{bankTiles.length} còn lại)
+                        </span>
+                        {placedUids.length > 0 && (
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={handleUndo}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B554C] hover:text-[#1F1C18] cursor-pointer"
+                            >
+                              <Undo2 className="w-3.5 h-3.5" />
+                              Hoàn tác
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleClear}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#5B554C] hover:text-[#B53322] cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                              Xóa hết
+                            </button>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap gap-2">
+                        {bankTiles.map((tile) => {
+                          const isUsed = placedUidSet.has(tile.uid)
+                          return (
+                            <button
+                              key={tile.uid}
+                              type="button"
+                              disabled={isUsed}
+                              onClick={() => handlePlaceTile(tile.uid)}
+                              className={`font-jp px-3.5 py-2 rounded-xl text-sm sm:text-base font-semibold border transition select-none ${
+                                isUsed
+                                  ? 'bg-[#F5F2EB] border-dashed border-[#DFD8CA] text-transparent cursor-default'
+                                  : 'bg-[#FFFDF9] border-[#D1C6B3] border-b-[3px] text-[#1F1C18] hover:border-[#1F3A5F] hover:bg-[#F7F3EA] hover:-translate-y-[1px] active:translate-y-0 cursor-pointer shadow-2xs'
+                              }`}
+                            >
+                              {tile.text}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
 
                   {/* Action Controls (Before Checking) */}
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-3.5 border-t border-[#EFE9DC]">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={handleHintNextTile}
-                        disabled={placedUids.length >= bankTiles.length}
+                        onClick={handleHint}
+                        disabled={
+                          inputMode === 'typing'
+                            ? usedHintCount >= currentQuestion.chunks.length
+                            : placedUids.length >= bankTiles.length
+                        }
                         className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#7A4F0F] bg-[#FCF7EB] hover:bg-[#FBF4E4] border border-[#E9D5A3] transition cursor-pointer disabled:opacity-50 disabled:cursor-default"
                       >
                         <Lightbulb className="w-3.5 h-3.5 text-[#B87A1E]" />
@@ -892,7 +1101,11 @@ export function GrammarPractice({
                     <button
                       type="button"
                       onClick={handleCheck}
-                      disabled={placedUids.length < bankTiles.length}
+                      disabled={
+                        inputMode === 'typing'
+                          ? !typedAnswer.trim()
+                          : placedUids.length < bankTiles.length
+                      }
                       className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] disabled:bg-[#CBBFA9] text-white text-sm font-semibold transition cursor-pointer disabled:cursor-not-allowed"
                     >
                       Kiểm tra
@@ -905,19 +1118,41 @@ export function GrammarPractice({
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2.5">
                     <div
-                      className={`flex items-center gap-2 text-sm font-bold ${
+                      className={`flex flex-wrap items-center gap-2 text-sm font-bold ${
                         status === 'correct' ? 'text-[#3F6A4A]' : 'text-[#B53322]'
                       }`}
                     >
                       {status === 'correct' ? (
                         <>
                           <CheckCircle2 className="w-5 h-5 text-[#4A7C59] shrink-0" />
-                          <span>Chính xác! Câu ghép rất chuẩn.</span>
+                          <span>
+                            {overriddenCorrect
+                              ? 'Đã tính là đúng.'
+                              : inputMode === 'typing'
+                                ? 'Chính xác! Bạn gõ rất chuẩn.'
+                                : 'Chính xác! Câu ghép rất chuẩn.'}
+                          </span>
                         </>
                       ) : (
                         <>
                           <XCircle className="w-5 h-5 text-[#C83E2B] shrink-0" />
-                          <span>Chưa đúng thứ tự — Đáp án chuẩn:</span>
+                          <span>
+                            {didReveal
+                              ? 'Đáp án chuẩn:'
+                              : inputMode === 'typing'
+                                ? 'Chưa khớp — Đáp án chuẩn:'
+                                : 'Chưa đúng thứ tự — Đáp án chuẩn:'}
+                          </span>
+                          {inputMode === 'typing' && !didReveal && (
+                            <button
+                              type="button"
+                              onClick={handleOverrideCorrect}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-semibold bg-[#EEF5F0] hover:bg-[#DCECE0] text-[#3F6A4A] border border-[#BDD6C4] transition cursor-pointer"
+                            >
+                              <Check className="w-3 h-3" />
+                              Tính là đúng
+                            </button>
+                          )}
                         </>
                       )}
                     </div>

@@ -1,4 +1,5 @@
 import type { Lesson, Topic } from '../types/vocab'
+import { kanaToRomaji } from './romaji'
 
 export interface GrammarExercise {
   id: string
@@ -25,10 +26,101 @@ export interface GrammarExercise {
 
 const END_PUNCT_RE = /[。？！?!．.]+$/g
 
+function toHalfWidth(str: string): string {
+  return str.replace(/[\uFF01-\uFF5E]/g, (ch) =>
+    String.fromCharCode(ch.charCodeAt(0) - 0xfee0),
+  )
+}
+
+function katakanaToHiragana(str: string): string {
+  return str.replace(/[\u30A1-\u30F6]/g, (ch) =>
+    String.fromCharCode(ch.charCodeAt(0) - 0x60),
+  )
+}
+
+const KANJI_NUM_RE = /([一二三四五六七八九十]{1,3})(?=[時分月日階人円歳枚本冊台回番年週])/g
+
+function kanjiNumToArabic(kanji: string): string {
+  const digits: Record<string, number> = {
+    一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9,
+  }
+  if (kanji === '十') return '10'
+  const idx = kanji.indexOf('十')
+  if (idx !== -1) {
+    const tens = idx === 0 ? 1 : (digits[kanji[0]] ?? 0)
+    const ones = idx === kanji.length - 1 ? 0 : (digits[kanji[idx + 1]] ?? 0)
+    if (tens > 0) return String(tens * 10 + ones)
+  }
+  if (kanji.length === 1 && digits[kanji] !== undefined) {
+    return String(digits[kanji])
+  }
+  return kanji
+}
+
+function normalizeCounterNumbers(str: string): string {
+  return str.replace(KANJI_NUM_RE, (m) => kanjiNumToArabic(m))
+}
+
 export function normalizeSentenceForCompare(text: string): string {
-  return text
-    .replace(/[\s　、,。？！?!．.「」『』()（）・]/g, '')
+  return normalizeCounterNumbers(toHalfWidth(text))
+    .replace(/[\s　、,。？！?!．.「」『』()（）・〜～~]/g, '')
     .trim()
+}
+
+function normalizeRomajiSentence(input: string): string {
+  return toHalfWidth(input)
+    .toLowerCase()
+    .replace(/[āâ]/g, 'aa')
+    .replace(/[īî]/g, 'ii')
+    .replace(/[ūû]/g, 'uu')
+    .replace(/[ēê]/g, 'ee')
+    .replace(/[ōô]/g, 'oo')
+    .replace(/[\s　'’\-.,?!。、？！「」『』()（）・〜～~]/g, '')
+    .replace(/si/g, 'shi')
+    .replace(/ti/g, 'chi')
+    .replace(/tu/g, 'tsu')
+    .replace(/hu/g, 'fu')
+    .replace(/zi/g, 'ji')
+    .replace(/di/g, 'ji')
+    .replace(/dzu/g, 'zu')
+    .replace(/du/g, 'zu')
+    .replace(/wo/g, 'o')
+    .replace(/ou/g, 'o')
+    .replace(/oo/g, 'o')
+    .replace(/uu/g, 'u')
+    .replace(/ei/g, 'e')
+    .replace(/aa/g, 'a')
+    .replace(/ii/g, 'i')
+    .replace(/ee/g, 'e')
+    .replace(/nn/g, 'n')
+}
+
+function readingWithParticlePronunciation(
+  reading: string,
+  convertHa: boolean,
+  convertHe: boolean,
+): string {
+  const tokens = reading.split(/([\s　、,]+)/)
+  return tokens
+    .map((tok) => {
+      if (!tok || /^[\s　、,]+$/.test(tok)) return tok
+      let out = tok
+      if (convertHa) {
+        // Common polite negative copula では(ありません/ない)
+        out = out.replace(/では(?=(?:あり|ない|なく|なかった))/g, 'でわ')
+        // Word-final topic particle は (avoid はは = mother)
+        if (out.endsWith('は') && out !== 'はは') {
+          out = `${out.slice(0, -1)}わ`
+        }
+      }
+      if (convertHe) {
+        if (out.endsWith('へ')) {
+          out = `${out.slice(0, -1)}え`
+        }
+      }
+      return out
+    })
+    .join('')
 }
 
 export function checkAssembledSentence(
@@ -50,6 +142,81 @@ export function checkAssembledSentence(
     }
   }
   return false
+}
+
+export interface TypedSentenceResult {
+  isCorrect: boolean
+  matchedVia?: 'japanese' | 'reading' | 'romaji'
+}
+
+/**
+ * Checks a manually typed Japanese sentence (Kanji, Hiragana/Katakana, or Romaji)
+ * against a GrammarExercise. Keeps grammar particles strict (no fuzzy 1-char edit
+ * distance that could confuse に/で or は/が), while accepting Kanji/Kana readings,
+ * Arabic vs Kanji counter numbers (6時/六時), altAnswers, and particle-aware Romaji.
+ */
+export function checkTypedSentence(
+  userInput: string,
+  exercise: GrammarExercise,
+): TypedSentenceResult {
+  const trimmed = userInput.trim()
+  if (!trimmed) return { isCorrect: false }
+
+  const userNorm = normalizeSentenceForCompare(trimmed)
+  if (!userNorm) return { isCorrect: false }
+
+  // 1. Direct match against canonical Kanji/chunks/japanese/altAnswers
+  const jpCandidates = [
+    exercise.chunks.join(''),
+    exercise.japanese,
+    ...(exercise.altAnswers ?? []),
+  ]
+  for (const cand of jpCandidates) {
+    if (userNorm === normalizeSentenceForCompare(cand)) {
+      return { isCorrect: true, matchedVia: 'japanese' }
+    }
+  }
+
+  // 2. Match against Hiragana / Katakana reading (also allows Hiragana/Katakana equivalence)
+  const userHira = katakanaToHiragana(userNorm)
+  const readingCandidates = [exercise.reading, ...jpCandidates]
+  for (const cand of readingCandidates) {
+    const normCand = normalizeSentenceForCompare(cand)
+    if (!normCand) continue
+    if (userNorm === normCand || userHira === katakanaToHiragana(normCand)) {
+      return { isCorrect: true, matchedVia: 'reading' }
+    }
+  }
+
+  // 3. Romaji input match (for learners typing on a Latin keyboard without Japanese IME)
+  const isLatinInput = /^[A-Za-z0-9\s'’\-.,?!~āīūēōâîûêôĀĪŪĒŌ]+$/.test(toHalfWidth(trimmed))
+  if (isLatinInput && exercise.reading) {
+    const userRomaji = normalizeRomajiSentence(trimmed)
+    const readingVariants = [
+      exercise.reading,
+      readingWithParticlePronunciation(exercise.reading, true, true),
+      readingWithParticlePronunciation(exercise.reading, true, false),
+      readingWithParticlePronunciation(exercise.reading, false, true),
+    ]
+    // Also add chunk-derived pure-kana variant when chunks contain no Kanji
+    const chunksHaveKanji = exercise.chunks.some((c) => /[\u4e00-\u9faf]/.test(c))
+    if (!chunksHaveKanji) {
+      const joinedChunks = exercise.chunks.join(' ')
+      readingVariants.push(
+        joinedChunks,
+        readingWithParticlePronunciation(joinedChunks, true, true),
+      )
+    }
+
+    for (const rv of readingVariants) {
+      const targetRomaji = normalizeRomajiSentence(kanaToRomaji(rv))
+      if (targetRomaji && userRomaji === targetRomaji) {
+        return { isCorrect: true, matchedVia: 'romaji' }
+      }
+    }
+  }
+
+  return { isCorrect: false }
 }
 
 // Standalone words that must NEVER have their trailing character split off as a particle
