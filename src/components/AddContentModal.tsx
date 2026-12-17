@@ -199,10 +199,8 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
             <label className="block text-xs font-semibold text-[#5B554C] mb-1">
               Sticker / Icon URL (svgl.app, Flaticon hoặc Iconify)
             </label>
-            <div className="flex items-center gap-2.5 mb-2">
-              <div className="w-11 h-11 rounded-full bg-[#F3ECE0]/80 flex items-center justify-center shrink-0">
-                <StickerImage sticker={sticker} alt="Preview" size="sm" className="w-8 h-8" />
-              </div>
+            <div className="flex items-center gap-3 mb-2">
+              <StickerImage sticker={sticker} alt="Preview" size="sm" />
               <input
                 value={sticker}
                 onChange={(e) => setSticker(e.target.value)}

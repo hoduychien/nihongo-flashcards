@@ -356,9 +356,12 @@ export function QuizMode({
       <div className="apple-card-focus rounded-[28px] p-6 sm:p-8">
         <div className="flex flex-col items-center text-center mb-6">
           {showIllustration && (
-            <div className="w-16 h-16 rounded-2xl bg-[var(--surface-subtle)] flex items-center justify-center mb-3.5">
-              <StickerImage sticker={q.target.sticker} alt={q.target.meaning} size="md" />
-            </div>
+            <StickerImage
+              sticker={q.target.sticker}
+              alt={q.target.meaning}
+              size="lg"
+              className="mb-3"
+            />
           )}
 
           {direction === 'jp-to-vi' ? (

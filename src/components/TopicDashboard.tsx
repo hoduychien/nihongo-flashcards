@@ -400,14 +400,12 @@ export function TopicDashboard({
                         >
                           <div className="space-y-3.5">
                             <div className="flex items-start justify-between gap-3">
-                              <div className="flex items-center gap-3.5 min-w-0">
-                                <div className="w-11 h-11 rounded-2xl bg-[var(--surface-subtle)] flex items-center justify-center shrink-0">
-                                  <StickerImage
-                                    sticker={topic.sticker}
-                                    alt={topic.title}
-                                    size="sm"
-                                  />
-                                </div>
+                              <div className="flex items-center gap-4 min-w-0">
+                                <StickerImage
+                                  sticker={topic.sticker}
+                                  alt={topic.title}
+                                  size="md"
+                                />
                                 <div className="min-w-0">
                                   <h3 className="font-display text-base sm:text-[17px] font-bold text-[var(--ink-primary)] group-hover:text-[var(--accent)] transition-colors truncate">
                                     {topic.title}

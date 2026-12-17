@@ -338,13 +338,11 @@ export function Sidebar({
                                 : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/65 hover:text-[var(--ink-primary)] font-medium'
                             }`}
                           >
-                            <div className="w-5 h-5 flex items-center justify-center shrink-0">
-                              <StickerImage
-                                sticker={topic.sticker}
-                                alt={topic.title}
-                                size="xs"
-                              />
-                            </div>
+                            <StickerImage
+                              sticker={topic.sticker}
+                              alt={topic.title}
+                              size="xs"
+                            />
                             {!isCompact && (
                               <>
                                 <span className="text-[13px] truncate flex-1 leading-snug">

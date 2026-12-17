@@ -293,9 +293,7 @@ export function TopicDetail({
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="flex items-start sm:items-center gap-4 min-w-0">
-            <div className="w-14 h-14 rounded-[18px] apple-card flex items-center justify-center shrink-0">
-              <StickerImage sticker={topic.sticker} alt={topic.title} size="md" />
-            </div>
+            <StickerImage sticker={topic.sticker} alt={topic.title} size="lg" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-tertiary)] mb-1">
                 <span className="font-semibold text-[var(--accent)]">{topic.level}</span>
@@ -816,9 +814,7 @@ export function TopicDetail({
                   onClick={() => onSelectLesson(item.lessonId)}
                   className="group rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] hover:border-[#C83E2B]/50 p-4 flex items-start gap-3.5 cursor-pointer transition shadow-2xs"
                 >
-                  <div className="w-12 h-12 rounded-full bg-[#F3ECE0]/75 flex items-center justify-center shrink-0">
-                    <StickerImage sticker={item.sticker} alt={item.meaning} size="sm" className="w-10 h-10" />
-                  </div>
+                  <StickerImage sticker={item.sticker} alt={item.meaning} size="md" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-baseline gap-2 flex-wrap">

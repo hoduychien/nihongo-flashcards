@@ -228,9 +228,12 @@ export function FlashcardDeck({
 
             <div className="flex flex-col items-center text-center my-auto">
               {showIllustration && (
-                <div className="w-20 h-20 rounded-2xl bg-[var(--surface-subtle)] flex items-center justify-center mb-5">
-                  <StickerImage sticker={current.sticker} alt={current.meaning} size="lg" />
-                </div>
+                <StickerImage
+                  sticker={current.sticker}
+                  alt={current.meaning}
+                  size="xl"
+                  className="mb-4"
+                />
               )}
               <div className="font-jp text-4xl sm:text-5xl font-bold text-[var(--ink-primary)] tracking-tight mb-2">
                 {current.kanji}
