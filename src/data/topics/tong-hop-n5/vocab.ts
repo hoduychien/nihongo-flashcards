@@ -1,4 +1,5 @@
 import type { VocabItem } from '../../../types/vocab'
+import { TONG_HOP_WORD_STICKERS } from './stickers'
 
 // Compact tuple: [kanji, hiragana, meaning, hanViet?]
 type RawEntry = [string, string, string] | [string, string, string, string]
@@ -5735,17 +5736,18 @@ const RAW_BY_LESSON: Record<number, RawEntry[]> = {
 
 export function getTongHopVocab(lessonNum: number): VocabItem[] {
   const rows = RAW_BY_LESSON[lessonNum] ?? []
-  const sticker = LESSON_STICKERS[lessonNum] ?? 'fluent-emoji-flat:books'
+  const fallbackSticker = LESSON_STICKERS[lessonNum] ?? 'fluent-emoji-flat:books'
   const tag = LESSON_TAGS[lessonNum] ?? 'Tổng hợp N5'
 
   return rows.map((entry, idx) => {
     const [kanji, hiragana, meaning, hanViet] = entry
+    const id = `tong-hop-n5-l${lessonNum}-v${idx + 1}`
     return {
-      id: `tong-hop-n5-l${lessonNum}-v${idx + 1}`,
+      id,
       kanji,
       hiragana,
       meaning,
-      sticker,
+      sticker: TONG_HOP_WORD_STICKERS[id] ?? fallbackSticker,
       example: {
         japanese: kanji,
         reading: hiragana,
