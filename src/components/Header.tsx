@@ -1,19 +1,10 @@
-import {
-  ChevronRight,
-  Home,
-  Image,
-  ImageOff,
-  Menu,
-  Moon,
-  Settings,
-  Sun,
-  Type,
-  Volume2,
-} from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronRight, Home, Menu, Settings } from 'lucide-react'
 import type { Lesson, Topic } from '../types/vocab'
-import { DEFAULT_FONT_SCALE, type DisplaySettings, type ThemeMode } from '../utils/storage'
+import type { DisplaySettings, ThemeMode } from '../utils/storage'
 import type { JapaneseVoiceId } from '../utils/speech'
 import type { AppSection } from './Sidebar'
+import { SettingsPanel } from './SettingsPanel'
 
 interface HeaderProps {
   section: AppSection
@@ -22,15 +13,14 @@ interface HeaderProps {
   displaySettings: DisplaySettings
   voice: JapaneseVoiceId
   theme: ThemeMode
-  settingsOpen: boolean
   onOpenMobile: () => void
   onGoHome: () => void
   onBackToTopic: () => void
-  onToggleVoice: () => void
+  onChangeFontScale: (nextScale: number) => void
+  onSelectVoice: (voice: JapaneseVoiceId) => void
   onToggleIllustration: () => void
   onToggleRomaji: () => void
-  onToggleTheme: () => void
-  onOpenSettings: () => void
+  onSelectTheme: (theme: ThemeMode) => void
 }
 
 export function Header({
@@ -40,18 +30,38 @@ export function Header({
   displaySettings,
   voice,
   theme,
-  settingsOpen,
   onOpenMobile,
   onGoHome,
   onBackToTopic,
-  onToggleVoice,
+  onChangeFontScale,
+  onSelectVoice,
   onToggleIllustration,
   onToggleRomaji,
-  onToggleTheme,
-  onOpenSettings,
+  onSelectTheme,
 }: HeaderProps) {
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const settingsRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!settingsOpen) return
+    const handlePointerDown = (e: MouseEvent) => {
+      if (settingsRef.current && !settingsRef.current.contains(e.target as Node)) {
+        setSettingsOpen(false)
+      }
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSettingsOpen(false)
+    }
+    document.addEventListener('mousedown', handlePointerDown)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [settingsOpen])
+
   return (
-    <header className="sticky top-0 z-20 bg-[#FFFDF9]/92 backdrop-blur-md border-b border-[#DDD4C3] shrink-0">
+    <header className="sticky top-0 z-30 bg-[#FFFDF9]/92 backdrop-blur-md border-b border-[#DDD4C3] shrink-0">
       {/* Subtle traditional Mizuhiki top hairline accent */}
       <div className="h-[2px] w-full bg-gradient-to-r from-[#C83E2B] via-[#C83E2B]/55 to-[#1F3A5F]" />
 
@@ -144,120 +154,34 @@ export function Header({
           </nav>
         </div>
 
-        {/* Right: Quick Global Controls + User Status */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Native Japanese Voice Switcher */}
+        {/* Right: Single Minimal Settings Button + Compact Popover */}
+        <div ref={settingsRef} className="relative shrink-0">
           <button
             type="button"
-            onClick={onToggleVoice}
-            title="Đổi giọng đọc bản xứ Nhật (Nanami Nữ / Keita Nam)"
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border bg-[#FBF4E4] border-[#E9D5A3] text-[#8E5D12] hover:bg-[#F5E8C8] transition cursor-pointer"
-          >
-            <Volume2 className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden md:inline">
-              {voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}
-            </span>
-            <span className="md:hidden">
-              {voice === 'nanami' ? 'Nữ' : 'Nam'}
-            </span>
-          </button>
-
-          {/* Illustration Toggle */}
-          <button
-            type="button"
-            onClick={onToggleIllustration}
-            aria-pressed={displaySettings.showIllustration}
-            title={
-              displaySettings.showIllustration
-                ? 'Đang bật hình minh họa — Nhấn để tắt'
-                : 'Đang tắt hình minh họa — Nhấn để bật'
-            }
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-              displaySettings.showIllustration
-                ? 'bg-[#EDF2F8] border-[#C8D6E8] text-[#1F3A5F]'
-                : 'bg-[#F7F3EA] border-[#DDD4C3] text-[#8A8275] hover:text-[#5B554C]'
-            }`}
-          >
-            {displaySettings.showIllustration ? (
-              <Image className="w-3.5 h-3.5 shrink-0" />
-            ) : (
-              <ImageOff className="w-3.5 h-3.5 shrink-0" />
-            )}
-            <span className="hidden xl:inline">Hình</span>
-          </button>
-
-          {/* Romaji Toggle */}
-          <button
-            type="button"
-            onClick={onToggleRomaji}
-            aria-pressed={displaySettings.showRomaji}
-            title={
-              displaySettings.showRomaji
-                ? 'Đang bật Romaji — Nhấn để tắt'
-                : 'Đang tắt Romaji — Nhấn để bật'
-            }
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-              displaySettings.showRomaji
-                ? 'bg-[#EEF5F0] border-[#BDD6C4] text-[#3F6A4A]'
-                : 'bg-[#F7F3EA] border-[#DDD4C3] text-[#8A8275] hover:text-[#5B554C]'
-            }`}
-          >
-            <Type className="w-3.5 h-3.5 shrink-0" />
-            <span className="hidden xl:inline">Romaji</span>
-          </button>
-
-          {/* Light / Dark Theme Toggle */}
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-pressed={theme === 'dark'}
-            title={
-              theme === 'dark'
-                ? 'Đang ở chế độ Tối — Nhấn để chuyển Sáng'
-                : 'Đang ở chế độ Sáng — Nhấn để chuyển Tối'
-            }
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
-              theme === 'dark'
-                ? 'bg-[#FBF4E4] border-[#E9D5A3] text-[#8E5D12]'
-                : 'bg-[#F7F3EA] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18]'
-            }`}
-          >
-            {theme === 'dark' ? (
-              <Sun className="w-3.5 h-3.5 shrink-0" />
-            ) : (
-              <Moon className="w-3.5 h-3.5 shrink-0" />
-            )}
-            <span className="hidden xl:inline">{theme === 'dark' ? 'Sáng' : 'Tối'}</span>
-          </button>
-
-          {/* Settings Drawer Trigger (Font Size & Display Preferences) */}
-          <button
-            type="button"
-            onClick={onOpenSettings}
+            onClick={() => setSettingsOpen((prev) => !prev)}
             aria-expanded={settingsOpen}
-            title={`Cài đặt hiển thị & kích thước chữ (${displaySettings.fontScale}%)`}
+            title="Cài đặt"
             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
               settingsOpen
                 ? 'bg-[#1F1C18] border-[#1F1C18] text-[#FFFDF9]'
-                : displaySettings.fontScale !== DEFAULT_FONT_SCALE
-                  ? 'bg-[#FDF1EE] border-[#F2C9C0] text-[#C83E2B] hover:bg-[#FAE3DC]'
-                  : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA]'
+                : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA]'
             }`}
           >
             <Settings className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">Cài đặt</span>
-            {displaySettings.fontScale !== DEFAULT_FONT_SCALE && (
-              <span
-                className={`text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded leading-none ${
-                  settingsOpen
-                    ? 'bg-white/20 text-current'
-                    : 'bg-[#FFFDF9] text-[#C83E2B] border border-[#F2C9C0]'
-                }`}
-              >
-                {displaySettings.fontScale}%
-              </span>
-            )}
           </button>
+
+          <SettingsPanel
+            open={settingsOpen}
+            displaySettings={displaySettings}
+            voice={voice}
+            theme={theme}
+            onChangeFontScale={onChangeFontScale}
+            onToggleIllustration={onToggleIllustration}
+            onToggleRomaji={onToggleRomaji}
+            onSelectVoice={onSelectVoice}
+            onSelectTheme={onSelectTheme}
+          />
         </div>
       </div>
     </header>
