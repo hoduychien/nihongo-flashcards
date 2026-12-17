@@ -201,7 +201,7 @@ export function FlashcardDeck({
       {/* 3D Flip Card — Floating Apple Focus Card */}
       <div
         onClick={() => setIsFlipped((f) => !f)}
-        className="perspective-1000 w-full h-[360px] sm:h-[390px] cursor-pointer select-none"
+        className="perspective-1000 w-full h-[380px] sm:h-[410px] cursor-pointer select-none"
       >
         <div
           className={`relative w-full h-full transition-transform duration-500 transform-style-3d ${

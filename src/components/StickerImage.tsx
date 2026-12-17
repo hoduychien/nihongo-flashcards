@@ -11,11 +11,11 @@ interface StickerImageProps {
 }
 
 const SIZE_CLASSES: Record<NonNullable<StickerImageProps['size']>, string> = {
-  xs: 'w-6 h-6',
-  sm: 'w-10 h-10',
-  md: 'w-13 h-13',
-  lg: 'w-16 h-16',
-  xl: 'w-24 h-24',
+  xs: 'w-7 h-7',
+  sm: 'w-12 h-12',
+  md: 'w-16 h-16',
+  lg: 'w-20 h-20',
+  xl: 'w-28 h-28 sm:w-32 sm:h-32',
 }
 
 export function StickerImage({
