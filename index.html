@@ -23,6 +23,15 @@
             var meta = document.querySelector('meta[name="theme-color"]');
             if (meta) meta.setAttribute('content', '#141210');
           }
+          var displayRaw = localStorage.getItem('nihongo_studio_display_settings_v1');
+          if (displayRaw) {
+            var parsed = JSON.parse(displayRaw);
+            if (parsed && typeof parsed.fontScale === 'number' && isFinite(parsed.fontScale)) {
+              var clamped = Math.min(135, Math.max(85, Math.round(parsed.fontScale / 5) * 5));
+              document.documentElement.style.setProperty('--font-scale', String(clamped / 100));
+              document.documentElement.dataset.fontScale = String(clamped);
+            }
+          }
         } catch (e) {}
       })();
     </script>

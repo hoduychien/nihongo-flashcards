@@ -66,7 +66,7 @@ export function AppSelect<T extends string = string>({
       borderRadius: 6,
       boxShadow: state.isFocused ? '0 0 0 2px var(--select-focus-ring)' : 'none',
       cursor: 'pointer',
-      fontSize: 12,
+      fontSize: 'calc(12px * var(--font-scale, 1))',
       fontWeight: 600,
       color: 'var(--select-text)',
       transition: 'border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease',
@@ -128,7 +128,7 @@ export function AppSelect<T extends string = string>({
       ...base,
       borderRadius: 5,
       padding: '8px 10px',
-      fontSize: 12,
+      fontSize: 'calc(12px * var(--font-scale, 1))',
       fontWeight: state.isSelected ? 700 : 500,
       color: state.isSelected
         ? 'var(--select-option-selected-text)'

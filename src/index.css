@@ -52,6 +52,22 @@
   --kanji-dot-ring: #FFFDF9;
   --kanji-num: #8A8275;
   --kanji-num-done: #3F6A4A;
+
+  /* Dynamic User Typography Scale (85% - 135%, controlled via Settings) */
+  --font-scale: 1;
+  --text-xs: calc(0.75rem * var(--font-scale, 1));
+  --text-sm: calc(0.875rem * var(--font-scale, 1));
+  --text-base: calc(1rem * var(--font-scale, 1));
+  --text-lg: calc(1.125rem * var(--font-scale, 1));
+  --text-xl: calc(1.25rem * var(--font-scale, 1));
+  --text-2xl: calc(1.5rem * var(--font-scale, 1));
+  --text-3xl: calc(1.875rem * var(--font-scale, 1));
+  --text-4xl: calc(2.25rem * var(--font-scale, 1));
+  --text-5xl: calc(3rem * min(var(--font-scale, 1), 1.2));
+  --text-6xl: calc(3.75rem * min(var(--font-scale, 1), 1.15));
+  --text-7xl: calc(4.5rem * min(var(--font-scale, 1), 1.12));
+  --text-8xl: calc(6rem * min(var(--font-scale, 1), 1.1));
+  --text-9xl: calc(8rem * min(var(--font-scale, 1), 1.08));
 }
 
 @layer base {
@@ -65,6 +81,7 @@
    */
   body {
     font-family: 'Be Vietnam Pro', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+    font-size: calc(1rem * var(--font-scale, 1));
     background-color: var(--jp-washi);
     color: var(--jp-sumi);
     background-image:
@@ -637,4 +654,76 @@ html.dark .jp-sticker-lg {
     drop-shadow(0 2px 0 #ffffff)
     drop-shadow(0 -2px 0 #ffffff)
     drop-shadow(0 5px 10px rgba(0, 0, 0, 0.55));
+}
+
+/* ============================================================================
+ * DYNAMIC FONT SCALE OVERRIDES FOR ARBITRARY PIXEL TEXT UTILITIES
+ * Scales every fixed-px text utility smoothly alongside Tailwind's --text-*
+ * while preserving responsive breakpoint cascade order.
+ * ============================================================================ */
+.text-\[9px\] { font-size: calc(9px * var(--font-scale, 1)); }
+.text-\[10px\] { font-size: calc(10px * var(--font-scale, 1)); }
+.text-\[11px\] { font-size: calc(11px * var(--font-scale, 1)); }
+.text-\[12\.5px\] { font-size: calc(12.5px * var(--font-scale, 1)); }
+.text-\[13px\] { font-size: calc(13px * var(--font-scale, 1)); }
+.text-\[15px\] { font-size: calc(15px * var(--font-scale, 1)); }
+
+@media (width >= 40rem) {
+  .sm\:text-xs { font-size: var(--text-xs); line-height: var(--tw-leading, var(--text-xs--line-height)); }
+  .sm\:text-\[13px\] { font-size: calc(13px * var(--font-scale, 1)); }
+  .sm\:text-\[15px\] { font-size: calc(15px * var(--font-scale, 1)); }
+}
+
+/* Japanese Stationery Range Slider for Settings Font Scale */
+.jp-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #E5DEC9;
+  outline: none;
+  cursor: pointer;
+}
+
+.jp-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #C83E2B;
+  border: 2.5px solid #FFFDF9;
+  box-shadow: 0 2px 6px rgba(31, 28, 24, 0.22);
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.jp-range-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #A83020;
+}
+
+.jp-range-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #C83E2B;
+  border: 2.5px solid #FFFDF9;
+  box-shadow: 0 2px 6px rgba(31, 28, 24, 0.22);
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+html.dark .jp-range-slider {
+  background: #363029;
+}
+
+html.dark .jp-range-slider::-webkit-slider-thumb {
+  background: #F06A57;
+  border-color: #1C1916;
+}
+
+html.dark .jp-range-slider::-moz-range-thumb {
+  background: #F06A57;
+  border-color: #1C1916;
 }

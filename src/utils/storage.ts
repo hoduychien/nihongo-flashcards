@@ -48,14 +48,37 @@ export function applyThemeToDocument(theme: ThemeMode): void {
   }
 }
 
+export const MIN_FONT_SCALE = 85
+export const MAX_FONT_SCALE = 135
+export const FONT_SCALE_STEP = 5
+export const DEFAULT_FONT_SCALE = 100
+
+export function clampFontScale(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return DEFAULT_FONT_SCALE
+  }
+  const rounded = Math.round(value / FONT_SCALE_STEP) * FONT_SCALE_STEP
+  return Math.min(MAX_FONT_SCALE, Math.max(MIN_FONT_SCALE, rounded))
+}
+
+export function applyFontScaleToDocument(fontScale: number): void {
+  if (typeof document === 'undefined') return
+  const clamped = clampFontScale(fontScale)
+  const root = document.documentElement
+  root.style.setProperty('--font-scale', String(clamped / 100))
+  root.dataset.fontScale = String(clamped)
+}
+
 export interface DisplaySettings {
   showIllustration: boolean
   showRomaji: boolean
+  fontScale: number
 }
 
 export const DEFAULT_DISPLAY_SETTINGS: DisplaySettings = {
   showIllustration: true,
   showRomaji: true,
+  fontScale: DEFAULT_FONT_SCALE,
 }
 
 export function loadDisplaySettings(): DisplaySettings {
@@ -67,6 +90,7 @@ export function loadDisplaySettings(): DisplaySettings {
       showIllustration:
         typeof parsed.showIllustration === 'boolean' ? parsed.showIllustration : true,
       showRomaji: typeof parsed.showRomaji === 'boolean' ? parsed.showRomaji : true,
+      fontScale: clampFontScale(parsed.fontScale),
     }
   } catch {
     return DEFAULT_DISPLAY_SETTINGS

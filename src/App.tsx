@@ -14,7 +14,10 @@ import {
 import { fetchCloudLearningData, saveCloudLearningData } from './utils/cloudSync'
 import { fetchCloudCatalog } from './utils/catalogSync'
 import {
+  DEFAULT_DISPLAY_SETTINGS,
+  applyFontScaleToDocument,
   applyThemeToDocument,
+  clampFontScale,
   loadCustomKanjiDecks,
   loadCustomTopics,
   loadDisplaySettings,
@@ -49,6 +52,7 @@ import { GoogleAuthModal } from './components/GoogleAuthModal'
 import { NotFoundView } from './components/ErrorScreens'
 import { NetworkStatus } from './components/NetworkStatus'
 import { SenseiChat } from './components/SenseiChat'
+import { SettingsPanel } from './components/SettingsPanel'
 import {
   getPreferredVoice,
   setPreferredVoice,
@@ -99,6 +103,7 @@ export function App() {
 
   const [showAddLesson, setShowAddLesson] = useState(false)
   const [showAddVocab, setShowAddVocab] = useState(false)
+  const [showSettings, setShowSettings] = useState(false)
   const [displaySettings, setDisplaySettings] = useState<DisplaySettings>(() =>
     loadDisplaySettings(),
   )
@@ -111,8 +116,20 @@ export function App() {
     setPreferredVoice(next)
   }
 
+  const handleSelectVoice = (next: JapaneseVoiceId) => {
+    setVoice(next)
+    setPreferredVoice(next)
+  }
+
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }
+
+  const handleChangeFontScale = (nextScale: number) => {
+    setDisplaySettings((prev) => ({
+      ...prev,
+      fontScale: clampFontScale(nextScale),
+    }))
   }
 
   useEffect(() => {
@@ -121,6 +138,7 @@ export function App() {
   }, [theme])
 
   useEffect(() => {
+    applyFontScaleToDocument(displaySettings.fontScale)
     saveDisplaySettings(displaySettings)
   }, [displaySettings])
 
@@ -557,6 +575,7 @@ export function App() {
           displaySettings={displaySettings}
           voice={voice}
           theme={theme}
+          settingsOpen={showSettings}
           onOpenMobile={() => setMobileMenuOpen(true)}
           onGoHome={goHomeClean}
           onBackToTopic={() => {
@@ -578,6 +597,7 @@ export function App() {
             }))
           }
           onToggleTheme={handleToggleTheme}
+          onOpenSettings={() => setShowSettings((prev) => !prev)}
         />
 
         <main className="flex-1">
@@ -757,6 +777,31 @@ export function App() {
           setSelectedTopicId(topicId ?? 'minna-no-nihongo-n5')
           setSelectedLessonId(null)
         }}
+      />
+
+      {/* Settings Drawer (Font Size & Display Preferences) */}
+      <SettingsPanel
+        open={showSettings}
+        displaySettings={displaySettings}
+        voice={voice}
+        theme={theme}
+        onClose={() => setShowSettings(false)}
+        onChangeFontScale={handleChangeFontScale}
+        onToggleIllustration={() =>
+          setDisplaySettings((prev) => ({
+            ...prev,
+            showIllustration: !prev.showIllustration,
+          }))
+        }
+        onToggleRomaji={() =>
+          setDisplaySettings((prev) => ({
+            ...prev,
+            showRomaji: !prev.showRomaji,
+          }))
+        }
+        onSelectVoice={handleSelectVoice}
+        onSelectTheme={setTheme}
+        onResetDefaults={() => setDisplaySettings(DEFAULT_DISPLAY_SETTINGS)}
       />
 
       {/* Offline / Network Status Overlay & Banner */}

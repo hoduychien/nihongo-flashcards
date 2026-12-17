@@ -5,12 +5,13 @@ import {
   ImageOff,
   Menu,
   Moon,
+  Settings,
   Sun,
   Type,
   Volume2,
 } from 'lucide-react'
 import type { Lesson, Topic } from '../types/vocab'
-import type { DisplaySettings, ThemeMode } from '../utils/storage'
+import { DEFAULT_FONT_SCALE, type DisplaySettings, type ThemeMode } from '../utils/storage'
 import type { JapaneseVoiceId } from '../utils/speech'
 import type { AppSection } from './Sidebar'
 
@@ -21,6 +22,7 @@ interface HeaderProps {
   displaySettings: DisplaySettings
   voice: JapaneseVoiceId
   theme: ThemeMode
+  settingsOpen: boolean
   onOpenMobile: () => void
   onGoHome: () => void
   onBackToTopic: () => void
@@ -28,6 +30,7 @@ interface HeaderProps {
   onToggleIllustration: () => void
   onToggleRomaji: () => void
   onToggleTheme: () => void
+  onOpenSettings: () => void
 }
 
 export function Header({
@@ -37,6 +40,7 @@ export function Header({
   displaySettings,
   voice,
   theme,
+  settingsOpen,
   onOpenMobile,
   onGoHome,
   onBackToTopic,
@@ -44,6 +48,7 @@ export function Header({
   onToggleIllustration,
   onToggleRomaji,
   onToggleTheme,
+  onOpenSettings,
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-20 bg-[#FFFDF9]/92 backdrop-blur-md border-b border-[#DDD4C3] shrink-0">
@@ -223,6 +228,35 @@ export function Header({
               <Moon className="w-3.5 h-3.5 shrink-0" />
             )}
             <span className="hidden xl:inline">{theme === 'dark' ? 'Sáng' : 'Tối'}</span>
+          </button>
+
+          {/* Settings Drawer Trigger (Font Size & Display Preferences) */}
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            aria-expanded={settingsOpen}
+            title={`Cài đặt hiển thị & kích thước chữ (${displaySettings.fontScale}%)`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+              settingsOpen
+                ? 'bg-[#1F1C18] border-[#1F1C18] text-[#FFFDF9]'
+                : displaySettings.fontScale !== DEFAULT_FONT_SCALE
+                  ? 'bg-[#FDF1EE] border-[#F2C9C0] text-[#C83E2B] hover:bg-[#FAE3DC]'
+                  : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] hover:bg-[#F7F3EA]'
+            }`}
+          >
+            <Settings className="w-3.5 h-3.5 shrink-0" />
+            <span className="hidden sm:inline">Cài đặt</span>
+            {displaySettings.fontScale !== DEFAULT_FONT_SCALE && (
+              <span
+                className={`text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded leading-none ${
+                  settingsOpen
+                    ? 'bg-white/20 text-current'
+                    : 'bg-[#FFFDF9] text-[#C83E2B] border border-[#F2C9C0]'
+                }`}
+              >
+                {displaySettings.fontScale}%
+              </span>
+            )}
           </button>
         </div>
       </div>
