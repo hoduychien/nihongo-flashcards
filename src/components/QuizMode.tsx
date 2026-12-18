@@ -154,7 +154,7 @@ export function QuizMode({
 
   if (vocab.length === 0) {
     return (
-      <div className="notion-card p-12 text-center text-[var(--ink-secondary)]">
+      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-12 text-center text-[#5B554C]">
         Bài học chưa có từ vựng để tạo bài kiểm tra.
       </div>
     )
@@ -176,12 +176,12 @@ export function QuizMode({
 
   if (inputMode === 'choice' && vocab.length < 4) {
     return (
-      <div className="notion-card p-10 text-center text-[var(--ink-secondary)] space-y-4">
+      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center text-[#5B554C] space-y-4">
         <p>Cần ít nhất 4 từ vựng trong bài học để tạo bài kiểm tra trắc nghiệm.</p>
         <button
           type="button"
           onClick={() => restart(undefined, 'typing')}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-white text-sm font-semibold transition cursor-pointer"
         >
           <Keyboard className="w-4 h-4" />
           Chuyển sang chế độ Điền đáp án
@@ -193,19 +193,17 @@ export function QuizMode({
   if (index >= questions.length) {
     const accuracy = Math.round((score / questions.length) * 100)
     return (
-      <div className="max-w-lg mx-auto notion-card p-8 sm:p-10 text-center">
-        <div className="w-14 h-14 mx-auto rounded-[12px] bg-[var(--warning-soft)] flex items-center justify-center mb-4">
-          <Trophy className="w-7 h-7 text-[var(--warning)]" />
+      <div className="max-w-lg mx-auto rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-8 sm:p-10 text-center shadow-sm">
+        <div className="w-16 h-16 mx-auto rounded-2xl bg-[#FBF4E4] flex items-center justify-center mb-4">
+          <Trophy className="w-8 h-8 text-[#B87A1E]" />
         </div>
-        <h3 className="font-display text-2xl font-bold text-[var(--ink-primary)] tracking-[-0.02em] mb-2">
-          Hoàn thành bài luyện tập!
-        </h3>
-        <p className="text-sm text-[var(--ink-secondary)] mb-6">
-          Bạn trả lời đúng <strong className="text-[var(--success)]">{score}/{questions.length}</strong> câu ({accuracy}%).
+        <h3 className="text-2xl font-bold text-[#1F1C18] mb-2">Hoàn thành bài luyện tập!</h3>
+        <p className="text-sm text-[#5B554C] mb-6">
+          Bạn trả lời đúng <strong className="text-[#2F5238]">{score}/{questions.length}</strong> câu ({accuracy}%).
         </p>
         <button
           onClick={() => restart()}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-white text-sm font-semibold transition cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
           Làm lượt mới
@@ -287,11 +285,11 @@ export function QuizMode({
     <div className="max-w-2xl mx-auto">
       {/* Quiz Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div className="flex items-center gap-3 text-sm font-semibold text-[var(--ink-secondary)]">
+        <div className="flex items-center gap-3 text-sm font-semibold text-[#5B554C]">
           <span>
-            Câu <strong className="text-[var(--ink-primary)] tabular-nums">{index + 1}</strong>/{questions.length}
+            Câu <strong className="text-[#1F1C18]">{index + 1}</strong>/{questions.length}
           </span>
-          <span className="inline-flex items-center gap-1 text-[var(--warning)]">
+          <span className="inline-flex items-center gap-1 text-[#B87A1E]">
             <Flame className="w-4 h-4" />
             Chuỗi: {streak}
           </span>
@@ -299,13 +297,13 @@ export function QuizMode({
 
         <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
           {/* Input Mode Toggle: Choice vs Keyboard Typing */}
-          <div className="grid grid-cols-2 p-0.5 rounded-[8px] bg-[var(--surface-subtle)] border border-[var(--border-subtle)] w-full sm:w-auto">
+          <div className="grid grid-cols-2 p-0.5 rounded-xl bg-[var(--surface-subtle)] w-full sm:w-auto">
             <button
               type="button"
               onClick={() => restart(undefined, 'choice')}
-              className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                 inputMode === 'choice'
-                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
@@ -315,9 +313,9 @@ export function QuizMode({
             <button
               type="button"
               onClick={() => restart(undefined, 'typing')}
-              className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                 inputMode === 'typing'
-                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
@@ -327,13 +325,13 @@ export function QuizMode({
           </div>
 
           {/* Direction Toggle */}
-          <div className="grid grid-cols-2 p-0.5 rounded-[8px] bg-[var(--surface-subtle)] border border-[var(--border-subtle)] w-full sm:w-auto">
+          <div className="grid grid-cols-2 p-0.5 rounded-xl bg-[var(--surface-subtle)] w-full sm:w-auto">
             <button
               type="button"
               onClick={() => restart('jp-to-vi')}
-              className={`inline-flex items-center justify-center px-3 py-1.5 rounded-[6px] text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+              className={`inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                 direction === 'jp-to-vi'
-                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
@@ -342,9 +340,9 @@ export function QuizMode({
             <button
               type="button"
               onClick={() => restart('vi-to-jp')}
-              className={`inline-flex items-center justify-center px-3 py-1.5 rounded-[6px] text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+              className={`inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                 direction === 'vi-to-jp'
-                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
@@ -355,7 +353,7 @@ export function QuizMode({
       </div>
 
       {/* Question Focus Card */}
-      <div className="notion-focus-stage rounded-[12px] p-6 sm:p-8">
+      <div className="apple-card-focus rounded-[28px] p-6 sm:p-8">
         <div className="flex flex-col items-center text-center mb-6">
           {showIllustration && (
             <StickerImage
@@ -369,7 +367,7 @@ export function QuizMode({
 
           {direction === 'jp-to-vi' ? (
             <>
-              <div className="font-jp text-3xl sm:text-4xl font-bold text-[var(--ink-primary)] tracking-[-0.025em]">
+              <div className="font-jp text-3xl sm:text-4xl font-bold text-[var(--ink-primary)] tracking-tight">
                 {q.target.kanji}
               </div>
               {targetHiragana && targetHiragana !== q.target.kanji && (
@@ -381,20 +379,20 @@ export function QuizMode({
               <button
                 type="button"
                 onClick={() => speakJapanese(targetHiragana || q.target.kanji)}
-                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] text-xs font-semibold cursor-pointer transition"
+                className="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] text-xs font-medium cursor-pointer transition"
               >
                 <Volume2 className="w-3.5 h-3.5" />
                 Nghe phát âm
               </button>
             </>
           ) : (
-            <div className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-[-0.02em]">
+            <div className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight">
               {q.target.meaning}
             </div>
           )}
         </div>
 
-        {/* Mode 1: Multiple Choice Options */}
+        {/* Mode 1: Multiple Choice Options (1-4 keyboard shortcuts supported) */}
         {inputMode === 'choice' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {q.options.map((opt, optIdx) => {
@@ -406,14 +404,14 @@ export function QuizMode({
               )
 
               let cls =
-                'bg-[var(--surface-canvas)] hover:bg-[var(--accent-soft)] border-[var(--border-subtle)] hover:border-[var(--accent-border)] text-[var(--ink-primary)]'
+                'bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] border-transparent text-[var(--ink-primary)]'
               if (isAnswered) {
                 if (isThisCorrect) {
-                  cls = 'bg-[var(--success-soft)] border-[var(--success)] text-[var(--success)]'
+                  cls = 'bg-[var(--success-soft)] border-[var(--success)]/50 text-[var(--success)]'
                 } else if (isThisSelected) {
-                  cls = 'bg-[var(--danger-soft)] border-[var(--danger)] text-[var(--danger)]'
+                  cls = 'bg-[var(--accent-soft)] border-[var(--accent)]/50 text-[var(--accent)]'
                 } else {
-                  cls = 'bg-[var(--surface-canvas)] border-[var(--border-subtle)] text-[var(--ink-tertiary)] opacity-55'
+                  cls = 'bg-[var(--surface-subtle)] border-transparent text-[var(--ink-tertiary)] opacity-55'
                 }
               }
 
@@ -423,10 +421,10 @@ export function QuizMode({
                   type="button"
                   onClick={() => handleChoose(opt.id)}
                   disabled={isAnswered}
-                  className={`p-4 rounded-[8px] border text-left transition flex items-center justify-between gap-2.5 cursor-pointer disabled:cursor-default ${cls}`}
+                  className={`p-4 rounded-2xl border text-left transition flex items-center justify-between gap-2.5 cursor-pointer disabled:cursor-default ${cls}`}
                 >
                   <div className="flex items-start gap-3 min-w-0">
-                    <kbd className="hidden sm:inline-flex items-center justify-center w-5 h-5 rounded-[4px] bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[10px] font-mono font-semibold text-[var(--ink-tertiary)] shrink-0 mt-0.5">
+                    <kbd className="hidden sm:inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--surface-card)] text-[10px] font-mono font-semibold text-[var(--ink-tertiary)] shrink-0 mt-0.5 shadow-2xs">
                       {optIdx + 1}
                     </kbd>
                     <div className="min-w-0">
@@ -449,7 +447,7 @@ export function QuizMode({
                     <CheckCircle2 className="w-5 h-5 text-[var(--success)] shrink-0" />
                   )}
                   {isAnswered && isThisSelected && !isThisCorrect && (
-                    <XCircle className="w-5 h-5 text-[var(--danger)] shrink-0" />
+                    <XCircle className="w-5 h-5 text-[var(--accent)] shrink-0" />
                   )}
                 </button>
               )
@@ -472,28 +470,28 @@ export function QuizMode({
                     ? 'Nhập nghĩa tiếng Việt (sát nghĩa vẫn tính đúng)...'
                     : 'Nhập tiếng Nhật (Kanji, Hiragana hoặc Romaji)...'
                 }
-                className={`w-full px-4 py-3.5 pr-12 rounded-[8px] border text-base font-medium transition focus:outline-none ${
+                className={`w-full px-4 py-3.5 pr-12 rounded-2xl border-2 text-base font-medium transition focus:outline-none ${
                   !isAnswered
-                    ? 'bg-[var(--surface-canvas)] border-[var(--border-strong)] focus:border-[var(--accent)] focus:bg-[var(--surface-card)] text-[var(--ink-primary)]'
+                    ? 'bg-[#F7F3EA] border-[#DDD4C3] focus:border-[#1F3A5F] focus:bg-[#FFFDF9] text-[#1F1C18]'
                     : isCorrect
-                      ? 'bg-[var(--success-soft)] border-[var(--success)] text-[var(--success)]'
-                      : 'bg-[var(--danger-soft)] border-[var(--danger)] text-[var(--danger)]'
+                      ? 'bg-[#EEF5F0] border-[#4A7C59] text-[#2F5238]'
+                      : 'bg-[#FDF1EE] border-[#C83E2B] text-[#8C2417]'
                 }`}
               />
               {isAnswered && (
                 <span className="absolute right-3.5 top-1/2 -translate-y-1/2">
                   {isCorrect ? (
-                    <CheckCircle2 className="w-5 h-5 text-[var(--success)]" />
+                    <CheckCircle2 className="w-5 h-5 text-[#4A7C59]" />
                   ) : (
-                    <XCircle className="w-5 h-5 text-[var(--danger)]" />
+                    <XCircle className="w-5 h-5 text-[#C83E2B]" />
                   )}
                 </span>
               )}
             </div>
 
             {showHint && !isAnswered && (
-              <div className="flex items-center gap-2 px-3.5 py-2 rounded-[8px] bg-[var(--warning-soft)] border border-[var(--border-subtle)] text-xs text-[var(--ink-primary)]">
-                <Lightbulb className="w-3.5 h-3.5 shrink-0 text-[var(--warning)]" />
+              <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#FCF7EB] border border-[#E9D5A3] text-xs text-[#7A4F0F]">
+                <Lightbulb className="w-3.5 h-3.5 shrink-0 text-[#B87A1E]" />
                 <span>
                   Gợi ý: <strong className="font-jp">{hintText}</strong>
                 </span>
@@ -507,15 +505,15 @@ export function QuizMode({
                     type="button"
                     onClick={() => setShowHint(true)}
                     disabled={showHint}
-                    className="inline-flex items-center justify-center gap-1.5 min-h-9 px-3.5 py-2 rounded-[8px] text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] bg-[var(--surface-canvas)] hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] whitespace-nowrap transition cursor-pointer disabled:opacity-50 disabled:cursor-default"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-9 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#5B554C] hover:text-[#1F1C18] bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] whitespace-nowrap transition cursor-pointer disabled:opacity-50 disabled:cursor-default"
                   >
-                    <Lightbulb className="w-3.5 h-3.5 text-[var(--warning)] shrink-0" />
+                    <Lightbulb className="w-3.5 h-3.5 text-[#B87A1E] shrink-0" />
                     Gợi ý
                   </button>
                   <button
                     type="button"
                     onClick={handleSkipTyped}
-                    className="inline-flex items-center justify-center min-h-9 px-3.5 py-2 rounded-[8px] text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] bg-[var(--surface-canvas)] hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] whitespace-nowrap transition cursor-pointer"
+                    className="inline-flex items-center justify-center min-h-9 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#5B554C] hover:text-[#1F1C18] bg-[#F7F3EA]/60 hover:bg-[#EFE9DC] border border-[#DDD4C3]/80 whitespace-nowrap transition cursor-pointer"
                   >
                     Xem đáp án
                   </button>
@@ -524,7 +522,7 @@ export function QuizMode({
                 <button
                   type="submit"
                   disabled={!typedAnswer.trim()}
-                  className="inline-flex items-center justify-center gap-1.5 min-h-10 w-full sm:w-auto px-5 py-2.5 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-45 text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer disabled:cursor-not-allowed"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-10 w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] disabled:bg-[#CBBFA9] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer disabled:cursor-not-allowed"
                 >
                   Kiểm tra
                   <CornerDownLeft className="w-3.5 h-3.5 opacity-80" />
@@ -536,12 +534,12 @@ export function QuizMode({
 
         {/* Feedback & Example Sentence (Next button placed right in header row — no scrolling needed) */}
         {isAnswered && (
-          <div className="mt-4 pt-4 border-t border-[var(--border-subtle)]">
+          <div className="mt-4 pt-4 border-t border-[#EFE9DC]">
             <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3">
               <div className="min-w-0 flex-1">
                 <div
                   className={`text-sm font-bold flex flex-wrap items-center gap-2 ${
-                    isCorrect ? 'text-[var(--success)]' : 'text-[var(--danger)]'
+                    isCorrect ? 'text-[#3F6A4A]' : 'text-[#B53322]'
                   }`}
                 >
                   {isCorrect ? (
@@ -551,7 +549,7 @@ export function QuizMode({
                       <>
                         <span>Chính xác (sát nghĩa)!</span>
                         {typedEval.reason && (
-                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--success-soft)] text-[var(--success)]">
+                          <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#EEF5F0] text-[#3F6A4A] border border-[#BDD6C4]">
                             {typedEval.reason}
                           </span>
                         )}
@@ -564,18 +562,19 @@ export function QuizMode({
                   )}
                 </div>
 
+                {/* Show full official answer whenever typing mode or wrong choice */}
                 {(inputMode === 'typing' || !isCorrect) && (
-                  <div className="text-xs text-[var(--ink-secondary)] mt-0.5">
+                  <div className="text-xs text-[#5B554C] mt-0.5">
                     Đáp án chuẩn:{' '}
-                    <strong className="font-jp text-[var(--ink-primary)]">{q.target.kanji}</strong>
+                    <strong className="font-jp text-[#1F1C18]">{q.target.kanji}</strong>
                     {targetHiragana && targetHiragana !== q.target.kanji && (
-                      <span className="font-jp text-[var(--ink-secondary)]"> ({targetHiragana})</span>
+                      <span className="font-jp text-[#5B554C]"> ({targetHiragana})</span>
                     )}
                     {showRomaji && targetRomaji && (
-                      <span className="text-[var(--ink-tertiary)]"> · {targetRomaji}</span>
+                      <span className="text-[#8A8275]"> · {targetRomaji}</span>
                     )}
                     <span> — </span>
-                    <strong className="text-[var(--ink-primary)]">{q.target.meaning}</strong>
+                    <strong className="text-[#1F1C18]">{q.target.meaning}</strong>
                   </div>
                 )}
               </div>
@@ -585,7 +584,7 @@ export function QuizMode({
                   <button
                     type="button"
                     onClick={handleOverrideCorrect}
-                    className="inline-flex items-center gap-1 px-2.5 py-2 rounded-[8px] text-xs font-semibold text-[var(--success)] bg-[var(--success-soft)] hover:brightness-95 transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold text-[#2F5238] bg-[#EEF5F0] hover:bg-[#DCECE0] border border-[#BDD6C4] transition cursor-pointer"
                   >
                     <Check className="w-3.5 h-3.5" />
                     Vẫn tính đúng
@@ -595,37 +594,37 @@ export function QuizMode({
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="px-4 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm transition cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-white font-semibold text-sm transition cursor-pointer shadow-xs"
                 >
                   {index + 1 < questions.length ? 'Câu tiếp theo →' : 'Xem kết quả'}
                 </button>
               </div>
             </div>
 
-            <div className="notion-callout px-3.5 py-2.5 text-sm">
+            <div className="rounded-xl bg-[#F7F3EA] px-3.5 py-2.5 text-sm">
               <div className="flex items-center justify-between gap-2 mb-0.5">
-                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--ink-secondary)]">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#FBF4E4] text-[#8E5D12]">
                   {q.target.example.grammarPoint}
                 </span>
                 <button
                   type="button"
                   onClick={() => speakJapanese(q.target.example.japanese)}
-                  className="text-xs text-[var(--accent)] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-[#1F3A5F] font-semibold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" /> Nghe ví dụ
                 </button>
               </div>
               <div className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-jp font-semibold text-sm text-[var(--ink-primary)]">
+                <span className="font-jp font-semibold text-sm text-[#1F1C18]">
                   {q.target.example.japanese}
                 </span>
                 {showRomaji && q.target.example.reading && (
-                  <span className="text-[11px] italic text-[var(--ink-tertiary)]">
+                  <span className="text-[11px] italic text-[#8A8275]">
                     {kanaToRomaji(q.target.example.reading)}
                   </span>
                 )}
               </div>
-              <div className="text-xs text-[var(--ink-secondary)] mt-0.5">{q.target.example.vietnamese}</div>
+              <div className="text-xs text-[#5B554C] mt-0.5">{q.target.example.vietnamese}</div>
             </div>
           </div>
         )}

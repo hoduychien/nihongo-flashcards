@@ -42,7 +42,7 @@ export function SettingsPanel({
     <div
       role="dialog"
       aria-label="Cài đặt hiển thị"
-      className="absolute right-0 top-full mt-2 z-40 w-[280px] max-w-[calc(100vw-2rem)] notion-focus-stage rounded-[12px] p-4 space-y-3.5"
+      className="absolute right-0 top-full mt-2 z-40 w-[276px] max-w-[calc(100vw-2rem)] rounded-2xl bg-[var(--surface-card)] border border-[var(--border-default)] shadow-[var(--shadow-float)] p-4 space-y-3.5"
       style={{ animation: 'selectMenuIn 150ms cubic-bezier(0.16, 1, 0.3, 1)' }}
     >
       {/* Font Size */}
@@ -106,13 +106,13 @@ export function SettingsPanel({
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs font-medium text-[var(--ink-secondary)]">Giao diện</span>
-          <div className="grid grid-cols-2 w-[8.5rem] p-0.5 rounded-[8px] bg-[var(--surface-subtle)] border border-[var(--border-subtle)]">
+          <div className="grid grid-cols-2 w-[8.5rem] p-0.5 rounded-lg bg-[var(--surface-subtle)]">
             <button
               type="button"
               onClick={() => onSelectTheme('light')}
-              className={`inline-flex items-center justify-center gap-1 py-1 rounded-[6px] text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
                 theme === 'light'
-                  ? 'bg-[var(--surface-card)] text-[var(--accent)]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'
               }`}
             >
@@ -122,9 +122,9 @@ export function SettingsPanel({
             <button
               type="button"
               onClick={() => onSelectTheme('dark')}
-              className={`inline-flex items-center justify-center gap-1 py-1 rounded-[6px] text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
+              className={`inline-flex items-center justify-center gap-1 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
                 theme === 'dark'
-                  ? 'bg-[var(--surface-card)] text-[var(--accent)]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'
               }`}
             >
@@ -136,14 +136,14 @@ export function SettingsPanel({
 
         <div className="flex items-center justify-between gap-3">
           <span className="text-xs font-medium text-[var(--ink-secondary)]">Giọng đọc</span>
-          <div className="grid grid-cols-2 w-[8.5rem] p-0.5 rounded-[8px] bg-[var(--surface-subtle)] border border-[var(--border-subtle)]">
+          <div className="grid grid-cols-2 w-[8.5rem] p-0.5 rounded-lg bg-[var(--surface-subtle)]">
             <button
               type="button"
               onClick={() => onSelectVoice('nanami')}
               title="Nanami (Nữ)"
-              className={`inline-flex items-center justify-center py-1 rounded-[6px] text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
+              className={`inline-flex items-center justify-center py-1 rounded-md text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
                 voice === 'nanami'
-                  ? 'bg-[var(--surface-card)] text-[var(--accent)]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'
               }`}
             >
@@ -153,9 +153,9 @@ export function SettingsPanel({
               type="button"
               onClick={() => onSelectVoice('keita')}
               title="Keita (Nam)"
-              className={`inline-flex items-center justify-center py-1 rounded-[6px] text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
+              className={`inline-flex items-center justify-center py-1 rounded-md text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
                 voice === 'keita'
-                  ? 'bg-[var(--surface-card)] text-[var(--accent)]'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
                   : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)]'
               }`}
             >

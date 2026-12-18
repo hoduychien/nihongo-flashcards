@@ -11,10 +11,6 @@ interface ProgressRingProps {
   showLabel?: boolean
   /** Highlight stroke color */
   color?: string
-  /** Track stroke color */
-  trackColor?: string
-  /** Optional class override for center percentage text */
-  labelClassName?: string
   className?: string
 }
 
@@ -24,8 +20,6 @@ export function ProgressRing({
   strokeWidth = 3.5,
   showLabel = false,
   color,
-  trackColor = 'var(--surface-subtle)',
-  labelClassName = 'text-[var(--ink-primary)]',
   className = '',
 }: ProgressRingProps) {
   const clamped = Math.max(0, Math.min(100, Math.round(percent)))
@@ -53,7 +47,7 @@ export function ProgressRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke={trackColor}
+          stroke="var(--surface-subtle)"
           strokeWidth={strokeWidth}
         />
         {clamped > 0 && (
@@ -78,7 +72,7 @@ export function ProgressRing({
         </span>
       ) : showLabel ? (
         <span
-          className={`absolute inset-0 flex items-center justify-center font-bold tabular-nums ${labelClassName}`}
+          className="absolute inset-0 flex items-center justify-center font-bold tabular-nums text-[var(--ink-primary)]"
           style={{ fontSize: size >= 72 ? '1.125rem' : size >= 48 ? '0.75rem' : '0.625rem' }}
         >
           {clamped}%

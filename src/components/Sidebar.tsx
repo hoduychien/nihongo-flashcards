@@ -4,7 +4,6 @@ import {
   ChevronDown,
   ChevronLeft,
   Cloud,
-  FileText,
   GraduationCap,
   Grid3X3,
   Home,
@@ -20,6 +19,7 @@ import type { LearningProgress, Topic } from '../types/vocab'
 import { groupTopicsByJlptLevel, resolveJlptLevel } from '../utils/jlptLevels'
 import { GoogleLogo } from './GoogleAuthModal'
 import { ProgressRing } from './ProgressRing'
+import { StickerImage } from './StickerImage'
 
 export type AppSection = 'vocab' | 'kanji' | 'grammar-practice'
 export type CloudSyncStatus = 'idle' | 'syncing' | 'synced' | 'local'
@@ -106,13 +106,19 @@ export function Sidebar({
   const defaultKanjiTopicId =
     courseTopics.find((t) => !t.hideKanji)?.id ?? 'minna-no-nihongo-n5'
 
-  const navContent = (isCompact: boolean, isDesktop: boolean) => (
-    <div className="relative flex flex-col h-full bg-[var(--surface-sidebar)] border-r border-[var(--border-subtle)]">
+  const navContent = (isCompact: boolean, isFloatingDesktop: boolean) => (
+    <div
+      className={`relative flex flex-col h-full ${
+        isFloatingDesktop
+          ? 'apple-card rounded-[22px]'
+          : 'bg-[var(--surface-card)] border-r border-[var(--border-subtle)]'
+      }`}
+    >
       {/* Desktop Collapse Toggle */}
-      {isDesktop && (
+      {isFloatingDesktop && (
         <button
           onClick={onToggleCollapse}
-          className="hidden lg:flex items-center justify-center w-6 h-6 rounded-[6px] bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition absolute -right-3 top-5 z-20 cursor-pointer"
+          className="hidden lg:flex items-center justify-center w-6 h-6 rounded-full bg-[var(--surface-card)] border border-[var(--border-default)] shadow-xs text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] transition absolute -right-3 top-5 z-20 cursor-pointer"
           title={isCompact ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}
           aria-label={isCompact ? 'Mở rộng thanh bên' : 'Thu gọn thanh bên'}
         >
@@ -124,10 +130,10 @@ export function Sidebar({
         </button>
       )}
 
-      {/* Notion Workspace Header */}
+      {/* Brand Header */}
       <div
-        className={`h-14 px-3 flex items-center shrink-0 ${
-          isCompact ? 'justify-center px-2' : 'justify-between'
+        className={`h-15 px-4 flex items-center shrink-0 ${
+          isCompact ? 'justify-center' : 'justify-between'
         }`}
       >
         <button
@@ -135,48 +141,50 @@ export function Sidebar({
             onGoHome()
             onCloseMobile()
           }}
-          className="flex items-center gap-2 px-1.5 py-1 rounded-[6px] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] cursor-pointer group min-w-0 transition"
+          className="flex items-center gap-2.5 cursor-pointer group min-w-0"
           title="Nihongo Studio"
         >
-          <span className="w-6 h-6 rounded-[5px] border-[1.75px] border-[var(--ink-primary)] bg-[var(--surface-card)] text-[var(--ink-primary)] font-extrabold text-[11px] flex items-center justify-center shrink-0 shadow-[1px_1px_0_var(--ink-primary)]">
-            日
-          </span>
+          <img
+            src="/logo.svg"
+            alt="Nihongo Studio"
+            className="w-7 h-7 rounded-lg object-contain shrink-0 transition group-hover:scale-105"
+          />
           {!isCompact && (
-            <span className="font-display font-semibold text-[14px] text-[var(--ink-primary)] tracking-[-0.015em] truncate">
-              Nihongo Studio
+            <span className="font-display font-bold text-[15px] text-[var(--ink-primary)] tracking-tight truncate">
+              Nihongo
             </span>
           )}
         </button>
 
         <button
           onClick={onCloseMobile}
-          className="lg:hidden w-8 h-8 inline-flex items-center justify-center rounded-[6px] text-[var(--ink-nav)] hover:text-[var(--ink-primary)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] cursor-pointer"
+          className="lg:hidden p-1.5 rounded-full text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
           title="Đóng menu"
         >
-          <X className="w-4 h-4" />
+          <X className="w-5 h-5" />
         </button>
       </div>
 
-      {/* Notion Page-Tree Navigation */}
-      <div className="flex-1 overflow-y-auto washi-scroll px-2 py-2 space-y-5">
-        <div className="space-y-0.5">
+      {/* Navigation Source List (Things 3 rhythm) */}
+      <div className="flex-1 overflow-y-auto washi-scroll px-2.5 pb-3 space-y-6">
+        <div className="space-y-1">
           <button
             onClick={() => {
               onGoHome()
               onCloseMobile()
             }}
             title="Trang chủ"
-            className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[6px] text-[13.5px] transition cursor-pointer ${
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition cursor-pointer ${
               isCompact ? 'justify-center px-0' : ''
             } ${
               isHome
-                ? 'bg-black/[0.055] dark:bg-white/[0.08] text-[var(--ink-primary)] font-semibold'
-                : 'text-[var(--ink-nav)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[var(--ink-primary)] font-medium'
+                ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] font-semibold'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/65 hover:text-[var(--ink-primary)] font-medium'
             }`}
           >
             <Home
               className={`w-4 h-4 shrink-0 ${
-                isHome ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-tertiary)]'
+                isHome ? 'text-[var(--accent)]' : 'text-[var(--ink-tertiary)]'
               }`}
             />
             {!isCompact && <span className="truncate">Trang chủ</span>}
@@ -189,17 +197,17 @@ export function Sidebar({
                 onCloseMobile()
               }}
               title="Hiragana & Katakana"
-              className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[6px] text-[13.5px] transition cursor-pointer ${
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition cursor-pointer ${
                 isCompact ? 'justify-center px-0' : ''
               } ${
                 isKanaActive
-                  ? 'bg-black/[0.055] dark:bg-white/[0.08] text-[var(--ink-primary)] font-semibold'
-                  : 'text-[var(--ink-nav)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[var(--ink-primary)] font-medium'
+                  ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] font-semibold'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/65 hover:text-[var(--ink-primary)] font-medium'
               }`}
             >
               <Grid3X3
                 className={`w-4 h-4 shrink-0 ${
-                  isKanaActive ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-tertiary)]'
+                  isKanaActive ? 'text-[var(--accent)]' : 'text-[var(--ink-tertiary)]'
                 }`}
               />
               {!isCompact && <span className="truncate">Hiragana & Katakana</span>}
@@ -212,17 +220,17 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Luyện ghép câu"
-            className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[6px] text-[13.5px] transition cursor-pointer ${
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition cursor-pointer ${
               isCompact ? 'justify-center px-0' : ''
             } ${
               isGrammarStudioActive
-                ? 'bg-black/[0.055] dark:bg-white/[0.08] text-[var(--ink-primary)] font-semibold'
-                : 'text-[var(--ink-nav)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[var(--ink-primary)] font-medium'
+                ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] font-semibold'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/65 hover:text-[var(--ink-primary)] font-medium'
             }`}
           >
             <Puzzle
               className={`w-4 h-4 shrink-0 ${
-                isGrammarStudioActive ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-tertiary)]'
+                isGrammarStudioActive ? 'text-[var(--accent)]' : 'text-[var(--ink-tertiary)]'
               }`}
             />
             {!isCompact && <span className="truncate">Luyện ghép câu</span>}
@@ -238,17 +246,17 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Kho Kanji"
-            className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[6px] text-[13.5px] transition cursor-pointer ${
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-[13px] transition cursor-pointer ${
               isCompact ? 'justify-center px-0' : ''
             } ${
               isKanjiSectionActive
-                ? 'bg-black/[0.055] dark:bg-white/[0.08] text-[var(--ink-primary)] font-semibold'
-                : 'text-[var(--ink-nav)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[var(--ink-primary)] font-medium'
+                ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] font-semibold'
+                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/65 hover:text-[var(--ink-primary)] font-medium'
             }`}
           >
             <Languages
               className={`w-4 h-4 shrink-0 ${
-                isKanjiSectionActive ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-tertiary)]'
+                isKanjiSectionActive ? 'text-[var(--accent)]' : 'text-[var(--ink-tertiary)]'
               }`}
             />
             {!isCompact && <span className="truncate">Kho Kanji</span>}
@@ -279,14 +287,14 @@ export function Sidebar({
                     type="button"
                     onClick={() => toggleLevel(group.meta.id)}
                     aria-expanded={isLevelExpanded}
-                    className="w-full flex items-center justify-between gap-2 px-2.5 py-1 rounded-[6px] text-left hover:bg-[var(--surface-subtle)] transition cursor-pointer group"
+                    className="w-full flex items-center justify-between gap-2 px-3 py-1 rounded-lg text-left hover:bg-[var(--surface-subtle)]/60 transition cursor-pointer group"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span
-                        className="w-1.5 h-1.5 rounded-full shrink-0"
+                        className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: group.meta.accentColor }}
                       />
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[var(--ink-tertiary)] group-hover:text-[var(--ink-primary)] truncate">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-tertiary)] group-hover:text-[var(--ink-secondary)] truncate">
                         {group.meta.title}
                       </span>
                     </div>
@@ -322,20 +330,18 @@ export function Sidebar({
                               onCloseMobile()
                             }}
                             title={topic.title}
-                            className={`group w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[8px] text-left transition cursor-pointer ${
+                            className={`group w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-left transition cursor-pointer ${
                               isCompact ? 'justify-center px-0' : ''
                             } ${
                               isTopicSelected
                                 ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)] font-semibold'
-                                : 'text-[var(--ink-nav)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink-primary)] font-medium'
+                                : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]/65 hover:text-[var(--ink-primary)] font-medium'
                             }`}
                           >
-                            <FileText
-                              className={`w-4 h-4 shrink-0 ${
-                                isTopicSelected
-                                  ? 'text-[var(--ink-primary)]'
-                                  : 'text-[var(--ink-tertiary)]'
-                              }`}
+                            <StickerImage
+                              sticker={topic.sticker}
+                              alt={topic.title}
+                              size="xs"
                             />
                             {!isCompact && (
                               <>
@@ -350,17 +356,17 @@ export function Sidebar({
                           </button>
 
                           {!isCompact && isTopicSelected && (
-                            <div className="ml-4 pl-2.5 border-l border-[var(--border-subtle)] flex flex-col gap-0.5 py-0.5">
+                            <div className="pl-7 pr-1 flex flex-col gap-0.5 py-1">
                               <button
                                 type="button"
                                 onClick={() => {
                                   onSelectTopicVocab(topic.id)
                                   onCloseMobile()
                                 }}
-                                className={`w-full flex items-center gap-2 px-2 py-1 rounded-[6px] text-xs text-left transition cursor-pointer ${
+                                className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                                   isVocabActive
                                     ? 'text-[var(--accent)] bg-[var(--accent-soft)] font-semibold'
-                                    : 'text-[var(--ink-nav)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] font-medium'
+                                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/65 font-medium'
                                 }`}
                               >
                                 <BookOpen className="w-3.5 h-3.5 shrink-0" />
@@ -374,10 +380,10 @@ export function Sidebar({
                                     onSelectTopicGrammar(topic.id)
                                     onCloseMobile()
                                   }}
-                                  className={`w-full flex items-center gap-2 px-2 py-1 rounded-[6px] text-xs text-left transition cursor-pointer ${
+                                  className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                                     isTopicGrammarActive
                                       ? 'text-[var(--accent)] bg-[var(--accent-soft)] font-semibold'
-                                      : 'text-[var(--ink-nav)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] font-medium'
+                                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/65 font-medium'
                                   }`}
                                 >
                                   <GraduationCap className="w-3.5 h-3.5 shrink-0" />
@@ -391,10 +397,10 @@ export function Sidebar({
                                   onOpenGrammarPractice(topic.id)
                                   onCloseMobile()
                                 }}
-                                className={`w-full flex items-center gap-2 px-2 py-1 rounded-[6px] text-xs text-left transition cursor-pointer ${
+                                className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                                   isGrammarActive
                                     ? 'text-[var(--accent)] bg-[var(--accent-soft)] font-semibold'
-                                    : 'text-[var(--ink-nav)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] font-medium'
+                                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/65 font-medium'
                                 }`}
                               >
                                 <Puzzle className="w-3.5 h-3.5 shrink-0" />
@@ -408,10 +414,10 @@ export function Sidebar({
                                     onSelectTopicKanji(topic.id)
                                     onCloseMobile()
                                   }}
-                                  className={`w-full flex items-center gap-2 px-2 py-1 rounded-[6px] text-xs text-left transition cursor-pointer ${
+                                  className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs text-left transition cursor-pointer ${
                                     isKanjiActive
                                       ? 'text-[var(--accent)] bg-[var(--accent-soft)] font-semibold'
-                                      : 'text-[var(--ink-nav)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] font-medium'
+                                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/65 font-medium'
                                   }`}
                                 >
                                   <Languages className="w-3.5 h-3.5 shrink-0" />
@@ -431,7 +437,7 @@ export function Sidebar({
         </div>
       </div>
 
-      {/* Minimal Notion Sidebar Footer */}
+      {/* Minimal Footer with Compact Progress Ring + Account */}
       <div className="p-3 border-t border-[var(--border-subtle)] shrink-0 space-y-2.5">
         {!isCompact && (
           <div className="flex items-center gap-3 px-2 py-1">
@@ -449,8 +455,8 @@ export function Sidebar({
 
         {user ? (
           <div
-            className={`flex items-center gap-2.5 px-2 py-1.5 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] ${
-              isCompact ? 'justify-center px-1' : ''
+            className={`flex items-center gap-2.5 px-2 py-1 rounded-xl ${
+              isCompact ? 'justify-center px-0' : ''
             }`}
           >
             {user.picture ? (
@@ -458,7 +464,7 @@ export function Sidebar({
                 src={user.picture}
                 alt={user.name}
                 referrerPolicy="no-referrer"
-                className="w-7 h-7 rounded-full object-cover border border-[var(--border-subtle)] shrink-0"
+                className="w-7 h-7 rounded-full object-cover border border-[var(--border-default)] shrink-0"
               />
             ) : (
               <div className="w-7 h-7 rounded-full bg-[var(--ink-primary)] text-[var(--surface-card)] font-semibold text-xs flex items-center justify-center shrink-0">
@@ -490,7 +496,7 @@ export function Sidebar({
                 </div>
                 <button
                   onClick={onLogout}
-                  className="p-1.5 rounded-[6px] text-[var(--ink-tertiary)] hover:text-[var(--danger)] hover:bg-[var(--danger-soft)] transition cursor-pointer shrink-0"
+                  className="p-1.5 rounded-full text-[var(--ink-tertiary)] hover:text-[var(--accent)] hover:bg-[var(--surface-subtle)] transition cursor-pointer shrink-0"
                   title="Đăng xuất"
                 >
                   <LogOut className="w-3.5 h-3.5" />
@@ -505,7 +511,7 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Đăng nhập Google"
-            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--ink-primary)] transition cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-xs font-semibold text-[var(--ink-primary)] transition cursor-pointer"
           >
             <GoogleLogo className="w-3.5 h-3.5 shrink-0" />
             {!isCompact && <span className="truncate">Đăng nhập Google</span>}
@@ -525,17 +531,17 @@ export function Sidebar({
         >
           <aside
             onClick={(e) => e.stopPropagation()}
-            className="w-[272px] max-w-[85vw] h-full notion-focus-stage rounded-none border-y-0 border-l-0"
+            className="w-72 max-w-[85vw] h-full shadow-2xl"
           >
             {navContent(false, false)}
           </aside>
         </div>
       )}
 
-      {/* Docked Desktop Notion Workspace Sidebar */}
+      {/* Desktop Floating Inset macOS Sidebar */}
       <aside
-        className={`hidden lg:block fixed top-0 left-0 h-dvh z-30 transition-all duration-200 ${
-          collapsed ? 'w-[60px]' : 'w-[240px]'
+        className={`hidden lg:block fixed top-0 left-0 h-dvh p-3 z-30 transition-all duration-200 ${
+          collapsed ? 'w-[86px]' : 'w-[264px]'
         }`}
       >
         {navContent(collapsed, true)}
@@ -543,7 +549,7 @@ export function Sidebar({
       <div
         aria-hidden="true"
         className={`hidden lg:block shrink-0 transition-all duration-200 ${
-          collapsed ? 'w-[60px]' : 'w-[240px]'
+          collapsed ? 'w-[86px]' : 'w-[264px]'
         }`}
       />
     </>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Menu, Settings } from 'lucide-react'
+import { ChevronRight, Menu, Settings } from 'lucide-react'
 import type { Lesson, Topic } from '../types/vocab'
 import type { DisplaySettings, ThemeMode } from '../utils/storage'
 import type { JapaneseVoiceId } from '../utils/speech'
@@ -61,14 +61,14 @@ export function Header({
   }, [settingsOpen])
 
   return (
-    <header className="sticky top-0 z-30 h-14 bg-[var(--surface-canvas)]/95 backdrop-blur-sm border-b border-[var(--border-subtle)] shrink-0">
-      <div className="h-full max-w-[1080px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-3">
-        {/* Left: Mobile Menu + Notion Slash Breadcrumb */}
+    <header className="sticky top-0 z-30 bg-[var(--surface-canvas)]/80 backdrop-blur-xl shrink-0">
+      <div className="h-15 max-w-5xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-3">
+        {/* Left: Mobile Menu + Whisper-Quiet Breadcrumb */}
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={onOpenMobile}
-            className="lg:hidden w-9 h-9 -ml-1.5 inline-flex items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer shrink-0"
+            className="lg:hidden w-9 h-9 -ml-1.5 inline-flex items-center justify-center rounded-full text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer shrink-0"
             title="Mở menu điều hướng"
             aria-label="Mở menu điều hướng"
           >
@@ -77,15 +77,15 @@ export function Header({
 
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-[13.5px] min-w-0 overflow-hidden"
+            className="flex items-center gap-1.5 text-[13px] min-w-0 overflow-hidden"
           >
             <button
               type="button"
               onClick={onGoHome}
-              className={`px-1.5 py-0.5 rounded-[5px] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition cursor-pointer shrink-0 ${
+              className={`transition cursor-pointer shrink-0 ${
                 !activeTopic && section === 'vocab'
                   ? 'text-[var(--ink-primary)] font-semibold'
-                  : 'text-[var(--ink-nav)] hover:text-[var(--ink-primary)] font-medium'
+                  : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] font-medium'
               }`}
             >
               Trang chủ
@@ -93,17 +93,17 @@ export function Header({
 
             {section === 'grammar-practice' ? (
               <>
-                <span className="text-[var(--ink-tertiary)]/55 select-none shrink-0">/</span>
+                <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/55 shrink-0" />
                 {activeTopic ? (
                   <>
                     <button
                       type="button"
                       onClick={onBackToTopic}
-                      className="px-1.5 py-0.5 rounded-[5px] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] text-[var(--ink-nav)] hover:text-[var(--ink-primary)] font-medium truncate max-w-[140px] sm:max-w-[200px] transition cursor-pointer"
+                      className="text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] font-medium truncate max-w-[140px] sm:max-w-[200px] transition cursor-pointer"
                     >
                       {activeTopic.title}
                     </button>
-                    <span className="text-[var(--ink-tertiary)]/55 select-none shrink-0">/</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/55 shrink-0" />
                   </>
                 ) : null}
                 <span className="font-semibold text-[var(--ink-primary)] truncate">
@@ -112,26 +112,26 @@ export function Header({
               </>
             ) : section === 'kanji' ? (
               <>
-                <span className="text-[var(--ink-tertiary)]/55 select-none shrink-0">/</span>
+                <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/55 shrink-0" />
                 {activeTopic ? (
                   <>
-                    <span className="text-[var(--ink-nav)] font-medium truncate max-w-[140px] sm:max-w-[200px]">
+                    <span className="text-[var(--ink-tertiary)] font-medium truncate max-w-[140px] sm:max-w-[200px]">
                       {activeTopic.title}
                     </span>
-                    <span className="text-[var(--ink-tertiary)]/55 select-none shrink-0">/</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/55 shrink-0" />
                   </>
                 ) : null}
                 <span className="font-semibold text-[var(--ink-primary)] truncate">Kho Kanji</span>
               </>
             ) : activeTopic ? (
               <>
-                <span className="text-[var(--ink-tertiary)]/55 select-none shrink-0">/</span>
+                <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/55 shrink-0" />
                 <button
                   type="button"
                   onClick={onBackToTopic}
-                  className={`px-1.5 py-0.5 rounded-[5px] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] truncate max-w-[140px] sm:max-w-[220px] transition cursor-pointer ${
+                  className={`truncate max-w-[140px] sm:max-w-[220px] transition cursor-pointer ${
                     activeLesson
-                      ? 'text-[var(--ink-nav)] hover:text-[var(--ink-primary)] font-medium'
+                      ? 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] font-medium'
                       : 'text-[var(--ink-primary)] font-semibold'
                   }`}
                 >
@@ -139,7 +139,7 @@ export function Header({
                 </button>
                 {activeLesson && (
                   <>
-                    <span className="text-[var(--ink-tertiary)]/55 select-none shrink-0">/</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/55 shrink-0" />
                     <span className="font-semibold text-[var(--ink-primary)] truncate max-w-[140px] sm:max-w-[220px]">
                       {activeLesson.title}
                     </span>
@@ -160,8 +160,8 @@ export function Header({
             title="Cài đặt"
             className={`w-9 h-9 inline-flex items-center justify-center rounded-full transition cursor-pointer ${
               settingsOpen
-                ? 'bg-[var(--accent)] text-white border border-[var(--accent)]'
-                : 'border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]'
+                ? 'bg-[var(--ink-primary)] text-[var(--surface-card)]'
+                : 'apple-card text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             <Settings className="w-4 h-4 shrink-0" />

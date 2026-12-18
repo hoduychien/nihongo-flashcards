@@ -55,8 +55,8 @@ export function NetworkStatus() {
 
   if (isOnline && reconnectedToast) {
     return (
-      <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-[8px] bg-[#02093a] text-white text-xs sm:text-sm font-semibold border border-white/12">
-        <CheckCircle2 className="w-4 h-4 text-[#62aef0] shrink-0" />
+      <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2F5238] text-white text-xs sm:text-sm font-medium shadow-lg">
+        <CheckCircle2 className="w-4 h-4 text-[#6EE7B7] shrink-0" />
         <span>Đã kết nối lại Internet!</span>
       </div>
     )
@@ -66,16 +66,16 @@ export function NetworkStatus() {
 
   if (dismissedModal) {
     return (
-      <div className="fixed bottom-4 right-4 left-4 sm:left-auto z-50 max-w-md flex items-center justify-between gap-3 px-4 py-2.5 rounded-[8px] bg-[#ffb110] text-[#000000]">
-        <div className="flex items-center gap-2 text-xs font-semibold min-w-0">
-          <WifiOff className="w-3.5 h-3.5 shrink-0" />
+      <div className="fixed bottom-4 right-4 left-4 sm:left-auto z-50 max-w-md flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#1F1C18] text-white shadow-lg">
+        <div className="flex items-center gap-2 text-xs font-medium min-w-0">
+          <WifiOff className="w-3.5 h-3.5 text-[#FBBF24] shrink-0" />
           <span className="truncate">Đang học Offline — Tiến độ lưu trên máy</span>
         </div>
         <button
           type="button"
           onClick={handleRetry}
           disabled={checking}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-[6px] bg-black/10 hover:bg-black/20 text-[#000000] text-[11px] font-semibold shrink-0 cursor-pointer disabled:opacity-60"
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#FFFDF9]/10 hover:bg-[#FFFDF9]/20 text-white text-[11px] font-medium shrink-0 cursor-pointer disabled:opacity-60"
         >
           <RefreshCw className={`w-3 h-3 ${checking ? 'animate-spin' : ''}`} />
           Thử lại
@@ -84,21 +84,21 @@ export function NetworkStatus() {
     )
   }
 
-  // Minimal full Offline Screen directly on warm paper canvas (no card box)
+  // Minimal full Offline Screen directly on warm cream canvas (no white card box)
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Không có kết nối Internet"
-      className="fixed inset-0 z-50 bg-[var(--surface-canvas)] flex items-center justify-center px-6 py-16"
+      className="fixed inset-0 z-50 bg-[#F7F3EA] flex items-center justify-center px-6 py-16"
     >
       <div className="max-w-md w-full text-center">
         <OfflineCloudAnimation />
 
-        <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)] tracking-[-0.02em] mb-2">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#1F1C18] mb-2">
           Không có kết nối Internet
         </h2>
-        <p className="font-editorial text-[15px] text-[var(--ink-secondary)] leading-relaxed mb-7">
+        <p className="text-sm text-[#5B554C] leading-relaxed mb-7">
           Kiểm tra lại Wi-Fi hoặc mạng của bạn. Bạn vẫn có thể tiếp tục ôn bài ở chế độ Offline — tiến độ sẽ tự đồng bộ khi có mạng lại.
         </p>
 
@@ -107,7 +107,7 @@ export function NetworkStatus() {
             type="button"
             onClick={handleRetry}
             disabled={checking}
-            className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer disabled:opacity-60"
+            className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1F1C18] hover:bg-[#0F172A] text-white text-sm font-medium whitespace-nowrap transition cursor-pointer disabled:opacity-60"
           >
             <RefreshCw className={`w-4 h-4 shrink-0 ${checking ? 'animate-spin' : ''}`} />
             {checking ? 'Đang kiểm tra...' : 'Thử kết nối lại'}
@@ -116,7 +116,7 @@ export function NetworkStatus() {
           <button
             type="button"
             onClick={() => setDismissedModal(true)}
-            className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[8px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+            className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-black/[0.04] text-[#5B554C] hover:text-[#1F1C18] hover:bg-black/10 text-sm font-medium whitespace-nowrap transition cursor-pointer"
           >
             <BookOpen className="w-4 h-4 shrink-0" />
             Tiếp tục học Offline

@@ -575,9 +575,9 @@ export function KanjiWritingPad({
   return (
     <div className="space-y-5">
       {/* Top Practice Mode & iPad Tool Strip */}
-      <div className="notion-card p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5 shadow-[0_2px_10px_rgba(31,28,24,0.03)]">
         {/* Mode switcher */}
-        <div className="grid grid-cols-2 gap-1 bg-[var(--surface-subtle)] p-1 rounded-[8px] border border-[var(--border-subtle)] w-full sm:w-auto">
+        <div className="grid grid-cols-2 gap-1 bg-[#F7F3EA] p-1 rounded-xl border border-[#DDD4C3] w-full sm:w-auto">
           <button
             type="button"
             onClick={() => {
@@ -585,10 +585,10 @@ export function KanjiWritingPad({
               setFeedback(null)
             }}
             disabled={!strokeData && !loadingStrokes}
-            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-semibold whitespace-nowrap transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
               effectiveMode === 'guided'
-                ? 'bg-[var(--accent)] text-white'
-                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                ? 'bg-[#1F3A5F] text-white shadow-2xs'
+                : 'text-[#5B554C] hover:text-[#1F1C18]'
             }`}
           >
             <ListOrdered className="w-3.5 h-3.5 shrink-0" />
@@ -600,10 +600,10 @@ export function KanjiWritingPad({
               setMode('freehand')
               setFeedback(null)
             }}
-            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
               effectiveMode === 'freehand'
-                ? 'bg-[var(--accent)] text-white'
-                : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                ? 'bg-[#1F3A5F] text-white shadow-2xs'
+                : 'text-[#5B554C] hover:text-[#1F1C18]'
             }`}
           >
             <PenTool className="w-3.5 h-3.5 shrink-0" />
@@ -617,10 +617,10 @@ export function KanjiWritingPad({
             <button
               type="button"
               onClick={handlePlayAnimation}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-semibold border transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                 isAnimating
-                  ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
-                  : 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)] hover:brightness-95'
+                  ? 'bg-[#C83E2B] border-[#C83E2B] text-white'
+                  : 'bg-[#FDF1EE] border-[#F2C9C0] text-[#C83E2B] hover:bg-[#FAE3DD]'
               }`}
             >
               {isAnimating ? <Square className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current" />}
@@ -631,10 +631,10 @@ export function KanjiWritingPad({
           <button
             type="button"
             onClick={() => setShowGuide((g) => !g)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] text-xs font-semibold border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
               showGuide
-                ? 'bg-[var(--warning-soft)] border-[var(--border-subtle)] text-[var(--ink-primary)]'
-                : 'bg-[var(--surface-card)] border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
+                ? 'bg-[#FBF4E4] border-[#E9D5A3] text-[#8E5D12]'
+                : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:bg-[#F7F3EA]'
             }`}
             title="Ẩn/hiện chữ mẫu mờ để luyện nhớ"
           >
@@ -646,10 +646,10 @@ export function KanjiWritingPad({
             <button
               type="button"
               onClick={() => setShowNumbers((n) => !n)}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[8px] text-xs font-semibold border transition cursor-pointer ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
                 showNumbers
-                  ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
-                  : 'bg-[var(--surface-card)] border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
+                  ? 'bg-[#EDF2F8] border-[#C8D6E8] text-[#1F3A5F]'
+                  : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:bg-[#F7F3EA]'
               }`}
               title="Hiện số thứ tự nét"
             >
@@ -661,10 +661,10 @@ export function KanjiWritingPad({
           <button
             type="button"
             onClick={() => setPencilOnly((p) => !p)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] text-xs font-semibold border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
               pencilOnly
-                ? 'bg-[var(--ink-primary)] border-[var(--ink-primary)] text-[var(--surface-card)]'
-                : 'bg-[var(--surface-card)] border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
+                ? 'bg-[#1F1C18] border-[#1F1C18] text-white'
+                : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:bg-[#F7F3EA]'
             }`}
             title="Bật để tì tay lên màn hình iPad khi viết bằng Apple Pencil"
           >
@@ -724,15 +724,15 @@ export function KanjiWritingPad({
               </div>
             </div>
 
-            {/* Square Notion Focus Writing Board */}
+            {/* Square Washi Writing Board */}
             <div
               ref={boardRef}
-              className={`relative w-full aspect-square notion-focus-stage rounded-[12px] border-2 overflow-hidden select-none transition-colors ${
+              className={`relative w-full aspect-square rounded-3xl bg-[#FFFDF9] border-2 shadow-[0_10px_28px_rgba(31,28,24,0.06)] overflow-hidden select-none transition-colors ${
                 completedKanji
-                  ? 'border-[var(--success)]'
+                  ? 'border-[#4A7C59]'
                   : feedback?.type === 'hint'
-                    ? 'border-[var(--accent)]'
-                    : 'border-[var(--border-strong)]'
+                    ? 'border-[#C83E2B]/70'
+                    : 'border-[#D8CEBC]'
               }`}
               style={{
                 touchAction: 'none',
@@ -1042,7 +1042,7 @@ export function KanjiWritingPad({
               {effectiveMode === 'freehand' ? (
                 <div className="flex items-center gap-2.5">
                   {/* Ink color picker */}
-                  <div className="flex items-center gap-1.5 bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-[8px] px-2 py-1.5">
+                  <div className="flex items-center gap-1.5 bg-[#FFFDF9] border border-[#DDD4C3] rounded-xl px-2 py-1.5">
                     {INK_COLORS.map((c) => (
                       <button
                         key={c.id}
@@ -1052,7 +1052,7 @@ export function KanjiWritingPad({
                         aria-label={c.label}
                         className={`w-5 h-5 rounded-full transition cursor-pointer ${
                           inkColor === c.hex
-                            ? 'ring-2 ring-offset-1 ring-[var(--accent)] scale-110'
+                            ? 'ring-2 ring-offset-1 ring-[#1F3A5F] scale-110'
                             : 'opacity-75 hover:opacity-100'
                         }`}
                         style={{ backgroundColor: c.cssVar }}
@@ -1061,16 +1061,16 @@ export function KanjiWritingPad({
                   </div>
 
                   {/* Brush size */}
-                  <div className="grid grid-cols-3 gap-1 bg-[var(--surface-card)] border border-[var(--border-subtle)] rounded-[8px] p-1">
+                  <div className="grid grid-cols-3 gap-1 bg-[#FFFDF9] border border-[#DDD4C3] rounded-xl p-1">
                     {(['sm', 'md', 'lg'] as BrushSizeKey[]).map((sz) => (
                       <button
                         key={sz}
                         type="button"
                         onClick={() => setBrushSize(sz)}
-                        className={`inline-flex items-center justify-center px-2 py-0.5 rounded-[6px] text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
+                        className={`inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-[11px] font-semibold whitespace-nowrap transition cursor-pointer ${
                           brushSize === sz
-                            ? 'bg-[var(--accent)] text-white'
-                            : 'text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)]'
+                            ? 'bg-[#1F1C18] text-white'
+                            : 'text-[#5B554C] hover:bg-[#F7F3EA]'
                         }`}
                       >
                         {BRUSH_SIZES[sz].label}
@@ -1084,9 +1084,9 @@ export function KanjiWritingPad({
                     type="button"
                     onClick={triggerStrokeHint}
                     disabled={completedKanji}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[var(--warning-soft)] border border-[var(--border-subtle)] hover:brightness-95 text-xs font-semibold text-[var(--ink-primary)] transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FCF7EB] hover:bg-[#F5E8C8] border border-[#E9D5A3] text-xs font-semibold text-[#8E5D12] transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
                   >
-                    <Lightbulb className="w-3.5 h-3.5 text-[var(--warning)]" />
+                    <Lightbulb className="w-3.5 h-3.5" />
                     Gợi ý nét {Math.min(guidedIndex + 1, totalStrokes)}
                   </button>
                 </div>
@@ -1101,7 +1101,7 @@ export function KanjiWritingPad({
                       setWriteCounts(incrementKanjiWriteCount(current.id))
                       handleClearBoard()
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[8px] bg-[var(--success-soft)] hover:brightness-95 border border-[var(--success-border)] text-xs font-semibold text-[var(--success)] transition cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#EEF5F0] hover:bg-[#DCECE1] border border-[#BDD6C4] text-xs font-semibold text-[#2F5238] transition cursor-pointer"
                     title="Ghi nhận 1 lần tập viết xong và làm sạch bảng"
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
@@ -1113,7 +1113,7 @@ export function KanjiWritingPad({
                     type="button"
                     onClick={handleUndo}
                     disabled={effectiveMode === 'freehand' ? freeStrokes.length === 0 : guidedIndex === 0}
-                    className="inline-flex items-center justify-center gap-1 min-w-[5.5rem] px-2.5 py-1.5 rounded-[8px] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="inline-flex items-center justify-center gap-1 min-w-[5.5rem] px-2.5 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] border border-[#DDD4C3] text-xs font-semibold text-[#3D3831] whitespace-nowrap transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                     title="Hoàn tác nét vừa viết"
                   >
                     <Undo2 className="w-3.5 h-3.5 shrink-0" />
@@ -1122,7 +1122,7 @@ export function KanjiWritingPad({
                   <button
                     type="button"
                     onClick={handleClearBoard}
-                    className="inline-flex items-center justify-center gap-1 min-w-[5.5rem] px-2.5 py-1.5 rounded-[8px] bg-[var(--surface-card)] hover:bg-[var(--danger-soft)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--ink-secondary)] hover:text-[var(--danger)] whitespace-nowrap transition cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1 min-w-[5.5rem] px-2.5 py-1.5 rounded-xl bg-[#FFFDF9] hover:bg-[#FDF1EE] border border-[#DDD4C3] hover:border-[#F2C9C0] text-xs font-semibold text-[#5B554C] hover:text-[#C83E2B] whitespace-nowrap transition cursor-pointer"
                     title="Xóa toàn bộ bảng"
                   >
                     {effectiveMode === 'guided' ? (
@@ -1145,30 +1145,30 @@ export function KanjiWritingPad({
         </div>
 
         {/* RIGHT: Kanji Reference Info & Navigation */}
-        <div className="notion-card p-5 space-y-4">
+        <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-5 shadow-[0_4px_18px_rgba(31,28,24,0.035)] space-y-4">
           {/* Header row */}
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="w-16 h-16 rounded-[10px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
-                <span className="font-mincho text-4xl font-bold text-[var(--ink-primary)]">
+              <div className="w-16 h-16 rounded-2xl bg-[#F7F3EA] border border-[#DDD4C3] flex items-center justify-center shrink-0">
+                <span className="font-mincho text-4xl font-bold text-[#1F1C18]">
                   {current.kanji}
                 </span>
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5 flex-wrap mb-1">
-                  <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--accent)] text-white">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#1F3A5F] text-white">
                     {current.hanViet}
                   </span>
                   {totalStrokes > 0 && (
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#EFE9DC] text-[#5B554C]">
                       {totalStrokes} nét
                     </span>
                   )}
                 </div>
-                <h2 className="text-lg font-bold text-[var(--accent)] leading-snug">
+                <h2 className="text-lg font-bold text-[#C83E2B] leading-snug">
                   {current.meaning}
                 </h2>
-                <div className="text-[11px] text-[var(--ink-tertiary)] mt-0.5">
+                <div className="text-[11px] text-[#8A8275] mt-0.5">
                   Chữ {safeIndex + 1} / {items.length} • {current.category}
                 </div>
               </div>
@@ -1177,10 +1177,10 @@ export function KanjiWritingPad({
             <button
               type="button"
               onClick={() => onToggleBookmark(current.id)}
-              className={`p-2 rounded-[8px] transition cursor-pointer shrink-0 ${
+              className={`p-2 rounded-xl transition cursor-pointer shrink-0 ${
                 isBookmarked
-                  ? 'bg-[var(--warning-soft)] text-[var(--warning)]'
-                  : 'text-[var(--ink-tertiary)] hover:bg-[var(--surface-subtle)]'
+                  ? 'bg-[#FBF4E4] text-[#B87A1E]'
+                  : 'text-[#8A8275] hover:bg-[#F7F3EA]'
               }`}
               title="Đánh dấu ôn lại"
             >
@@ -1190,40 +1190,40 @@ export function KanjiWritingPad({
 
           {/* Onyomi / Kunyomi */}
           <div className="grid grid-cols-2 gap-2">
-            <div className="notion-callout px-3 py-2">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--ink-tertiary)]">
+            <div className="rounded-xl bg-[#F7F3EA] border border-[#EAE2D3] px-3 py-2">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A8275]">
                 Onyomi
               </div>
-              <div className="font-jp text-xs font-semibold text-[var(--ink-primary)] mt-0.5">
+              <div className="font-jp text-xs font-semibold text-[#1F1C18] mt-0.5">
                 {current.onyomi}
               </div>
             </div>
-            <div className="notion-callout px-3 py-2">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--ink-tertiary)]">
+            <div className="rounded-xl bg-[#F7F3EA] border border-[#EAE2D3] px-3 py-2">
+              <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A8275]">
                 Kunyomi
               </div>
-              <div className="font-jp text-xs font-semibold text-[var(--ink-primary)] mt-0.5">
+              <div className="font-jp text-xs font-semibold text-[#1F1C18] mt-0.5">
                 {current.kunyomi}
               </div>
             </div>
           </div>
 
           {/* Mnemonic */}
-          <div className="rounded-[8px] bg-[var(--warning-soft)] border border-[var(--border-subtle)] p-3.5">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink-primary)] mb-1">
-              <Lightbulb className="w-3.5 h-3.5 text-[var(--warning)]" />
+          <div className="rounded-2xl bg-[#FCF7EB] border border-[#E9D5A3] p-3.5">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-[#8E5D12] mb-1">
+              <Lightbulb className="w-3.5 h-3.5" />
               Chiết tự &amp; Cách nhớ
             </div>
-            <div className="text-[11px] font-semibold text-[var(--ink-primary)] mb-1">
+            <div className="text-[11px] font-semibold text-[#7A4F0F] mb-1">
               {current.components}
             </div>
-            <p className="text-xs text-[var(--ink-secondary)] leading-relaxed">{current.mnemonic}</p>
+            <p className="text-xs text-[#6B4410] leading-relaxed">{current.mnemonic}</p>
           </div>
 
           {/* Related words */}
           {current.relatedWords.length > 0 && (
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-tertiary)] mb-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-2">
                 Từ vựng chứa「{current.kanji}」
               </div>
               <div className="space-y-1.5">
@@ -1232,18 +1232,18 @@ export function KanjiWritingPad({
                     key={idx}
                     type="button"
                     onClick={() => speakJapanese(rw.word)}
-                    className="w-full text-left rounded-[8px] bg-[var(--surface-canvas)] hover:bg-[var(--accent-soft)] border border-[var(--border-subtle)] hover:border-[var(--accent-border)] px-3 py-2 flex items-center justify-between gap-2 transition cursor-pointer group"
+                    className="w-full text-left rounded-xl bg-[#F7F3EA] hover:bg-[#FBF4E4] border border-[#EAE2D3] px-3 py-2 flex items-center justify-between gap-2 transition cursor-pointer group"
                   >
                     <div className="min-w-0">
-                      <span className="font-jp font-bold text-sm text-[var(--ink-primary)] mr-1.5">
+                      <span className="font-jp font-bold text-sm text-[#1F1C18] mr-1.5">
                         {rw.word}
                       </span>
-                      <span className="font-jp text-xs text-[var(--ink-secondary)]">{rw.reading}</span>
-                      <div className="text-xs font-semibold text-[var(--accent)] truncate">
+                      <span className="font-jp text-xs text-[#5B554C]">{rw.reading}</span>
+                      <div className="text-xs font-semibold text-[#C83E2B] truncate">
                         {rw.meaning}
                       </div>
                     </div>
-                    <Volume2 className="w-4 h-4 text-[var(--ink-tertiary)] group-hover:text-[var(--accent)] shrink-0" />
+                    <Volume2 className="w-4 h-4 text-[#8A8275] group-hover:text-[#1F3A5F] shrink-0" />
                   </button>
                 ))}
               </div>
@@ -1251,14 +1251,14 @@ export function KanjiWritingPad({
           )}
 
           {/* Mastered + Prev / Next Controls */}
-          <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2.5">
+          <div className="pt-3 border-t border-[#EFE9DC] space-y-2.5">
             <button
               type="button"
               onClick={() => onToggleMastered(current.id)}
-              className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] text-xs font-bold transition cursor-pointer ${
+              className={`w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                 isMastered
-                  ? 'bg-[var(--success)] text-white'
-                  : 'bg-[var(--success-soft)] hover:brightness-95 text-[var(--success)]'
+                  ? 'bg-[#3F6A4A] text-white'
+                  : 'bg-[#EEF5F0] hover:bg-[#DCECE1] text-[#2F5238] border border-[#BDD6C4]'
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -1269,7 +1269,7 @@ export function KanjiWritingPad({
               <button
                 type="button"
                 onClick={goPrev}
-                className="min-h-10 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[8px] bg-[var(--surface-canvas)] hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+                className="min-h-10 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-xs font-semibold text-[#3D3831] whitespace-nowrap transition cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4 shrink-0" />
                 Chữ trước
@@ -1277,7 +1277,7 @@ export function KanjiWritingPad({
               <button
                 type="button"
                 onClick={goNext}
-                className="min-h-10 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] border border-transparent text-xs font-semibold text-white whitespace-nowrap transition cursor-pointer"
+                className="min-h-10 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#162B47] border border-transparent text-xs font-semibold text-white whitespace-nowrap transition cursor-pointer"
               >
                 Chữ tiếp theo
                 <ChevronRight className="w-4 h-4 shrink-0" />
@@ -1288,12 +1288,12 @@ export function KanjiWritingPad({
       </div>
 
       {/* Bottom Quick Kanji Picker Ribbon */}
-      <div className="notion-card p-3">
+      <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-3">
         <div className="flex items-center justify-between mb-2 px-1">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-secondary)]">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[#5B554C]">
             Chọn nhanh chữ Kanji ({items.length})
           </span>
-          <span className="text-[11px] text-[var(--ink-tertiary)]">Vuốt ngang để chuyển chữ</span>
+          <span className="text-[11px] text-[#8A8275]">Vuốt ngang để chuyển chữ</span>
         </div>
         <div className="flex items-center gap-2 overflow-x-auto pb-1 washi-scroll">
           {items.map((item, idx) => {
@@ -1306,12 +1306,12 @@ export function KanjiWritingPad({
                 ref={active ? activeChipRef : null}
                 type="button"
                 onClick={() => setCurrentIndex(idx)}
-                className={`relative shrink-0 w-12 h-14 rounded-[8px] border flex flex-col items-center justify-center transition cursor-pointer ${
+                className={`relative shrink-0 w-12 h-14 rounded-xl border flex flex-col items-center justify-center transition cursor-pointer ${
                   active
-                    ? 'bg-[var(--accent)] text-white border-[var(--accent)]'
+                    ? 'bg-[#1F3A5F] text-white border-[#1F3A5F] shadow-sm'
                     : done
-                      ? 'bg-[var(--success-soft)] text-[var(--ink-primary)] border-[var(--success-border)]'
-                      : 'bg-[var(--surface-canvas)] text-[var(--ink-primary)] border-[var(--border-subtle)] hover:border-[var(--accent)]'
+                      ? 'bg-[#F6FAF7] text-[#1F1C18] border-[#BDD6C4] hover:border-[#4A7C59]'
+                      : 'bg-[#F7F3EA] text-[#1F1C18] border-[#DDD4C3] hover:border-[#1F3A5F]/60'
                 }`}
               >
                 <span className="font-jp text-xl font-bold leading-none">{item.kanji}</span>
