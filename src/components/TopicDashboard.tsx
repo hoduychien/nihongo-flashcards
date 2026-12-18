@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ChevronDown,
   Download,
+  FileText,
   Grid3X3,
   Kanban,
   Languages,
@@ -23,7 +24,6 @@ import {
 } from '../utils/jlptLevels'
 import { buildGrammarExercisePool } from '../utils/sentenceBuilder'
 import { ProgressRing } from './ProgressRing'
-import { StickerImage } from './StickerImage'
 
 interface TopicDashboardProps {
   topics: Topic[]
@@ -38,16 +38,6 @@ interface TopicDashboardProps {
   onImportTopics: (imported: Topic[]) => void
   onExportTopics: () => void
 }
-
-const NOTION_HERO_AVATARS = [
-  { src: '/stickers/irasutoya/student.png', alt: 'Học viên', border: '#097fe8', bg: '#e6f3fe' },
-  { src: '/stickers/irasutoya/notebook.png', alt: 'Sổ tay', border: '#111111', bg: '#ffffff' },
-  { src: '/stickers/irasutoya/cherry-blossom.png', alt: 'Hoa anh đào', border: '#f64932', bg: '#ffe2dd' },
-  { src: '/stickers/irasutoya/teacher.png', alt: 'Giáo viên', border: '#ffb110', bg: '#fef4d6' },
-  { src: '/stickers/irasutoya/pencil.png', alt: 'Ghi chép', border: '#111111', bg: '#ffffff' },
-  { src: '/stickers/irasutoya/books.png', alt: 'Giáo trình', border: '#62aef0', bg: '#e6f3fe' },
-  { src: '/stickers/irasutoya/mount-fuji.png', alt: 'Núi Phú Sĩ', border: '#f64932', bg: '#ffffff' },
-] as const
 
 export function TopicDashboard({
   topics,
@@ -174,29 +164,6 @@ export function TopicDashboard({
     <div className="max-w-[1080px] mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12">
       {/* SECTION 1: 100% Notion-Style Centered Hero */}
       <section className="text-center space-y-6 pt-2">
-        {/* 7 Overlapping Notion Character Avatars */}
-        <div className="flex items-center justify-center -space-x-2">
-          {NOTION_HERO_AVATARS.map((avatar, idx) => (
-            <div
-              key={avatar.src}
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center p-1.5 border-2 shrink-0 transition-transform hover:-translate-y-1 hover:z-10"
-              style={{
-                borderColor: avatar.border,
-                backgroundColor: avatar.bg,
-                zIndex: NOTION_HERO_AVATARS.length - idx,
-              }}
-              title={avatar.alt}
-            >
-              <img
-                src={avatar.src}
-                alt={avatar.alt}
-                className="w-full h-full object-contain"
-                loading="eager"
-              />
-            </div>
-          ))}
-        </div>
-
         {/* Giant Tight-Tracked Headline with Signature Peach + Orange Dot Pill */}
         <div className="space-y-4 max-w-3xl mx-auto">
           <h1 className="font-display text-4xl sm:text-[52px] lg:text-[58px] font-bold text-[var(--ink-primary)] tracking-[-0.045em] leading-[1.08]">
@@ -352,7 +319,7 @@ export function TopicDashboard({
                     onClick={() => onSelectTopic(t.id)}
                     className="w-full flex items-center gap-2 px-2 py-1.5 rounded-[5px] text-[var(--ink-charcoal)] dark:text-[var(--ink-secondary)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition cursor-pointer text-left"
                   >
-                    <StickerImage sticker={t.sticker} alt={t.title} size="xs" />
+                    <FileText className="w-3.5 h-3.5 text-[var(--ink-tertiary)] shrink-0" />
                     <span className="truncate font-medium">{t.title}</span>
                   </button>
                 ))}
@@ -652,7 +619,7 @@ export function TopicDashboard({
                         >
                           <td className="py-2.5 px-3 font-semibold text-[var(--ink-primary)]">
                             <div className="flex items-center gap-2">
-                              <StickerImage sticker={topic.sticker} alt={topic.title} size="xs" />
+                              <FileText className="w-3.5 h-3.5 text-[var(--ink-tertiary)] shrink-0" />
                               <span className="truncate">{topic.title}</span>
                             </div>
                           </td>
@@ -801,12 +768,10 @@ export function TopicDashboard({
                         >
                           <div className="space-y-3.5">
                             <div className="flex items-start justify-between gap-3">
-                              <div className="flex items-center gap-4 min-w-0">
-                                <StickerImage
-                                  sticker={topic.sticker}
-                                  alt={topic.title}
-                                  size="md"
-                                />
+                              <div className="flex items-start gap-3 min-w-0">
+                                <span className="w-9 h-9 rounded-[8px] bg-[var(--surface-subtle)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0 mt-0.5 text-[var(--ink-secondary)] group-hover:text-[var(--accent)] transition-colors">
+                                  <FileText className="w-4 h-4" />
+                                </span>
                                 <div className="min-w-0 space-y-1">
                                   <div className="flex items-center gap-2 flex-wrap">
                                     <span

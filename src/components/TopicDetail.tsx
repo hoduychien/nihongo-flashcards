@@ -292,16 +292,13 @@ export function TopicDetail({
         </button>
 
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
-          <div className="flex items-start gap-4 min-w-0">
-            <StickerImage sticker={topic.sticker} alt={topic.title} size="lg" />
-            <div className="min-w-0 space-y-1.5">
-              <h1 className="font-display text-2xl sm:text-[34px] font-bold text-[var(--ink-primary)] tracking-[-0.03em] leading-[1.15]">
-                {topic.title}
-              </h1>
-              <p className="font-editorial text-[16px] sm:text-[17px] text-[var(--ink-secondary)] max-w-2xl leading-[1.55]">
-                {topic.description}
-              </p>
-            </div>
+          <div className="min-w-0 space-y-1.5">
+            <h1 className="font-display text-2xl sm:text-[34px] font-bold text-[var(--ink-primary)] tracking-[-0.03em] leading-[1.15]">
+              {topic.title}
+            </h1>
+            <p className="font-editorial text-[16px] sm:text-[17px] text-[var(--ink-secondary)] max-w-2xl leading-[1.55]">
+              {topic.description}
+            </p>
           </div>
 
           <div className="flex items-center gap-3 shrink-0 self-start sm:self-center">

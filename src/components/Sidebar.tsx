@@ -4,6 +4,7 @@ import {
   ChevronDown,
   ChevronLeft,
   Cloud,
+  FileText,
   GraduationCap,
   Grid3X3,
   Home,
@@ -19,7 +20,6 @@ import type { LearningProgress, Topic } from '../types/vocab'
 import { groupTopicsByJlptLevel, resolveJlptLevel } from '../utils/jlptLevels'
 import { GoogleLogo } from './GoogleAuthModal'
 import { ProgressRing } from './ProgressRing'
-import { StickerImage } from './StickerImage'
 
 export type AppSection = 'vocab' | 'kanji' | 'grammar-practice'
 export type CloudSyncStatus = 'idle' | 'syncing' | 'synced' | 'local'
@@ -330,10 +330,12 @@ export function Sidebar({
                                 : 'text-[var(--ink-nav)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink-primary)] font-medium'
                             }`}
                           >
-                            <StickerImage
-                              sticker={topic.sticker}
-                              alt={topic.title}
-                              size="xs"
+                            <FileText
+                              className={`w-4 h-4 shrink-0 ${
+                                isTopicSelected
+                                  ? 'text-[var(--ink-primary)]'
+                                  : 'text-[var(--ink-tertiary)]'
+                              }`}
                             />
                             {!isCompact && (
                               <>
