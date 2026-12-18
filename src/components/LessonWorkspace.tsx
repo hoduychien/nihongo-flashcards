@@ -165,7 +165,14 @@ export function LessonWorkspace({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="min-w-0 space-y-1.5">
             <div className="flex items-center gap-2 text-xs text-[var(--ink-tertiary)] flex-wrap">
-              <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] px-2 py-0.5 text-[11px] font-semibold">
+              <span
+                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                style={{
+                  backgroundColor: 'var(--notion-pill-blue-bg)',
+                  color: 'var(--notion-pill-blue-fg)',
+                }}
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-current" />
                 {topic.level}
               </span>
               <span>{lesson.vocab.length} từ vựng</span>
@@ -511,7 +518,7 @@ export function LessonWorkspace({
               key={idx}
               className="notion-card overflow-hidden"
             >
-              <div className="px-6 py-4 bg-[var(--surface-canvas)] border-b border-[var(--border-subtle)]">
+              <div className="px-6 py-4 bg-[var(--surface-sidebar)] border-b border-[var(--border-subtle)]">
                 <h3 className="font-bold text-[var(--ink-primary)] text-sm sm:text-base">
                   {extra.title}
                 </h3>
@@ -519,7 +526,7 @@ export function LessonWorkspace({
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--ink-tertiary)] bg-[var(--surface-canvas)]">
+                    <tr className="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--ink-tertiary)] bg-[var(--surface-sidebar)]">
                       <th className="py-3 px-6 font-semibold w-1/3">{extra.headers[0]}</th>
                       <th className="py-3 px-6 font-semibold w-2/3">{extra.headers[1]}</th>
                     </tr>

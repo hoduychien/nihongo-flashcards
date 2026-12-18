@@ -33,45 +33,58 @@
   --notion-midnight: #02093a;
   --notion-peach-pill: #f6d5b8;
 
-  /* Warm Paper Notebook Canvas + Pure White Surfaces */
-  --surface-canvas: #f6f5f4;
+  /* Authentic Notion Pure White Canvas + #F7F7F5 Sidebar/Subtle Surfaces */
+  --surface-canvas: #ffffff;
   --surface-card: #ffffff;
-  --surface-sidebar: #fbfbfa;
-  --surface-subtle: #efeeec;
-  --surface-hover: #e7e5e2;
+  --surface-sidebar: #f7f7f5;
+  --surface-subtle: #f7f7f5;
+  --surface-hover: #efefec;
 
-  --border-subtle: rgba(0, 0, 0, 0.08);
-  --border-default: rgba(0, 0, 0, 0.10);
-  --border-strong: rgba(0, 0, 0, 0.16);
+  --border-subtle: rgba(55, 53, 47, 0.09);
+  --border-default: rgba(55, 53, 47, 0.14);
+  --border-strong: rgba(55, 53, 47, 0.22);
 
-  --ink-primary: #000000;
-  --ink-charcoal: #111111;
+  --ink-primary: #111111;
+  --ink-charcoal: #37352f;
   --ink-secondary: #615d59;
   --ink-slate: #696969;
-  --ink-tertiary: #757575;
-  --ink-nav: rgba(0, 0, 0, 0.54);
+  --ink-tertiary: #787774;
+  --ink-nav: rgba(55, 53, 47, 0.65);
 
   --accent: #0075de;
   --accent-hover: #097fe8;
   --accent-soft: #e6f3fe;
   --accent-border: rgba(0, 117, 222, 0.25);
 
-  --success: #16a34a;
-  --success-soft: rgba(22, 163, 74, 0.10);
-  --success-border: rgba(22, 163, 74, 0.25);
+  --success: #0f7b6c;
+  --success-soft: #dbeddb;
+  --success-border: rgba(15, 123, 108, 0.25);
 
-  --warning: #d97706;
-  --warning-soft: rgba(255, 177, 16, 0.18);
+  --warning: #d9730d;
+  --warning-soft: #fdecc8;
 
-  --danger: #e32d14;
-  --danger-soft: rgba(246, 73, 50, 0.10);
+  --danger: #e03e3e;
+  --danger-soft: #ffe2dd;
 
-  /* Strict DESIGN.md Elevation: Zero shadow on cards; ONLY Nav & Focus Mockups elevate */
-  --shadow-nav: 0px 0.7px 1.462px 0px rgb(0% 0% 0% / 0.015), 0px 3px 9px 0px rgb(0% 0% 0% / 0.03);
-  --shadow-focus: 0px 4px 12px rgba(0, 0, 0, 0.10);
+  /* Notion Pastel Database Status Pills */
+  --notion-pill-purple-bg: #f1effb;
+  --notion-pill-purple-fg: #6940a5;
+  --notion-pill-yellow-bg: #fef4d6;
+  --notion-pill-yellow-fg: #9a6700;
+  --notion-pill-blue-bg: #e6f3fe;
+  --notion-pill-blue-fg: #0075de;
+  --notion-pill-green-bg: #eaf6ec;
+  --notion-pill-green-fg: #0f7b6c;
+  --notion-pill-peach-bg: #fde8d7;
+  --notion-pill-peach-dot: #ff7a1a;
+
+  /* Strict Notion Elevation: subtle nav hairline & crisp window mockup shadow */
+  --shadow-nav: 0 1px 0 rgba(55, 53, 47, 0.08);
+  --shadow-focus: 0px 4px 16px rgba(15, 15, 15, 0.08), 0px 0px 0px 1px rgba(15, 15, 15, 0.05);
+  --shadow-window: 0px 12px 40px rgba(15, 15, 15, 0.08), 0px 2px 8px rgba(15, 15, 15, 0.04);
   --shadow-card: none;
   --shadow-card-hover: none;
-  --shadow-float: 0px 4px 12px rgba(0, 0, 0, 0.10);
+  --shadow-float: 0px 8px 24px rgba(15, 15, 15, 0.12);
 
   /* Select & Kanji pad semantic tokens */
   --select-bg: #ffffff;
@@ -196,9 +209,16 @@
 }
 
 .notion-callout {
-  background-color: var(--surface-canvas);
+  background-color: var(--surface-subtle);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
+}
+
+.notion-window {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  box-shadow: var(--shadow-window);
 }
 
 html.dark .notion-card,
@@ -567,8 +587,20 @@ html.dark {
   --danger: #f64932;
   --danger-soft: rgba(246, 73, 50, 0.16);
 
-  --shadow-nav: 0px 1px 3px rgba(0, 0, 0, 0.35);
+  --notion-pill-purple-bg: rgba(154, 109, 215, 0.18);
+  --notion-pill-purple-fg: #c6a4f7;
+  --notion-pill-yellow-bg: rgba(255, 177, 16, 0.18);
+  --notion-pill-yellow-fg: #f7c948;
+  --notion-pill-blue-bg: rgba(35, 131, 226, 0.22);
+  --notion-pill-blue-fg: #6cb4f8;
+  --notion-pill-green-bg: rgba(52, 211, 153, 0.16);
+  --notion-pill-green-fg: #4ade80;
+  --notion-pill-peach-bg: #fde8d7;
+  --notion-pill-peach-dot: #ff7a1a;
+
+  --shadow-nav: 0 1px 0 rgba(255, 255, 255, 0.08);
   --shadow-focus: 0px 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-window: 0px 16px 48px rgba(0, 0, 0, 0.55);
   --shadow-card: none;
   --shadow-card-hover: none;
   --shadow-float: 0px 8px 24px rgba(0, 0, 0, 0.50);

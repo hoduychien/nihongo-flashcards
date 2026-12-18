@@ -126,7 +126,7 @@ export function Sidebar({
 
       {/* Notion Workspace Header */}
       <div
-        className={`h-16 px-3.5 flex items-center border-b border-[var(--border-subtle)] shrink-0 ${
+        className={`h-14 px-3 flex items-center shrink-0 ${
           isCompact ? 'justify-center px-2' : 'justify-between'
         }`}
       >
@@ -135,10 +135,10 @@ export function Sidebar({
             onGoHome()
             onCloseMobile()
           }}
-          className="flex items-center gap-2.5 cursor-pointer group min-w-0"
+          className="flex items-center gap-2 px-1.5 py-1 rounded-[6px] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] cursor-pointer group min-w-0 transition"
           title="Nihongo Studio"
         >
-          <span className="w-7 h-7 rounded-[6px] bg-[var(--ink-primary)] text-[var(--surface-card)] font-bold text-xs flex items-center justify-center shrink-0 transition group-hover:bg-[var(--accent)] group-hover:text-white">
+          <span className="w-6 h-6 rounded-[5px] border-[1.75px] border-[var(--ink-primary)] bg-[var(--surface-card)] text-[var(--ink-primary)] font-extrabold text-[11px] flex items-center justify-center shrink-0 shadow-[1px_1px_0_var(--ink-primary)]">
             日
           </span>
           {!isCompact && (
@@ -150,7 +150,7 @@ export function Sidebar({
 
         <button
           onClick={onCloseMobile}
-          className="lg:hidden w-8 h-8 inline-flex items-center justify-center rounded-[8px] text-[var(--ink-nav)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
+          className="lg:hidden w-8 h-8 inline-flex items-center justify-center rounded-[6px] text-[var(--ink-nav)] hover:text-[var(--ink-primary)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] cursor-pointer"
           title="Đóng menu"
         >
           <X className="w-4 h-4" />
@@ -158,7 +158,7 @@ export function Sidebar({
       </div>
 
       {/* Notion Page-Tree Navigation */}
-      <div className="flex-1 overflow-y-auto washi-scroll px-2.5 py-3 space-y-5">
+      <div className="flex-1 overflow-y-auto washi-scroll px-2 py-2 space-y-5">
         <div className="space-y-0.5">
           <button
             onClick={() => {
@@ -166,17 +166,17 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Trang chủ"
-            className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[8px] text-[13.5px] transition cursor-pointer ${
+            className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[6px] text-[13.5px] transition cursor-pointer ${
               isCompact ? 'justify-center px-0' : ''
             } ${
               isHome
-                ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
-                : 'text-[var(--ink-nav)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink-primary)] font-medium'
+                ? 'bg-black/[0.055] dark:bg-white/[0.08] text-[var(--ink-primary)] font-semibold'
+                : 'text-[var(--ink-nav)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[var(--ink-primary)] font-medium'
             }`}
           >
             <Home
               className={`w-4 h-4 shrink-0 ${
-                isHome ? 'text-[var(--accent)]' : 'text-[var(--ink-tertiary)]'
+                isHome ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-tertiary)]'
               }`}
             />
             {!isCompact && <span className="truncate">Trang chủ</span>}
@@ -189,17 +189,17 @@ export function Sidebar({
                 onCloseMobile()
               }}
               title="Hiragana & Katakana"
-              className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[8px] text-[13.5px] transition cursor-pointer ${
+              className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[6px] text-[13.5px] transition cursor-pointer ${
                 isCompact ? 'justify-center px-0' : ''
               } ${
                 isKanaActive
-                  ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
-                  : 'text-[var(--ink-nav)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink-primary)] font-medium'
+                  ? 'bg-black/[0.055] dark:bg-white/[0.08] text-[var(--ink-primary)] font-semibold'
+                  : 'text-[var(--ink-nav)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[var(--ink-primary)] font-medium'
               }`}
             >
               <Grid3X3
                 className={`w-4 h-4 shrink-0 ${
-                  isKanaActive ? 'text-[var(--accent)]' : 'text-[var(--ink-tertiary)]'
+                  isKanaActive ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-tertiary)]'
                 }`}
               />
               {!isCompact && <span className="truncate">Hiragana & Katakana</span>}
@@ -212,17 +212,17 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Luyện ghép câu"
-            className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[8px] text-[13.5px] transition cursor-pointer ${
+            className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[6px] text-[13.5px] transition cursor-pointer ${
               isCompact ? 'justify-center px-0' : ''
             } ${
               isGrammarStudioActive
-                ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
-                : 'text-[var(--ink-nav)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink-primary)] font-medium'
+                ? 'bg-black/[0.055] dark:bg-white/[0.08] text-[var(--ink-primary)] font-semibold'
+                : 'text-[var(--ink-nav)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[var(--ink-primary)] font-medium'
             }`}
           >
             <Puzzle
               className={`w-4 h-4 shrink-0 ${
-                isGrammarStudioActive ? 'text-[var(--accent)]' : 'text-[var(--ink-tertiary)]'
+                isGrammarStudioActive ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-tertiary)]'
               }`}
             />
             {!isCompact && <span className="truncate">Luyện ghép câu</span>}
@@ -238,17 +238,17 @@ export function Sidebar({
               onCloseMobile()
             }}
             title="Kho Kanji"
-            className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[8px] text-[13.5px] transition cursor-pointer ${
+            className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-[6px] text-[13.5px] transition cursor-pointer ${
               isCompact ? 'justify-center px-0' : ''
             } ${
               isKanjiSectionActive
-                ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
-                : 'text-[var(--ink-nav)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink-primary)] font-medium'
+                ? 'bg-black/[0.055] dark:bg-white/[0.08] text-[var(--ink-primary)] font-semibold'
+                : 'text-[var(--ink-nav)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[var(--ink-primary)] font-medium'
             }`}
           >
             <Languages
               className={`w-4 h-4 shrink-0 ${
-                isKanjiSectionActive ? 'text-[var(--accent)]' : 'text-[var(--ink-tertiary)]'
+                isKanjiSectionActive ? 'text-[var(--ink-primary)]' : 'text-[var(--ink-tertiary)]'
               }`}
             />
             {!isCompact && <span className="truncate">Kho Kanji</span>}
@@ -533,7 +533,7 @@ export function Sidebar({
       {/* Docked Desktop Notion Workspace Sidebar */}
       <aside
         className={`hidden lg:block fixed top-0 left-0 h-dvh z-30 transition-all duration-200 ${
-          collapsed ? 'w-[64px]' : 'w-[248px]'
+          collapsed ? 'w-[60px]' : 'w-[240px]'
         }`}
       >
         {navContent(collapsed, true)}
@@ -541,7 +541,7 @@ export function Sidebar({
       <div
         aria-hidden="true"
         className={`hidden lg:block shrink-0 transition-all duration-200 ${
-          collapsed ? 'w-[64px]' : 'w-[248px]'
+          collapsed ? 'w-[60px]' : 'w-[240px]'
         }`}
       />
     </>

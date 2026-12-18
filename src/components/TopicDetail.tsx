@@ -319,7 +319,14 @@ export function TopicDetail({
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 py-2.5 border-y border-[var(--border-subtle)] text-xs text-[var(--ink-secondary)]">
           <div className="inline-flex items-center gap-1.5">
             <span className="text-[var(--ink-tertiary)]">Cấp độ</span>
-            <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] px-2 py-0.5 text-[11px] font-semibold">
+            <span
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
+              style={{
+                backgroundColor: 'var(--notion-pill-blue-bg)',
+                color: 'var(--notion-pill-blue-fg)',
+              }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-current" />
               {topic.level}
             </span>
           </div>
@@ -959,12 +966,26 @@ export function TopicDetail({
                             </span>
                           )}
                           {isLastStudied && (
-                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] shrink-0">
+                            <span
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0"
+                              style={{
+                                backgroundColor: 'var(--notion-pill-yellow-bg)',
+                                color: 'var(--notion-pill-yellow-fg)',
+                              }}
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-current" />
                               Đang học
                             </span>
                           )}
                           {isDone && !isLastStudied && (
-                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[var(--success-soft)] text-[var(--success)] shrink-0">
+                            <span
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0"
+                              style={{
+                                backgroundColor: 'var(--notion-pill-green-bg)',
+                                color: 'var(--notion-pill-green-fg)',
+                              }}
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-current" />
                               Hoàn thành
                             </span>
                           )}

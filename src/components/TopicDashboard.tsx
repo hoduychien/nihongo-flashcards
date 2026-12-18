@@ -4,9 +4,11 @@ import {
   ChevronDown,
   Download,
   Grid3X3,
+  Kanban,
   Languages,
   Play,
   Puzzle,
+  Table2,
   Trash2,
   Upload,
 } from 'lucide-react'
@@ -37,12 +39,14 @@ interface TopicDashboardProps {
   onExportTopics: () => void
 }
 
-const HERO_AVATAR_MARKS = [
-  { src: '/stickers/irasutoya/student.png', alt: 'Học viên', border: '#097fe8' },
-  { src: '/stickers/irasutoya/teacher.png', alt: 'Giáo viên', border: '#f64932' },
-  { src: '/stickers/irasutoya/books.png', alt: 'Giáo trình', border: '#ffb110' },
-  { src: '/stickers/irasutoya/mount-fuji.png', alt: 'Núi Phú Sĩ', border: '#62aef0' },
-  { src: '/stickers/irasutoya/cherry-blossom.png', alt: 'Hoa anh đào', border: '#f64932' },
+const NOTION_HERO_AVATARS = [
+  { src: '/stickers/irasutoya/student.png', alt: 'Học viên', border: '#097fe8', bg: '#e6f3fe' },
+  { src: '/stickers/irasutoya/notebook.png', alt: 'Sổ tay', border: '#111111', bg: '#ffffff' },
+  { src: '/stickers/irasutoya/cherry-blossom.png', alt: 'Hoa anh đào', border: '#f64932', bg: '#ffe2dd' },
+  { src: '/stickers/irasutoya/teacher.png', alt: 'Giáo viên', border: '#ffb110', bg: '#fef4d6' },
+  { src: '/stickers/irasutoya/pencil.png', alt: 'Ghi chép', border: '#111111', bg: '#ffffff' },
+  { src: '/stickers/irasutoya/books.png', alt: 'Giáo trình', border: '#62aef0', bg: '#e6f3fe' },
+  { src: '/stickers/irasutoya/mount-fuji.png', alt: 'Núi Phú Sĩ', border: '#f64932', bg: '#ffffff' },
 ] as const
 
 export function TopicDashboard({
@@ -59,6 +63,7 @@ export function TopicDashboard({
   onExportTopics,
 }: TopicDashboardProps) {
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const [boardView, setBoardView] = useState<'board' | 'table'>('board')
 
   const totalVocab = useMemo(
     () => topics.reduce((sum, t) => sum + t.lessons.reduce((s, l) => s + l.vocab.length, 0), 0),
@@ -124,6 +129,13 @@ export function TopicDashboard({
 
   const defaultTopic = courseTopics[0] ?? topics[0]
 
+  const getTopicStats = (topic: Topic) => {
+    const vocabIds = topic.lessons.flatMap((l) => l.vocab.map((v) => v.id))
+    const masteredCount = vocabIds.filter((id) => progress.mastered[id]).length
+    const pct = vocabIds.length > 0 ? Math.round((masteredCount / vocabIds.length) * 100) : 0
+    return { total: vocabIds.length, masteredCount, pct }
+  }
+
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
@@ -155,22 +167,29 @@ export function TopicDashboard({
     reader.readAsText(file)
   }
 
+  const primaryBoardTopics = courseTopics.slice(0, 2)
+  const secondaryBoardTopics = courseTopics.slice(2, 4)
+
   return (
-    <div className="max-w-[1040px] mx-auto px-4 sm:px-8 py-8 sm:py-10 space-y-10">
-      {/* Section 1: Editorial Notion Hero on Warm Paper Canvas */}
-      <section className="space-y-5">
-        {/* Decorative Notion Avatar Character Marks */}
-        <div className="flex items-center gap-2.5">
-          {HERO_AVATAR_MARKS.map((mark) => (
+    <div className="max-w-[1080px] mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12">
+      {/* SECTION 1: 100% Notion-Style Centered Hero */}
+      <section className="text-center space-y-6 pt-2">
+        {/* 7 Overlapping Notion Character Avatars */}
+        <div className="flex items-center justify-center -space-x-2">
+          {NOTION_HERO_AVATARS.map((avatar, idx) => (
             <div
-              key={mark.src}
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center p-1.5 border-2 shrink-0"
-              style={{ borderColor: mark.border }}
-              title={mark.alt}
+              key={avatar.src}
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center p-1.5 border-2 shrink-0 transition-transform hover:-translate-y-1 hover:z-10"
+              style={{
+                borderColor: avatar.border,
+                backgroundColor: avatar.bg,
+                zIndex: NOTION_HERO_AVATARS.length - idx,
+              }}
+              title={avatar.alt}
             >
               <img
-                src={mark.src}
-                alt={mark.alt}
+                src={avatar.src}
+                alt={avatar.alt}
                 className="w-full h-full object-contain"
                 loading="eager"
               />
@@ -178,58 +197,34 @@ export function TopicDashboard({
           ))}
         </div>
 
-        <div className="space-y-3 max-w-3xl">
-          {resumeTarget ? (
-            <>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-full bg-[#f6d5b8] text-[#000000] px-3 py-0.5 text-xs font-semibold">
-                  Đang học dở
-                </span>
-                <span className="inline-flex items-center rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] px-2.5 py-0.5 text-xs font-medium tabular-nums">
-                  {resumeTarget.topic.title} · {resumeTarget.lessonPct}%
-                </span>
-              </div>
+        {/* Giant Tight-Tracked Headline with Signature Peach + Orange Dot Pill */}
+        <div className="space-y-4 max-w-3xl mx-auto">
+          <h1 className="font-display text-4xl sm:text-[52px] lg:text-[58px] font-bold text-[var(--ink-primary)] tracking-[-0.045em] leading-[1.08]">
+            Học tiếng Nhật và
+            <br />
+            ghi nhớ
+            <span className="inline-flex items-center gap-2 sm:gap-2.5 rounded-full bg-[var(--notion-pill-peach-bg)] text-[#111111] px-4 sm:px-5 py-0.5 mx-2 align-baseline">
+              <span className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[var(--notion-pill-peach-dot)] shrink-0" />
+              <span>Hiệu quả</span>
+            </span>
+            mỗi ngày.
+          </h1>
 
-              <h1 className="font-display text-3xl sm:text-[40px] font-bold text-[var(--ink-primary)] tracking-[-0.035em] leading-[1.12]">
-                {resumeTarget.lesson.title}
-                {resumeTarget.lesson.subtitle && (
-                  <span className="font-medium text-[var(--ink-secondary)] ml-2 text-2xl sm:text-[30px] tracking-[-0.02em]">
-                    · {resumeTarget.lesson.subtitle}
-                  </span>
-                )}
-              </h1>
-
-              <p className="font-editorial text-[17px] sm:text-[18px] text-[var(--ink-secondary)] leading-[1.6]">
-                Bạn đã ghi nhớ {resumeTarget.masteredInLesson}/{resumeTarget.lesson.vocab.length} từ
-                trong bài này. Mở lại trang ghi chép để ôn Flashcards, Ngữ pháp và Quiz ngay.
-              </p>
-            </>
-          ) : (
-            <>
-              <h1 className="font-display text-3xl sm:text-[42px] font-bold text-[var(--ink-primary)] tracking-[-0.036em] leading-[1.12]">
-                Học tiếng Nhật trong một không gian
-                <span className="inline-block rounded-full bg-[#f6d5b8] text-[#000000] px-3.5 py-0.5 mx-1.5 align-baseline">
-                  sổ tay
-                </span>
-                thông minh.
-              </h1>
-
-              <p className="font-editorial text-[17px] sm:text-[18px] text-[var(--ink-secondary)] leading-[1.6]">
-                Từ vựng có minh họa, Flashcards 3D, ngữ pháp hệ thống, luyện ghép câu và Kanji
-                tập viết được sắp xếp mạch lạc như một trang tài liệu Notion.
-              </p>
-            </>
-          )}
+          <p className="text-[15px] sm:text-[17px] text-[var(--ink-secondary)] max-w-2xl mx-auto leading-relaxed">
+            {resumeTarget
+              ? `Đang học dở ${resumeTarget.topic.title} — ${resumeTarget.lesson.title} (${resumeTarget.masteredInLesson}/${resumeTarget.lesson.vocab.length} từ đã thuộc).`
+              : 'Từ vựng minh họa, Flashcards 3D, ngữ pháp, luyện ghép câu và Kanji — tất cả trong một không gian sổ tay.'}
+          </p>
         </div>
 
-        {/* Equalized Primary + Ghost CTA Pair (Single Chromatic Blue Primary CTA) */}
-        <div className="grid grid-cols-2 sm:inline-grid gap-2.5 w-full sm:w-auto pt-1">
+        {/* Centered Equalized Primary Blue + Sky Tint CTA Pair */}
+        <div className="grid grid-cols-2 sm:inline-grid gap-2.5 w-full sm:w-auto max-w-md mx-auto pt-1">
           {resumeTarget ? (
             <>
               <button
                 type="button"
                 onClick={() => onContinueLesson(resumeTarget.topic.id, resumeTarget.lesson.id)}
-                className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+                className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current shrink-0" />
                 <span>Tiếp tục bài học</span>
@@ -237,7 +232,7 @@ export function TopicDashboard({
               <button
                 type="button"
                 onClick={() => onSelectTopic(resumeTarget.topic.id)}
-                className="w-full min-h-11 inline-flex items-center justify-center px-5 py-2.5 rounded-[8px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+                className="w-full min-h-11 inline-flex items-center justify-center px-5 py-2.5 rounded-[6px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
               >
                 Xem danh sách bài
               </button>
@@ -248,16 +243,16 @@ export function TopicDashboard({
                 <button
                   type="button"
                   onClick={() => onSelectTopic(defaultTopic.id)}
-                  className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+                  className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5 fill-current shrink-0" />
-                  <span>Bắt đầu · {defaultTopic.title}</span>
+                  <span>Bắt đầu học ngay</span>
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => onOpenGrammarPractice(null)}
-                className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+                className="w-full min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[6px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
               >
                 <Puzzle className="w-4 h-4 shrink-0" />
                 <span>Luyện ghép câu</span>
@@ -267,138 +262,430 @@ export function TopicDashboard({
         </div>
       </section>
 
-      {/* Section 2: Notion Bento — Midnight Ink Dark-Island Mastery + Rotating Accent Tools */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Left 5 cols: Dark-Island Stats Card (#02093a) */}
-        <div className="lg:col-span-5 rounded-[12px] bg-[#02093a] dark:bg-[#0d1538] border border-transparent dark:border-white/12 text-white p-6 flex flex-col justify-between gap-5">
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-1.5">
-              <span className="inline-flex items-center rounded-full bg-white/12 text-white/90 px-2.5 py-0.5 text-[11px] font-semibold">
-                Tiến độ tổng quan
-              </span>
-              <h2 className="font-display text-lg sm:text-xl font-bold tracking-[-0.02em] text-white">
-                Kho tri thức của bạn
-              </h2>
-              <p className="text-xs text-white/70 leading-relaxed">
-                Ghi nhớ đều mỗi ngày để hoàn thiện toàn bộ nền tảng JLPT.
-              </p>
+      {/* SECTION 2: Authentic Framed Notion Workspace Window ("Nihongo HQ") */}
+      <section className="notion-window overflow-hidden">
+        {/* macOS / Notion Window Titlebar */}
+        <div className="h-9 px-3.5 bg-[var(--surface-sidebar)] border-b border-[var(--border-subtle)] flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center gap-1.5 shrink-0">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#e5e5e3] dark:bg-white/15" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#e5e5e3] dark:bg-white/15" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#e5e5e3] dark:bg-white/15" />
             </div>
-
-            <ProgressRing
-              percent={vocabPct}
-              size={72}
-              strokeWidth={6}
-              showLabel
-              color="#62aef0"
-              trackColor="rgba(255, 255, 255, 0.16)"
-              labelClassName="text-white"
-            />
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-t-[6px] bg-[var(--surface-card)] border-x border-t border-[var(--border-subtle)] text-[11px] font-semibold text-[var(--ink-primary)] -mb-px truncate">
+              <span className="w-4 h-4 rounded-[3px] border border-[var(--ink-primary)] text-[9px] font-extrabold inline-flex items-center justify-center shrink-0">
+                日
+              </span>
+              <span className="truncate">Nihongo HQ</span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/12">
-            <div>
-              <div className="text-[11px] font-medium text-white/65">Từ vựng đã thuộc</div>
-              <div className="text-base font-bold text-white tabular-nums mt-0.5">
-                {totalMastered.toLocaleString('vi-VN')}
-                <span className="text-xs font-normal text-white/60">
-                  /{totalVocab.toLocaleString('vi-VN')}
-                </span>
-              </div>
-            </div>
-            <div>
-              <div className="text-[11px] font-medium text-white/65">Kanji đã thuộc</div>
-              <div className="text-base font-bold text-white tabular-nums mt-0.5">
-                {masteredKanji}
-                <span className="text-xs font-normal text-white/60">/{totalKanji}</span>
-              </div>
-            </div>
+          <div className="hidden sm:flex items-center gap-3 text-[11px] text-[var(--ink-tertiary)] tabular-nums shrink-0">
+            <span>
+              Từ vựng: <strong className="text-[var(--ink-primary)]">{totalMastered.toLocaleString('vi-VN')}/{totalVocab.toLocaleString('vi-VN')}</strong>
+            </span>
+            <span>·</span>
+            <span>
+              Kanji: <strong className="text-[var(--ink-primary)]">{masteredKanji}/{totalKanji}</strong>
+            </span>
           </div>
         </div>
 
-        {/* Right 7 cols: 3 Rotating Flat Accent Tool Cards (Marigold, Sky Tint, Coral) */}
-        <div
-          className={`lg:col-span-7 grid grid-cols-1 ${
-            kanaTopic ? 'sm:grid-cols-3' : 'sm:grid-cols-2'
-          } gap-3.5`}
-        >
-          {kanaTopic && (
-            <button
-              type="button"
-              onClick={() => onSelectTopic(kanaTopic.id)}
-              className="group rounded-[12px] bg-[#ffb110] hover:brightness-[0.97] text-[#000000] p-5 min-h-[152px] flex flex-col justify-between text-left transition cursor-pointer"
-            >
-              <div className="flex items-center justify-between gap-2 w-full">
-                <Grid3X3 className="w-5 h-5 text-[#000000] shrink-0" />
-                <span className="rounded-full bg-black/10 text-[#000000] px-2.5 py-0.5 text-[11px] font-semibold tabular-nums">
-                  208 ký tự
+        {/* Workspace Split Body */}
+        <div className="grid grid-cols-1 md:grid-cols-[204px_minmax(0,1fr)]">
+          {/* Left Mini Sidebar Inside Window */}
+          <div className="hidden md:flex flex-col justify-between p-3 bg-[var(--surface-sidebar)] border-r border-[var(--border-subtle)] text-xs space-y-5">
+            <div className="space-y-4">
+              <div className="space-y-1">
+                <div className="px-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-tertiary)]">
+                  Công cụ luyện tập
+                </div>
+                {kanaTopic && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectTopic(kanaTopic.id)}
+                    className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-[5px] text-[var(--ink-charcoal)] dark:text-[var(--ink-secondary)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition cursor-pointer text-left"
+                  >
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      <Grid3X3 className="w-3.5 h-3.5 text-[#9a6700] dark:text-[#f7c948] shrink-0" />
+                      <span className="truncate font-medium">Hiragana & Kata</span>
+                    </span>
+                    <span className="text-[10px] text-[var(--ink-tertiary)] tabular-nums">208</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => onOpenGrammarPractice(null)}
+                  className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-[5px] text-[var(--ink-charcoal)] dark:text-[var(--ink-secondary)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition cursor-pointer text-left"
+                >
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    <Puzzle className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                    <span className="truncate font-medium">Ghép câu</span>
+                  </span>
+                  <span className="text-[10px] text-[var(--ink-tertiary)] tabular-nums">
+                    {totalGrammarCount}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenKanji(null)}
+                  className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-[5px] text-[var(--ink-charcoal)] dark:text-[var(--ink-secondary)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition cursor-pointer text-left"
+                >
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    <Languages className="w-3.5 h-3.5 text-[#e03e3e] shrink-0" />
+                    <span className="truncate font-medium">Kho Kanji</span>
+                  </span>
+                  <span className="text-[10px] text-[var(--ink-tertiary)] tabular-nums">
+                    {totalKanji}
+                  </span>
+                </button>
+              </div>
+
+              <div className="space-y-1">
+                <div className="px-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--ink-tertiary)]">
+                  Trang JLPT N5
+                </div>
+                {courseTopics.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => onSelectTopic(t.id)}
+                    className="w-full flex items-center gap-2 px-2 py-1.5 rounded-[5px] text-[var(--ink-charcoal)] dark:text-[var(--ink-secondary)] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition cursor-pointer text-left"
+                  >
+                    <StickerImage sticker={t.sticker} alt={t.title} size="xs" />
+                    <span className="truncate font-medium">{t.title}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-[var(--border-subtle)] px-1 space-y-1.5">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="text-[var(--ink-tertiary)]">Tiến độ N5</span>
+                <span className="font-semibold text-[var(--ink-primary)] tabular-nums">{vocabPct}%</span>
+              </div>
+              <div className="h-1.5 rounded-full bg-black/[0.06] dark:bg-white/10 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-[var(--accent)] transition-all duration-500"
+                  style={{ width: `${vocabPct}%` }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Right Main Notion Document / Kanban Area Inside Window */}
+          <div className="p-5 sm:p-6 bg-[var(--surface-card)] space-y-5">
+            {/* Document Header */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-9 h-9 rounded-[8px] border-2 border-[var(--ink-primary)] bg-[var(--surface-card)] text-[var(--ink-primary)] font-extrabold text-sm flex items-center justify-center shrink-0">
+                  日
                 </span>
-              </div>
-              <div className="space-y-1 pt-4">
-                <div className="font-display text-base font-bold tracking-[-0.015em] text-[#000000]">
-                  Hiragana & Katakana
+                <div className="min-w-0">
+                  <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)] tracking-[-0.025em] leading-tight">
+                    Nihongo HQ
+                  </h2>
+                  <p className="text-xs text-[var(--ink-tertiary)]">
+                    Không gian học tập &amp; theo dõi tiến độ JLPT
+                  </p>
                 </div>
-                <div className="text-xs text-[#000000]/75 flex items-center justify-between gap-1">
-                  <span>Bảng chữ cái & biến âm</span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              </div>
+
+              <div className="flex items-center gap-2.5 shrink-0">
+                <ProgressRing percent={vocabPct} size={40} strokeWidth={3.5} showLabel />
+                <div className="text-xs leading-snug">
+                  <div className="font-semibold text-[var(--ink-primary)] tabular-nums">
+                    {totalMastered.toLocaleString('vi-VN')}/{totalVocab.toLocaleString('vi-VN')}
+                  </div>
+                  <div className="text-[11px] text-[var(--ink-tertiary)]">Từ đã thuộc</div>
                 </div>
               </div>
-            </button>
-          )}
+            </div>
 
-          <button
-            type="button"
-            onClick={() => onOpenGrammarPractice(null)}
-            className="group rounded-[12px] bg-[#e6f3fe] dark:bg-[#18293b] hover:brightness-[0.97] text-[#000000] dark:text-[#f6f5f4] p-5 min-h-[152px] flex flex-col justify-between text-left transition cursor-pointer"
-          >
-            <div className="flex items-center justify-between gap-2 w-full">
-              <Puzzle className="w-5 h-5 text-[#0075de] dark:text-[#6cb4f8] shrink-0" />
-              <span className="rounded-full bg-[#0075de]/12 dark:bg-[#6cb4f8]/15 text-[#0075de] dark:text-[#6cb4f8] px-2.5 py-0.5 text-[11px] font-semibold tabular-nums">
-                {totalGrammarCount.toLocaleString('vi-VN')} câu
-              </span>
-            </div>
-            <div className="space-y-1 pt-4">
-              <div className="font-display text-base font-bold tracking-[-0.015em]">
-                Luyện ghép câu
+            {/* Notion Database View Tabs + Blue Action Button */}
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2">
+              <div className="inline-flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setBoardView('board')}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-xs font-semibold transition cursor-pointer ${
+                    boardView === 'board'
+                      ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)]'
+                      : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/60'
+                  }`}
+                >
+                  <Kanban className="w-3.5 h-3.5" />
+                  Bảng học tập
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBoardView('table')}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-xs font-semibold transition cursor-pointer ${
+                    boardView === 'table'
+                      ? 'bg-[var(--surface-subtle)] text-[var(--ink-primary)]'
+                      : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]/60'
+                  }`}
+                >
+                  <Table2 className="w-3.5 h-3.5" />
+                  Danh sách nhanh
+                </button>
               </div>
-              <div className="text-xs text-[#615d59] dark:text-[#a8a5a0] flex items-center justify-between gap-1">
-                <span>Ghép mảnh & gõ đáp án</span>
-                <ArrowRight className="w-3.5 h-3.5 text-[#0075de] dark:text-[#6cb4f8] shrink-0 group-hover:translate-x-0.5 transition-transform" />
-              </div>
-            </div>
-          </button>
 
-          <button
-            type="button"
-            onClick={() => onOpenKanji(null)}
-            className="group rounded-[12px] bg-[#f64932] hover:brightness-[0.96] text-white p-5 min-h-[152px] flex flex-col justify-between text-left transition cursor-pointer"
-          >
-            <div className="flex items-center justify-between gap-2 w-full">
-              <Languages className="w-5 h-5 text-white shrink-0" />
-              <span className="rounded-full bg-white/20 text-white px-2.5 py-0.5 text-[11px] font-semibold tabular-nums">
-                {totalKanji} chữ
-              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  resumeTarget
+                    ? onContinueLesson(resumeTarget.topic.id, resumeTarget.lesson.id)
+                    : defaultTopic && onSelectTopic(defaultTopic.id)
+                }
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-[5px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold transition cursor-pointer"
+              >
+                <Play className="w-3 h-3 fill-current" />
+                Học tiếp
+              </button>
             </div>
-            <div className="space-y-1 pt-4">
-              <div className="font-display text-base font-bold tracking-[-0.015em] text-white">
-                Kho Kanji
+
+            {/* BOARD VIEW: 4-Column Colored-Pill Notion Kanban (matching screenshot) */}
+            {boardView === 'board' ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {/* Col 1: Purple Pill — Nền tảng */}
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 px-1">
+                    <span
+                      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                      style={{
+                        backgroundColor: 'var(--notion-pill-purple-bg)',
+                        color: 'var(--notion-pill-purple-fg)',
+                      }}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                      Nền tảng
+                    </span>
+                    <span className="text-[11px] text-[var(--ink-tertiary)] tabular-nums">
+                      {kanaTopic ? 2 : 1}
+                    </span>
+                  </div>
+
+                  {kanaTopic && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectTopic(kanaTopic.id)}
+                      className="w-full text-left rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] p-3 space-y-1.5 transition cursor-pointer"
+                    >
+                      <div className="text-[13px] font-semibold text-[var(--ink-primary)] leading-snug">
+                        Hiragana &amp; Katakana
+                      </div>
+                      <div className="text-[11px] text-[var(--ink-tertiary)]">
+                        208 ký tự · Bảng chữ cái &amp; Quiz
+                      </div>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenKanji(null)}
+                    className="w-full text-left rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] p-3 space-y-1.5 transition cursor-pointer"
+                  >
+                    <div className="text-[13px] font-semibold text-[var(--ink-primary)] leading-snug">
+                      Kho Kanji tập viết
+                    </div>
+                    <div className="text-[11px] text-[var(--ink-tertiary)] tabular-nums">
+                      {masteredKanji}/{totalKanji} chữ đã thuộc
+                    </div>
+                  </button>
+                </div>
+
+                {/* Col 2: Yellow Pill — Đang học */}
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 px-1">
+                    <span
+                      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                      style={{
+                        backgroundColor: 'var(--notion-pill-yellow-bg)',
+                        color: 'var(--notion-pill-yellow-fg)',
+                      }}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                      Đang học
+                    </span>
+                    <span className="text-[11px] text-[var(--ink-tertiary)] tabular-nums">2</span>
+                  </div>
+
+                  {resumeTarget ? (
+                    <button
+                      type="button"
+                      onClick={() => onContinueLesson(resumeTarget.topic.id, resumeTarget.lesson.id)}
+                      className="w-full text-left rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] p-3 space-y-1.5 transition cursor-pointer"
+                    >
+                      <div className="text-[13px] font-semibold text-[var(--ink-primary)] leading-snug line-clamp-1">
+                        {resumeTarget.lesson.title}
+                      </div>
+                      <div className="text-[11px] text-[var(--ink-tertiary)] truncate">
+                        {resumeTarget.topic.title} · {resumeTarget.lessonPct}%
+                      </div>
+                    </button>
+                  ) : defaultTopic ? (
+                    <button
+                      type="button"
+                      onClick={() => onSelectTopic(defaultTopic.id)}
+                      className="w-full text-left rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] p-3 space-y-1.5 transition cursor-pointer"
+                    >
+                      <div className="text-[13px] font-semibold text-[var(--ink-primary)] leading-snug line-clamp-1">
+                        {defaultTopic.title}
+                      </div>
+                      <div className="text-[11px] text-[var(--ink-tertiary)]">
+                        Bắt đầu bài 1 ngay hôm nay
+                      </div>
+                    </button>
+                  ) : null}
+
+                  <button
+                    type="button"
+                    onClick={() => onOpenGrammarPractice(null)}
+                    className="w-full text-left rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] p-3 space-y-1.5 transition cursor-pointer"
+                  >
+                    <div className="text-[13px] font-semibold text-[var(--ink-primary)] leading-snug">
+                      Luyện ghép câu
+                    </div>
+                    <div className="text-[11px] text-[var(--ink-tertiary)] tabular-nums">
+                      {totalGrammarCount.toLocaleString('vi-VN')} câu · Chọn thẻ &amp; Gõ tay
+                    </div>
+                  </button>
+                </div>
+
+                {/* Col 3: Blue Pill — Giáo trình */}
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 px-1">
+                    <span
+                      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                      style={{
+                        backgroundColor: 'var(--notion-pill-blue-bg)',
+                        color: 'var(--notion-pill-blue-fg)',
+                      }}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                      Giáo trình
+                    </span>
+                    <span className="text-[11px] text-[var(--ink-tertiary)] tabular-nums">
+                      {primaryBoardTopics.length}
+                    </span>
+                  </div>
+
+                  {primaryBoardTopics.map((topic) => {
+                    const stats = getTopicStats(topic)
+                    return (
+                      <button
+                        key={topic.id}
+                        type="button"
+                        onClick={() => onSelectTopic(topic.id)}
+                        className="w-full text-left rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] p-3 space-y-1.5 transition cursor-pointer"
+                      >
+                        <div className="text-[13px] font-semibold text-[var(--ink-primary)] leading-snug truncate">
+                          {topic.title}
+                        </div>
+                        <div className="text-[11px] text-[var(--ink-tertiary)] tabular-nums">
+                          {topic.lessons.length} bài · {stats.pct}% thuộc
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
+
+                {/* Col 4: Green Pill — Tổng hợp */}
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 px-1">
+                    <span
+                      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold"
+                      style={{
+                        backgroundColor: 'var(--notion-pill-green-bg)',
+                        color: 'var(--notion-pill-green-fg)',
+                      }}
+                    >
+                      <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                      Tổng hợp
+                    </span>
+                    <span className="text-[11px] text-[var(--ink-tertiary)] tabular-nums">
+                      {secondaryBoardTopics.length}
+                    </span>
+                  </div>
+
+                  {secondaryBoardTopics.map((topic) => {
+                    const stats = getTopicStats(topic)
+                    return (
+                      <button
+                        key={topic.id}
+                        type="button"
+                        onClick={() => onSelectTopic(topic.id)}
+                        className="w-full text-left rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] p-3 space-y-1.5 transition cursor-pointer"
+                      >
+                        <div className="text-[13px] font-semibold text-[var(--ink-primary)] leading-snug truncate">
+                          {topic.title}
+                        </div>
+                        <div className="text-[11px] text-[var(--ink-tertiary)] tabular-nums">
+                          {topic.lessons.length} bài · {stats.pct}% thuộc
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
               </div>
-              <div className="text-xs text-white/85 flex items-center justify-between gap-1">
-                <span>Luyện viết nét & âm Hán</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+            ) : (
+              /* TABLE VIEW: Authentic Notion Database Table */
+              <div className="overflow-x-auto border border-[var(--border-subtle)] rounded-[8px]">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-[var(--surface-sidebar)] border-b border-[var(--border-subtle)] text-[var(--ink-tertiary)]">
+                      <th className="py-2 px-3 font-semibold">Giáo trình</th>
+                      <th className="py-2 px-3 font-semibold">Cấp độ</th>
+                      <th className="py-2 px-3 font-semibold">Số bài</th>
+                      <th className="py-2 px-3 font-semibold text-right">Tiến độ</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border-subtle)]">
+                    {courseTopics.map((topic) => {
+                      const stats = getTopicStats(topic)
+                      return (
+                        <tr
+                          key={topic.id}
+                          onClick={() => onSelectTopic(topic.id)}
+                          className="hover:bg-[var(--surface-subtle)] transition cursor-pointer"
+                        >
+                          <td className="py-2.5 px-3 font-semibold text-[var(--ink-primary)]">
+                            <div className="flex items-center gap-2">
+                              <StickerImage sticker={topic.sticker} alt={topic.title} size="xs" />
+                              <span className="truncate">{topic.title}</span>
+                            </div>
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] px-2 py-0.5 text-[10px] font-semibold">
+                              {topic.level}
+                            </span>
+                          </td>
+                          <td className="py-2.5 px-3 text-[var(--ink-secondary)] tabular-nums">
+                            {topic.lessons.length} bài
+                          </td>
+                          <td className="py-2.5 px-3 text-right font-semibold text-[var(--ink-primary)] tabular-nums">
+                            {stats.masteredCount}/{stats.total} ({stats.pct}%)
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
               </div>
-            </div>
-          </button>
+            )}
+          </div>
         </div>
       </section>
 
-      {/* Section 3: Curriculum Page Gallery (White 1px-Hairline 12px Cards) */}
+      {/* SECTION 3: Full Notion Curriculum Gallery */}
       <section className="space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
           <div className="space-y-1">
             <h2 className="font-display text-2xl font-bold text-[var(--ink-primary)] tracking-[-0.025em]">
               Giáo trình theo cấp độ
             </h2>
-            <p className="font-editorial text-[15px] text-[var(--ink-secondary)]">
+            <p className="text-sm text-[var(--ink-secondary)]">
               Chọn bộ tài liệu để học từ vựng, Flashcards, ngữ pháp và bài tập tương tác.
             </p>
           </div>
@@ -407,7 +694,7 @@ export function TopicDashboard({
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
               title="Nhập chủ đề từ file JSON"
             >
               <Upload className="w-3.5 h-3.5 shrink-0 text-[var(--ink-secondary)]" />
@@ -417,7 +704,7 @@ export function TopicDashboard({
             <button
               type="button"
               onClick={onExportTopics}
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] text-xs font-semibold text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
               title="Xuất file JSON mẫu"
             >
               <Download className="w-3.5 h-3.5 shrink-0 text-[var(--ink-secondary)]" />
@@ -490,7 +777,7 @@ export function TopicDashboard({
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-secondary)] tabular-nums">
+                    <span className="rounded-full bg-[var(--surface-subtle)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink-secondary)] tabular-nums">
                       {groupMastery.pct}%
                     </span>
                     <ChevronDown
@@ -504,12 +791,7 @@ export function TopicDashboard({
                 {!isCollapsed && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {group.topics.map((topic) => {
-                      const vocabIds = topic.lessons.flatMap((l) => l.vocab.map((v) => v.id))
-                      const masteredCount = vocabIds.filter((id) => progress.mastered[id]).length
-                      const pct =
-                        vocabIds.length > 0
-                          ? Math.round((masteredCount / vocabIds.length) * 100)
-                          : 0
+                      const { total, masteredCount, pct } = getTopicStats(topic)
 
                       return (
                         <div
@@ -527,11 +809,18 @@ export function TopicDashboard({
                                 />
                                 <div className="min-w-0 space-y-1">
                                   <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] px-2 py-0.5 text-[11px] font-semibold">
+                                    <span
+                                      className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                                      style={{
+                                        backgroundColor: 'var(--notion-pill-blue-bg)',
+                                        color: 'var(--notion-pill-blue-fg)',
+                                      }}
+                                    >
+                                      <span className="w-1.5 h-1.5 rounded-full bg-current" />
                                       {topic.level}
                                     </span>
                                     <span className="text-xs text-[var(--ink-tertiary)] tabular-nums">
-                                      {topic.lessons.length} bài · {masteredCount}/{vocabIds.length} từ
+                                      {topic.lessons.length} bài · {masteredCount}/{total} từ
                                     </span>
                                     {topic.isCustom && (
                                       <span className="inline-flex items-center rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)] px-2 py-0.5 text-[11px] font-medium">
@@ -555,7 +844,7 @@ export function TopicDashboard({
                                         onDeleteCustomTopic(topic.id)
                                       }
                                     }}
-                                    className="p-1.5 rounded-[8px] text-[var(--ink-tertiary)] hover:text-[var(--danger)] hover:bg-[var(--danger-soft)] transition cursor-pointer"
+                                    className="p-1.5 rounded-[6px] text-[var(--ink-tertiary)] hover:text-[var(--danger)] hover:bg-[var(--danger-soft)] transition cursor-pointer"
                                     title="Xóa chủ đề tùy chỉnh"
                                   >
                                     <Trash2 className="w-4 h-4" />
@@ -583,7 +872,7 @@ export function TopicDashboard({
                                   e.stopPropagation()
                                   onOpenGrammarPractice(topic.id)
                                 }}
-                                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-canvas)] hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+                                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
                               >
                                 <Puzzle className="w-3.5 h-3.5 shrink-0" />
                                 Ghép câu
@@ -596,7 +885,7 @@ export function TopicDashboard({
                                     e.stopPropagation()
                                     onOpenKanji(topic.id)
                                   }}
-                                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-canvas)] hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+                                  className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
                                 >
                                   <Languages className="w-3.5 h-3.5 shrink-0" />
                                   Kanji
