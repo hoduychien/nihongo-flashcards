@@ -128,12 +128,12 @@ export function HiraKataStudio({
   ]
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <div className="max-w-[1040px] mx-auto px-4 sm:px-8 py-6 sm:py-8">
       {/* Top Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-nav)] hover:text-[var(--ink-primary)] transition cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           Trang chủ
@@ -144,9 +144,9 @@ export function HiraKataStudio({
             type="button"
             onClick={onToggleVoice}
             title="Đổi giọng đọc (Nanami Nữ / Keita Nam)"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--surface-card)] border border-[var(--border-default)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-semibold bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
           >
-            <Volume2 className="w-3.5 h-3.5" />
+            <Volume2 className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span>{voice === 'nanami' ? 'Nanami (Nữ)' : 'Keita (Nam)'}</span>
           </button>
 
@@ -154,10 +154,10 @@ export function HiraKataStudio({
             type="button"
             onClick={onToggleRomaji}
             aria-pressed={showRomaji}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-semibold border transition cursor-pointer ${
               showRomaji
-                ? 'bg-[var(--ink-primary)] border-[var(--ink-primary)] text-[var(--surface-card)]'
-                : 'bg-[var(--surface-card)] border-[var(--border-default)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                ? 'bg-[var(--accent)] border-[var(--accent)] text-white'
+                : 'bg-[var(--surface-card)] border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             <Type className="w-3.5 h-3.5" />
@@ -166,14 +166,14 @@ export function HiraKataStudio({
         </div>
       </div>
 
-      {/* Open-Canvas Header + Floating Controls */}
-      <header className="space-y-5 mb-7">
+      {/* Notion Page Header + Database View Underline Tabs */}
+      <header className="space-y-4 mb-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="text-xs font-medium text-[var(--ink-tertiary)] mb-1">
+            <div className="inline-flex items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] px-2.5 py-0.5 text-xs font-semibold mb-1.5">
               Đang chọn {activeChars.length} ký tự
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight">
+            <h1 className="font-display text-2xl sm:text-[34px] font-bold text-[var(--ink-primary)] tracking-[-0.03em]">
               Hiragana & Katakana
             </h1>
           </div>
@@ -189,9 +189,9 @@ export function HiraKataStudio({
           </div>
         </div>
 
-        {/* Floating Apple Mode Segmented Control */}
-        <div className="overflow-x-auto pb-1 -mx-1 px-1">
-          <div className="inline-flex items-center p-1 rounded-full bg-[var(--surface-subtle)] gap-0.5">
+        {/* Notion Database View Underline Tabs */}
+        <div className="overflow-x-auto border-b border-[var(--border-subtle)] -mx-1 px-1">
+          <div className="inline-flex items-center gap-1">
             {modeTabs.map((t) => {
               const Icon = t.icon
               const active = mode === t.id
@@ -199,10 +199,10 @@ export function HiraKataStudio({
                 <button
                   key={t.id}
                   onClick={() => setMode(t.id)}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-2.5 border-b-2 text-[13.5px] font-semibold whitespace-nowrap transition cursor-pointer -mb-px ${
                     active
-                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
-                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      ? 'border-[var(--ink-primary)] text-[var(--ink-primary)]'
+                      : 'border-transparent text-[var(--ink-nav)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   <Icon
@@ -217,10 +217,10 @@ export function HiraKataStudio({
           </div>
         </div>
 
-        {/* Compact Filter Card (Script + Groups + Rows) */}
-        <div className="apple-card rounded-[22px] p-4 space-y-3">
+        {/* Compact Filter Card */}
+        <div className="notion-card p-4 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div className="grid grid-cols-3 p-0.5 rounded-full bg-[var(--surface-subtle)] w-full sm:w-auto">
+            <div className="grid grid-cols-3 p-0.5 rounded-[8px] bg-[var(--surface-subtle)] border border-[var(--border-subtle)] w-full sm:w-auto">
               {(
                 [
                   { id: 'hiragana', label: 'Hiragana (あ)' },
@@ -231,9 +231,9 @@ export function HiraKataStudio({
                 <button
                   key={opt.id}
                   onClick={() => setScriptFilter(opt.id)}
-                  className={`inline-flex items-center justify-center px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+                  className={`inline-flex items-center justify-center px-3 py-1.5 rounded-[6px] text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                     scriptFilter === opt.id
-                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
@@ -255,9 +255,9 @@ export function HiraKataStudio({
                   <button
                     key={g.id}
                     onClick={() => toggleGroup(g.id)}
-                    className={`inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition cursor-pointer ${
+                    className={`inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-[8px] text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                       on
-                        ? 'bg-[var(--ink-primary)] text-[var(--surface-card)]'
+                        ? 'bg-[var(--accent)] text-white'
                         : 'bg-[var(--surface-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
@@ -395,46 +395,46 @@ function KanaReviewGrid({
     <div className="space-y-6">
       {/* Quick Inspector Card */}
       {inspectedChar && (
-        <div className="rounded-2xl bg-[#FFFDF9] border border-[#DDD4C3] p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="notion-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <button
               onClick={() => speakJapanese(inspectedChar.kana)}
-              className="w-20 h-20 rounded-2xl bg-[#F7F3EA] hover:bg-[#FBF4E4] border border-[#E5DEC9] flex flex-col items-center justify-center shrink-0 transition cursor-pointer group"
+              className="w-20 h-20 rounded-[10px] bg-[var(--surface-canvas)] hover:bg-[var(--accent-soft)] border border-[var(--border-subtle)] flex flex-col items-center justify-center shrink-0 transition cursor-pointer group"
               title="Nhấn để nghe phát âm"
             >
-              <span className="font-jp text-4xl font-bold text-[#1F1C18] group-hover:scale-105 transition">
+              <span className="font-jp text-4xl font-bold text-[var(--ink-primary)] group-hover:scale-105 transition">
                 {inspectedChar.kana}
               </span>
             </button>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xl font-bold text-[#C83E2B] uppercase">
+                <span className="text-xl font-bold text-[var(--accent)] uppercase">
                   {inspectedChar.romaji}
                 </span>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-[#EDF2F8] text-[#1F3A5F] font-semibold">
+                <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-semibold">
                   {inspectedChar.script === 'hiragana' ? 'Hiragana' : 'Katakana'}
                 </span>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-[#F7F3EA] border border-[#DDD4C3] text-[#5B554C] font-jp font-semibold">
+                <span className="text-xs px-2 py-0.5 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)] font-jp font-semibold">
                   Tương ứng: {inspectedChar.counterpart}
                 </span>
               </div>
 
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[#3D3831]">
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--ink-primary)]">
                 <button
                   onClick={() => speakJapanese(inspectedChar.sampleWord)}
-                  className="inline-flex items-center gap-1.5 font-semibold text-[#1F3A5F] hover:text-[#C83E2B] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[var(--accent)] hover:underline cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" />
                   <span className="font-jp">{inspectedChar.sampleWord}</span>
-                  <span className="text-xs font-normal text-[#5B554C]">
+                  <span className="text-xs font-normal text-[var(--ink-secondary)]">
                     ({inspectedChar.sampleMeaning})
                   </span>
                 </button>
               </div>
 
               {inspectedChar.mnemonic && (
-                <div className="mt-1.5 inline-flex items-start gap-1.5 text-xs text-[#7A4F0F] bg-[#FCF7EB] border border-[#E9D5A3] px-2.5 py-1 rounded-lg">
-                  <Lightbulb className="w-3.5 h-3.5 text-[#B87A1E] shrink-0 mt-0.5" />
+                <div className="mt-1.5 inline-flex items-start gap-1.5 text-xs text-[var(--ink-primary)] bg-[var(--warning-soft)] border border-[var(--border-subtle)] px-2.5 py-1 rounded-[6px]">
+                  <Lightbulb className="w-3.5 h-3.5 text-[var(--warning)] shrink-0 mt-0.5" />
                   <span>{inspectedChar.mnemonic}</span>
                 </div>
               )}
@@ -444,17 +444,17 @@ function KanaReviewGrid({
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               onClick={() => speakJapanese(inspectedChar.kana)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F7F3EA] hover:bg-[#FBF4E4] border border-[#DDD4C3] text-xs font-semibold text-[#1F3A5F] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-[var(--surface-canvas)] hover:bg-[var(--surface-subtle)] border border-[var(--border-subtle)] text-xs font-semibold text-[var(--ink-primary)] cursor-pointer"
             >
-              <Volume2 className="w-4 h-4" />
+              <Volume2 className="w-4 h-4 text-[var(--accent)]" />
               Nghe
             </button>
             <button
               onClick={() => onToggleMastered(inspectedChar.id)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] text-xs font-semibold border transition cursor-pointer ${
                 mastered[inspectedChar.id]
-                  ? 'bg-[#3F6A4A] border-[#3F6A4A] text-white'
-                  : 'bg-[#EEF5F0] border-[#BDD6C4] text-[#3F6A4A] hover:bg-[#DCECE0]'
+                  ? 'bg-[var(--success)] border-[var(--success)] text-white'
+                  : 'bg-[var(--success-soft)] border-[var(--success-border)] text-[var(--success)]'
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
@@ -462,7 +462,7 @@ function KanaReviewGrid({
             </button>
             <button
               onClick={() => onStartPractice('quiz')}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-white text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold cursor-pointer"
             >
               Luyện Quiz ngay →
             </button>
@@ -495,7 +495,7 @@ function KanaReviewGrid({
               return (
                 <section
                   key={`${sc}-${grp.id}`}
-                  className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-5 sm:p-6 shadow-2xs"
+                  className="notion-card p-5 sm:p-6"
                 >
                   <div className="flex items-center justify-between gap-2 mb-4">
                     <h3 className="text-sm sm:text-base font-bold text-[#1F1C18]">{grp.title}</h3>
@@ -548,7 +548,7 @@ function KanaReviewGrid({
                                 return (
                                   <div
                                     key={idx}
-                                    className="h-16 sm:h-20 rounded-xl bg-[#F7F3EA]/50 border border-dashed border-[#EAE2D3]"
+                                    className="h-16 sm:h-20 rounded-[8px] bg-[var(--surface-canvas)] border border-dashed border-[var(--border-subtle)]"
                                   />
                                 )
                               }
@@ -559,25 +559,25 @@ function KanaReviewGrid({
                                 <button
                                   key={ch.id}
                                   onClick={() => onInspect(ch)}
-                                  className={`relative h-16 sm:h-20 rounded-xl border flex flex-col items-center justify-center transition cursor-pointer group ${
+                                  className={`relative h-16 sm:h-20 rounded-[8px] border flex flex-col items-center justify-center transition cursor-pointer group ${
                                     isSelected
-                                      ? 'bg-[#FFF8F6] border-[#C83E2B] ring-2 ring-[#C83E2B]/20 shadow-xs'
+                                      ? 'bg-[var(--accent-soft)] border-[var(--accent)] ring-2 ring-[var(--accent)]/20'
                                       : isMastered
-                                        ? 'bg-[#F6FAF7] border-[#BDD6C4] hover:border-[#4A7C59]'
-                                        : 'bg-[#F7F3EA] border-[#E5DEC9] hover:bg-[#FFFDF9] hover:border-[#1F3A5F]/40'
+                                        ? 'bg-[var(--success-soft)] border-[var(--success-border)]'
+                                        : 'bg-[var(--surface-canvas)] border-[var(--border-subtle)] hover:bg-[var(--surface-card)] hover:border-[var(--accent)]'
                                   }`}
                                 >
                                   {isMastered && (
                                     <span
-                                      className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#4A7C59]"
+                                      className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[var(--success)]"
                                       title="Đã thuộc"
                                     />
                                   )}
-                                  <span className="font-jp text-2xl sm:text-3xl font-bold text-[#1F1C18] group-hover:scale-105 transition leading-none">
+                                  <span className="font-jp text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] group-hover:scale-105 transition leading-none">
                                     {ch.kana}
                                   </span>
                                   {showRomaji && (
-                                    <span className="text-[11px] sm:text-xs font-semibold text-[#5B554C] mt-1">
+                                    <span className="text-[11px] sm:text-xs font-semibold text-[var(--ink-secondary)] mt-1">
                                       {ch.romaji}
                                     </span>
                                   )}
@@ -672,16 +672,16 @@ function KanaStudyDeck({
 
   if (cards.length === 0) {
     return (
-      <div className="max-w-xl mx-auto rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-12 text-center">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#EEF5F0] flex items-center justify-center">
-          <CheckCircle2 className="w-8 h-8 text-[#4A7C59]" />
+      <div className="max-w-xl mx-auto notion-card p-12 text-center">
+        <div className="w-14 h-14 mx-auto mb-4 rounded-[12px] bg-[var(--success-soft)] flex items-center justify-center">
+          <CheckCircle2 className="w-7 h-7 text-[var(--success)]" />
         </div>
-        <h3 className="text-lg font-bold text-[#1F1C18] mb-1">
+        <h3 className="font-display text-lg font-bold text-[var(--ink-primary)] mb-1">
           Tuyệt vời! Bạn đã thuộc tất cả chữ cái đang chọn 🎉
         </h3>
         <button
           onClick={() => setOnlyUnmastered(false)}
-          className="mt-4 px-4 py-2 rounded-xl bg-[#C83E2B] text-white text-sm font-semibold cursor-pointer"
+          className="mt-4 px-4 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold cursor-pointer"
         >
           Xem lại toàn bộ thẻ
         </button>
@@ -738,9 +738,9 @@ function KanaStudyDeck({
           }`}
         >
           {/* FRONT */}
-          <div className="absolute inset-0 backface-hidden rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] shadow-[0_12px_36px_rgba(31,28,24,0.06)] p-7 flex flex-col items-center justify-between">
+          <div className="absolute inset-0 backface-hidden notion-focus-stage rounded-[12px] p-7 flex flex-col items-center justify-between">
             <div className="w-full flex items-center justify-between">
-              <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F7F3EA] text-[#5B554C] border border-[#DDD4C3]">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
                 {current.script === 'hiragana' ? 'Hiragana' : 'Katakana'} • {current.rowLabel}
               </span>
               <button
@@ -748,7 +748,7 @@ function KanaStudyDeck({
                   e.stopPropagation()
                   speakJapanese(current.kana)
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F7F3EA] hover:bg-[#FBF4E4] text-[#1F3A5F] text-xs font-semibold border border-[#DDD4C3] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] text-xs font-semibold cursor-pointer"
               >
                 <Volume2 className="w-4 h-4" />
                 Nghe (A)
@@ -756,28 +756,28 @@ function KanaStudyDeck({
             </div>
 
             <div className="my-auto text-center">
-              <div className="font-jp text-8xl sm:text-9xl font-bold text-[#1F1C18] leading-none">
+              <div className="font-jp text-8xl sm:text-9xl font-bold text-[var(--ink-primary)] leading-none">
                 {current.kana}
               </div>
               {showRomaji && (
-                <div className="mt-4 text-base font-semibold text-[#8A8275]">
+                <div className="mt-4 text-base font-semibold text-[var(--ink-tertiary)]">
                   {current.romaji}
                 </div>
               )}
             </div>
 
-            <div className="text-xs text-[#8A8275] flex items-center gap-1.5">
+            <div className="text-xs text-[var(--ink-tertiary)] flex items-center gap-1.5">
               <RotateCcw className="w-3.5 h-3.5" />
               Nhấn Space hoặc chạm vào thẻ để lật xem cách đọc & mẹo nhớ
             </div>
           </div>
 
           {/* BACK */}
-          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-3xl bg-[#FFFDF9] border-2 border-[#C83E2B]/30 shadow-[0_12px_36px_rgba(31,28,24,0.08)] p-7 flex flex-col justify-between">
+          <div className="absolute inset-0 backface-hidden rotate-y-180 notion-focus-stage rounded-[12px] p-7 flex flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="font-jp text-2xl font-bold text-[#1F1C18]">
+              <span className="font-jp text-2xl font-bold text-[var(--ink-primary)]">
                 {current.kana}
-                <span className="text-sm font-medium text-[#8A8275] ml-2">
+                <span className="text-sm font-medium text-[var(--ink-tertiary)] ml-2">
                   ({current.script === 'hiragana' ? 'Katakana' : 'Hiragana'}: {current.counterpart})
                 </span>
               </span>
@@ -786,34 +786,34 @@ function KanaStudyDeck({
                   e.stopPropagation()
                   speakJapanese(current.kana)
                 }}
-                className="p-2 rounded-xl bg-[#F7F3EA] hover:bg-[#FBF4E4] text-[#1F3A5F] cursor-pointer"
+                className="p-2 rounded-[8px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] cursor-pointer"
               >
                 <Volume2 className="w-4 h-4" />
               </button>
             </div>
 
             <div className="text-center my-2">
-              <div className="text-xs uppercase tracking-wider text-[#8A8275] font-semibold mb-1">
+              <div className="text-xs uppercase tracking-wider text-[var(--ink-tertiary)] font-semibold mb-1">
                 Phiên âm Romaji
               </div>
-              <div className="text-5xl font-bold text-[#C83E2B]">{current.romaji}</div>
+              <div className="text-5xl font-bold text-[var(--accent)]">{current.romaji}</div>
             </div>
 
             <div className="space-y-2.5">
               {current.mnemonic && (
-                <div className="rounded-xl bg-[#FCF7EB] border border-[#E9D5A3] px-3.5 py-2.5 text-xs text-[#7A4F0F] flex items-start gap-2">
-                  <Lightbulb className="w-4 h-4 text-[#B87A1E] shrink-0 mt-0.5" />
+                <div className="rounded-[8px] bg-[var(--warning-soft)] border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs text-[var(--ink-primary)] flex items-start gap-2">
+                  <Lightbulb className="w-4 h-4 text-[var(--warning)] shrink-0 mt-0.5" />
                   <span>{current.mnemonic}</span>
                 </div>
               )}
-              <div className="rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] px-3.5 py-2.5 flex items-center justify-between gap-2">
+              <div className="notion-callout px-3.5 py-2.5 flex items-center justify-between gap-2">
                 <div>
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#8A8275]">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[var(--ink-tertiary)]">
                     Từ ví dụ
                   </div>
-                  <div className="font-jp text-base font-bold text-[#1F1C18]">
+                  <div className="font-jp text-base font-bold text-[var(--ink-primary)]">
                     {current.sampleWord}{' '}
-                    <span className="font-sans text-xs font-normal text-[#5B554C]">
+                    <span className="font-sans text-xs font-normal text-[var(--ink-secondary)]">
                       — {current.sampleMeaning}
                     </span>
                   </div>
@@ -823,7 +823,7 @@ function KanaStudyDeck({
                     e.stopPropagation()
                     speakJapanese(current.sampleWord)
                   }}
-                  className="p-2 rounded-lg bg-[#F7F3EA] hover:bg-[#FBF4E4] text-[#1F3A5F] cursor-pointer"
+                  className="p-2 rounded-[8px] bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:bg-[var(--accent-soft)] text-[var(--accent)] cursor-pointer"
                 >
                   <Volume2 className="w-4 h-4" />
                 </button>
@@ -837,7 +837,7 @@ function KanaStudyDeck({
       <div className="mt-5 grid grid-cols-2 sm:grid-cols-[7.25rem_minmax(0,1fr)_minmax(0,1fr)_7.25rem] gap-2.5 items-stretch">
         <button
           onClick={goPrev}
-          className="order-3 sm:order-1 min-h-11 w-full apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+          className="order-3 sm:order-1 min-h-11 w-full bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4 shrink-0" />
           <span>Trước</span>
@@ -848,7 +848,7 @@ function KanaStudyDeck({
             onToggleMastered(current.id, false)
             goNext()
           }}
-          className="order-1 sm:order-2 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)]/15 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+          className="order-1 sm:order-2 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] bg-[var(--danger-soft)] hover:brightness-95 text-[var(--danger)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
         >
           <XCircle className="w-4 h-4 shrink-0" />
           <span>Chưa thuộc</span>
@@ -859,10 +859,10 @@ function KanaStudyDeck({
             onToggleMastered(current.id, true)
             goNext()
           }}
-          className={`order-2 sm:order-3 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
+          className={`order-2 sm:order-3 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
             isMastered
               ? 'bg-[var(--success)] text-white'
-              : 'bg-[var(--success-soft)] hover:bg-[var(--success)]/15 text-[var(--success)]'
+              : 'bg-[var(--success-soft)] hover:brightness-95 text-[var(--success)]'
           }`}
         >
           <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -871,7 +871,7 @@ function KanaStudyDeck({
 
         <button
           onClick={goNext}
-          className="order-4 sm:order-4 min-h-11 w-full apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+          className="order-4 sm:order-4 min-h-11 w-full bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
         >
           <span>Tiếp</span>
           <ChevronRight className="w-4 h-4 shrink-0" />
@@ -950,7 +950,7 @@ function KanaQuizMode({
 
   if (chars.length < 4) {
     return (
-      <div className="max-w-xl mx-auto rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center text-sm text-[#5B554C]">
+      <div className="max-w-xl mx-auto notion-card p-10 text-center text-sm text-[var(--ink-secondary)]">
         Vui lòng chọn ít nhất 4 ký tự để tạo bài luyện tập Quiz.
       </div>
     )
@@ -959,17 +959,17 @@ function KanaQuizMode({
   if (index >= questions.length) {
     const pct = Math.round((score / questions.length) * 100)
     return (
-      <div className="max-w-lg mx-auto rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-8 sm:p-10 text-center shadow-sm">
-        <div className="w-16 h-16 mx-auto rounded-2xl bg-[#FBF4E4] flex items-center justify-center mb-4">
-          <Trophy className="w-8 h-8 text-[#B87A1E]" />
+      <div className="max-w-lg mx-auto notion-card p-8 sm:p-10 text-center">
+        <div className="w-14 h-14 mx-auto rounded-[12px] bg-[var(--warning-soft)] flex items-center justify-center mb-4">
+          <Trophy className="w-7 h-7 text-[var(--warning)]" />
         </div>
-        <h3 className="text-2xl font-bold text-[#1F1C18] mb-2">Hoàn thành lượt Quiz!</h3>
-        <p className="text-sm text-[#5B554C] mb-6">
-          Bạn trả lời đúng <strong className="text-[#2F5238]">{score}/{questions.length}</strong> câu ({pct}%).
+        <h3 className="font-display text-2xl font-bold text-[var(--ink-primary)] mb-2">Hoàn thành lượt Quiz!</h3>
+        <p className="text-sm text-[var(--ink-secondary)] mb-6">
+          Bạn trả lời đúng <strong className="text-[var(--success)]">{score}/{questions.length}</strong> câu ({pct}%).
         </p>
         <button
           onClick={() => restart()}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-white text-sm font-semibold cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
           Làm lượt mới
@@ -1039,7 +1039,7 @@ function KanaQuizMode({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-[var(--surface-subtle)] p-1 rounded-xl w-full sm:w-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 bg-[var(--surface-subtle)] border border-[var(--border-subtle)] p-1 rounded-[8px] w-full sm:w-auto">
           {(
             [
               { id: 'kana-to-romaji', label: 'Kana → Romaji' },
@@ -1051,9 +1051,9 @@ function KanaQuizMode({
             <button
               key={m.id}
               onClick={() => restart(m.id)}
-              className={`inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+              className={`inline-flex items-center justify-center px-2.5 py-1.5 rounded-[6px] text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                 subMode === m.id
-                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                  ? 'bg-[var(--surface-card)] text-[var(--ink-primary)]'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
@@ -1064,12 +1064,12 @@ function KanaQuizMode({
       </div>
 
       {/* Question Card */}
-      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-6 sm:p-8 shadow-sm">
+      <div className="notion-focus-stage rounded-[12px] p-6 sm:p-8">
         <div className="flex flex-col items-center text-center mb-7">
           {subMode === 'audio-to-kana' ? (
             <button
               onClick={() => speakJapanese(currentQ.target.kana)}
-              className="w-24 h-24 rounded-3xl bg-[#EDF2F8] hover:bg-[#E0E7FF] border-2 border-[#C8D6E8] flex flex-col items-center justify-center text-[#1F3A5F] transition cursor-pointer"
+              className="w-24 h-24 rounded-[12px] bg-[var(--accent-soft)] hover:brightness-95 border border-[var(--accent-border)] flex flex-col items-center justify-center text-[var(--accent)] transition cursor-pointer"
             >
               <Volume2 className="w-10 h-10 mb-1" />
               <span className="text-[11px] font-bold">Nghe lại</span>
@@ -1308,7 +1308,7 @@ function KanaMatchGame({ chars }: { chars: KanaChar[] }) {
 
   if (totalPairs < 2) {
     return (
-      <div className="max-w-xl mx-auto rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center text-sm text-[#5B554C]">
+      <div className="max-w-xl mx-auto notion-card p-10 text-center text-sm text-[var(--ink-secondary)]">
         Vui lòng chọn ít nhất 2 ký tự để chơi chế độ Ghép cặp (Match).
       </div>
     )
@@ -1340,18 +1340,18 @@ function KanaMatchGame({ chars }: { chars: KanaChar[] }) {
       </div>
 
       {isFinished ? (
-        <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center shadow-sm">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-[#EEF5F0] flex items-center justify-center mb-4">
-            <Trophy className="w-8 h-8 text-[#3F6A4A]" />
+        <div className="notion-card p-10 text-center">
+          <div className="w-14 h-14 mx-auto rounded-[12px] bg-[var(--success-soft)] flex items-center justify-center mb-4">
+            <Trophy className="w-7 h-7 text-[var(--success)]" />
           </div>
-          <h3 className="text-2xl font-bold text-[#1F1C18] mb-2">Xuất sắc! Hoàn thành bảng ghép cặp 🎉</h3>
-          <p className="text-sm text-[#5B554C] mb-6">
-            Thời gian: <strong className="text-[#1F1C18]">{elapsedSec} giây</strong> • Số lần sai:{' '}
-            <strong className="text-[#C83E2B]">{mistakes}</strong>
+          <h3 className="font-display text-2xl font-bold text-[var(--ink-primary)] mb-2">Xuất sắc! Hoàn thành bảng ghép cặp 🎉</h3>
+          <p className="text-sm text-[var(--ink-secondary)] mb-6">
+            Thời gian: <strong className="text-[var(--ink-primary)]">{elapsedSec} giây</strong> • Số lần sai:{' '}
+            <strong className="text-[var(--danger)]">{mistakes}</strong>
           </p>
           <button
             onClick={() => setRound((r) => r + 1)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-white text-sm font-semibold cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
             Chơi ván tiếp theo
@@ -1369,14 +1369,14 @@ function KanaMatchGame({ chars }: { chars: KanaChar[] }) {
                 key={tile.tileId}
                 onClick={() => handleTileClick(tile)}
                 disabled={isMatched}
-                className={`h-24 sm:h-28 rounded-2xl border-2 flex flex-col items-center justify-center transition-all cursor-pointer disabled:cursor-default ${
+                className={`h-24 sm:h-28 rounded-[12px] border flex flex-col items-center justify-center transition-all cursor-pointer disabled:cursor-default ${
                   isMatched
-                    ? 'bg-[#EEF5F0]/60 border-[#BDD6C4] text-[#3F6A4A] opacity-40 scale-95'
+                    ? 'bg-[var(--success-soft)] border-[var(--success-border)] text-[var(--success)] opacity-45 scale-95'
                     : isWrong
-                      ? 'bg-[#FDF1EE] border-[#C83E2B] text-[#B53322]'
+                      ? 'bg-[var(--danger-soft)] border-[var(--danger)] text-[var(--danger)]'
                       : isSelected
-                        ? 'bg-[#EDF2F8] border-[#1F3A5F] text-[#1F3A5F] shadow-sm -translate-y-0.5'
-                        : 'bg-[#FFFDF9] border-[#DDD4C3] hover:border-[#C83E2B]/50 text-[#1F1C18]'
+                        ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)] -translate-y-0.5'
+                        : 'bg-[var(--surface-card)] border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--ink-primary)]'
                 }`}
               >
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-[#8A8275] mb-1">

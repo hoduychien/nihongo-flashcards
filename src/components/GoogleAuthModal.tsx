@@ -62,23 +62,25 @@ export function GoogleAuthModal({ onClose, onDemoLogin }: GoogleAuthModalProps) 
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#FFFDF9] rounded-2xl border border-[#DDD4C3] max-w-md w-full p-6 shadow-2xl"
+        className="notion-focus-stage rounded-[12px] max-w-md w-full p-6"
       >
         <div className="flex items-start justify-between gap-3 mb-5">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
               <GoogleLogo className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-[#1F1C18]">Đăng nhập với Google</h2>
-              <p className="text-xs text-[#5B554C]">
+              <h2 className="font-display text-lg font-bold text-[var(--ink-primary)] tracking-[-0.015em]">
+                Đăng nhập với Google
+              </h2>
+              <p className="text-xs text-[var(--ink-secondary)]">
                 Đồng bộ Từ vựng, Kanji & Chủ đề lên Supabase Cloud
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
+            className="p-1.5 rounded-[8px] text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -90,10 +92,10 @@ export function GoogleAuthModal({ onClose, onDemoLogin }: GoogleAuthModalProps) 
               type="button"
               onClick={handleSupabaseGoogleLogin}
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-[#FFFDF9] hover:bg-[#F7F3EA] border border-[#D8D2C5] text-sm font-semibold text-[#1F1C18] shadow-2xs transition cursor-pointer disabled:opacity-60"
+              className="w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-[8px] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] border border-[var(--border-strong)] text-sm font-semibold text-[var(--ink-primary)] transition cursor-pointer disabled:opacity-60"
             >
               {loading ? (
-                <Loader2 className="w-4 h-4 animate-spin text-[#1F3A5F]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[var(--accent)]" />
               ) : (
                 <GoogleLogo className="w-4 h-4" />
               )}
@@ -101,35 +103,35 @@ export function GoogleAuthModal({ onClose, onDemoLogin }: GoogleAuthModalProps) 
             </button>
 
             {error && (
-              <div className="rounded-lg bg-[#FDF1EE] border border-[#F2C9C0] px-3 py-2 text-xs text-[#9F2B1C]">
+              <div className="rounded-[8px] bg-[var(--danger-soft)] border border-[var(--border-subtle)] px-3 py-2 text-xs text-[var(--danger)]">
                 {error}
               </div>
             )}
 
-            <div className="flex items-center gap-1.5 text-xs text-[#3F6A4A] justify-center pt-1">
+            <div className="flex items-center gap-1.5 text-xs text-[var(--success)] justify-center pt-1">
               <Cloud className="w-3.5 h-3.5" />
               Đã kết nối Supabase Auth & Database
             </div>
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="rounded-xl bg-[#FCF7EB] border border-[#E9D5A3] p-4 text-xs text-[#7A4F0F] space-y-2">
-              <div className="font-bold flex items-center gap-1.5 text-[#8E5D12]">
-                <Database className="w-3.5 h-3.5" />
+            <div className="rounded-[8px] bg-[var(--warning-soft)] border border-[var(--border-subtle)] p-4 text-xs text-[var(--ink-primary)] space-y-2">
+              <div className="font-bold flex items-center gap-1.5">
+                <Database className="w-3.5 h-3.5 text-[var(--warning)]" />
                 Chưa cấu hình biến môi trường Supabase
               </div>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed text-[var(--ink-secondary)]">
                 Để bật đăng nhập Google thật và đồng bộ database Supabase, hãy tạo file{' '}
-                <code className="px-1 py-0.5 rounded bg-[#FFFDF9]/80 font-mono text-[11px]">.env</code>{' '}
+                <code className="px-1 py-0.5 rounded bg-[var(--surface-card)] font-mono text-[11px]">.env</code>{' '}
                 (hoặc thêm vào <strong>Vercel → Environment Variables</strong>):
               </p>
-              <pre className="rounded-lg bg-[#1F1C18] text-[#E2E8F0] p-2.5 text-[11px] font-mono overflow-x-auto">
+              <pre className="rounded-[8px] bg-[#02093a] text-[#e6f3fe] p-2.5 text-[11px] font-mono overflow-x-auto">
 {`VITE_SUPABASE_URL=https://xxx.supabase.co
 VITE_SUPABASE_ANON_KEY=eyJhbGci...`}
               </pre>
-              <p className="leading-relaxed">
+              <p className="leading-relaxed text-[var(--ink-secondary)]">
                 Sau đó chạy file{' '}
-                <code className="px-1 py-0.5 rounded bg-[#FFFDF9]/80 font-mono text-[11px]">
+                <code className="px-1 py-0.5 rounded bg-[var(--surface-card)] font-mono text-[11px]">
                   supabase/schema.sql
                 </code>{' '}
                 trong SQL Editor và bật <strong>Google Provider</strong> trong Supabase Authentication.
@@ -138,7 +140,7 @@ VITE_SUPABASE_ANON_KEY=eyJhbGci...`}
                 href="https://supabase.com/dashboard"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#1F3A5F] hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-[var(--accent)] hover:underline"
               >
                 Mở Supabase Dashboard
                 <ExternalLink className="w-3 h-3" />
@@ -148,9 +150,9 @@ VITE_SUPABASE_ANON_KEY=eyJhbGci...`}
             <button
               type="button"
               onClick={handleDemo}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F7F3EA] hover:bg-[#EFE9DC] border border-[#DDD4C3] text-xs font-semibold text-[#3D3831] transition cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-[8px] bg-[var(--accent-soft)] hover:brightness-95 text-xs font-semibold text-[var(--accent)] transition cursor-pointer"
             >
-              <UserCheck className="w-4 h-4 text-[#3F6A4A]" />
+              <UserCheck className="w-4 h-4" />
               Dùng thử chế độ Demo (lưu cục bộ trên trình duyệt)
             </button>
           </div>

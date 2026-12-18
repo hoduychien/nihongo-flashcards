@@ -113,12 +113,12 @@ export function LessonWorkspace({
   ]
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-7">
+    <div className="max-w-[1040px] mx-auto px-4 sm:px-8 py-6 sm:py-8 space-y-6">
       {/* Top Navigation Strip */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={onBackToTopic}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--ink-nav)] hover:text-[var(--ink-primary)] transition cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           {topic.title}
@@ -144,7 +144,7 @@ export function LessonWorkspace({
           {prevLesson && (
             <button
               onClick={() => onSelectLesson(prevLesson.id)}
-              className="sm:order-1 flex-1 sm:flex-none min-w-[6.75rem] h-[38px] inline-flex items-center justify-center px-3.5 rounded-full apple-card hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+              className="sm:order-1 flex-1 sm:flex-none min-w-[6.75rem] h-[38px] inline-flex items-center justify-center px-3.5 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
             >
               ← {prevLesson.title}
             </button>
@@ -152,7 +152,7 @@ export function LessonWorkspace({
           {nextLesson && (
             <button
               onClick={() => onSelectLesson(nextLesson.id)}
-              className="sm:order-3 flex-1 sm:flex-none min-w-[6.75rem] h-[38px] inline-flex items-center justify-center px-3.5 rounded-full apple-card hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+              className="sm:order-3 flex-1 sm:flex-none min-w-[6.75rem] h-[38px] inline-flex items-center justify-center px-3.5 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-card)] hover:bg-[var(--surface-subtle)] text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
             >
               {nextLesson.title} →
             </button>
@@ -160,13 +160,14 @@ export function LessonWorkspace({
         </div>
       </div>
 
-      {/* Open-Canvas Lesson Title + Floating Apple Segmented Pill Bar */}
-      <header className="space-y-5">
+      {/* Notion Page Header + Database View Underline Tabs */}
+      <header className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="min-w-0 space-y-1">
-            <div className="flex items-center gap-2 text-xs text-[var(--ink-tertiary)]">
-              <span className="font-semibold text-[var(--accent)]">{topic.level}</span>
-              <span>·</span>
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex items-center gap-2 text-xs text-[var(--ink-tertiary)] flex-wrap">
+              <span className="inline-flex items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent)] px-2 py-0.5 text-[11px] font-semibold">
+                {topic.level}
+              </span>
               <span>{lesson.vocab.length} từ vựng</span>
               {lesson.grammar.length > 0 && (
                 <>
@@ -181,10 +182,10 @@ export function LessonWorkspace({
                 </>
               )}
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)] tracking-tight leading-tight">
+            <h1 className="font-display text-2xl sm:text-[32px] font-bold text-[var(--ink-primary)] tracking-[-0.03em] leading-[1.15]">
               {lesson.title}
               {lesson.subtitle && (
-                <span className="font-medium text-lg sm:text-xl text-[var(--ink-secondary)] ml-2">
+                <span className="font-medium text-lg sm:text-xl text-[var(--ink-secondary)] ml-2 tracking-[-0.015em]">
                   {lesson.subtitle}
                 </span>
               )}
@@ -202,7 +203,7 @@ export function LessonWorkspace({
             {onAddVocab && (
               <button
                 onClick={onAddVocab}
-                className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--ink-primary)] text-[var(--surface-card)] text-xs font-semibold transition cursor-pointer"
+                className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-xs font-semibold transition cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Thêm từ
@@ -211,9 +212,9 @@ export function LessonWorkspace({
           </div>
         </div>
 
-        {/* Floating Apple Segmented Pill Navigation */}
-        <div className="overflow-x-auto pb-1 -mx-1 px-1">
-          <div className="inline-flex items-center p-1 rounded-full bg-[var(--surface-subtle)] gap-0.5">
+        {/* Notion Database View Underline Tabs */}
+        <div className="overflow-x-auto border-b border-[var(--border-subtle)] -mx-1 px-1">
+          <div className="inline-flex items-center gap-1 min-w-full sm:min-w-0">
             {tabs.map((tab) => {
               const Icon = tab.icon
               const active = activeTab === tab.id
@@ -221,10 +222,10 @@ export function LessonWorkspace({
                 <button
                   key={tab.id}
                   onClick={() => onTabChange(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold whitespace-nowrap transition cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-2.5 border-b-2 text-[13.5px] font-semibold whitespace-nowrap transition cursor-pointer -mb-px ${
                     active
-                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-xs'
-                      : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                      ? 'border-[var(--ink-primary)] text-[var(--ink-primary)]'
+                      : 'border-transparent text-[var(--ink-nav)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   <Icon
@@ -240,22 +241,22 @@ export function LessonWorkspace({
         </div>
       </header>
 
-      {/* TAB 1: VOCABULARY — Clean Apple Dictionary Split Inset Grouped List */}
+      {/* TAB 1: VOCABULARY — Notion Database Split List */}
       {activeTab === 'vocab' && (
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
             <div className="relative flex-1 max-w-sm">
-              <Search className="w-4 h-4 text-[var(--ink-tertiary)] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[var(--ink-tertiary)] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={filterText}
                 onChange={(e) => setFilterText(e.target.value)}
                 placeholder="Lọc từ trong bài..."
-                className="w-full pl-10 pr-4 py-2 rounded-full bg-[var(--surface-card)] border border-[var(--border-subtle)] shadow-2xs focus:border-[var(--border-strong)] focus:outline-none text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] transition"
+                className="w-full pl-9 pr-3.5 py-2 rounded-[8px] bg-[var(--surface-card)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-tertiary)] transition"
               />
             </div>
 
-            <div className="grid grid-cols-3 p-1 rounded-full bg-[var(--surface-subtle)] w-full sm:w-auto">
+            <div className="grid grid-cols-3 p-1 rounded-[8px] bg-[var(--surface-subtle)] border border-[var(--border-subtle)] w-full sm:w-auto">
               {(
                 [
                   { id: 'all', label: `Tất cả (${lesson.vocab.length})` },
@@ -267,9 +268,9 @@ export function LessonWorkspace({
                   key={f.id}
                   type="button"
                   onClick={() => setVocabFilter(f.id)}
-                  className={`inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+                  className={`inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-[6px] text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
                     vocabFilter === f.id
-                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)] shadow-2xs'
+                      ? 'bg-[var(--surface-card)] text-[var(--ink-primary)]'
                       : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
@@ -281,11 +282,11 @@ export function LessonWorkspace({
           </div>
 
           {filteredVocab.length === 0 ? (
-            <div className="apple-card rounded-[22px] p-12 text-center text-sm text-[var(--ink-secondary)]">
+            <div className="notion-card p-12 text-center text-sm text-[var(--ink-secondary)]">
               Không có từ vựng nào phù hợp với bộ lọc.
             </div>
           ) : (
-            <div className="apple-grouped-list divide-y divide-[var(--border-subtle)]">
+            <div className="notion-list divide-y divide-[var(--border-subtle)]">
               {filteredVocab.map((item) => {
                 const isMastered = Boolean(progress.mastered[item.id])
                 const isBookmarked = Boolean(progress.bookmarked[item.id])
@@ -295,7 +296,7 @@ export function LessonWorkspace({
                   <article
                     key={item.id}
                     className={`group px-5 sm:px-6 py-5 transition-colors hover:bg-[var(--surface-subtle)]/35 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start ${
-                      isMastered ? 'bg-[var(--success-soft)]/30' : ''
+                      isMastered ? 'bg-[var(--success-soft)]/35' : ''
                     }`}
                   >
                     {/* Left 5 cols: Word, Reading, Meaning */}
@@ -330,11 +331,11 @@ export function LessonWorkspace({
                       </div>
                     </div>
 
-                    {/* Right 7 cols: Borderless Quote-Bar Example + Clean Actions */}
+                    {/* Right 7 cols: Example + Actions */}
                     <div className="md:col-span-7 md:border-l md:border-[var(--border-subtle)] md:pl-5 flex items-start justify-between gap-3">
-                      <div className="min-w-0 flex-1 space-y-1">
+                      <div className="min-w-0 flex-1 space-y-1.5">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-[11px] font-medium text-[var(--ink-tertiary)]">
+                          <span className="inline-flex items-center rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)] px-2.5 py-0.5 text-[11px] font-medium">
                             {item.example.grammarPoint}
                           </span>
                           <button
@@ -367,14 +368,14 @@ export function LessonWorkspace({
                       <div className="flex items-center gap-0.5 shrink-0">
                         <button
                           onClick={() => speakJapanese(cleanHiragana || item.kanji)}
-                          className="p-2 rounded-full text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer"
+                          className="p-2 rounded-[8px] text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer"
                           title="Nghe phát âm từ vựng"
                         >
                           <Volume2 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => onToggleBookmark(item.id)}
-                          className={`p-2 rounded-full transition cursor-pointer ${
+                          className={`p-2 rounded-[8px] transition cursor-pointer ${
                             isBookmarked
                               ? 'text-[var(--accent)] bg-[var(--accent-soft)]'
                               : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)]'
@@ -385,7 +386,7 @@ export function LessonWorkspace({
                         </button>
                         <button
                           onClick={() => onToggleMastered(item.id)}
-                          className={`p-2 rounded-full transition cursor-pointer ${
+                          className={`p-2 rounded-[8px] transition cursor-pointer ${
                             isMastered
                               ? 'text-[var(--success)] bg-[var(--success-soft)]'
                               : 'text-[var(--ink-tertiary)] hover:text-[var(--success)] hover:bg-[var(--surface-subtle)]'
@@ -419,25 +420,25 @@ export function LessonWorkspace({
       {activeTab === 'grammar' && (
         <div className="space-y-5">
           {lesson.grammar.length === 0 ? (
-            <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-10 text-center text-sm text-[#5B554C]">
+            <div className="notion-card p-10 text-center text-sm text-[var(--ink-secondary)]">
               Chưa có nội dung ngữ pháp cho bài học này.
             </div>
           ) : (
             lesson.grammar.map((g, idx) => (
               <section
                 key={idx}
-                className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-6 shadow-[0_3px_14px_rgba(31,28,24,0.03)]"
+                className="notion-card p-5 sm:p-6"
               >
                 {/* Pattern Header */}
                 <div className="flex flex-wrap items-start gap-3 mb-3">
-                  <span className="w-8 h-8 rounded-xl bg-[#1F3A5F] text-white font-bold text-sm flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 rounded-[6px] bg-[var(--accent)] text-white font-bold text-xs flex items-center justify-center shrink-0">
                     {idx + 1}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-jp text-lg sm:text-xl font-bold text-[#1F3A5F] leading-snug">
+                    <h3 className="font-jp text-lg sm:text-xl font-bold text-[var(--ink-primary)] leading-snug">
                       {g.pattern}
                     </h3>
-                    <div className="text-sm sm:text-base font-semibold text-[#C83E2B] mt-0.5">
+                    <div className="text-sm sm:text-base font-semibold text-[var(--accent)] mt-0.5">
                       {g.meaning}
                     </div>
                   </div>
@@ -445,15 +446,15 @@ export function LessonWorkspace({
 
                 {/* Explanation */}
                 {g.explanation && (
-                  <p className="text-sm text-[#3D3831] leading-relaxed mb-3 pl-0 sm:pl-11">
+                  <p className="text-sm text-[var(--ink-secondary)] leading-relaxed mb-3 pl-0 sm:pl-10">
                     {g.explanation}
                   </p>
                 )}
 
                 {/* Important Note */}
                 {g.note && (
-                  <div className="sm:ml-11 mb-4 rounded-xl bg-[#FCF7EB] border border-[#E9D5A3] px-3.5 py-2.5 flex items-start gap-2 text-xs sm:text-sm text-[#7A4F0F]">
-                    <AlertCircle className="w-4 h-4 text-[#B87A1E] shrink-0 mt-0.5" />
+                  <div className="sm:ml-10 mb-4 rounded-[8px] bg-[var(--warning-soft)] border border-[var(--border-subtle)] px-3.5 py-2.5 flex items-start gap-2 text-xs sm:text-sm text-[var(--ink-primary)]">
+                    <AlertCircle className="w-4 h-4 text-[var(--warning)] shrink-0 mt-0.5" />
                     <div>
                       <strong>Lưu ý:</strong> {g.note}
                     </div>
@@ -462,35 +463,35 @@ export function LessonWorkspace({
 
                 {/* Concrete Examples */}
                 {g.examples && g.examples.length > 0 && (
-                  <div className="sm:ml-11 space-y-2.5">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B554C]">
+                  <div className="sm:ml-10 space-y-2.5">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-tertiary)]">
                       Ví dụ minh họa
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {g.examples.map((ex, eIdx) => (
                         <div
                           key={eIdx}
-                          className="rounded-2xl bg-[#F7F3EA] border border-[#EAE2D3] p-3.5 flex items-start justify-between gap-3"
+                          className="notion-callout p-3.5 flex items-start justify-between gap-3"
                         >
                           <div className="min-w-0">
-                            <p className="font-jp text-sm sm:text-[15px] font-semibold text-[#1F1C18]">
+                            <p className="font-jp text-sm sm:text-[15px] font-semibold text-[var(--ink-primary)]">
                               {ex.japanese}
                             </p>
-                            <p className="font-jp text-xs text-[#5B554C] mt-0.5">
+                            <p className="font-jp text-xs text-[var(--ink-secondary)] mt-0.5">
                               {ex.reading}
                             </p>
                             {displaySettings.showRomaji && ex.reading && (
-                              <p className="text-[11px] italic text-[#8A8275] mt-0.5">
+                              <p className="text-[11px] italic text-[var(--ink-tertiary)] mt-0.5">
                                 {kanaToRomaji(ex.reading)}
                               </p>
                             )}
-                            <p className="text-xs sm:text-sm text-[#3D3831] mt-1.5 pt-1.5 border-t border-[#E5DEC9]">
+                            <p className="text-xs sm:text-sm text-[var(--ink-secondary)] mt-1.5 pt-1.5 border-t border-[var(--border-subtle)]">
                               {ex.vietnamese}
                             </p>
                           </div>
                           <button
                             onClick={() => speakJapanese(ex.japanese)}
-                            className="p-2 rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] text-[#1F3A5F] hover:text-[#C83E2B] hover:border-[#C83E2B]/40 transition cursor-pointer shrink-0"
+                            className="p-2 rounded-[8px] bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--accent)] hover:border-[var(--accent-border)] transition cursor-pointer shrink-0"
                             title="Nghe ví dụ"
                           >
                             <Volume2 className="w-4 h-4" />
@@ -504,32 +505,32 @@ export function LessonWorkspace({
             ))
           )}
 
-          {/* Extra Conjugation Tables (Bài 14, 17, 18, 19, 20) */}
+          {/* Extra Conjugation Tables */}
           {lesson.grammarExtras?.map((extra, idx) => (
             <div
               key={idx}
-              className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] overflow-hidden shadow-xs"
+              className="notion-card overflow-hidden"
             >
-              <div className="px-6 py-4 bg-[#FBF4E4] border-b border-[#E9D5A3]">
-                <h3 className="font-bold text-[#7A4F0F] text-sm sm:text-base">
+              <div className="px-6 py-4 bg-[var(--surface-canvas)] border-b border-[var(--border-subtle)]">
+                <h3 className="font-bold text-[var(--ink-primary)] text-sm sm:text-base">
                   {extra.title}
                 </h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#EAE2D3] text-xs uppercase tracking-wider text-[#5B554C] bg-[#FAF6EE]">
+                    <tr className="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--ink-tertiary)] bg-[var(--surface-canvas)]">
                       <th className="py-3 px-6 font-semibold w-1/3">{extra.headers[0]}</th>
                       <th className="py-3 px-6 font-semibold w-2/3">{extra.headers[1]}</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EFE9DC] text-sm">
+                  <tbody className="divide-y divide-[var(--border-subtle)] text-sm">
                     {extra.rows.map(([col1, col2], rIdx) => (
-                      <tr key={rIdx} className="hover:bg-[#F7F3EA]/70">
-                        <td className="py-3.5 px-6 font-semibold text-[#1F1C18] font-jp">
+                      <tr key={rIdx} className="hover:bg-[var(--surface-subtle)]/55">
+                        <td className="py-3.5 px-6 font-semibold text-[var(--ink-primary)] font-jp">
                           {col1}
                         </td>
-                        <td className="py-3.5 px-6 font-jp text-[#1F3A5F] font-medium">
+                        <td className="py-3.5 px-6 font-jp text-[var(--accent)] font-medium">
                           {col2}
                         </td>
                       </tr>

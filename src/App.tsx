@@ -505,7 +505,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen flex bg-transparent">
+    <div className="min-h-screen flex bg-[var(--surface-canvas)] text-[var(--ink-primary)]">
       {/* Left Sidebar */}
       <Sidebar
         section={section}
@@ -745,8 +745,8 @@ export function App() {
           )}
         </main>
 
-        <footer className="py-6 px-4 text-center text-xs text-[var(--ink-tertiary)]">
-          Nihongo Studio
+        <footer className="border-t border-[var(--border-subtle)] py-5 px-4 text-center text-xs text-[var(--ink-tertiary)]">
+          Nihongo Studio · Warm Paper Workspace
         </footer>
       </div>
 

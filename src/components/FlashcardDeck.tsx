@@ -118,7 +118,7 @@ export function FlashcardDeck({
 
   if (vocab.length === 0) {
     return (
-      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-12 text-center text-[#5B554C]">
+      <div className="notion-card p-12 text-center text-[var(--ink-secondary)]">
         Bài học này chưa có từ vựng để lật thẻ.
       </div>
     )
@@ -126,19 +126,19 @@ export function FlashcardDeck({
 
   if (cards.length === 0) {
     return (
-      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-12 text-center">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#EEF5F0] flex items-center justify-center">
-          <CheckCircle2 className="w-8 h-8 text-[#4A7C59]" />
+      <div className="notion-card p-12 text-center">
+        <div className="w-14 h-14 mx-auto mb-4 rounded-[12px] bg-[var(--success-soft)] flex items-center justify-center">
+          <CheckCircle2 className="w-7 h-7 text-[var(--success)]" />
         </div>
-        <h3 className="text-lg font-bold text-[#1F1C18] mb-1">
+        <h3 className="text-lg font-bold text-[var(--ink-primary)] mb-1">
           Tuyệt vời! Bạn đã thuộc tất cả từ vựng bài này 🎉
         </h3>
-        <p className="text-sm text-[#5B554C] mb-5">
+        <p className="text-sm text-[var(--ink-secondary)] mb-5">
           Tắt bộ lọc "Chưa thuộc" để ôn lại toàn bộ bộ thẻ.
         </p>
         <button
           onClick={() => setOnlyUnmastered(false)}
-          className="px-4 py-2 rounded-xl bg-[#C83E2B] text-white text-sm font-semibold cursor-pointer"
+          className="px-4 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition cursor-pointer"
         >
           Xem lại toàn bộ thẻ
         </button>
@@ -156,17 +156,17 @@ export function FlashcardDeck({
     <div className="max-w-2xl mx-auto">
       {/* Controls Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div className="text-sm font-semibold text-[#5B554C]">
-          Thẻ <span className="text-[#1F1C18]">{safeIndex + 1}</span> / {cards.length}
+        <div className="text-sm font-semibold text-[var(--ink-secondary)]">
+          Thẻ <span className="text-[var(--ink-primary)] tabular-nums">{safeIndex + 1}</span> / {cards.length}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setSlowMode((s) => !s)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+            className={`px-3 py-1.5 rounded-[8px] text-xs font-semibold border transition cursor-pointer ${
               slowMode
-                ? 'bg-[#EDF2F8] border-[#C8D6E8] text-[#1F3A5F]'
-                : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18]'
+                ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
+                : 'bg-[var(--surface-card)] border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             Tốc độ: {slowMode ? '0.7x (Chậm)' : '1.0x'}
@@ -178,10 +178,10 @@ export function FlashcardDeck({
               setCurrentIndex(0)
               setIsFlipped(false)
             }}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-semibold border transition cursor-pointer ${
               onlyUnmastered
-                ? 'bg-[#FBF4E4] border-[#E9D5A3] text-[#7A4F0F]'
-                : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18]'
+                ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
+                : 'bg-[var(--surface-card)] border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             <Filter className="w-3.5 h-3.5" />
@@ -190,7 +190,7 @@ export function FlashcardDeck({
 
           <button
             onClick={handleShuffle}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FFFDF9] border border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-semibold bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
           >
             <Shuffle className="w-3.5 h-3.5" />
             Trộn thẻ
@@ -198,7 +198,7 @@ export function FlashcardDeck({
         </div>
       </div>
 
-      {/* 3D Flip Card — Floating Apple Focus Card */}
+      {/* 3D Flip Card — Notion Focus Stage */}
       <div
         onClick={() => setIsFlipped((f) => !f)}
         className="perspective-1000 w-full h-[380px] sm:h-[410px] cursor-pointer select-none"
@@ -208,8 +208,8 @@ export function FlashcardDeck({
             isFlipped ? 'rotate-y-180' : ''
           }`}
         >
-          {/* FRONT — Clean Apple Elevated Focus Card */}
-          <div className="absolute inset-0 backface-hidden rounded-[28px] apple-card-focus p-7 sm:p-10 flex flex-col items-center justify-between">
+          {/* FRONT */}
+          <div className="absolute inset-0 backface-hidden notion-focus-stage rounded-[12px] p-7 sm:p-10 flex flex-col items-center justify-between">
             <div className="w-full flex items-center justify-between">
               <span className="text-xs font-medium text-[var(--ink-tertiary)]">
                 Mặt trước · Chạm để lật
@@ -219,7 +219,7 @@ export function FlashcardDeck({
                   e.stopPropagation()
                   speakJapanese(currentHiragana || current.kanji, slowMode ? 0.7 : 0.95)
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] text-xs font-medium transition cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] text-xs font-semibold transition cursor-pointer"
               >
                 <Volume2 className="w-3.5 h-3.5" />
                 Nghe (A)
@@ -236,7 +236,7 @@ export function FlashcardDeck({
                   className="mb-4"
                 />
               )}
-              <div className="font-jp text-4xl sm:text-5xl font-bold text-[var(--ink-primary)] tracking-tight mb-2">
+              <div className="font-jp text-4xl sm:text-5xl font-bold text-[var(--ink-primary)] tracking-[-0.025em] mb-2">
                 {current.kanji}
               </div>
               {currentHiragana && currentHiragana !== current.kanji && (
@@ -257,8 +257,8 @@ export function FlashcardDeck({
             </div>
           </div>
 
-          {/* BACK — Clean Borderless Apple Back */}
-          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-[28px] apple-card-focus p-7 sm:p-9 flex flex-col justify-between">
+          {/* BACK */}
+          <div className="absolute inset-0 backface-hidden rotate-y-180 notion-focus-stage rounded-[12px] p-7 sm:p-9 flex flex-col justify-between">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-3">
                 {showIllustration && (
@@ -279,13 +279,13 @@ export function FlashcardDeck({
                   </div>
                 </div>
               </div>
-              <span className="text-xs font-medium px-3 py-1 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+              <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
                 {current.example.grammarPoint}
               </span>
             </div>
 
             <div className="text-center my-2">
-              <div className="font-display text-2xl sm:text-3xl font-bold text-[var(--accent)]">
+              <div className="font-display text-2xl sm:text-3xl font-bold text-[var(--accent)] tracking-[-0.02em]">
                 {current.meaning}
               </div>
             </div>
@@ -298,7 +298,7 @@ export function FlashcardDeck({
                     e.stopPropagation()
                     speakJapanese(current.example.japanese, slowMode ? 0.7 : 0.95)
                   }}
-                  className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--surface-subtle)] hover:bg-[var(--surface-hover)] text-[var(--ink-primary)] text-xs font-medium transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1 rounded-[8px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] text-xs font-semibold transition cursor-pointer"
                 >
                   <Volume2 className="w-3.5 h-3.5" />
                   Đọc câu
@@ -323,11 +323,11 @@ export function FlashcardDeck({
         </div>
       </div>
 
-      {/* Navigation & Mastery Pill Bar — Symmetric Equal Sizing Across All Devices */}
+      {/* Navigation & Mastery Bar — Symmetric Equal Sizing Across All Devices */}
       <div className="mt-5 grid grid-cols-2 sm:grid-cols-[7.25rem_minmax(0,1fr)_minmax(0,1fr)_7.25rem] gap-2.5 items-stretch">
         <button
           onClick={goPrev}
-          className="order-3 sm:order-1 min-h-11 w-full apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+          className="order-3 sm:order-1 min-h-11 w-full bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4 shrink-0" />
           <span>Trước</span>
@@ -338,7 +338,7 @@ export function FlashcardDeck({
             onToggleMastered(current.id, false)
             goNext()
           }}
-          className="order-1 sm:order-2 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)]/15 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+          className="order-1 sm:order-2 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] bg-[var(--danger-soft)] hover:brightness-95 text-[var(--danger)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
           title="Phím tắt: 1"
         >
           <XCircle className="w-4 h-4 shrink-0" />
@@ -350,10 +350,10 @@ export function FlashcardDeck({
             onToggleMastered(current.id, true)
             goNext()
           }}
-          className={`order-2 sm:order-3 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
+          className={`order-2 sm:order-3 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
             isCurrentMastered
               ? 'bg-[var(--success)] text-white'
-              : 'bg-[var(--success-soft)] hover:bg-[var(--success)]/15 text-[var(--success)]'
+              : 'bg-[var(--success-soft)] hover:brightness-95 text-[var(--success)]'
           }`}
           title="Phím tắt: 2"
         >
@@ -363,7 +363,7 @@ export function FlashcardDeck({
 
         <button
           onClick={goNext}
-          className="order-4 sm:order-4 min-h-11 w-full apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+          className="order-4 sm:order-4 min-h-11 w-full bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
         >
           <span>Tiếp</span>
           <ChevronRight className="w-4 h-4 shrink-0" />

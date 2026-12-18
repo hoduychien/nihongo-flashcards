@@ -41,14 +41,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     }
 
     return (
-      <div className="min-h-screen bg-[#F7F3EA] flex items-center justify-center px-6 py-16">
+      <div className="min-h-screen bg-[var(--surface-canvas)] flex items-center justify-center px-6 py-16">
         <div className="max-w-md w-full text-center">
           <ErrorBotAnimation />
 
-          <h1 className="text-xl sm:text-2xl font-bold text-[#1F1C18] mb-2">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)] tracking-[-0.02em] mb-2">
             Đã xảy ra sự cố bất ngờ
           </h1>
-          <p className="text-sm text-[#5B554C] leading-relaxed mb-7">
+          <p className="font-editorial text-[15px] text-[var(--ink-secondary)] leading-relaxed mb-7">
             Tiến độ học của bạn vẫn an toàn. Hãy thử tải lại trang hoặc quay về Trang chủ.
           </p>
 
@@ -56,7 +56,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <button
               type="button"
               onClick={this.handleReload}
-              className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1F1C18] hover:bg-[#0F172A] text-white text-sm font-medium whitespace-nowrap transition cursor-pointer"
+              className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
             >
               <RefreshCw className="w-4 h-4 shrink-0" />
               Tải lại trang
@@ -64,7 +64,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <button
               type="button"
               onClick={this.handleGoHome}
-              className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-black/[0.04] text-[#5B554C] hover:text-[#1F1C18] hover:bg-black/10 text-sm font-medium whitespace-nowrap transition cursor-pointer"
+              className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[8px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
             >
               <Home className="w-4 h-4 shrink-0" />
               Về trang chủ
@@ -78,7 +78,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 onClick={() =>
                   this.setState((prev) => ({ showDetails: !prev.showDetails }))
                 }
-                className="inline-flex items-center gap-1 text-xs text-[#8A8275] hover:text-[#5B554C] mx-auto cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] mx-auto cursor-pointer"
               >
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform ${
@@ -88,7 +88,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 Chi tiết kỹ thuật
               </button>
               {this.state.showDetails && (
-                <pre className="mt-2 p-3 rounded-lg bg-black/[0.03] text-[11px] text-[#8C2417] overflow-x-auto whitespace-pre-wrap break-all">
+                <pre className="mt-2 p-3 rounded-[8px] bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[11px] text-[var(--danger)] overflow-x-auto whitespace-pre-wrap break-all">
                   {this.state.error.message}
                 </pre>
               )}
@@ -118,8 +118,12 @@ export function NotFoundView({
       <div className="max-w-md w-full text-center">
         <LostCatAnimation />
 
-        <h1 className="text-xl sm:text-2xl font-bold text-[#1F1C18] mb-2">{title}</h1>
-        <p className="text-sm text-[#5B554C] leading-relaxed mb-7">{description}</p>
+        <h1 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink-primary)] tracking-[-0.02em] mb-2">
+          {title}
+        </h1>
+        <p className="font-editorial text-[15px] text-[var(--ink-secondary)] leading-relaxed mb-7">
+          {description}
+        </p>
 
         <div
           className={
@@ -131,7 +135,7 @@ export function NotFoundView({
           <button
             type="button"
             onClick={onGoHome}
-            className={`min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#1F1C18] hover:bg-[#0F172A] text-white text-sm font-medium whitespace-nowrap transition cursor-pointer ${
+            className={`min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
               onGoBack ? 'w-full' : ''
             }`}
           >
@@ -142,7 +146,7 @@ export function NotFoundView({
             <button
               type="button"
               onClick={onGoBack}
-              className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-black/[0.04] text-[#5B554C] hover:text-[#1F1C18] hover:bg-black/10 text-sm font-medium whitespace-nowrap transition cursor-pointer"
+              className="w-full min-h-10 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-[8px] bg-[var(--accent-soft)] hover:brightness-95 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
             >
               Quay lại
             </button>

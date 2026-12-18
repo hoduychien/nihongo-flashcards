@@ -35,12 +35,12 @@ export function AddLessonModal({ nextNumber, onClose, onSave }: AddLessonModalPr
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
-      <div className="bg-[#FFFDF9] rounded-3xl border border-[#DDD4C3] max-w-md w-full p-6 shadow-xl">
+      <div className="notion-focus-stage rounded-[12px] max-w-md w-full p-6">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-lg font-bold text-[#1F1C18]">Thêm bài học mới</h2>
+          <h2 className="font-display text-lg font-bold text-[var(--ink-primary)] tracking-[-0.015em]">Thêm bài học mới</h2>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
+            className="p-2 rounded-[8px] text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -48,55 +48,55 @@ export function AddLessonModal({ nextNumber, onClose, onSave }: AddLessonModalPr
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
+            <label className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1">
               Tên bài học *
             </label>
             <input
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] focus:border-[#C83E2B] focus:bg-[#FFFDF9] focus:outline-none text-sm"
+              className="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:bg-[var(--surface-card)] focus:outline-none text-sm text-[var(--ink-primary)]"
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
+            <label className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1">
               Chủ điểm bài học
             </label>
             <input
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="VD: Thể khả năng & giao tiếp văn phòng"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] focus:border-[#C83E2B] focus:bg-[#FFFDF9] focus:outline-none text-sm"
+              className="w-full px-3.5 py-2.5 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:bg-[var(--surface-card)] focus:outline-none text-sm text-[var(--ink-primary)]"
             />
           </div>
-          <div className="grid grid-cols-1 gap-3 pt-2 border-t border-[#EFE9DC]">
-            <div className="text-xs font-semibold text-[#5B554C]">
+          <div className="grid grid-cols-1 gap-3 pt-2 border-t border-[var(--border-subtle)]">
+            <div className="text-xs font-semibold text-[var(--ink-secondary)]">
               Mẫu ngữ pháp đầu tiên (tùy chọn)
             </div>
             <input
               value={grammarPattern}
               onChange={(e) => setGrammarPattern(e.target.value)}
               placeholder="Mẫu câu (VD: Vることができます)"
-              className="w-full px-3.5 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm font-jp"
+              className="w-full px-3.5 py-2 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none text-sm font-jp text-[var(--ink-primary)]"
             />
             <input
               value={grammarMeaning}
               onChange={(e) => setGrammarMeaning(e.target.value)}
               placeholder="Ý nghĩa (VD: Có thể làm gì)"
-              className="w-full px-3.5 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
+              className="w-full px-3.5 py-2 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none text-sm text-[var(--ink-primary)]"
             />
           </div>
           <div className="grid grid-cols-2 gap-2.5 sm:flex sm:justify-end pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-medium text-[#5B554C] bg-[#F7F3EA]/70 hover:bg-[#EFE9DC] whitespace-nowrap transition cursor-pointer"
+              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-[8px] text-sm font-semibold text-[var(--ink-secondary)] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] hover:bg-[var(--surface-subtle)] whitespace-nowrap transition cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#1F3A5F] hover:bg-[#1F1C18] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
             >
               Thêm bài học
             </button>
@@ -144,12 +144,12 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4">
-      <div className="bg-[#FFFDF9] rounded-3xl border border-[#DDD4C3] max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
+      <div className="notion-focus-stage rounded-[12px] max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-5">
-          <h2 className="text-lg font-bold text-[#1F1C18]">Thêm từ vựng mới</h2>
+          <h2 className="font-display text-lg font-bold text-[var(--ink-primary)] tracking-[-0.015em]">Thêm từ vựng mới</h2>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-[#5B554C] hover:bg-[#F7F3EA] cursor-pointer"
+            className="p-2 rounded-[8px] text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -158,7 +158,7 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
         <form onSubmit={handleSubmit} className="space-y-3.5">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-[#5B554C] mb-1">
+              <label className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1">
                 Kanji / Từ vựng *
               </label>
               <input
@@ -166,24 +166,24 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
                 value={kanji}
                 onChange={(e) => setKanji(e.target.value)}
                 placeholder="VD: 勉強"
-                className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] font-jp text-sm"
+                className="w-full px-3 py-2 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none font-jp text-sm text-[var(--ink-primary)]"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-[#5B554C] mb-1">
+              <label className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1">
                 Hiragana
               </label>
               <input
                 value={hiragana}
                 onChange={(e) => setHiragana(e.target.value)}
                 placeholder="VD: べんきょう"
-                className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] font-jp text-sm"
+                className="w-full px-3 py-2 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none font-jp text-sm text-[var(--ink-primary)]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
+            <label className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1">
               Nghĩa tiếng Việt *
             </label>
             <input
@@ -191,12 +191,12 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
               value={meaning}
               onChange={(e) => setMeaning(e.target.value)}
               placeholder="VD: Học tập"
-              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
+              className="w-full px-3 py-2 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none text-sm text-[var(--ink-primary)]"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#5B554C] mb-1">
+            <label className="block text-xs font-semibold text-[var(--ink-secondary)] mb-1">
               Sticker / Icon URL (svgl.app, Flaticon hoặc Iconify)
             </label>
             <div className="flex items-center gap-3 mb-2">
@@ -205,37 +205,37 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
                 value={sticker}
                 onChange={(e) => setSticker(e.target.value)}
                 placeholder="https://svgl.app/library/... hoặc Flaticon URL"
-                className="flex-1 px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-xs"
+                className="flex-1 px-3 py-2 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none text-xs text-[var(--ink-primary)]"
               />
             </div>
             <SvglPicker selectedUrl={sticker} onSelect={setSticker} />
           </div>
 
-          <div className="pt-2 border-t border-[#EFE9DC] space-y-2.5">
-            <div className="text-xs font-bold text-[#1F3A5F]">Ví dụ câu & Ngữ pháp</div>
+          <div className="pt-2 border-t border-[var(--border-subtle)] space-y-2.5">
+            <div className="text-xs font-bold text-[var(--accent)]">Ví dụ câu & Ngữ pháp</div>
             <input
               value={grammarPoint}
               onChange={(e) => setGrammarPoint(e.target.value)}
               placeholder="Mẫu ngữ pháp áp dụng (VD: N を Vます)"
-              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-xs font-jp"
+              className="w-full px-3 py-2 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none text-xs font-jp text-[var(--ink-primary)]"
             />
             <input
               value={exampleJa}
               onChange={(e) => setExampleJa(e.target.value)}
               placeholder="Câu ví dụ tiếng Nhật (VD: 毎日日本語を勉強します。)"
-              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm font-jp"
+              className="w-full px-3 py-2 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none text-sm font-jp text-[var(--ink-primary)]"
             />
             <input
               value={exampleReading}
               onChange={(e) => setExampleReading(e.target.value)}
               placeholder="Cách đọc Hiragana (VD: まいにち にほんごを べんきょうします。)"
-              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-xs font-jp"
+              className="w-full px-3 py-2 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none text-xs font-jp text-[var(--ink-primary)]"
             />
             <input
               value={exampleVi}
               onChange={(e) => setExampleVi(e.target.value)}
               placeholder="Dịch nghĩa tiếng Việt"
-              className="w-full px-3 py-2 rounded-xl bg-[#F7F3EA] border border-[#DDD4C3] text-sm"
+              className="w-full px-3 py-2 rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] focus:border-[var(--accent)] focus:outline-none text-sm text-[var(--ink-primary)]"
             />
           </div>
 
@@ -243,13 +243,13 @@ export function AddVocabModal({ defaultGrammar, onClose, onSave }: AddVocabModal
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-xl text-sm font-medium text-[#5B554C] bg-[#F7F3EA]/70 hover:bg-[#EFE9DC] whitespace-nowrap transition cursor-pointer"
+              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-[8px] text-sm font-semibold text-[var(--ink-secondary)] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] hover:bg-[var(--surface-subtle)] whitespace-nowrap transition cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
-              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-xl bg-[#C83E2B] hover:bg-[#A83020] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+              className="w-full sm:w-[9.5rem] min-h-10 inline-flex items-center justify-center px-4 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold whitespace-nowrap transition cursor-pointer"
             >
               Lưu từ vựng
             </button>

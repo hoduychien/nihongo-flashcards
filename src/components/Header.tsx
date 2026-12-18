@@ -61,14 +61,14 @@ export function Header({
   }, [settingsOpen])
 
   return (
-    <header className="sticky top-0 z-30 bg-[var(--surface-canvas)]/80 backdrop-blur-xl shrink-0">
-      <div className="h-15 max-w-5xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-3">
+    <header className="sticky top-0 z-30 h-16 bg-[var(--surface-canvas)]/92 backdrop-blur-md border-b border-[var(--border-subtle)] notion-nav shrink-0">
+      <div className="h-full max-w-[1040px] mx-auto px-4 sm:px-8 flex items-center justify-between gap-3">
         {/* Left: Mobile Menu + Whisper-Quiet Breadcrumb */}
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={onOpenMobile}
-            className="lg:hidden w-9 h-9 -ml-1.5 inline-flex items-center justify-center rounded-full text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer shrink-0"
+            className="lg:hidden w-9 h-9 -ml-1.5 inline-flex items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--surface-subtle)] transition cursor-pointer shrink-0"
             title="Mở menu điều hướng"
             aria-label="Mở menu điều hướng"
           >
@@ -77,7 +77,7 @@ export function Header({
 
           <nav
             aria-label="Breadcrumb"
-            className="flex items-center gap-1.5 text-[13px] min-w-0 overflow-hidden"
+            className="flex items-center gap-1.5 text-[13.5px] min-w-0 overflow-hidden"
           >
             <button
               type="button"
@@ -85,7 +85,7 @@ export function Header({
               className={`transition cursor-pointer shrink-0 ${
                 !activeTopic && section === 'vocab'
                   ? 'text-[var(--ink-primary)] font-semibold'
-                  : 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] font-medium'
+                  : 'text-[var(--ink-nav)] hover:text-[var(--ink-primary)] font-medium'
               }`}
             >
               Trang chủ
@@ -99,7 +99,7 @@ export function Header({
                     <button
                       type="button"
                       onClick={onBackToTopic}
-                      className="text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] font-medium truncate max-w-[140px] sm:max-w-[200px] transition cursor-pointer"
+                      className="text-[var(--ink-nav)] hover:text-[var(--ink-primary)] font-medium truncate max-w-[140px] sm:max-w-[200px] transition cursor-pointer"
                     >
                       {activeTopic.title}
                     </button>
@@ -115,7 +115,7 @@ export function Header({
                 <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/55 shrink-0" />
                 {activeTopic ? (
                   <>
-                    <span className="text-[var(--ink-tertiary)] font-medium truncate max-w-[140px] sm:max-w-[200px]">
+                    <span className="text-[var(--ink-nav)] font-medium truncate max-w-[140px] sm:max-w-[200px]">
                       {activeTopic.title}
                     </span>
                     <ChevronRight className="w-3.5 h-3.5 text-[var(--ink-tertiary)]/55 shrink-0" />
@@ -131,7 +131,7 @@ export function Header({
                   onClick={onBackToTopic}
                   className={`truncate max-w-[140px] sm:max-w-[220px] transition cursor-pointer ${
                     activeLesson
-                      ? 'text-[var(--ink-tertiary)] hover:text-[var(--ink-primary)] font-medium'
+                      ? 'text-[var(--ink-nav)] hover:text-[var(--ink-primary)] font-medium'
                       : 'text-[var(--ink-primary)] font-semibold'
                   }`}
                 >
@@ -160,8 +160,8 @@ export function Header({
             title="Cài đặt"
             className={`w-9 h-9 inline-flex items-center justify-center rounded-full transition cursor-pointer ${
               settingsOpen
-                ? 'bg-[var(--ink-primary)] text-[var(--surface-card)]'
-                : 'apple-card text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                ? 'bg-[var(--accent)] text-white border border-[var(--accent)]'
+                : 'border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)]'
             }`}
           >
             <Settings className="w-4 h-4 shrink-0" />

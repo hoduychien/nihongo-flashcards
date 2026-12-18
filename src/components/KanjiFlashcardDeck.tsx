@@ -88,7 +88,7 @@ export function KanjiFlashcardDeck({
 
   if (items.length === 0) {
     return (
-      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-12 text-center text-[#5B554C]">
+      <div className="notion-card p-12 text-center text-[var(--ink-secondary)]">
         Không có chữ Kanji nào trong bộ lọc hiện tại.
       </div>
     )
@@ -96,16 +96,16 @@ export function KanjiFlashcardDeck({
 
   if (cards.length === 0) {
     return (
-      <div className="rounded-3xl bg-[#FFFDF9] border border-[#DDD4C3] p-12 text-center">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#EEF5F0] flex items-center justify-center">
-          <CheckCircle2 className="w-8 h-8 text-[#4A7C59]" />
+      <div className="notion-card p-12 text-center">
+        <div className="w-14 h-14 mx-auto mb-4 rounded-[12px] bg-[var(--success-soft)] flex items-center justify-center">
+          <CheckCircle2 className="w-7 h-7 text-[var(--success)]" />
         </div>
-        <h3 className="text-lg font-bold text-[#1F1C18] mb-1">
+        <h3 className="text-lg font-bold text-[var(--ink-primary)] mb-1">
           Xuất sắc! Bạn đã thuộc tất cả chữ Kanji trong nhóm này 🎉
         </h3>
         <button
           onClick={() => setOnlyUnmastered(false)}
-          className="mt-4 px-4 py-2 rounded-xl bg-[#1F3A5F] text-white text-sm font-semibold cursor-pointer"
+          className="mt-4 px-4 py-2 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-semibold transition cursor-pointer"
         >
           Ôn lại toàn bộ thẻ
         </button>
@@ -118,8 +118,8 @@ export function KanjiFlashcardDeck({
   return (
     <div className="max-w-2xl mx-auto">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div className="text-sm font-semibold text-[#5B554C]">
-          Thẻ <span className="text-[#1F1C18]">{safeIndex + 1}</span> / {cards.length}
+        <div className="text-sm font-semibold text-[var(--ink-secondary)]">
+          Thẻ <span className="text-[var(--ink-primary)] tabular-nums">{safeIndex + 1}</span> / {cards.length}
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -128,10 +128,10 @@ export function KanjiFlashcardDeck({
               setCurrentIndex(0)
               setIsFlipped(false)
             }}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-semibold border transition cursor-pointer ${
               onlyUnmastered
-                ? 'bg-[#FBF4E4] border-[#E9D5A3] text-[#7A4F0F]'
-                : 'bg-[#FFFDF9] border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18]'
+                ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent)]'
+                : 'bg-[var(--surface-card)] border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
             }`}
           >
             <Filter className="w-3.5 h-3.5" />
@@ -139,7 +139,7 @@ export function KanjiFlashcardDeck({
           </button>
           <button
             onClick={handleShuffle}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FFFDF9] border border-[#DDD4C3] text-[#5B554C] hover:text-[#1F1C18] transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[8px] text-xs font-semibold bg-[var(--surface-card)] border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition cursor-pointer"
           >
             <Shuffle className="w-3.5 h-3.5" />
             Trộn thẻ
@@ -157,10 +157,10 @@ export function KanjiFlashcardDeck({
             isFlipped ? 'rotate-y-180' : ''
           }`}
         >
-          {/* FRONT — Clean Apple Focus Card */}
-          <div className="absolute inset-0 backface-hidden rounded-[28px] apple-card-focus p-7 sm:p-10 flex flex-col items-center justify-between">
+          {/* FRONT */}
+          <div className="absolute inset-0 backface-hidden notion-focus-stage rounded-[12px] p-7 sm:p-10 flex flex-col items-center justify-between">
             <div className="w-full flex items-center justify-between">
-              <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
+              <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[var(--surface-subtle)] text-[var(--ink-secondary)]">
                 {current.category}
               </span>
               <span className="text-xs font-medium text-[var(--ink-tertiary)]">
@@ -169,7 +169,7 @@ export function KanjiFlashcardDeck({
             </div>
 
             {/* Kanji in clean writing grid box */}
-            <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border-default)] flex items-center justify-center">
+            <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-[12px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] flex items-center justify-center">
               <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-[var(--border-strong)] pointer-events-none" />
               <div className="absolute inset-y-0 left-1/2 border-l border-dashed border-[var(--border-strong)] pointer-events-none" />
               <span className="relative font-mincho text-8xl sm:text-9xl font-bold text-[var(--ink-primary)] leading-none">
@@ -184,26 +184,26 @@ export function KanjiFlashcardDeck({
           </div>
 
           {/* BACK */}
-          <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-[28px] apple-card-focus p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
+          <div className="absolute inset-0 backface-hidden rotate-y-180 notion-focus-stage rounded-[12px] p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-16 h-16 rounded-2xl bg-[#F7F3EA] border border-[#DDD4C3] flex items-center justify-center font-mincho text-4xl font-bold text-[#1F1C18] shrink-0">
+                <div className="w-16 h-16 rounded-[10px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] flex items-center justify-center font-mincho text-4xl font-bold text-[var(--ink-primary)] shrink-0">
                   {current.kanji}
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#1F3A5F] text-white">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--accent)] text-white">
                       {current.hanViet}
                     </span>
-                    <span className="text-lg font-bold text-[#C83E2B]">{current.meaning}</span>
+                    <span className="text-lg font-bold text-[var(--accent)]">{current.meaning}</span>
                   </div>
                   <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                    <span className="text-[#5B554C]">
-                      <strong className="text-[#1F1C18]">On:</strong>{' '}
+                    <span className="text-[var(--ink-secondary)]">
+                      <strong className="text-[var(--ink-primary)]">On:</strong>{' '}
                       <span className="font-jp">{current.onyomi}</span>
                     </span>
-                    <span className="text-[#5B554C]">
-                      <strong className="text-[#1F1C18]">Kun:</strong>{' '}
+                    <span className="text-[var(--ink-secondary)]">
+                      <strong className="text-[var(--ink-primary)]">Kun:</strong>{' '}
                       <span className="font-jp">{current.kunyomi}</span>
                     </span>
                   </div>
@@ -212,19 +212,19 @@ export function KanjiFlashcardDeck({
             </div>
 
             {/* Mnemonic */}
-            <div className="rounded-2xl bg-[#FCF7EB] border border-[#E9D5A3] p-3.5 my-3">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#8E5D12] mb-1">
-                <Lightbulb className="w-3.5 h-3.5" />
+            <div className="rounded-[8px] bg-[var(--warning-soft)] border border-[var(--border-subtle)] p-3.5 my-3">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--ink-primary)] mb-1">
+                <Lightbulb className="w-3.5 h-3.5 text-[var(--warning)]" />
                 Cách nhớ • {current.components}
               </div>
-              <p className="text-xs sm:text-sm text-[#6B4410] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--ink-secondary)] leading-relaxed">
                 {current.mnemonic}
               </p>
             </div>
 
             {/* Related Words */}
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#5B554C] mb-2">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-tertiary)] mb-2">
                 Từ vựng liên quan
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -236,14 +236,14 @@ export function KanjiFlashcardDeck({
                       e.stopPropagation()
                       speakJapanese(rw.word)
                     }}
-                    className="text-left rounded-xl bg-[#FFFDF9] border border-[#DDD4C3] hover:border-[#1F3A5F] p-2.5 transition cursor-pointer group"
+                    className="text-left rounded-[8px] bg-[var(--surface-canvas)] border border-[var(--border-subtle)] hover:border-[var(--accent)] p-2.5 transition cursor-pointer group"
                   >
                     <div className="flex items-center justify-between gap-1">
-                      <span className="font-jp font-bold text-sm text-[#1F1C18]">{rw.word}</span>
-                      <Volume2 className="w-3.5 h-3.5 text-[#8A8275] group-hover:text-[#1F3A5F]" />
+                      <span className="font-jp font-bold text-sm text-[var(--ink-primary)]">{rw.word}</span>
+                      <Volume2 className="w-3.5 h-3.5 text-[var(--ink-tertiary)] group-hover:text-[var(--accent)]" />
                     </div>
-                    <div className="font-jp text-[11px] text-[#5B554C]">{rw.reading}</div>
-                    <div className="text-xs font-medium text-[#C83E2B] mt-0.5">{rw.meaning}</div>
+                    <div className="font-jp text-[11px] text-[var(--ink-secondary)]">{rw.reading}</div>
+                    <div className="text-xs font-medium text-[var(--accent)] mt-0.5">{rw.meaning}</div>
                   </button>
                 ))}
               </div>
@@ -256,7 +256,7 @@ export function KanjiFlashcardDeck({
       <div className="mt-5 grid grid-cols-2 sm:grid-cols-[7.25rem_minmax(0,1fr)_minmax(0,1fr)_7.25rem] gap-2.5 items-stretch">
         <button
           onClick={goPrev}
-          className="order-3 sm:order-1 min-h-11 w-full apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+          className="order-3 sm:order-1 min-h-11 w-full bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4 shrink-0" />
           <span>Trước</span>
@@ -267,7 +267,7 @@ export function KanjiFlashcardDeck({
             onToggleMastered(current.id, false)
             goNext()
           }}
-          className="order-1 sm:order-2 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[var(--accent-soft)] hover:bg-[var(--accent)]/15 text-[var(--accent)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
+          className="order-1 sm:order-2 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] bg-[var(--danger-soft)] hover:brightness-95 text-[var(--danger)] text-sm font-semibold whitespace-nowrap transition cursor-pointer"
         >
           <XCircle className="w-4 h-4 shrink-0" />
           <span>Chưa thuộc</span>
@@ -278,10 +278,10 @@ export function KanjiFlashcardDeck({
             onToggleMastered(current.id, true)
             goNext()
           }}
-          className={`order-2 sm:order-3 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
+          className={`order-2 sm:order-3 min-h-11 w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
             isCurrentMastered
               ? 'bg-[var(--success)] text-white'
-              : 'bg-[var(--success-soft)] hover:bg-[var(--success)]/15 text-[var(--success)]'
+              : 'bg-[var(--success-soft)] hover:brightness-95 text-[var(--success)]'
           }`}
         >
           <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -290,7 +290,7 @@ export function KanjiFlashcardDeck({
 
         <button
           onClick={goNext}
-          className="order-4 sm:order-4 min-h-11 w-full apple-card hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-full text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
+          className="order-4 sm:order-4 min-h-11 w-full bg-[var(--surface-card)] border border-[var(--border-subtle)] hover:bg-[var(--surface-subtle)] inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-[8px] text-sm font-medium text-[var(--ink-primary)] whitespace-nowrap transition cursor-pointer"
         >
           <span>Tiếp</span>
           <ChevronRight className="w-4 h-4 shrink-0" />

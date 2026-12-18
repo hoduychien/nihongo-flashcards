@@ -63,7 +63,7 @@ export function AppSelect<T extends string = string>({
       flexWrap: 'nowrap',
       backgroundColor: 'var(--select-bg)',
       borderColor: state.isFocused ? 'var(--select-focus)' : 'var(--select-border)',
-      borderRadius: 10,
+      borderRadius: 8,
       boxShadow: state.isFocused ? '0 0 0 3px var(--select-focus-ring)' : 'none',
       cursor: 'pointer',
       fontSize: 'calc(12px * var(--font-scale, 1))',
@@ -126,7 +126,7 @@ export function AppSelect<T extends string = string>({
     }),
     option: (base, state) => ({
       ...base,
-      borderRadius: 5,
+      borderRadius: 6,
       padding: '8px 10px',
       fontSize: 'calc(12px * var(--font-scale, 1))',
       fontWeight: state.isSelected ? 700 : 500,
