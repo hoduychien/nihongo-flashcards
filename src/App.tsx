@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Type } from 'lucide-react'
 import { BUILTIN_TOPICS } from './data/registry'
 import { BUILTIN_KANJI_DECKS } from './data/kanji/registry'
 import type { GoogleUser } from './types/auth'
@@ -124,6 +125,13 @@ export function App() {
     setDisplaySettings((prev) => ({
       ...prev,
       fontScale: clampFontScale(nextScale),
+    }))
+  }
+
+  const handleToggleRomaji = () => {
+    setDisplaySettings((prev) => ({
+      ...prev,
+      showRomaji: !prev.showRomaji,
     }))
   }
 
@@ -585,12 +593,7 @@ export function App() {
               showIllustration: !prev.showIllustration,
             }))
           }
-          onToggleRomaji={() =>
-            setDisplaySettings((prev) => ({
-              ...prev,
-              showRomaji: !prev.showRomaji,
-            }))
-          }
+          onToggleRomaji={handleToggleRomaji}
           onSelectTheme={setTheme}
         />
 
@@ -684,12 +687,7 @@ export function App() {
               showRomaji={displaySettings.showRomaji}
               voice={voice}
               onToggleVoice={handleToggleVoice}
-              onToggleRomaji={() =>
-                setDisplaySettings((prev) => ({
-                  ...prev,
-                  showRomaji: !prev.showRomaji,
-                }))
-              }
+              onToggleRomaji={handleToggleRomaji}
               onToggleMastered={handleToggleMastered}
               onBack={() => setSelectedTopicId(null)}
             />
@@ -745,10 +743,39 @@ export function App() {
           )}
         </main>
 
-        <footer className="py-6 px-4 text-center text-xs text-[var(--ink-tertiary)]">
+        <footer className="pt-6 pb-24 px-4 text-center text-xs text-[var(--ink-tertiary)]">
           Nihongo Studio
         </footer>
       </div>
+
+      {/* Quick Romaji Toggle Button (bottom-right, touch-friendly for iPad) */}
+      <button
+        type="button"
+        onClick={handleToggleRomaji}
+        aria-pressed={displaySettings.showRomaji}
+        aria-label={displaySettings.showRomaji ? 'Ẩn phiên âm Romaji' : 'Hiện phiên âm Romaji'}
+        title={displaySettings.showRomaji ? 'Romaji đang bật — nhấn để ẩn' : 'Romaji đang tắt — nhấn để hiện'}
+        style={{
+          bottom: `calc(${ENABLE_SENSEI_CHAT ? '5rem' : '1.25rem'} + env(safe-area-inset-bottom, 0px))`,
+          right: 'calc(1.25rem + env(safe-area-inset-right, 0px))',
+        }}
+        className={`fixed z-40 h-11 min-w-[116px] px-4 rounded-full inline-flex items-center justify-center gap-2 text-sm font-semibold whitespace-nowrap select-none touch-manipulation transition-all duration-150 active:scale-95 cursor-pointer shadow-[var(--shadow-float)] backdrop-blur-xl ${
+          displaySettings.showRomaji
+            ? 'bg-[var(--ink-primary)] text-[var(--surface-card)] border border-transparent hover:opacity-92'
+            : 'bg-[var(--surface-card)]/92 text-[var(--ink-secondary)] border border-[var(--border-default)] hover:text-[var(--ink-primary)]'
+        }`}
+      >
+        <Type className="w-4 h-4 shrink-0" />
+        <span>Romaji</span>
+        <span
+          aria-hidden="true"
+          className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
+            displaySettings.showRomaji
+              ? 'bg-[#22C55E]'
+              : 'bg-[var(--ink-tertiary)]/40'
+          }`}
+        />
+      </button>
 
       {/* Floating Knowledge Chatbox (temporarily hidden via ENABLE_SENSEI_CHAT) */}
       {ENABLE_SENSEI_CHAT && (

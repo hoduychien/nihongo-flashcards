@@ -168,44 +168,48 @@ export function SettingsPanel({
       <div className="border-t border-[var(--border-subtle)]" />
 
       {/* Display Toggles */}
-      <div className="space-y-2.5">
-        <div className="flex items-center justify-between gap-3">
+      <div className="space-y-1">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={showRomaji}
+          onClick={onToggleRomaji}
+          className="w-[calc(100%+1rem)] min-h-11 -mx-2 px-2 py-2 rounded-xl flex items-center justify-between gap-3 hover:bg-[var(--surface-subtle)] transition cursor-pointer touch-manipulation"
+        >
           <span className="text-xs font-medium text-[var(--ink-secondary)]">Phiên âm Romaji</span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={showRomaji}
-            onClick={onToggleRomaji}
-            className={`relative w-9 h-5 rounded-full transition-colors cursor-pointer shrink-0 ${
+          <span
+            className={`relative inline-flex items-center w-11 h-6 rounded-full transition-colors shrink-0 ${
               showRomaji ? 'bg-[var(--accent)]' : 'bg-[var(--border-strong)]'
             }`}
           >
             <span
-              className={`block w-3.5 h-3.5 rounded-full bg-white shadow-xs transition-transform ${
-                showRomaji ? 'translate-x-[18px]' : 'translate-x-[3px]'
+              className={`block w-[18px] h-[18px] rounded-full bg-white shadow-xs transition-transform ${
+                showRomaji ? 'translate-x-[23px]' : 'translate-x-[3px]'
               }`}
             />
-          </button>
-        </div>
+          </span>
+        </button>
 
-        <div className="flex items-center justify-between gap-3">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={showIllustration}
+          onClick={onToggleIllustration}
+          className="w-[calc(100%+1rem)] min-h-11 -mx-2 px-2 py-2 rounded-xl flex items-center justify-between gap-3 hover:bg-[var(--surface-subtle)] transition cursor-pointer touch-manipulation"
+        >
           <span className="text-xs font-medium text-[var(--ink-secondary)]">Hình minh họa</span>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={showIllustration}
-            onClick={onToggleIllustration}
-            className={`relative w-9 h-5 rounded-full transition-colors cursor-pointer shrink-0 ${
+          <span
+            className={`relative inline-flex items-center w-11 h-6 rounded-full transition-colors shrink-0 ${
               showIllustration ? 'bg-[var(--accent)]' : 'bg-[var(--border-strong)]'
             }`}
           >
             <span
-              className={`block w-3.5 h-3.5 rounded-full bg-white shadow-xs transition-transform ${
-                showIllustration ? 'translate-x-[18px]' : 'translate-x-[3px]'
+              className={`block w-[18px] h-[18px] rounded-full bg-white shadow-xs transition-transform ${
+                showIllustration ? 'translate-x-[23px]' : 'translate-x-[3px]'
               }`}
             />
-          </button>
-        </div>
+          </span>
+        </button>
       </div>
     </div>
   )
