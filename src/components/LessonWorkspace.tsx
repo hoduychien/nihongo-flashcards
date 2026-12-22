@@ -8,6 +8,7 @@ import {
   GraduationCap,
   HelpCircle,
   Layers,
+  LayoutGrid,
   MessageSquare,
   Plus,
   Puzzle,
@@ -19,6 +20,7 @@ import type { DisplaySettings } from '../utils/storage'
 import type { LessonTab } from '../utils/urlState'
 import { StickerImage } from './StickerImage'
 import { FlashcardDeck } from './FlashcardDeck'
+import { VocabMatchGame } from './VocabMatchGame'
 import { QuizMode } from './QuizMode'
 import { KaiwaPractice } from './KaiwaPractice'
 import { GrammarPractice } from './GrammarPractice'
@@ -100,6 +102,9 @@ export function LessonWorkspace({
   const tabs: { id: LessonTab; label: string; icon: typeof BookOpen }[] = [
     { id: 'vocab', label: 'Từ vựng', icon: BookOpen },
     { id: 'flashcards', label: 'Flashcards', icon: Layers },
+    ...(lesson.vocab.length >= 2
+      ? [{ id: 'match' as const, label: 'Ghép thẻ', icon: LayoutGrid }]
+      : []),
     ...(lesson.grammar.length > 0
       ? [{ id: 'grammar' as const, label: `Ngữ pháp (${lesson.grammar.length})`, icon: GraduationCap }]
       : []),
@@ -407,6 +412,17 @@ export function LessonWorkspace({
       {/* TAB 2: FLASHCARDS */}
       {activeTab === 'flashcards' && (
         <FlashcardDeck
+          vocab={lesson.vocab}
+          mastered={progress.mastered}
+          showIllustration={displaySettings.showIllustration}
+          showRomaji={displaySettings.showRomaji}
+          onToggleMastered={onToggleMastered}
+        />
+      )}
+
+      {/* TAB 2B: VOCAB MATCHING GAME */}
+      {activeTab === 'match' && (
+        <VocabMatchGame
           vocab={lesson.vocab}
           mastered={progress.mastered}
           showIllustration={displaySettings.showIllustration}
