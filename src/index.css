@@ -791,3 +791,16 @@ html.dark .jp-range-slider::-moz-range-thumb {
   background: #161618;
   border-color: var(--accent);
 }
+
+.word-search .search-clue {
+  background: color-mix(in srgb, currentColor 8%, var(--surface-card));
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.word-search .search-clue:is(:hover, :focus-visible, [data-found=true]) {
+  background: color-mix(in srgb, currentColor 16%, var(--surface-card));
+  border-color: currentColor;
+}
+.word-search > div:first-child button:last-child {
+  color: var(--surface-card);
+  background: var(--ink-primary);
+}

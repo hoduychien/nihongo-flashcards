@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   BookOpen,
   Bookmark,
+  Grid3X3,
   CheckCircle2,
   GraduationCap,
   HelpCircle,
@@ -20,6 +21,7 @@ import type { DisplaySettings } from '../utils/storage'
 import type { LessonTab } from '../utils/urlState'
 import { StickerImage } from './StickerImage'
 import { FlashcardDeck } from './FlashcardDeck'
+import { WordSearchGame } from './WordSearchGame'
 import { VocabMatchGame } from './VocabMatchGame'
 import { QuizMode } from './QuizMode'
 import { KaiwaPractice } from './KaiwaPractice'
@@ -102,6 +104,9 @@ export function LessonWorkspace({
   const tabs: { id: LessonTab; label: string; icon: typeof BookOpen }[] = [
     { id: 'vocab', label: 'Từ vựng', icon: BookOpen },
     { id: 'flashcards', label: 'Flashcards', icon: Layers },
+    ...(lesson.vocab.length > 0
+      ? [{ id: 'word-search' as const, label: 'Tìm từ', icon: Grid3X3 }]
+      : []),
     ...(lesson.vocab.length >= 2
       ? [{ id: 'match' as const, label: 'Ghép thẻ', icon: LayoutGrid }]
       : []),
@@ -421,6 +426,14 @@ export function LessonWorkspace({
       )}
 
       {/* TAB 2B: VOCAB MATCHING GAME */}
+      {activeTab === 'word-search' && (
+        <WordSearchGame
+          key={lesson.id}
+          vocab={lesson.vocab}
+          showIllustration={displaySettings.showIllustration}
+        />
+      )}
+
       {activeTab === 'match' && (
         <VocabMatchGame
           vocab={lesson.vocab}

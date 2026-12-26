@@ -749,33 +749,35 @@ export function App() {
       </div>
 
       {/* Quick Romaji Toggle Button (bottom-right, touch-friendly for iPad) */}
-      <button
-        type="button"
-        onClick={handleToggleRomaji}
-        aria-pressed={displaySettings.showRomaji}
-        aria-label={displaySettings.showRomaji ? 'Ẩn phiên âm Romaji' : 'Hiện phiên âm Romaji'}
-        title={displaySettings.showRomaji ? 'Romaji đang bật — nhấn để ẩn' : 'Romaji đang tắt — nhấn để hiện'}
-        style={{
-          bottom: `calc(${ENABLE_SENSEI_CHAT ? '5rem' : '1.25rem'} + env(safe-area-inset-bottom, 0px))`,
-          right: 'calc(1.25rem + env(safe-area-inset-right, 0px))',
-        }}
-        className={`fixed z-40 h-11 min-w-[116px] px-4 rounded-full inline-flex items-center justify-center gap-2 text-sm font-semibold whitespace-nowrap select-none touch-manipulation transition-all duration-150 active:scale-95 cursor-pointer shadow-[var(--shadow-float)] backdrop-blur-xl ${
-          displaySettings.showRomaji
-            ? 'bg-[var(--ink-primary)] text-[var(--surface-card)] border border-transparent hover:opacity-92'
-            : 'bg-[var(--surface-card)]/92 text-[var(--ink-secondary)] border border-[var(--border-default)] hover:text-[var(--ink-primary)]'
-        }`}
-      >
-        <Type className="w-4 h-4 shrink-0" />
-        <span>Romaji</span>
-        <span
-          aria-hidden="true"
-          className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
+      {!(section === 'vocab' && activeLesson && activeLessonTab === 'word-search') && (
+        <button
+          type="button"
+          onClick={handleToggleRomaji}
+          aria-pressed={displaySettings.showRomaji}
+          aria-label={displaySettings.showRomaji ? 'Ẩn phiên âm Romaji' : 'Hiện phiên âm Romaji'}
+          title={displaySettings.showRomaji ? 'Romaji đang bật — nhấn để ẩn' : 'Romaji đang tắt — nhấn để hiện'}
+          style={{
+            bottom: `calc(${ENABLE_SENSEI_CHAT ? '5rem' : '1.25rem'} + env(safe-area-inset-bottom, 0px))`,
+            right: 'calc(1.25rem + env(safe-area-inset-right, 0px))',
+          }}
+          className={`fixed z-40 h-11 min-w-[116px] px-4 rounded-full inline-flex items-center justify-center gap-2 text-sm font-semibold whitespace-nowrap select-none touch-manipulation transition-all duration-150 active:scale-95 cursor-pointer shadow-[var(--shadow-float)] backdrop-blur-xl ${
             displaySettings.showRomaji
-              ? 'bg-[#22C55E]'
-              : 'bg-[var(--ink-tertiary)]/40'
+              ? 'bg-[var(--ink-primary)] text-[var(--surface-card)] border border-transparent hover:opacity-92'
+              : 'bg-[var(--surface-card)]/92 text-[var(--ink-secondary)] border border-[var(--border-default)] hover:text-[var(--ink-primary)]'
           }`}
-        />
-      </button>
+        >
+          <Type className="w-4 h-4 shrink-0" />
+          <span>Romaji</span>
+          <span
+            aria-hidden="true"
+            className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
+              displaySettings.showRomaji
+                ? 'bg-[#22C55E]'
+                : 'bg-[var(--ink-tertiary)]/40'
+            }`}
+          />
+        </button>
+      )}
 
       {/* Floating Knowledge Chatbox (temporarily hidden via ENABLE_SENSEI_CHAT) */}
       {ENABLE_SENSEI_CHAT && (

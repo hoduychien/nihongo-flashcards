@@ -1,6 +1,6 @@
 import type { AppSection } from '../components/Sidebar'
 
-export type LessonTab = 'vocab' | 'flashcards' | 'match' | 'grammar' | 'grammar-practice' | 'kaiwa' | 'quiz'
+export type LessonTab = 'vocab' | 'flashcards' | 'match' | 'word-search' | 'grammar' | 'grammar-practice' | 'kaiwa' | 'quiz'
 
 export interface RouteState {
   section: AppSection
@@ -9,7 +9,7 @@ export interface RouteState {
   tab: LessonTab
 }
 
-const VALID_TABS: LessonTab[] = ['vocab', 'flashcards', 'match', 'grammar', 'grammar-practice', 'kaiwa', 'quiz']
+const VALID_TABS: LessonTab[] = ['vocab', 'flashcards', 'match', 'word-search', 'grammar', 'grammar-practice', 'kaiwa', 'quiz']
 
 export function isKnownRoutePath(rawPathname?: string): boolean {
   if (typeof window === 'undefined' && rawPathname === undefined) return true
